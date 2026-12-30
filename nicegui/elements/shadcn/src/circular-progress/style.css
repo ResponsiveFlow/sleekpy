@@ -1,0 +1,20 @@
+@layer base {
+  [data-slot="circular-progress-indicator"] {
+    transition:
+      stroke-dashoffset var(--circular-duration, 150ms) cubic-bezier(0.4, 0, 0.2, 1),
+      stroke-opacity 0s;
+  }
+  /* a round end would show a dot at the minimum, so hide the ring as soon as it has shrunk away */
+  [data-slot="circular-progress-indicator"][data-empty] {
+    stroke-opacity: 0;
+    transition-delay: 0s, var(--circular-duration, 150ms);
+  }
+  [data-slot="circular-progress"][data-instant] [data-slot="circular-progress-indicator"] {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="circular-progress"] [data-slot="circular-progress-indicator"] {
+      transition: none;
+    }
+  }
+}

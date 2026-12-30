@@ -32,7 +32,7 @@ class LinearProgress(ValueElement[float], TextColorElement, component='linear_pr
                 label().props('data-slot=progress-value').bind_text_from(self, 'value')
 
 
-class CircularProgress(ValueElement[float], TextColorElement):
+class CircularProgress(ValueElement[float], TextColorElement, component='circular_progress.js'):
     VALUE_PROP = 'value'
 
     @resolve_defaults
@@ -46,7 +46,8 @@ class CircularProgress(ValueElement[float], TextColorElement):
                  ) -> None:
         """Circular Progress
 
-        A circular progress bar wrapping Quasar's
+        A circular progress bar in the look of ``ui.linear_progress``.
+        It supports the props of Quasar's
         `QCircularProgress <https://quasar.dev/vue-components/circular-progress>`_.
 
         :param value: the initial value of the field
@@ -56,12 +57,11 @@ class CircularProgress(ValueElement[float], TextColorElement):
         :param show_value: whether to show a value label in the center (default: ``True``)
         :param color: color (either a Quasar, Tailwind, or CSS color or ``None``, default: "primary")
         """
-        super().__init__(tag='q-circular-progress', value=value, on_value_change=None, text_color=color)
+        super().__init__(value=value, on_value_change=None, text_color=color)
         self._props['min'] = min
         self._props['max'] = max
         self._props['size'] = size
         self._props['show-value'] = True  # always activate the default slot because this is expected by ui.element
-        self._props['track-color'] = 'grey-4'
 
         if show_value:
             with self:

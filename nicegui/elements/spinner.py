@@ -30,7 +30,7 @@ SpinnerTypes = Literal[
 ]
 
 
-class Spinner(TextColorElement):
+class Spinner(TextColorElement, component='spinner.js'):
 
     @resolve_defaults
     def __init__(self,
@@ -41,13 +41,15 @@ class Spinner(TextColorElement):
                  ) -> None:
         """Spinner
 
-        This element is based on Quasar's `QSpinner <https://quasar.dev/vue-components/spinners>`_ component.
+        The "default" spinner is based on the `shadcn-vue spinner <https://www.shadcn-vue.com/docs/components/spinner>`_.
+        All other types are Quasar's `spinners <https://quasar.dev/vue-components/spinners>`_.
 
         :param type: type of spinner (e.g. "audio", "ball", "bars", ..., default: "default")
         :param size: size of the spinner (e.g. "3em", "10px", "xl", ..., default: "1em")
         :param color: color of the spinner (either a Quasar, Tailwind, or CSS color or ``None``, default: "primary")
-        :param thickness: thickness of the spinner (applies to the "default" spinner only, default: 5.0)
+        :param thickness: thickness of the spinner (applies to the "default" spinner only, default: 5.0,
+            which is a line width of 1/12 of the size)
         """
-        super().__init__(tag='q-spinner' if type == 'default' else f'q-spinner-{type}', text_color=color)
+        super().__init__(tag=None if type == 'default' else f'q-spinner-{type}', text_color=color)  # None: spinner.js
         self._props['size'] = size
         self._props['thickness'] = thickness
