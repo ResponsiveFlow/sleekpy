@@ -17,6 +17,32 @@ def main_demo() -> None:
     ui.table(columns=columns, rows=rows, row_key='name')
 
 
+@doc.demo('Frame, separators and density', '''
+    By default, a table has a thin outline with rounded corners and lines between the rows.
+    You can change this with the props of Quasar's QTable:
+
+    - `flat` removes the outline.
+    - `bordered` draws a border instead of the outline, also together with `flat`.
+    - `square` removes the rounded corners.
+    - `separator` is one of "horizontal" (default), "vertical", "cell" and "none".
+    - `dense` makes the rows smaller.
+    - `wrap-cells` allows line breaks in the cells.
+    - `color` changes the color of the selection checkboxes and the pagination controls.
+
+    The colors come from the CSS variables `--card`, `--muted` and `--border`, among others.
+    You can change them with a [custom theme](shadcn_style#custom_theme).
+''')
+def frame_separators_and_density():
+    rows = [
+        {'name': 'Alice', 'age': 18},
+        {'name': 'Bob', 'age': 21},
+    ]
+    with ui.row():
+        ui.table(rows=rows).props('flat')
+        ui.table(rows=rows).props('bordered square separator=cell')
+        ui.table(rows=rows).props('dense')
+
+
 @doc.demo('Omitting columns', '''
     If you omit the `columns` parameter, the table will automatically generate columns from the first row.
     Labels are uppercased and sorting is enabled.
@@ -72,6 +98,8 @@ def selection():
 @doc.demo('Table with expandable rows', '''
     Scoped slots can be used to insert buttons that toggle the expand state of a table row.
     See the [Quasar documentation](https://quasar.dev/vue-components/table#expanding-rows) for more information.
+
+    Note that Quasar components in templates, like the `q-btn` in this example, keep the look of Quasar.
 ''')
 def table_with_expandable_rows():
     columns = [

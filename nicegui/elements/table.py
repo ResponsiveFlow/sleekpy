@@ -40,7 +40,8 @@ class Table(FilterElement, component='table.js'):
                  ) -> None:
         """Table
 
-        A table based on Quasar's `QTable <https://quasar.dev/vue-components/table>`_ component.
+        A table based on Quasar's `QTable <https://quasar.dev/vue-components/table>`_ component
+        in the look of the `shadcn-vue table <https://www.shadcn-vue.com/docs/components/table>`_.
         Updates can be pushed to the table by updating the ``rows`` or ``columns`` properties.
 
         If ``selection`` is "single" or "multiple", then a ``selected`` property is accessible containing the selected rows.

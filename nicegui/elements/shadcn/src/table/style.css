@@ -1,0 +1,359 @@
+/*
+ * The look of the "nova" table of shadcn (MIT, see LICENSE-shadcn-vue) for Quasar's QTable (see table.js).
+ * These are no utilities, because the elements are created by Quasar.
+ * Child combinators keep the rules away from the content of slots and from other tables inside the cells.
+ */
+@layer theme {
+  /* tables with the prop "dark" or "dark=false" bring their own colors, independent of the page */
+  [data-slot="table"][data-theme="light"] {
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --foreground: oklch(0.145 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+  }
+  [data-slot="table"][data-theme="dark"] {
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+  }
+  /* a primary color set with ui.colors is an inline style of the body and used in both modes */
+  body:not([style*="--primary:"]) [data-slot="table"][data-theme="light"] {
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+  }
+  body:not([style*="--primary:"]) [data-slot="table"][data-theme="dark"] {
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+  }
+}
+
+@layer base {
+  /* the frame, in grid mode around every item instead of the table */
+  [data-slot="table"].q-table__card,
+  [data-slot="table"] > .q-table__grid-content > .q-table__grid-item > .q-table__grid-item-card {
+    border-color: var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+    &:is(.q-table--flat, .q-table--bordered) {
+      box-shadow: none;
+    }
+    &.q-table--square {
+      border-radius: 0;
+    }
+  }
+  /* tight cards hide the outer borders of their content, Quasar's own rules only remove the borders */
+  .nicegui-card-tight > [data-slot="table"].q-table__card {
+    border-radius: 0;
+    box-shadow: none;
+    &:first-child {
+      border-start-start-radius: inherit;
+      border-start-end-radius: inherit;
+    }
+    &:last-child {
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
+    }
+  }
+
+  [data-slot="table"] > .q-table__middle {
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: -2px;
+    }
+    > .q-table {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      > :is(thead, tbody, tfoot),
+      > * > tr,
+      > * > :is(td, th),
+      > * > tr > :is(td, th) {
+        border-color: var(--border);
+      }
+      > * > tr:not(.q-table__progress) > th {
+        height: 2.5rem;
+        padding: 0 0.5rem;
+        font-size: inherit;
+      }
+      > :is(tbody, tfoot) > td,
+      > :is(tbody, tfoot) > tr:not(.q-tr--expandable) > td {
+        height: auto;
+        padding: 0.5rem;
+        font-size: inherit;
+      }
+      > tbody > tr > td {
+        transition: background-color 0.15s;
+      }
+      > :is(thead, tbody) > tr {
+        height: auto;
+      }
+
+      /* Quasar puts translucent layers above the cells */
+      > tbody > tr > td::before,
+      > tbody > tr > td::after {
+        content: none;
+      }
+      > tbody > tr:not(.q-tr--no-hover):hover > td:not(.q-td--no-hover) {
+        background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+      }
+      > tbody > tr.selected > td {
+        background-color: var(--muted);
+      }
+      > tfoot > tr > td {
+        background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+        font-weight: 500;
+      }
+
+      > thead > tr > th.sortable:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: -2px;
+        .q-table__sort-icon {
+          opacity: 0.64;
+        }
+      }
+      > thead > tr > th > .q-table__sort-icon {
+        color: var(--muted-foreground);
+        font-size: 1rem;
+      }
+    }
+  }
+  [data-slot="table"].q-table--dense > .q-table__middle > .q-table {
+    > * > tr:not(.q-table__progress) > th {
+      height: 2rem;
+    }
+    > :is(tbody, tfoot) > tr:not(.q-tr--expandable) > td {
+      padding-block: 0.25rem;
+    }
+  }
+
+  /* title and bottom bar */
+  [data-slot="table"] > .q-table__top {
+    border-color: var(--border);
+    padding: 0.5rem;
+    > .q-table__control > .q-table__title {
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: normal;
+      line-height: 1.375;
+    }
+  }
+  [data-slot="table"] > .q-table__bottom {
+    border-color: var(--border);
+    min-height: 3rem;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    > .q-table__control {
+      color: var(--muted-foreground);
+    }
+    &:has(> .q-table__bottom-nodata-icon) {
+      justify-content: center;
+      min-height: 6rem;
+      color: var(--muted-foreground);
+    }
+    > .q-table__bottom-nodata-icon {
+      margin-inline: 0 0.5rem;
+      font-size: 1rem;
+    }
+  }
+  [data-slot="table"].q-table--dense > .q-table__bottom:not(:has(> .q-table__bottom-nodata-icon)) {
+    min-height: 2.25rem;
+    padding-block: 0.25rem;
+  }
+
+  /* the selection column, looking like ui.checkbox; everything is relative to the font size to support the prop "size" */
+  [data-slot="table"] .q-table--col-auto-width:has(> .q-checkbox) {
+    padding-inline-end: 0;
+    text-align: start;
+  }
+  [data-slot="table"] :is(.q-table--col-auto-width, .q-table__grid-item-row) > .q-checkbox {
+    position: relative;
+    outline: none;
+    /* a larger target for the mouse */
+    &::after {
+      position: absolute;
+      inset: -0.5rem;
+      content: "";
+    }
+    > .q-checkbox__inner {
+      width: 0.5em;
+      min-width: 0.5em;
+      height: 0.5em;
+      font-size: 2rem;
+      &::before {
+        content: none;
+      }
+      > .q-checkbox__bg {
+        box-sizing: border-box;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 1px solid var(--input);
+        border-radius: 4px;
+        transition:
+          background-color 0.15s,
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      &:not(.q-checkbox__inner--falsy) > .q-checkbox__bg {
+        border-color: currentColor;
+      }
+      .q-checkbox__truthy {
+        stroke-width: 2.5px;
+      }
+      &.text-primary {
+        color: var(--primary) !important; /* the primary color of the theme, but Quasar's class uses !important, too */
+        .q-checkbox__svg {
+          color: var(--primary-foreground);
+        }
+      }
+    }
+    &.q-checkbox--dark > .q-checkbox__inner--falsy > .q-checkbox__bg {
+      background: color-mix(in oklab, var(--input) 30%, transparent);
+    }
+    &:focus-visible > .q-checkbox__inner > .q-checkbox__bg {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+    }
+  }
+
+  /* rows per page */
+  [data-slot="table"] > .q-table__bottom > .q-table__control > .q-table__select {
+    .q-field__control {
+      box-sizing: border-box;
+      height: 1.75rem;
+      min-height: 1.75rem;
+      border: 1px solid var(--input);
+      border-radius: calc(var(--radius) - 2px);
+      padding: 0 0.375rem 0 0.625rem;
+      color: var(--foreground);
+      transition:
+        border-color 0.15s,
+        box-shadow 0.15s;
+      &.text-primary {
+        color: var(--foreground) !important;
+      }
+    }
+    .q-field__native {
+      min-height: 0;
+      padding: 0;
+      color: inherit;
+      line-height: 1.25rem;
+    }
+    .q-field__marginal {
+      height: auto;
+      color: var(--muted-foreground);
+      font-size: 1.125rem;
+    }
+    .q-field__append {
+      padding-inline: 0.25rem 0;
+    }
+    &.q-field--dark .q-field__control {
+      background: color-mix(in oklab, var(--input) 30%, transparent);
+    }
+    &:has(:focus-visible) .q-field__control {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+    }
+  }
+  /* its popup lives outside of the table and is marked by table.js */
+  [data-slot="table-menu"] {
+    box-sizing: border-box;
+    border-radius: var(--radius);
+    padding: 0.25rem;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
+      0 4px 6px -1px rgb(0 0 0 / 0.1),
+      0 2px 4px -2px rgb(0 0 0 / 0.1);
+    .q-item {
+      min-height: 1.75rem;
+      border-radius: calc(var(--radius) - 2px);
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+    }
+    .q-item:is(:hover, .q-manual-focusable--focused) {
+      background: var(--accent);
+      color: var(--accent-foreground);
+    }
+    .q-item--active {
+      font-weight: 500;
+    }
+    .q-item > .q-focus-helper {
+      display: none;
+    }
+    .q-item.text-primary {
+      color: inherit !important;
+    }
+  }
+
+  /* pagination buttons */
+  [data-slot="table"] > .q-table__bottom > .q-table__control > .q-btn--flat.q-btn--round.q-btn--dense {
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    min-height: 2rem;
+    border-radius: var(--radius);
+    font-size: 0.75rem;
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s;
+    &.text-primary {
+      color: var(--foreground) !important;
+    }
+    &:not(.disabled):hover {
+      background: var(--muted);
+    }
+    &.disabled {
+      opacity: 0.5 !important;
+    }
+    &:focus-visible {
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+    }
+    > :is(.q-focus-helper, .q-ripple) {
+      display: none;
+    }
+  }
+  [data-slot="table"].q-table--dense > .q-table__bottom > .q-table__control > .q-btn--flat.q-btn--round.q-btn--dense {
+    width: 1.75rem;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    min-height: 1.75rem;
+  }
+
+  [data-slot="table"] .q-table__linear-progress.text-primary {
+    color: var(--primary) !important;
+  }
+
+  /* grid mode */
+  [data-slot="table"] > .q-table__grid-content > .q-table__grid-item {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    &.q-table__grid-item--selected {
+      transform: none;
+      > .q-table__grid-item-card {
+        background: var(--muted);
+      }
+    }
+    > .q-table__grid-item-card > .q-separator {
+      background: var(--border);
+    }
+    .q-table__grid-item-title {
+      color: var(--muted-foreground);
+      font-size: inherit;
+      opacity: 1;
+    }
+    .q-table__grid-item-value {
+      font-size: inherit;
+    }
+  }
+}
