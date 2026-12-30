@@ -99,12 +99,14 @@ def test_line_tooltip_api(screen: Screen):
     @ui.page('/')
     def page():
         editor = ui.codemirror('alpha\nbeta\ngamma').classes('w-24')
-        ui.button('Set tooltip on line 2', on_click=lambda: editor.line_tooltips.__setitem__(2, 'debug'))
-        ui.button('Set tooltip on line 3', on_click=lambda: editor.line_tooltips.__setitem__(3, 'info'))
-        ui.button('Delete tooltip on line 3', on_click=lambda: editor.line_tooltips.__delitem__(3))
-        ui.button('Update tooltips', on_click=lambda: editor.line_tooltips.update({2: 'warning'}))
-        ui.button('Replace tooltips', on_click=lambda: setattr(editor, 'line_tooltips', {1: 'error'}))
-        ui.button('Clear tooltips', on_click=lambda: editor.line_tooltips.clear())  # pylint: disable=unnecessary-lambda
+        with ui.row():  # keep the page short enough to not scroll when clicking
+            ui.button('Set tooltip on line 2', on_click=lambda: editor.line_tooltips.__setitem__(2, 'debug'))
+            ui.button('Set tooltip on line 3', on_click=lambda: editor.line_tooltips.__setitem__(3, 'info'))
+            ui.button('Delete tooltip on line 3', on_click=lambda: editor.line_tooltips.__delitem__(3))
+            ui.button('Update tooltips', on_click=lambda: editor.line_tooltips.update({2: 'warning'}))
+            ui.button('Replace tooltips', on_click=lambda: setattr(editor, 'line_tooltips', {1: 'error'}))
+            ui.button('Clear tooltips', on_click=lambda: editor.line_tooltips.clear()
+                      )  # pylint: disable=unnecessary-lambda
 
     screen.open('/')
     screen.click('Set tooltip on line 2')

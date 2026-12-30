@@ -6,6 +6,8 @@ from fastapi.responses import RedirectResponse
 from nicegui import background_tasks, ui
 from nicegui.testing import Screen, User
 
+PRIMARY = 'oklch(0.205 0 0)'  # default primary color of the shadcn theme
+
 ColorCase = namedtuple('ColorCase', ['label', 'color', 'result'])
 
 COLOR_CASES = [
@@ -25,7 +27,7 @@ def test_colors_via_color_parameter(screen: Screen):
             ui.button(color=case.color)
 
     screen.open('/')
-    assert screen.find_all_by_tag('button')[0].value_of_css_property('background-color') == 'rgba(88, 152, 212, 1)'
+    assert screen.find_all_by_tag('button')[0].value_of_css_property('background-color') == PRIMARY
     assert screen.find_all_by_tag('button')[1].value_of_css_property('background-color') == 'rgba(0, 0, 0, 0)'
     for i, case in enumerate(COLOR_CASES, start=2):
         assert screen.find_all_by_tag('button')[i].value_of_css_property('background-color') == case.result
@@ -41,12 +43,13 @@ def test_colors_via_setter(screen: Screen):
 
     screen.open('/')
     screen.should_contain('Button color: primary')
-    assert screen.find_by_tag('button').value_of_css_property('background-color') == 'rgba(88, 152, 212, 1)'
+    assert screen.find_by_tag('button').value_of_css_property('background-color') == PRIMARY
 
     for case in COLOR_CASES:
         screen.click(f'Choose {case.label}')
         screen.should_contain(f'Button color: {case.color}')
-        assert screen.find_by_tag('button').value_of_css_property('background-color') == case.result
+        screen.wait_for(lambda result=case.result:
+                        screen.find_by_tag('button').value_of_css_property('background-color') == result)
 
 
 def test_colors_via_binding(screen: Screen):
@@ -65,7 +68,8 @@ def test_colors_via_binding(screen: Screen):
     for case in COLOR_CASES:
         screen.click(f'Choose {case.label}')
         screen.should_contain(f'Button color: {case.color}')
-        assert screen.find_by_tag('button').value_of_css_property('background-color') == case.result
+        screen.wait_for(lambda result=case.result:
+                        screen.find_by_tag('button').value_of_css_property('background-color') == result)
 
 
 def test_enable_disable(screen: Screen):
@@ -218,8 +222,8 @@ def test_awaiting_clicked_again_does_not_re_render_the_button(screen: Screen):
         await button.clicked()
 
     screen.open('/')
-    screen.selenium.execute_script("document.querySelector('button.q-btn').dataset.mark = 'original'")
+    screen.selenium.execute_script("document.querySelector('button[data-slot=button]').dataset.mark = 'original'")
     screen.click('Click me')
     screen.should_contain('clicked')
-    mark = screen.selenium.execute_script("return document.querySelector('button.q-btn').dataset.mark")
+    mark = screen.selenium.execute_script("return document.querySelector('button[data-slot=button]').dataset.mark")
     assert mark == 'original', 'the button must not be re-rendered (see #6312)'

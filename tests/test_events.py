@@ -271,7 +271,7 @@ def test_value_change_event_arguments(screen: Screen):
     screen.open('/')
     screen.click('Checkbox')
     screen.wait_for(lambda: events == [(True, False)])
-    screen.wait_for(lambda: screen.find_by_class('q-checkbox').get_attribute('aria-checked') == 'true')
+    screen.wait_for(lambda: screen.find_by_css('[role=checkbox]').get_attribute('aria-checked') == 'true')
 
     screen.click('Checkbox')
     screen.wait_for(lambda: len(events) == 2)

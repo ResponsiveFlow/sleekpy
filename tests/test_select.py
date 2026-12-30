@@ -129,7 +129,7 @@ def test_add_new_values(screen:  Screen, option_dict: bool, multiple: bool, new_
     screen.should_contain('value = []' if multiple else 'value = None')
     screen.should_contain("options = {'a': 'A', 'b': 'B', 'c': 'C'}" if option_dict else "options = ['a', 'b', 'c']")
 
-    screen.find_by_class('q-select').click()
+    screen.find_by_css('.q-select, [data-slot=select-trigger]').click()
     screen.wait(0.5)
     screen.find_all('A' if option_dict else 'a')[-1].click()
     screen.should_contain("value = ['a']" if multiple else 'value = a')

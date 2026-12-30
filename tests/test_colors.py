@@ -24,6 +24,7 @@ def test_replace_colors(screen: Screen):
         def replace():
             with container.clear():
                 ui.colors(primary='red')
+        ui.button('Button')  # not hovered when clicking the other one
         ui.button('Replace', on_click=replace)
 
     screen.open('/')

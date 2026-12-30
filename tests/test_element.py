@@ -161,24 +161,29 @@ def test_props(screen: Screen):
         nonlocal input_
         input_ = ui.input()
 
-    def assert_props(*props: str) -> None:
-        class_conditions = [f'contains(@class, "q-field--{prop}")' for prop in props]
-        screen.selenium.find_element(By.XPATH, f'//label[{" and ".join(class_conditions)}]')
+    def assert_attributes(*, placeholder: str | None, readonly: bool) -> None:
+        element = screen.find_by_tag('input')
+        assert element.get_attribute('placeholder') == (placeholder or '')
+        assert element.get_property('readOnly') is readonly
 
     screen.open('/')
-    assert_props('standard')
+    assert_attributes(placeholder=None, readonly=False)
 
-    input_.props('dark')
-    assert_props('standard', 'dark')
+    input_.props('placeholder=Name readonly')
+    screen.wait_for(lambda: screen.find_by_tag('input').get_property('readOnly'))
+    assert_attributes(placeholder='Name', readonly=True)
 
-    input_.props('dark')
-    assert_props('standard', 'dark')
+    input_.props('readonly')
+    screen.wait(0.5)
+    assert_attributes(placeholder='Name', readonly=True)
 
-    input_.props(remove='dark')
-    assert_props('standard')
+    input_.props(remove='readonly')
+    screen.wait_for(lambda: not screen.find_by_tag('input').get_property('readOnly'))
+    assert_attributes(placeholder='Name', readonly=False)
 
-    input_.props.update({'dark': True})
-    assert_props('standard', 'dark')
+    input_.props.update({'readonly': True})
+    screen.wait_for(lambda: screen.find_by_tag('input').get_property('readOnly'))
+    assert_attributes(placeholder='Name', readonly=True)
 
 
 def test_move(screen: Screen):
