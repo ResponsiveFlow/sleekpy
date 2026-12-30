@@ -29,14 +29,27 @@ def expansion_with_caption():
 
 @doc.demo('Expansion with Grouping', '''
     An expansion group can be defined to enable coordinated open/close states a.k.a. "accordion mode".
+    Expansions following each other are separated by a line, with or without a group.
+    An expansion with a border, background or shadow class stays a separate box.
 ''')
 def expansion_with_grouping():
-    with ui.expansion(text='Expand One!', group='group'):
-        ui.label('inside expansion one')
-    with ui.expansion(text='Expand Two!', group='group'):
-        ui.label('inside expansion two')
-    with ui.expansion(text='Expand Three!', group='group'):
-        ui.label('inside expansion three')
+    with ui.column().classes('w-full'):
+        with ui.expansion(text='Expand One!', group='group'):
+            ui.label('inside expansion one')
+        with ui.expansion(text='Expand Two!', group='group'):
+            ui.label('inside expansion two')
+        with ui.expansion(text='Expand Three!', group='group'):
+            ui.label('inside expansion three')
+
+
+@doc.demo('Styling', '''
+    Classes style the whole expansion and the "header-class" prop styles the header.
+''')
+def expansion_styling():
+    with ui.expansion('Boxed', icon='inventory_2').classes('w-full border rounded-lg'):
+        ui.label('inside the box')
+    with ui.expansion('Colored header').classes('w-full').props('header-class="bg-secondary text-white"'):
+        ui.label('inside the expansion')
 
 
 doc.reference(ui.expansion)

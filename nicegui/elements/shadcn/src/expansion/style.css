@@ -1,0 +1,191 @@
+/*
+ * The look of the "nova" accordion of shadcn (MIT, see LICENSE-shadcn-vue) for Quasar's QExpansionItem (see expansion.js).
+ * These are no utilities, because the elements are created by Quasar.
+ * Child combinators keep the rules away from the header and content slots, and from nested expansions.
+ */
+@layer base {
+  [data-slot="expansion"] {
+    font-size: 0.875rem;
+
+    > .q-expansion-item__container > .q-item {
+      min-height: 2.5rem;
+      border-radius: var(--radius);
+      padding: 0.625rem;
+      line-height: 1.25rem;
+      outline: none;
+      &.q-item--dense {
+        min-height: 1.75rem;
+        padding-block: 0.25rem;
+      }
+      &.q-item--active {
+        color: var(--primary);
+      }
+      &:focus-visible {
+        outline: 1px solid var(--ring);
+        outline-offset: -1px;
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+      }
+      /* no gray hover block; it must stay focusable, because Quasar moves the focus there after a click */
+      > .q-focus-helper {
+        opacity: 0 !important;
+      }
+      &.q-item--clickable:hover > .q-item__section--main > .q-item__label:not(.q-item__label--caption) {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      > .q-item__section--main > .q-item__label--caption {
+        color: color-mix(in oklab, currentColor 60%, transparent);
+        font-weight: 400;
+      }
+
+      > .q-expansion-item__icon-section {
+        min-width: 0;
+        padding-inline: 0 0.5rem;
+        color: inherit;
+        > .q-icon {
+          font-size: 1rem;
+        }
+      }
+      > .q-expansion-item__icon-section.q-item__section--main ~ .q-item__section,
+      > .q-item__section--main ~ .q-expansion-item__icon-section {
+        padding-inline: 0.5rem 0;
+      }
+      > .q-expansion-item__toggle-section {
+        min-width: 0;
+        padding-inline: 0.5rem 0;
+        color: color-mix(in oklab, currentColor 60%, transparent);
+        &.q-expansion-item__toggle-section--switched {
+          padding-inline: 0 0.5rem;
+        }
+        > .q-icon {
+          border-radius: 4px;
+          font-size: 1rem;
+        }
+        > .q-expansion-item__toggle-icon {
+          transition-duration: 0.2s;
+        }
+        > .q-expansion-item__toggle-focus {
+          opacity: 0 !important;
+        }
+        /* with "expand-icon-toggle" or a link the icon is a button of its own */
+        &:focus-visible {
+          outline: none;
+          > .q-expansion-item__toggle-icon {
+            box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+          }
+        }
+      }
+    }
+    /* only set the weight if the user doesn't choose a font on the expansion itself */
+    &:not([class*="font-"]) > .q-expansion-item__container > .q-item {
+      font-weight: 500;
+    }
+
+    > .q-expansion-item__container > .q-expansion-item__content > .nicegui-expansion-content {
+      padding: 0 calc(var(--nicegui-default-padding) * 0.625) calc(var(--nicegui-default-padding) * 0.625);
+    }
+    /* a colored header needs some space below */
+    > .q-expansion-item__container > .q-item[class*="bg-"] + .q-expansion-item__content > .nicegui-expansion-content {
+      padding-top: calc(var(--nicegui-default-padding) * 0.625);
+    }
+    > .q-expansion-item__container > .q-separator {
+      background: var(--border);
+    }
+  }
+
+  /* align with the items of ui.list */
+  .q-list > [data-slot="expansion"] > .q-expansion-item__container {
+    > .q-item {
+      padding-inline: 1rem;
+    }
+    > .q-expansion-item__content > .nicegui-expansion-content {
+      padding-inline: var(--nicegui-default-padding);
+    }
+  }
+
+  /* in menus the header is a menu item */
+  [data-slot="popover"] [data-slot="expansion"] > .q-expansion-item__container {
+    > .q-item {
+      min-height: 1.75rem;
+      border-radius: calc(var(--radius) - 2px);
+      padding: 0.25rem 0.375rem;
+      font-weight: 400;
+      > .q-item__section--main > .q-item__label {
+        text-decoration: none;
+      }
+    }
+    > .q-expansion-item__content > .nicegui-expansion-content {
+      padding: 0 0.375rem 0.25rem;
+      &:has(> .q-item) {
+        gap: 0;
+        padding: 0 0 0 0.5rem;
+      }
+    }
+  }
+
+  /*
+   * Expansions following each other form an accordion: separated by a line and without the gap of the container.
+   * Expansions with a border, background or shadow of their own are boxes and stay apart.
+   */
+  :not(.row, .nicegui-row, .nicegui-grid, .q-list--separator, [class*="flex-row"])
+    > [data-slot="expansion"]:not(.q-expansion-item--popup, [class*="border"], [class*="bg-"], [class*="shadow"]):has(
+      + [data-slot="expansion"]:not(.hidden, [class*="border"], [class*="bg-"], [class*="shadow"])
+    ) {
+    border-bottom: 1px solid var(--border);
+    > .q-expansion-item__container > .q-expansion-item__border--bottom {
+      display: none;
+    }
+  }
+  :is(
+      .nicegui-content,
+      .nicegui-column,
+      .nicegui-card,
+      .nicegui-drawer,
+      .nicegui-tab-panel,
+      .nicegui-expansion-content,
+      .q-scrollarea__content
+    ):not([class*="gap-"], [style*="gap"], .row, [class*="flex-row"])
+    > [data-slot="expansion"]:not(.hidden, [class*="border"], [class*="bg-"], [class*="shadow"])
+    + [data-slot="expansion"]:not([class*="border"], [class*="bg-"], [class*="shadow"]) {
+    margin-top: calc(-1 * var(--nicegui-default-gap));
+  }
+
+  /* the items of an accordion have the same width */
+  :is(
+      .nicegui-content,
+      .nicegui-column,
+      .nicegui-card,
+      .nicegui-drawer,
+      .nicegui-tab-panel,
+      .nicegui-expansion-content,
+      .q-scrollarea__content
+    ):not(.row, [class*="flex-row"])
+    > [data-slot="expansion"]:not(.q-expansion-item--popup, [class*="border"], [class*="bg-"], [class*="shadow"]):is(
+      :has(+ [data-slot="expansion"]:not(.hidden, [class*="border"], [class*="bg-"], [class*="shadow"])),
+      [data-slot="expansion"]:not(.hidden, [class*="border"], [class*="bg-"], [class*="shadow"]) + *
+    ) {
+    align-self: stretch;
+  }
+
+  /* the prop "popup" draws boxes which move apart when opened */
+  [data-slot="expansion"].q-expansion-item--popup > .q-expansion-item__container {
+    border-color: var(--border);
+    border-radius: var(--radius);
+  }
+  [data-slot="expansion"].q-expansion-item--popup.q-expansion-item--collapsed {
+    &:has(+ .q-expansion-item--popup.q-expansion-item--collapsed) > .q-expansion-item__container {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    + .q-expansion-item--popup.q-expansion-item--collapsed > .q-expansion-item__container {
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+  }
+  /* Quasar removes the top border of every collapsed item which isn't the first child, even after other elements */
+  :not(.q-expansion-item--popup)
+    + [data-slot="expansion"].q-expansion-item--popup.q-expansion-item--collapsed
+    > .q-expansion-item__container {
+    border-top-width: 1px;
+  }
+}

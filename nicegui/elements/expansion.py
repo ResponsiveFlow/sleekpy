@@ -23,7 +23,9 @@ class Expansion(SortableElement, IconElement, TextElement, ValueElement[bool], D
                  ) -> None:
         """Expansion Element
 
-        Provides an expandable container based on Quasar's `QExpansionItem <https://quasar.dev/vue-components/expansion-item>`_ component.
+        Provides an expandable container based on Quasar's `QExpansionItem <https://quasar.dev/vue-components/expansion-item>`_ component,
+        styled like the `shadcn accordion <https://ui.shadcn.com/docs/components/accordion>`_.
+        Expansions following each other are separated by a line.
 
         :param text: title text
         :param caption: optional caption (or sub-label) text
