@@ -1,0 +1,50 @@
+@layer base {
+  /* invisible, but not "opacity: 0", so that autofill and password managers still find it */
+  [data-slot="input-otp-input"] {
+    appearance: none;
+    box-sizing: border-box;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    outline: none;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    font: inherit;
+    font-size: 16px; /* smaller text makes iOS zoom in */
+  }
+  [data-slot="input-otp-input"]::selection {
+    background: transparent;
+    color: transparent;
+  }
+  [data-slot="input-otp-input"]:disabled {
+    opacity: 1 !important; /* Quasar dims [disabled] with !important */
+  }
+}
+@layer utilities {
+  /* the slots bring their own borders, so there is no box around them like around an input */
+  [data-input-otp] [data-slot="input-group"] {
+    border-width: 0;
+    padding: 0;
+    background: transparent;
+  }
+  [data-slot="input-otp-caret"] {
+    animation: input-otp-caret-blink 1s ease-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="input-otp-caret"] {
+      animation: none;
+    }
+  }
+}
+@keyframes input-otp-caret-blink {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  50% {
+    opacity: 0;
+  }
+}

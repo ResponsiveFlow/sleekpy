@@ -14,6 +14,7 @@ from . import (
     fab_documentation,
     input_chips_documentation,
     input_documentation,
+    input_otp_documentation,
     joystick_documentation,
     knob_documentation,
     native_select_documentation,
@@ -52,6 +53,7 @@ doc.intro(range_documentation)
 doc.intro(rating_documentation)
 doc.intro(joystick_documentation)
 doc.intro(input_documentation)
+doc.intro(input_otp_documentation)
 doc.intro(textarea_documentation)
 doc.intro(codemirror_documentation)
 doc.intro(xterm_documentation)

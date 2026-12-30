@@ -57,6 +57,7 @@ _LAZY_IMPORTS = {
     'image': ('.elements.image', 'Image'),
     'input': ('.elements.input', 'Input'),
     'input_chips': ('.elements.input_chips', 'InputChips'),
+    'input_otp': ('.elements.input_otp', 'InputOtp'),
     'interactive_image': ('.elements.interactive_image', 'InteractiveImage'),
     'item': ('.elements.item', 'Item'),
     'item_label': ('.elements.item', 'ItemLabel'),
@@ -209,6 +210,7 @@ __all__ = [
     'image',
     'input',
     'input_chips',
+    'input_otp',
     'interactive_image',
     'item',
     'item_label',
@@ -353,6 +355,7 @@ if TYPE_CHECKING:
     from .elements.image import Image as image
     from .elements.input import Input as input  # pylint: disable=redefined-builtin
     from .elements.input_chips import InputChips as input_chips
+    from .elements.input_otp import InputOtp as input_otp
     from .elements.interactive_image import InteractiveImage as interactive_image
     from .elements.item import Item as item
     from .elements.item import ItemLabel as item_label

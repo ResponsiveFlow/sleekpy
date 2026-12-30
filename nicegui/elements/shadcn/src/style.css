@@ -16,6 +16,7 @@
 @import "./dialog/style.css";
 @import "./expansion/style.css";
 @import "./header/style.css";
+@import "./input-otp/style.css";
 @import "./drawer/style.css"; /* after the expansion, whose header is an item of the drawer */
 @import "./menu/style.css";
 @import "./native-select/style.css";
