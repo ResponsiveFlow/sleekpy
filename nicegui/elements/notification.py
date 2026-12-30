@@ -46,12 +46,13 @@ class Notification(Element, component='notification.js'):
         Displays a notification on the screen.
         In contrast to ``ui.notify``, this element allows updating the notification message and other properties once the notification is displayed.
         The notification can be removed with ``dismiss()``.
+        It is based on Quasar's `Notify <https://quasar.dev/quasar-plugins/notify>`_ plugin, but looks like a toast of shadcn.
 
         :param message: content of the notification
         :param position: position on the screen ("top-left", "top-right", "bottom-left", "bottom-right", "top", "bottom", "left", "right" or "center", default: "bottom")
         :param close_button: optional label of a button to dismiss the notification (default: ``False``)
-        :param type: optional type ("positive", "negative", "warning", "info" or "ongoing")
-        :param color: optional color name
+        :param type: optional type ("positive", "negative", "warning", "info" or "ongoing"), which adds an icon (except "ongoing", see ``spinner``)
+        :param color: optional color name to fill the background
         :param multi_line: enable multi-line notifications
         :param icon: optional name of an icon to be displayed in the notification (default: ``None``)
         :param spinner: display a spinner in the notification (default: False)

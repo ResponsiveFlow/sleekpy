@@ -21,4 +21,22 @@ def main_demo() -> None:
     ui.button('Compute', on_click=compute)
 
 
+@doc.demo('Updating type and color', '''
+    You can change the type while the notification is visible, for example when a task has finished.
+    The type adds a colored icon. Set `color` to fill the whole notification instead.
+''')
+def update_type() -> None:
+    import asyncio
+
+    async def upload():
+        n = ui.notification('Uploading...', spinner=True, timeout=None)
+        await asyncio.sleep(2)
+        n.message = 'Upload complete'
+        n.spinner = False
+        n.type = 'positive'
+        n.timeout = 3
+
+    ui.button('Upload', on_click=upload)
+
+
 doc.reference(ui.notification)
