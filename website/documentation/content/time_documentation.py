@@ -9,6 +9,18 @@ def main_demo() -> None:
     result = ui.label()
 
 
+@doc.demo('24-hour clock, seconds and "now" button', '''
+    The props "format24h", "with-seconds" and "now-btn" add more features.
+    Set the ``mask`` to "HH:mm:ss" to include the seconds in the value.
+
+    The header is always neutral.
+    The prop "color" changes the clock hand, the selected number and the "now" button.
+''')
+def options_demo():
+    ui.time(value='18:30:00', mask='HH:mm:ss').props('format24h with-seconds now-btn')
+    ui.time(value='12:00').props('color=teal')
+
+
 @doc.demo('Input element with time picker', '''
     **Note:** Since version 3.3.0 you can use the [`ui.time_input`](time_input) element instead of following this demo.
 

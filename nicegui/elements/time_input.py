@@ -1,3 +1,5 @@
+from typing import Any
+
 from ..defaults import DEFAULT_PROP, DEFAULT_PROPS, resolve_defaults
 from ..events import GenericEventArguments, Handler, ValueChangeEventArguments
 from .button import Button as button
@@ -8,7 +10,8 @@ from .mixins.value_element import ValueElement
 from .time import Time as time
 
 
-class TimeInput(LabelElement, ValueElement[str], DisableableElement):
+class TimeInput(LabelElement, ValueElement[str], DisableableElement, component='input.js'):
+    VALUE_PROP: str = 'value'
     LOOPBACK = False
 
     @resolve_defaults
@@ -20,7 +23,9 @@ class TimeInput(LabelElement, ValueElement[str], DisableableElement):
                  ) -> None:
         """Time Input
 
-        This element extends Quasar's `QInput <https://quasar.dev/vue-components/input>`_ component with a time picker.
+        This element is a text input like `ui.input </documentation/input>`_ with a button which opens a time picker.
+        The picker is a `ui.time </documentation/time>`_ element in a menu.
+        They are available as the attributes ``button``, ``menu`` and ``picker``.
 
         *Added in version 3.3.0*
 
@@ -29,16 +34,23 @@ class TimeInput(LabelElement, ValueElement[str], DisableableElement):
         :param value: the current time value
         :param on_change: callback to execute when the value changes
         """
-        super().__init__(tag='q-input', label=label, value=value, on_value_change=on_change)
+        super().__init__(label=label, value=value, on_value_change=on_change)
         self._props['for'] = self.html_id
         self._props.set_optional('placeholder', placeholder)
 
         with self.add_slot('append'):
-            with button(icon='schedule', color=None).props('flat round') as self.button:
+            with button(icon='schedule', color=None).props('flat size=xs') \
+                    .style('margin-right: -0.25rem') as self.button:
                 with menu() as self.menu:
                     self.picker = time()
 
+        self.button.bind_enabled_from(self, 'enabled')
         self.picker.bind_value(self, forward=lambda v: v or '')
+
+    def _handle_value_change(self, value: Any) -> None:
+        super()._handle_value_change(value)
+        if self._send_update_on_value_change:
+            self.run_method('updateValue')
 
     def _event_args_to_value(self, e: GenericEventArguments) -> str:
         return e.args or ''

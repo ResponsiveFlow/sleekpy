@@ -1,0 +1,201 @@
+/*
+ * The tokens and proportions of shadcn for Quasar's QTime (see time.js), shadcn itself has no clock.
+ * These are no utilities, because the elements are created by Quasar.
+ * Child combinators keep the rules away from the content of the default slot.
+ */
+@layer theme {
+  /* pickers with the prop "dark" or "dark=false" bring their own colors, independent of the page */
+  [data-slot="time"][data-theme="light"] {
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --foreground: oklch(0.145 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --border: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+  }
+  [data-slot="time"][data-theme="dark"] {
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --border: oklch(1 0 0 / 10%);
+    --ring: oklch(0.556 0 0);
+  }
+  /* a primary color set with ui.colors is an inline style of the body and used in both modes */
+  body:not([style*="--primary:"]) [data-slot="time"][data-theme="light"] {
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+  }
+  body:not([style*="--primary:"]) [data-slot="time"][data-theme="dark"] {
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+  }
+}
+
+@layer base {
+  [data-slot="time"].q-time {
+    width: 16rem;
+    min-width: 16rem;
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    &.q-time--landscape {
+      width: 23.5rem;
+      min-width: 23.5rem;
+      &:has(> .q-time__header > .q-time__header-label > div:nth-child(5)) {
+        width: 26.5rem; /* room for the seconds */
+        min-width: 26.5rem;
+      }
+    }
+    &.q-time--bordered {
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    &.disabled {
+      opacity: 0.5 !important; /* Quasar uses !important, too */
+    }
+    &:is(.disabled, .q-time--readonly) > .q-time__header {
+      pointer-events: none; /* otherwise a click focuses hours and minutes and the arrow keys change them */
+    }
+  }
+
+  /* header: Quasar colors it with the "color" prop, shadcn has no colored blocks */
+  [data-slot="time"] > .q-time__header {
+    min-height: 0;
+    padding: 0.75rem 0.75rem 0;
+    background: transparent !important;
+    color: inherit !important;
+    font-weight: 400;
+    .q-time__link {
+      border-radius: calc(var(--radius) - 2px);
+      opacity: 1;
+      transition:
+        background-color 0.15s,
+        box-shadow 0.15s;
+      &.cursor-pointer:hover {
+        background: color-mix(in oklab, var(--muted) 60%, transparent);
+      }
+      &.q-time__link--active {
+        background: var(--muted);
+      }
+      &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+      }
+    }
+    > .q-time__header-label {
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      letter-spacing: normal;
+      line-height: 2.25rem;
+      > div + div {
+        margin-inline-start: 0.125rem;
+      }
+      > .q-time__link {
+        min-width: 2.75rem;
+        text-align: center;
+        /* minutes and seconds can't be selected before the hour */
+        &:not(.cursor-pointer, .q-time__link--active) {
+          color: var(--muted-foreground);
+        }
+      }
+      > div:not(.q-time__link) {
+        color: var(--muted-foreground);
+      }
+    }
+    > .q-time__header-ampm {
+      gap: 0.125rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: normal;
+      line-height: 1rem;
+      text-align: center;
+      > .q-time__link {
+        padding: 0.125rem 0.5rem;
+        &:not(.q-time__link--active) {
+          color: var(--muted-foreground);
+        }
+      }
+    }
+  }
+  [data-slot="time"].q-time--landscape > .q-time__header {
+    min-width: 7.5rem;
+    padding: 0.75rem 0 0.75rem 0.75rem;
+  }
+
+  /* clock */
+  [data-slot="time"] > .q-time__main > .q-time__content {
+    padding: 0.75rem;
+    .q-time__container-parent {
+      padding: 0.75rem;
+    }
+    .q-time__container-child {
+      background: var(--muted);
+    }
+    .q-time__clock {
+      padding: 1.25rem;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .q-time__clock-pointer {
+      color: var(--primary);
+      &.text-primary {
+        color: var(--primary) !important; /* the primary color of the theme, but Quasar's class uses !important */
+      }
+    }
+    .q-time__clock-position {
+      font-size: inherit;
+    }
+    .q-time__clock-position--active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      &.bg-primary {
+        background: var(--primary) !important;
+      }
+      /* other colors are applied by Quasar's classes, with white text unless there is a "text-color" */
+      &[class*="bg-"]:not(.bg-primary) {
+        color: #fff;
+      }
+    }
+
+    > .q-time__now-button {
+      top: 0.5rem;
+      inset-inline-end: 0.5rem;
+      width: 1.75rem;
+      min-width: 1.75rem;
+      height: 1.75rem;
+      min-height: 1.75rem;
+      background: var(--card);
+      color: var(--foreground);
+      box-shadow: 0 0 0 1px var(--border);
+      font-size: 0.75rem;
+      &:hover {
+        background: var(--muted);
+      }
+      &:focus-visible {
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+      }
+      &.bg-primary {
+        background: var(--primary) !important;
+        color: var(--primary-foreground) !important;
+      }
+      > .q-focus-helper {
+        display: none;
+      }
+    }
+  }
+
+  /* default slot */
+  [data-slot="time"] > .q-time__main > .q-time__actions {
+    padding: 0 0.75rem 0.75rem;
+    &:empty {
+      display: none;
+    }
+  }
+}
