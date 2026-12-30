@@ -15,7 +15,10 @@ class Dialog(OpenableElement, NoImplicitAwait, component='dialog.js'):
     def __init__(self, *, value: bool = DEFAULT_PROPS['model-value'] | False) -> None:
         """Dialog
 
-        Creates a dialog based on Quasar's `QDialog <https://quasar.dev/vue-components/dialog>`_ component.
+        Creates a dialog based on Quasar's `QDialog <https://quasar.dev/vue-components/dialog>`_ component
+        with the look of the `shadcn-vue dialog <https://www.shadcn-vue.com/docs/components/dialog>`_.
+        The content usually goes into a ``ui.card``, which provides the background, the border and the padding.
+
         By default it is dismissible by clicking or pressing ESC.
         To make it persistent, set ``.props('persistent')`` on the dialog element.
 
