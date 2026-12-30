@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, Literal
 
 from ..context import context
 from ..defaults import DEFAULT_PROP, resolve_defaults
@@ -8,13 +8,16 @@ from .mixins.icon_element import IconElement
 from .mixins.label_element import LabelElement
 from .mixins.value_element import ValueElement
 
+TabsVariant = Literal['default', 'line']
 
-class Tab(LabelElement, IconElement, DisableableElement):
+
+class Tab(LabelElement, IconElement, DisableableElement, component='tab.js'):
 
     def __init__(self, name: str, label: str | None = None, icon: str | None = None) -> None:
         """Tab
 
-        This element represents `Quasar's QTab <https://quasar.dev/vue-components/tabs#qtab-api>`_ component.
+        This element is based on `Quasar's QTab <https://quasar.dev/vue-components/tabs#qtab-api>`_ component
+        in the look of the `shadcn-vue tabs <https://www.shadcn-vue.com/docs/components/tabs>`_.
         It is a direct or indirect child of a ``ui.tabs`` element.
 
         :param name: name of the tab (will be the value of the ``ui.tabs`` element)
@@ -26,7 +29,7 @@ class Tab(LabelElement, IconElement, DisableableElement):
             raise RuntimeError('A ui.tab must be a child of a ui.tabs element.')
         if label is None:
             label = name
-        super().__init__(tag='q-tab', label=label, icon=icon)
+        super().__init__(label=label, icon=icon)
         self._props['name'] = name
         self.tabs = tabs
 
@@ -45,21 +48,26 @@ class TabPanel(DisableableElement, default_classes='nicegui-tab-panel'):
         self._props['name'] = name.props['name'] if isinstance(name, Tab) else name
 
 
-class Tabs(ValueElement[str | Tab | TabPanel | None]):
+class Tabs(ValueElement[str | Tab | TabPanel | None], component='tabs.js'):
 
+    @resolve_defaults
     def __init__(self, *,
                  value: Tab | TabPanel | None = None,
                  on_change: Handler[ValueChangeEventArguments[str | Tab | TabPanel | None]] | None = None,
+                 variant: TabsVariant | None = DEFAULT_PROP | None,
                  ) -> None:
         """Tabs
 
-        This element represents `Quasar's QTabs <https://quasar.dev/vue-components/tabs#qtabs-api>`_ component.
+        This element is based on `Quasar's QTabs <https://quasar.dev/vue-components/tabs#qtabs-api>`_ component
+        in the look of the `shadcn-vue tabs <https://www.shadcn-vue.com/docs/components/tabs>`_.
         It contains individual tabs.
 
         :param value: ``ui.tab``, ``ui.tab_panel``, or name of the tab to be initially selected
         :param on_change: callback to be executed when the selected tab changes (*since version 3.6.0*: event ``value`` is the tab name)
+        :param variant: "default" or "line" (default: ``None``, i.e. "default" unless props like "indicator-color" are set)
         """
-        super().__init__(tag='q-tabs', value=value, on_value_change=on_change)
+        super().__init__(value=value, on_value_change=on_change)
+        self._props.set_optional('variant', variant)
 
     def _value_to_model_value(self, value: Any) -> Any:
         return value.props['name'] if isinstance(value, (Tab, TabPanel)) else value
@@ -68,7 +76,7 @@ class Tabs(ValueElement[str | Tab | TabPanel | None]):
         return self._value_to_model_value(value)
 
 
-class TabPanels(ValueElement[str | Tab | TabPanel | None]):
+class TabPanels(ValueElement[str | Tab | TabPanel | None], default_classes='nicegui-tab-panels'):
 
     @resolve_defaults
     def __init__(self,

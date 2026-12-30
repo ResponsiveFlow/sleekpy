@@ -1,3 +1,5 @@
+from selenium.webdriver.common.by import By
+
 from nicegui import ui
 from nicegui.testing import Screen
 
@@ -73,3 +75,27 @@ def test_updating_offscreen_elements_with_update_method(screen: Screen):
 
     screen.open('/')
     screen.click('Update')
+
+
+def test_variants(screen: Screen):
+    @ui.page('/')
+    def page():
+        with ui.tabs(value='A1'):
+            ui.tab('A1')
+            ui.tab('A2')
+        with ui.tabs(value='B1', variant='line'):
+            ui.tab('B1')
+            ui.tab('B2')
+        with ui.tabs(value='C1').props('indicator-color=red'):
+            ui.tab('C1')
+            ui.tab('C2')
+
+    def is_underlined(name: str) -> bool:
+        tab = next(t for t in screen.find_all_by_class('q-tab') if t.text == name)
+        return tab.find_element(By.CLASS_NAME, 'q-tab__indicator').is_displayed()
+
+    screen.open('/')
+    screen.should_contain('C2')
+    assert not is_underlined('A1')
+    assert is_underlined('B1')
+    assert is_underlined('C1')

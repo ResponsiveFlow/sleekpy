@@ -1,0 +1,159 @@
+/*
+ * The look of the "new-york-v4" tabs of shadcn (MIT, see LICENSE-shadcn-vue) for Quasar's QTabs and QTab.
+ * These are no utilities, because most of the styled elements are created by Quasar.
+ */
+@layer base {
+  [data-slot="tabs"] {
+    box-sizing: border-box;
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%; /* scroll instead of overflowing the parent */
+    min-height: 2.25rem;
+    border-radius: var(--radius);
+    background: var(--muted);
+    color: var(--foreground);
+  }
+  [data-slot="tabs"][data-variant="line"] {
+    border-radius: 0;
+    background: transparent;
+    color: inherit; /* e.g. white in a ui.header */
+  }
+  [data-slot="tabs"].q-tabs--dense {
+    min-height: 2rem;
+  }
+  [data-slot="tabs"].q-tabs--vertical {
+    height: fit-content;
+    max-height: 100%;
+  }
+  [data-slot="tabs"].q-tabs--vertical.q-tabs--scrollable {
+    height: 100%;
+  }
+  [data-slot="tabs"] > .q-tabs__content {
+    box-sizing: border-box;
+    padding: 3px; /* not on the root element, because the focus ring would be cut off */
+  }
+
+  /* arrows, which appear if there is not enough space for all tabs */
+  [data-slot="tabs"] > .q-tabs__arrow {
+    min-width: 1.75rem;
+    font-size: 1.25rem;
+    text-shadow: none;
+  }
+  [data-slot="tabs"].q-tabs--vertical > .q-tabs__arrow {
+    height: 1.75rem;
+  }
+  body:not(.mobile) [data-slot="tabs"].q-tabs--scrollable.q-tabs__arrows--outside,
+  [data-slot="tabs"].q-tabs--scrollable.q-tabs__arrows--outside.q-tabs--mobile-with-arrows {
+    padding: 0 1.75rem;
+    &.q-tabs--vertical {
+      padding: 1.75rem 0;
+    }
+  }
+
+  [data-slot="tab"] {
+    box-sizing: border-box;
+    min-height: 1.875rem;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) - 2px);
+    padding: 0.25rem 0.5rem;
+    color: color-mix(in oklab, currentColor 60%, transparent);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    opacity: 1;
+    transition:
+      color 0.15s,
+      background-color 0.15s,
+      box-shadow 0.15s;
+  }
+  [data-slot="tab"]:not(.disabled):hover {
+    color: inherit;
+  }
+  [data-slot="tab"].disabled {
+    opacity: 0.5 !important; /* Quasar uses !important, too */
+  }
+  [data-slot="tab"].q-tab--active {
+    background: var(--background);
+    color: var(--foreground);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+  body.body--dark [data-slot="tab"].q-tab--active {
+    border-color: var(--input);
+    background: color-mix(in oklab, var(--input) 30%, transparent);
+  }
+  [data-variant="line"] [data-slot="tab"].q-tab--active,
+  body.body--dark [data-variant="line"] [data-slot="tab"].q-tab--active {
+    border-color: transparent;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+  }
+  [data-slot="tab"][data-slot]:focus-visible,
+  body.body--dark [data-variant] [data-slot="tab"][data-slot]:focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  [data-slot="tabs"].q-tabs--dense [data-slot="tab"] {
+    min-height: 1.625rem;
+    padding-block: 0.125rem;
+  }
+  [data-slot="tab"] > .q-focus-helper {
+    display: none;
+  }
+
+  [data-slot="tab"] > .q-tab__content {
+    min-width: 0;
+    padding: 0;
+    gap: 0.375rem;
+  }
+  [data-slot="tab"] > .q-tab__content.column {
+    gap: 0.125rem;
+  }
+  [data-slot="tabs"].q-tabs--vertical [data-slot="tab"] > .q-tab__content.row {
+    margin-inline-end: auto;
+  }
+  [data-slot="tab"] .q-tab__icon {
+    width: 1em;
+    height: 1em;
+    font-size: 1.125rem;
+  }
+  [data-slot="tab"] .q-tab__content > .q-tab__label {
+    padding: 0;
+    font: inherit;
+  }
+  [data-slot="tab"] .q-badge--floating {
+    top: -0.375rem;
+  }
+  [data-slot="tab"] .q-tab__alert {
+    top: 0;
+    inset-inline: auto -0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+  [data-slot="tab"] .q-tab__alert-icon {
+    top: -0.25rem;
+    inset-inline: auto -0.75rem;
+    font-size: 0.875rem;
+  }
+
+  /* the indicator lies on the edge of the tab list, which is 4px away (3px padding and 1px border) */
+  [data-slot="tab"] .q-tab__indicator {
+    display: none;
+    margin: -4px;
+  }
+  [data-variant="line"] [data-slot="tab"] .q-tab__indicator {
+    display: block;
+    margin-inline: 0;
+  }
+  [data-variant="line"].q-tabs--vertical [data-slot="tab"] .q-tab__indicator {
+    margin: 0 -4px;
+  }
+
+  .nicegui-tab-panels {
+    background: transparent;
+  }
+  .nicegui-tab-panels .nicegui-tab-panel:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+}
