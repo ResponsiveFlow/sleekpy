@@ -213,6 +213,7 @@ def map_of_nicegui():
             - [`ui.audio`](/documentation/audio)
             - [`ui.avatar`](/documentation/avatar)
             - [`ui.badge`](/documentation/badge)
+            - [`ui.breadcrumb`](/documentation/breadcrumb), `ui.breadcrumb_item`
             - [`ui.button`](/documentation/button)
             - [`ui.button_group`](/documentation/button_group)
             - [`ui.card`](/documentation/card), `ui.card_actions`, `ui.card_section`

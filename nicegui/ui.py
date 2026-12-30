@@ -15,6 +15,8 @@ _LAZY_IMPORTS = {
     'audio': ('.elements.audio', 'Audio'),
     'avatar': ('.elements.avatar', 'Avatar'),
     'badge': ('.elements.badge', 'Badge'),
+    'breadcrumb': ('.elements.breadcrumb', 'Breadcrumb'),
+    'breadcrumb_item': ('.elements.breadcrumb', 'BreadcrumbItem'),
     'button': ('.elements.button', 'Button'),
     'dropdown_button': ('.elements.button_dropdown', 'DropdownButton'),
     'button_group': ('.elements.button_group', 'ButtonGroup'),
@@ -161,6 +163,8 @@ __all__ = [
     'audio',
     'avatar',
     'badge',
+    'breadcrumb',
+    'breadcrumb_item',
     'button',
     'button_group',
     'card',
@@ -305,6 +309,8 @@ if TYPE_CHECKING:
     from .elements.audio import Audio as audio
     from .elements.avatar import Avatar as avatar
     from .elements.badge import Badge as badge
+    from .elements.breadcrumb import Breadcrumb as breadcrumb
+    from .elements.breadcrumb import BreadcrumbItem as breadcrumb_item
     from .elements.button import Button as button
     from .elements.button_dropdown import DropdownButton as dropdown_button
     from .elements.button_group import ButtonGroup as button_group

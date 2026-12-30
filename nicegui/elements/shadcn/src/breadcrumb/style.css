@@ -1,0 +1,9 @@
+/* a separator is shown if a visible item precedes its item, also when items are added, removed, moved or hidden */
+@layer utilities {
+  [data-slot="breadcrumb-separator"] {
+    display: none;
+  }
+  [data-slot="breadcrumb-item"]:not(.hidden) ~ [data-slot="breadcrumb-item"] > [data-slot="breadcrumb-separator"] {
+    display: inline-flex;
+  }
+}

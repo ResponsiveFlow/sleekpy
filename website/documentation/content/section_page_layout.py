@@ -1,6 +1,7 @@
 from nicegui import ui
 
 from . import (
+    breadcrumb_documentation,
     card_documentation,
     carousel_documentation,
     column_documentation,
@@ -106,6 +107,7 @@ doc.intro(stepper_documentation)
 doc.intro(timeline_documentation)
 doc.intro(carousel_documentation)
 doc.intro(pagination_documentation)
+doc.intro(breadcrumb_documentation)
 doc.intro(menu_documentation)
 doc.intro(context_menu_documentation)
 doc.intro(popup_documentation)
