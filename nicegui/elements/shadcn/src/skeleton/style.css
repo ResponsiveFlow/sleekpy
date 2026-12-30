@@ -1,0 +1,160 @@
+/*
+ * Placeholders for loading content, sized like the elements they stand for.
+ * Everything is in the base layer, so that user classes like "w-64", "rounded-full" or "bg-red-500" win.
+ */
+@layer base {
+  [data-slot="skeleton"] {
+    --skeleton-highlight: rgb(255 255 255 / 60%);
+    box-sizing: border-box;
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--muted);
+  }
+  body.body--dark [data-slot="skeleton"] {
+    --skeleton-highlight: rgb(255 255 255 / 8%);
+  }
+  [data-slot="skeleton"][data-dark] {
+    --skeleton-highlight: rgb(255 255 255 / 8%);
+    background: oklch(0.269 0 0);
+  }
+  /* gives a placeholder without size the height of a line of text */
+  [data-slot="skeleton"]::before {
+    content: "\00a0";
+  }
+
+  /* a bar which is thinner than the line, so that several lines stay apart */
+  [data-slot="skeleton"][data-type="text"]:not([data-sized], [data-bordered]) {
+    clip-path: inset(18% 0 round calc(var(--radius) - 2px));
+  }
+  [data-slot="skeleton"][data-type="text"][data-square]:not([data-sized], [data-bordered]) {
+    clip-path: inset(18% 0);
+  }
+  [data-slot="skeleton"][data-type="QBtn"] {
+    width: 90px;
+    height: 2rem;
+    border-radius: var(--radius);
+  }
+  [data-slot="skeleton"][data-type="QInput"] {
+    height: 2rem;
+    border-radius: var(--radius);
+  }
+  [data-slot="skeleton"][data-type="QBadge"] {
+    width: 3rem;
+    height: 1.25rem;
+    border-radius: 9999px;
+  }
+  [data-slot="skeleton"][data-type="QChip"] {
+    width: 90px;
+    height: 28px;
+    border-radius: 9999px;
+  }
+  [data-slot="skeleton"][data-type="QToolbar"] {
+    height: 50px;
+  }
+  [data-slot="skeleton"][data-type="QCheckbox"] {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 4px;
+  }
+  [data-slot="skeleton"][data-type="QRadio"] {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+  }
+  [data-slot="skeleton"][data-type="QToggle"] {
+    width: 2rem;
+    height: 1.15rem;
+    border-radius: 9999px;
+  }
+  [data-slot="skeleton"]:is([data-type="QSlider"], [data-type="QRange"]) {
+    height: 1.75rem;
+  }
+  [data-slot="skeleton"]:is([data-type="circle"], [data-type="QAvatar"]) {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+  }
+  [data-slot="skeleton"][data-square] {
+    border-radius: 0;
+  }
+  [data-slot="skeleton"][data-bordered] {
+    border: 1px solid var(--border);
+  }
+  [data-slot="skeleton"][data-bordered][data-dark] {
+    border-color: rgb(255 255 255 / 10%);
+  }
+
+  [data-slot="skeleton"]:not([data-animation="none"]) {
+    cursor: wait;
+  }
+  [data-slot="skeleton"][data-animation="pulse"] {
+    animation: sk-skeleton-pulse var(--skeleton-speed) cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  [data-slot="skeleton"][data-animation="pulse-x"] {
+    animation: sk-skeleton-pulse-x var(--skeleton-speed) ease-in-out infinite;
+  }
+  [data-slot="skeleton"][data-animation="pulse-y"] {
+    animation: sk-skeleton-pulse-y var(--skeleton-speed) ease-in-out infinite;
+  }
+  [data-slot="skeleton"][data-animation="fade"] {
+    animation: sk-skeleton-fade var(--skeleton-speed) linear infinite;
+  }
+
+  /* "wave" and "blink" move a highlight over the placeholder */
+  [data-slot="skeleton"]:is([data-animation="wave"], [data-animation="blink"]) {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+  [data-slot="skeleton"]:is([data-animation="wave"], [data-animation="blink"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  [data-slot="skeleton"][data-animation="wave"]::after {
+    background: linear-gradient(90deg, transparent, var(--skeleton-highlight), transparent);
+    animation: sk-skeleton-wave var(--skeleton-speed) linear infinite;
+  }
+  [data-slot="skeleton"][data-animation="blink"]::after {
+    background: var(--skeleton-highlight);
+    animation: sk-skeleton-fade var(--skeleton-speed) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="skeleton"],
+    [data-slot="skeleton"]::after {
+      animation: none !important;
+    }
+    [data-slot="skeleton"]::after {
+      display: none;
+    }
+  }
+}
+
+@keyframes sk-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes sk-skeleton-pulse-x {
+  50% {
+    transform: scaleX(0.75);
+  }
+}
+@keyframes sk-skeleton-pulse-y {
+  50% {
+    transform: scaleY(0.75);
+  }
+}
+@keyframes sk-skeleton-fade {
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes sk-skeleton-wave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
