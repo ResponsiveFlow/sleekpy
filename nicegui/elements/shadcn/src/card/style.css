@@ -1,0 +1,97 @@
+@layer theme {
+  :root {
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+  }
+  body.body--dark {
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+  }
+
+  /* cards with the prop "dark" or "dark=false" bring their own colors, independent of the page */
+  [data-slot="card"][data-theme="light"] {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+  }
+  [data-slot="card"][data-theme="dark"] {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+  }
+  /* a primary color set with ui.colors is an inline style of the body and used in both modes */
+  body:not([style*="--primary:"]) [data-slot="card"][data-theme="light"] {
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+  }
+  body:not([style*="--primary:"]) [data-slot="card"][data-theme="dark"] {
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+  }
+}
+
+@theme inline {
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+}
+
+@layer utilities {
+  /* a border added by the user replaces the ring */
+  [data-slot="card"].border {
+    --tw-ring-shadow: 0 0 #0000;
+  }
+
+  /* tight cards hide the outer borders and shadows of nested cards, like Quasar does for its own elements */
+  .nicegui-card-tight > [data-slot="card"] {
+    border-inline-width: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .nicegui-card-tight > [data-slot="card"]:first-child {
+    border-top-width: 0;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+  }
+  .nicegui-card-tight > [data-slot="card"]:last-child {
+    border-bottom-width: 0;
+    border-bottom-left-radius: inherit;
+    border-bottom-right-radius: inherit;
+  }
+
+  /* dialogs attached to an edge of the screen (Quasar's "left" and "right" are mirrored in RTL layouts) */
+  .q-dialog__inner--maximized > [data-slot="card"] {
+    border-width: 0;
+    box-shadow: none;
+  }
+  .q-dialog__inner:is(.q-dialog__inner--top, .q-dialog__inner--left) > [data-slot="card"] {
+    border-start-start-radius: 0;
+  }
+  .q-dialog__inner:is(.q-dialog__inner--top, .q-dialog__inner--right) > [data-slot="card"] {
+    border-start-end-radius: 0;
+  }
+  .q-dialog__inner:is(.q-dialog__inner--bottom, .q-dialog__inner--left) > [data-slot="card"] {
+    border-end-start-radius: 0;
+  }
+  .q-dialog__inner:is(.q-dialog__inner--bottom, .q-dialog__inner--right) > [data-slot="card"] {
+    border-end-end-radius: 0;
+  }
+}
