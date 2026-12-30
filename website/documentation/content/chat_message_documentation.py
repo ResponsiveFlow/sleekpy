@@ -46,4 +46,26 @@ def child_elements():
         ui.image('https://nicegui.io/images/bridge/640/360').classes('w-64')
 
 
+@doc.demo('Conversation', '''
+    A sent message stands at the end, with your avatar and the primary color of the theme.
+    Use `label` alone as a divider between days.
+    The container should have the full width, e.g. with the class "w-full".
+''')
+def conversation():
+    with ui.column().classes('w-full'):
+        ui.chat_message(label='Today')
+        ui.chat_message('Did you deploy?', name='Alice', stamp='10:41', avatar='https://robohash.org/alice')
+        ui.chat_message('Yes, five minutes ago.', stamp='10:42', avatar='https://robohash.org/bob', sent=True)
+
+
+@doc.demo('Colors and width', '''
+    The Quasar props "bg-color", "text-color" and "size" change the bubbles.
+    Black text is used on a custom background unless you set "text-color".
+''')
+def colors_and_width():
+    ui.chat_message('Green bubble').props('bg-color=green-3')
+    ui.chat_message('Red text').props('text-color=red')
+    ui.chat_message('Two thirds wide').props('size=8')
+
+
 doc.reference(ui.chat_message)

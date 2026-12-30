@@ -1,4 +1,5 @@
 from . import (
+    bubble_documentation,
     chat_message_documentation,
     doc,
     element_documentation,
@@ -6,6 +7,7 @@ from . import (
     label_documentation,
     link_documentation,
     markdown_documentation,
+    marker_documentation,
     mermaid_documentation,
     restructured_text_documentation,
 )
@@ -16,6 +18,8 @@ doc.title('*Text* Elements')
 doc.intro(label_documentation)
 doc.intro(link_documentation)
 doc.intro(chat_message_documentation)
+doc.intro(bubble_documentation)
+doc.intro(marker_documentation)
 doc.intro(element_documentation)
 doc.intro(markdown_documentation)
 doc.intro(restructured_text_documentation)

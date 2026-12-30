@@ -67,3 +67,17 @@ def test_xss_sanitization(screen: Screen):
 def test_sanitize_none_raises():
     with pytest.raises(TypeError, match='`None` is no longer supported'):
         ui.chat_message('<b>bold</b>', text_html=True, sanitize=None)  # type: ignore[arg-type]
+
+
+def test_props_and_slots(screen: Screen):
+    @ui.page('/')
+    def page():
+        ui.chat_message(label='Today')
+        message = ui.chat_message('Hi', name='Alice', stamp='10:42', sent=True).props('bg-color=green-3')
+        message.add_slot('name', '<b>Bob</b>')
+
+    screen.open('/')
+    screen.should_contain('Today')
+    screen.should_contain('10:42')
+    screen.should_contain('Bob')
+    screen.should_not_contain('Alice')

@@ -1,0 +1,18 @@
+/* content of bubbles: e.g. paragraphs of ui.markdown must not add space at the edges */
+@layer base {
+  /* wide images etc. shrink to the bubble and long lines of code scroll inside it */
+  [data-slot="bubble"] > :not([data-slot="bubble-reactions"]),
+  [data-slot="message-bubble"] > div > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :is([data-slot="bubble"], [data-slot="message-bubble"]) pre {
+    overflow-x: auto;
+  }
+  :is([data-slot="bubble"], [data-slot="message-bubble"]) :is(.nicegui-markdown, .nicegui-restructured-text) > :first-child {
+    margin-top: 0;
+  }
+  :is([data-slot="bubble"], [data-slot="message-bubble"]) :is(.nicegui-markdown, .nicegui-restructured-text) > :last-child {
+    margin-bottom: 0;
+  }
+}

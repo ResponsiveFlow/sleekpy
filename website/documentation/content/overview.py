@@ -215,6 +215,7 @@ def map_of_nicegui():
             - [`ui.avatar`](/documentation/avatar)
             - [`ui.badge`](/documentation/badge)
             - [`ui.breadcrumb`](/documentation/breadcrumb), `ui.breadcrumb_item`
+            - [`ui.bubble`](/documentation/bubble)
             - [`ui.button`](/documentation/button)
             - [`ui.button_group`](/documentation/button_group)
             - [`ui.card`](/documentation/card), `ui.card_actions`, `ui.card_section`
@@ -260,6 +261,7 @@ def map_of_nicegui():
             - [`ui.list`](/documentation/list)
             - [`ui.log`](/documentation/log)
             - [`ui.markdown`](/documentation/markdown)
+            - [`ui.marker`](/documentation/marker)
             - [`ui.matplotlib`](/documentation/matplotlib)
             - [`ui.menu`](/documentation/menu), `ui.menu_item`
             - [`ui.mermaid`](/documentation/mermaid)

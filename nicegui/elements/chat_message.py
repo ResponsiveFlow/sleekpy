@@ -6,7 +6,7 @@ from .html import Html
 from .mixins.label_element import LabelElement
 
 
-class ChatMessage(LabelElement):
+class ChatMessage(LabelElement, component='chat_message.js'):
 
     @resolve_defaults
     def __init__(self,
@@ -21,7 +21,8 @@ class ChatMessage(LabelElement):
                  ) -> None:
         """Chat Message
 
-        Based on Quasar's `Chat Message <https://quasar.dev/vue-components/chat/>`_ component.
+        This element looks like the `shadcn message <https://ui.shadcn.com/docs/components/radix/message>`_ with a bubble
+        and understands the props and slots of Quasar's `QChatMessage <https://quasar.dev/vue-components/chat/>`_.
 
         :param text: the message body (can be a list of strings for multiple message parts)
         :param name: the name of the message author
@@ -37,7 +38,7 @@ class ChatMessage(LabelElement):
         """
         if sanitize is None:
             raise TypeError('`sanitize` must be `True`, `False` or a callable; `None` is no longer supported')
-        super().__init__(tag='q-chat-message', label=label)
+        super().__init__(label=label)
 
         if text is None:
             text = []

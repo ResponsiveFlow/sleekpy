@@ -18,6 +18,7 @@ _LAZY_IMPORTS = {
     'badge': ('.elements.badge', 'Badge'),
     'breadcrumb': ('.elements.breadcrumb', 'Breadcrumb'),
     'breadcrumb_item': ('.elements.breadcrumb', 'BreadcrumbItem'),
+    'bubble': ('.elements.bubble', 'Bubble'),
     'button': ('.elements.button', 'Button'),
     'dropdown_button': ('.elements.button_dropdown', 'DropdownButton'),
     'button_group': ('.elements.button_group', 'ButtonGroup'),
@@ -77,6 +78,7 @@ _LAZY_IMPORTS = {
     'list': ('.elements.list', 'List'),
     'log': ('.elements.log', 'Log'),
     'markdown': ('.elements.markdown', 'Markdown'),
+    'marker': ('.elements.marker', 'Marker'),
     'menu': ('.elements.menu', 'Menu'),
     'menu_item': ('.elements.menu', 'MenuItem'),
     'mermaid': ('.elements.mermaid', 'Mermaid'),
@@ -171,6 +173,7 @@ __all__ = [
     'badge',
     'breadcrumb',
     'breadcrumb_item',
+    'bubble',
     'button',
     'button_group',
     'card',
@@ -235,6 +238,7 @@ __all__ = [
     'list',
     'log',
     'markdown',
+    'marker',
     'matplotlib',
     'menu',
     'menu_item',
@@ -322,6 +326,7 @@ if TYPE_CHECKING:
     from .elements.badge import Badge as badge
     from .elements.breadcrumb import Breadcrumb as breadcrumb
     from .elements.breadcrumb import BreadcrumbItem as breadcrumb_item
+    from .elements.bubble import Bubble as bubble
     from .elements.button import Button as button
     from .elements.button_dropdown import DropdownButton as dropdown_button
     from .elements.button_group import ButtonGroup as button_group
@@ -381,6 +386,7 @@ if TYPE_CHECKING:
     from .elements.list import List as list  # pylint: disable=redefined-builtin
     from .elements.log import Log as log
     from .elements.markdown import Markdown as markdown
+    from .elements.marker import Marker as marker
     from .elements.menu import Menu as menu
     from .elements.menu import MenuItem as menu_item
     from .elements.mermaid import Mermaid as mermaid
