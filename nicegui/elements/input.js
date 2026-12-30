@@ -11,7 +11,7 @@ export default {
       :shadow-text="shadowText"
       :[quasarLabelProp]="$attrs.label + ' *'"
       @keydown.tab="perform_autocomplete"
-      :list="id + '-datalist'"
+      :list="withDatalist ? id + '-datalist' : null"
     >
       <template v-for="(_, slot) in $slots" v-slot:[slot]="slotProps">
         <slot :name="slot" v-bind="slotProps || {}" />
@@ -49,10 +49,12 @@ export default {
   },
   computed: {
     needsQuasar() {
-      // textareas and these features of QInput have no shadcn-style implementation yet
+      // these features of QInput have no shadcn-style implementation yet
+      const isTextarea = this.$attrs.type === "textarea" || "autogrow" in this.$attrs;
       return (
-        ["textarea", "file"].includes(this.$attrs.type) ||
-        ["autogrow", "debounce", "mask", "rules"].some((prop) => prop in this.$attrs)
+        this.$attrs.type === "file" ||
+        ["debounce", "mask", "rules"].some((prop) => prop in this.$attrs) ||
+        (isTextarea && this._autocomplete?.length > 0)
       );
     },
     quasarLabelProp() {

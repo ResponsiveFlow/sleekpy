@@ -13,11 +13,13 @@ class Textarea(Input):
                  value: str = DEFAULT_PROPS['model-value'] | '',
                  on_change: Handler[ValueChangeEventArguments[str]] | None = None,
                  validation: ValidationFunction[str] | ValidationDict[str] | None = None,
+                 required: bool | str = DEFAULT_PROP | False,
                  ) -> None:
         """Textarea
 
-        This element is based on Quasar's `QInput <https://quasar.dev/vue-components/input>`_ component.
-        The ``type`` is set to ``textarea`` to create a multi-line text input.
+        This element is based on the `shadcn-vue textarea <https://www.shadcn-vue.com/docs/components/textarea>`_
+        and supports most props of Quasar's QInput, e.g. "rows" and "autogrow".
+        With the props "mask", "rules" or "debounce" it is still rendered by Quasar.
 
         You can use the ``validation`` parameter to define a dictionary of validation rules,
         e.g. ``{'Too long!': lambda value: len(value) < 3}``.
@@ -30,6 +32,8 @@ class Textarea(Input):
         :param value: the initial value of the field
         :param on_change: callback to execute when the value changes
         :param validation: dictionary of validation rules or a callable that returns an optional error message (default: None for no validation)
+        :param required: whether a value is required, or the error message to show if it is missing (default: ``False``)
         """
-        super().__init__(label, placeholder=placeholder, value=value, on_change=on_change, validation=validation)
+        super().__init__(label, placeholder=placeholder, value=value, on_change=on_change,
+                         validation=validation, required=required)
         self._props['type'] = 'textarea'
