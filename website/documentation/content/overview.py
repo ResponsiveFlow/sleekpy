@@ -273,6 +273,7 @@ def map_of_nicegui():
             - [`ui.plotly`](/documentation/plotly)
             - [`ui.popup`](/documentation/popup)
             - [`ui.pyplot`](/documentation/pyplot)
+            - [`ui.questionnaire`](/documentation/questionnaire)
             - [`ui.radio`](/documentation/radio)
             - [`ui.rating`](/documentation/rating)
             - [`ui.range`](/documentation/range)

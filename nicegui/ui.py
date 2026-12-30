@@ -96,6 +96,7 @@ _LAZY_IMPORTS = {
     'matplotlib': ('.elements.pyplot', 'Matplotlib'),
     'pyplot': ('.elements.pyplot', 'Pyplot'),
     'query': ('.elements.query', 'Query'),
+    'questionnaire': ('.elements.questionnaire', 'Questionnaire'),
     'radio': ('.elements.radio', 'Radio'),
     'range': ('.elements.range', 'Range'),
     'rating': ('.elements.rating', 'Rating'),
@@ -260,6 +261,7 @@ __all__ = [
     'popup',
     'pyplot',
     'query',
+    'questionnaire',
     'radio',
     'range',
     'rating',
@@ -404,6 +406,7 @@ if TYPE_CHECKING:
     from .elements.pyplot import Matplotlib as matplotlib
     from .elements.pyplot import Pyplot as pyplot
     from .elements.query import Query as query
+    from .elements.questionnaire import Questionnaire as questionnaire
     from .elements.radio import Radio as radio
     from .elements.range import Range as range  # pylint: disable=redefined-builtin
     from .elements.rating import Rating as rating

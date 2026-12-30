@@ -25,6 +25,7 @@ export { default as Number } from "./number/Number.vue";
 export { default as Pagination } from "./pagination/Pagination.vue";
 export { default as Popup } from "./popup/Popup.vue";
 export { default as Progress } from "./progress/Progress.vue";
+export { default as Questionnaire } from "./questionnaire/Questionnaire.vue";
 export { default as Radio } from "./radio/Radio.vue";
 export { default as Select } from "./select/Select.vue";
 export { default as Separator } from "./separator/Separator.vue";

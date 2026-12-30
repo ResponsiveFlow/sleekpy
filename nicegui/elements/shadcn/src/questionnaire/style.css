@@ -1,0 +1,33 @@
+@layer base {
+  /* the part of Tailwind's preflight needed here, because ui.run(tailwind=False) serves no preflight at all */
+  [data-slot="questionnaire"] :is(fieldset, legend, p, div, label, input, kbd, span) {
+    box-sizing: border-box;
+  }
+  [data-slot="questionnaire"] :is(fieldset, legend, p, input) {
+    margin: 0;
+    border: 0 solid var(--border);
+    padding: 0;
+  }
+  [data-slot="questionnaire-item"] {
+    min-width: 0;
+    outline: none;
+  }
+  [data-slot="questionnaire-input"] {
+    appearance: none;
+    background-color: transparent;
+    color: inherit;
+    font-family: inherit;
+  }
+}
+
+@layer utilities {
+  /* only the opacity is animated, so that nothing moves while being clicked */
+  [data-slot="questionnaire-item"] {
+    animation: questionnaire-fade-in 150ms ease-out;
+  }
+  @keyframes questionnaire-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
