@@ -160,7 +160,7 @@ onMounted(() => {
 onBeforeUnmount(() => document.removeEventListener("selectionchange", syncSelection));
 
 const slotClasses = computed(() => [
-  "sk:relative sk:box-border sk:flex sk:items-center sk:justify-center sk:border-y sk:border-r sk:border-solid",
+  "sk:relative sk:box-border sk:flex sk:grow sk:items-center sk:justify-center sk:border-y sk:border-r sk:border-solid",
   "sk:text-sm sk:transition-all sk:first:border-l sk:data-active:z-10 sk:data-active:ring-3",
   props.dense ? "sk:size-7" : "sk:size-8",
   props.rounded
@@ -198,7 +198,7 @@ defineExpose({
     :style="attrs.style"
   >
     <template #control>
-      <div ref="slotsContainer" data-slot="input-otp" dir="ltr" class="sk:relative sk:flex sk:items-center sk:gap-2">
+      <div ref="slotsContainer" data-slot="input-otp" dir="ltr" class="sk:relative sk:flex sk:grow sk:items-center sk:gap-2">
         <template v-for="(group, groupIndex) in groupedSlots" :key="groupIndex">
           <svg
             v-if="groupIndex"
@@ -215,6 +215,7 @@ defineExpose({
           </svg>
           <div
             data-slot="input-otp-group"
+            :style="{ flexGrow: group.length }"
             :class="[
               'sk:flex sk:items-center',
               props.rounded ? 'sk:rounded-full' : !props.square && 'sk:rounded-lg',

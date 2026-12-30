@@ -494,20 +494,29 @@ def page() -> None:
             ui.native_select(['Italia', 'Francia'], label='Paese', value='Italia', size='sm').classes('w-48')
 
         with section('Input OTP', 'Il codice giusto è 123456. Prova anche a incollare "123-456".'):
-            def check(e) -> None:
-                if e.value == '123456':
-                    e.sender.error = None
+            def check() -> None:
+                if otp.value == '123456':
+                    otp.error = None
                     ui.notify('Accesso verificato', type='positive')
                 else:
-                    e.sender.value = ''
-                    e.sender.error = 'Codice errato, riprova.'
+                    otp.value = ''
+                    otp.error = 'Codice errato, riprova.'
 
             with ui.card().classes('w-full max-w-sm items-stretch'):
                 with ui.column().classes('gap-1'):
                     ui.label('Verifica il codice').classes('text-base font-medium')
                     ui.label('Lo abbiamo inviato a m@example.com.').classes('text-sm opacity-60')
-                otp = ui.input_otp(label='Codice di verifica', groups=[3, 3], on_complete=check)
-                ui.button('Cancella', variant='outline', on_click=lambda: otp.set_value(''))
+                with ui.column().classes('items-stretch gap-2'):
+                    with ui.row().classes('items-center justify-between'):
+                        ui.label('Codice di verifica').classes('text-sm font-medium')
+                        ui.button('Invia di nuovo', icon='refresh', variant='outline', size='xs',
+                                  on_click=lambda: ui.notify('Nuovo codice inviato'))
+                    otp = ui.input_otp(groups=[3, 3], on_complete=check).props('aria-label="Codice di verifica"') \
+                        .classes('**:data-[slot=input-otp-slot]:h-11 **:data-[slot=input-otp-slot]:text-xl')
+                    ui.link('Non ho più accesso a questa email', '#').classes('text-sm text-inherit! opacity-60')
+                with ui.card_actions().props('vertical'):
+                    ui.button('Verifica', on_click=check)
+                    ui.label('Problemi di accesso? Contatta il supporto.').classes('text-sm opacity-60')
             ui.input_otp(4, label='Codice invito', pattern='alphanumeric')
 
         with section('Toast', 'Premi più volte: i messaggi si impilano e si aprono al passaggio del mouse.'):

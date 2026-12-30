@@ -28,6 +28,11 @@
     padding: 0;
     background: transparent;
   }
+  /* a message wraps instead of widening the field, because the slots would grow with it */
+  [data-input-otp] > [data-slot="field-description"] {
+    width: 0;
+    min-width: 100%;
+  }
   [data-slot="input-otp-caret"] {
     animation: input-otp-caret-blink 1s ease-out infinite;
   }

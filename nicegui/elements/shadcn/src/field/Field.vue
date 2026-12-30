@@ -84,6 +84,7 @@ const boxClasses = computed(() => {
     </div>
     <div
       v-if="(error && (errorMessage || $slots.error)) || hint || $slots.hint || counterText || $slots.counter"
+      data-slot="field-description"
       class="sk:flex sk:justify-between sk:gap-2 sk:text-sm sk:text-muted-foreground"
     >
       <span
