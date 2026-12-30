@@ -17,4 +17,5 @@ export { default as Switch } from "./switch/Switch.vue";
 export { Range, Slider } from "./slider/index.mjs";
 export { default as Tab } from "./tabs/Tab.vue";
 export { default as Tabs } from "./tabs/Tabs.vue";
+export { default as Toggle } from "./toggle/Toggle.vue";
 export { default as Tooltip } from "./tooltip/Tooltip.vue";

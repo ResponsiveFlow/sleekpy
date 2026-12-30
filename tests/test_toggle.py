@@ -1,4 +1,7 @@
+import pytest
+
 from nicegui import ui
+from nicegui.elements.toggle import ToggleVariant
 from nicegui.testing import Screen
 
 
@@ -57,3 +60,18 @@ def test_clearable_toggle(screen: Screen):
 
     screen.click('A')
     screen.should_contain('value = None')
+
+
+@pytest.mark.parametrize('variant, has_border', [(None, True), ('outline', True), ('default', False)])
+def test_variant(screen: Screen, variant: ToggleVariant | None, has_border: bool):
+    @ui.page('/')
+    def page():
+        t = ui.toggle(['A', 'B', 'C'], variant=variant)
+        ui.label().bind_text_from(t, 'value', lambda v: f'value = {v}')
+
+    screen.open('/')
+    border_width = screen.find_by_css('[role=radiogroup]').value_of_css_property('border-top-width')
+    assert border_width == ('1px' if has_border else '0px')
+
+    screen.click('B')
+    screen.should_contain('value = B')

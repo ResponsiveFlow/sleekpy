@@ -1,0 +1,15 @@
+@layer base {
+  /* the part of Tailwind's preflight needed here, because ui.run(tailwind=False) serves no preflight at all */
+  [data-slot="toggle-group"],
+  [data-slot="toggle-group-item"] {
+    box-sizing: border-box;
+    border: 0 solid var(--input);
+  }
+  [data-slot="toggle-group-item"] {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+}

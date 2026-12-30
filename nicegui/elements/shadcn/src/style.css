@@ -14,6 +14,7 @@
 @import "./notify/style.css";
 @import "./table/style.css";
 @import "./tabs/style.css";
+@import "./toggle/style.css";
 @import "./tooltip/style.css";
 
 @custom-variant dark (&:where(body.body--dark, body.body--dark *));
