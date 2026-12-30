@@ -4,7 +4,7 @@ from .mixins.color_elements import TextColorElement
 from .mixins.value_element import ValueElement
 
 
-class LinearProgress(ValueElement[float], TextColorElement):
+class LinearProgress(ValueElement[float], TextColorElement, component='linear_progress.js'):
     VALUE_PROP = 'value'
 
     @resolve_defaults
@@ -16,20 +16,20 @@ class LinearProgress(ValueElement[float], TextColorElement):
                  ) -> None:
         """Linear Progress
 
-        A linear progress bar wrapping Quasar's
-        `QLinearProgress <https://quasar.dev/vue-components/linear-progress>`_ component.
+        A linear progress bar based on the `shadcn-vue progress <https://www.shadcn-vue.com/docs/components/progress>`_.
+        It supports the props of Quasar's QLinearProgress.
 
         :param value: the initial value of the field (from 0.0 to 1.0)
         :param size: the height of the progress bar (default: "20px" with value label and "4px" without)
         :param show_value: whether to show a value label in the center (default: ``True``)
         :param color: color (either a Quasar, Tailwind, or CSS color or ``None``, default: "primary")
         """
-        super().__init__(tag='q-linear-progress', value=value, on_value_change=None, text_color=color)
+        super().__init__(value=value, on_value_change=None, text_color=color)
         self._props['size'] = size if size is not None else '20px' if show_value else '4px'
 
         if show_value:
             with self:
-                label().classes('absolute-center text-white').style('font-size: 0.875rem').bind_text_from(self, 'value')
+                label().props('data-slot=progress-value').bind_text_from(self, 'value')
 
 
 class CircularProgress(ValueElement[float], TextColorElement):
