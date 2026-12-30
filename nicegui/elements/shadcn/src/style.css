@@ -15,6 +15,7 @@
 @import "./date/style.css";
 @import "./dialog/style.css";
 @import "./expansion/style.css";
+@import "./header/style.css";
 @import "./drawer/style.css"; /* after the expansion, whose header is an item of the drawer */
 @import "./menu/style.css";
 @import "./notify/style.css";

@@ -1,7 +1,24 @@
 import pytest
+from selenium.webdriver.common.by import By
 
 from nicegui import ui
 from nicegui.testing import Screen
+
+
+@pytest.mark.parametrize('dark', [False, True])
+def test_custom_colors_win(screen: Screen, dark: bool):
+    @ui.page('/', dark=dark)
+    def page():
+        with ui.header():
+            ui.label('Default')
+        with ui.footer().classes('bg-primary text-white'):
+            ui.label('Colored')
+
+    screen.open('/')
+    default, colored = (screen.find(text).find_element(By.XPATH, './..') for text in ['Default', 'Colored'])
+    assert default.value_of_css_property('color') != 'rgba(255, 255, 255, 1)'
+    assert colored.value_of_css_property('color') == 'rgba(255, 255, 255, 1)'
+    assert colored.value_of_css_property('background-color') == 'rgba(88, 152, 212, 1)'
 
 
 @pytest.mark.parametrize('add_scroll_padding', [True, False])

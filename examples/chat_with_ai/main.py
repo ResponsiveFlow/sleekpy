@@ -29,7 +29,7 @@ def root():
 
     message_container = ui.column().classes('w-full max-w-2xl mx-auto flex-grow items-stretch')
 
-    with ui.footer().classes('bg-white'), ui.column().classes('w-full max-w-3xl mx-auto my-6'):
+    with ui.footer(), ui.column().classes('w-full max-w-3xl mx-auto my-6'):
         with ui.row().classes('w-full no-wrap items-center'):
             placeholder = 'message' if OPENAI_API_KEY != 'not-set' else \
                 'Please provide your OPENAI key in the Python script first!'

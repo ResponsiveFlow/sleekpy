@@ -7,7 +7,7 @@ from nicegui import app, ui
 @ui.page('/')
 @ui.page('/{_:path}')
 def main_page():
-    with ui.header().classes('items-center bg-blue-100'):
+    with ui.header().classes('items-center bg-blue-100 dark:bg-blue-900'):
         ui.button('Home', on_click=lambda: ui.navigate.to('/')).props('flat')
         ui.button('Secret', on_click=lambda: ui.navigate.to('/secret')).props('flat')
         ui.button('Invalid', on_click=lambda: ui.navigate.to('/invalid')).props('flat')

@@ -17,10 +17,10 @@ from . import doc
     Drawers look like the [sidebar of shadcn/ui](https://ui.shadcn.com/docs/components/sidebar).
     A drawer which covers the page, on a narrow screen or with the prop `overlay`, looks like a sheet.
     The background is only dimmed on a narrow screen.
-    Headers and footers still look like Quasar.
+    Headers and footers have the background and the text color of the page.
     For a temporary panel, e.g. with a form, use [`ui.sheet`](sheet) instead.
 
-    A thin line separates a drawer from the page.
+    A thin line separates a header, footer or drawer from the page.
     A custom background covers this line.
     Use `bordered=True` to keep it visible.
 
@@ -40,14 +40,14 @@ def page_layout_demo():
     def page_layout():
         ui.label('CONTENT')
         [ui.label(f'Line {i}') for i in range(100)]
-        with ui.header(elevated=True).style('background-color: #3874c8').classes('items-center justify-between'):
+        with ui.header(elevated=True).classes('items-center justify-between'):
             ui.label('HEADER')
-            ui.button(on_click=lambda: right_drawer.toggle(), icon='menu').props('flat color=white')
+            ui.button(on_click=lambda: right_drawer.toggle(), icon='menu').props('flat')
         with ui.left_drawer(top_corner=True, bottom_corner=True).style('background-color: #d7e3f4'):
             ui.label('LEFT DRAWER')
         with ui.right_drawer(fixed=False).style('background-color: #ebf1fa').props('bordered') as right_drawer:
             ui.label('RIGHT DRAWER')
-        with ui.footer().style('background-color: #3874c8'):
+        with ui.footer():
             ui.label('FOOTER')
         with ui.page_sticky(position='bottom-left', x_offset=20, y_offset=20):
             ui.button('Sticky Button', on_click=lambda: ui.notify('Sticky Button Clicked'))
@@ -60,6 +60,33 @@ def page_layout_demo():
     page()  # HIDE
 
 
+@doc.demo('Colored header and footer', '''
+    Add a background class and a text color to color a header or footer.
+    `bg-primary text-white` uses the primary color, which you can change with [`ui.colors`](colors).
+    A background from `.style()` needs a text color, too.
+
+    Buttons with the prop `flat` and tabs with the variant "line" take over this text color.
+    Avoid `color=white` on buttons in a header without a custom background, it would be invisible.
+''')
+def colored_header_demo():
+    @ui.page('/colored_header')
+    def colored_header():
+        with ui.header().classes('bg-primary text-white items-center'):
+            ui.button(on_click=lambda: ui.notify('Menu'), icon='menu').props('flat')
+            ui.label('My App')
+            with ui.tabs().props('variant=line'):
+                ui.tab('Home')
+                ui.tab('About')
+        ui.label('CONTENT')
+        with ui.footer().classes('bg-primary text-white'):
+            ui.label('FOOTER')
+
+    # @ui.page('/')
+    def page():
+        ui.link('show page with colored header', colored_header)
+    page()  # HIDE
+
+
 @doc.demo('Navigation in a drawer', '''
     Items in a drawer look like the menu buttons of a sidebar.
     Use the prop `active` to highlight the current page.
@@ -68,7 +95,7 @@ def drawer_navigation_demo():
     @ui.page('/drawer_navigation')
     def drawer_navigation():
         with ui.header().classes('items-center'):
-            ui.button(on_click=lambda: drawer.toggle(), icon='menu').props('flat color=white')
+            ui.button(on_click=lambda: drawer.toggle(), icon='menu').props('flat')
             ui.label('My App')
         with ui.left_drawer() as drawer, ui.list().classes('w-full'):
             for title, icon in [('Dashboard', 'home'), ('Orders', 'list'), ('Settings', 'settings')]:

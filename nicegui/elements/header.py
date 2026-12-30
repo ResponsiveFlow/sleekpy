@@ -20,6 +20,8 @@ class Header(ValueElement[bool], component='header.js', default_classes='nicegui
         """Header
 
         This element is based on Quasar's `QHeader <https://quasar.dev/layout/header-and-footer#qheader-api>`_ component.
+        It has the background and text color of the page and a thin line at its inner edge,
+        which a custom background hides.
 
         Like other layout elements, the header can not be nested inside other elements.
 
@@ -28,7 +30,7 @@ class Header(ValueElement[bool], component='header.js', default_classes='nicegui
 
         :param value: whether the header is already opened (default: ``True``)
         :param fixed: whether the header should be fixed to the top of the page (default: ``True``)
-        :param bordered: whether the header should have a border (default: ``False``)
+        :param bordered: whether the border stays visible on a custom background (default: ``False``)
         :param elevated: whether the header should have a shadow (default: ``False``)
         :param wrap: whether the header should wrap its content (default: ``True``)
         :param add_scroll_padding: whether to automatically prevent link targets from being hidden behind the header (default: ``True``)

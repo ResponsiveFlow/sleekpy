@@ -1,0 +1,35 @@
+/*
+ * The look of shadcn for Quasar's QHeader and QFooter, matching the drawers.
+ * These are no utilities, because the elements are created by Quasar.
+ * User classes and styles are on the same element and always win.
+ */
+@layer base {
+  [data-slot="header"],
+  [data-slot="footer"] {
+    border-color: var(--border);
+    background: var(--background);
+    color: var(--foreground);
+  }
+  /*
+   * The hairline at the inner edge is a shadow, so that it doesn't change the height.
+   * Like the one of the drawers, it is hidden by a custom background. The prop "bordered" draws a real border instead.
+   */
+  [data-slot="header"]:not(.q-header--bordered, [class*="bg-"], [style*="background"]) {
+    box-shadow: inset 0 -1px 0 0 var(--border);
+  }
+  [data-slot="footer"]:not(.q-footer--bordered, [class*="bg-"], [style*="background"]) {
+    box-shadow: inset 0 1px 0 0 var(--border);
+  }
+
+  /* the prop "elevated" */
+  [data-slot="header"] > .q-layout__shadow::after {
+    box-shadow:
+      0 1px 3px 0 rgb(0 0 0 / 0.1),
+      0 1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+  [data-slot="footer"] > .q-layout__shadow::after {
+    box-shadow:
+      0 -1px 3px 0 rgb(0 0 0 / 0.1),
+      0 -1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+}

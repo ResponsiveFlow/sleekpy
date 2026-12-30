@@ -6,7 +6,7 @@ from ..helpers import require_top_level_layout
 from .mixins.value_element import ValueElement
 
 
-class Footer(ValueElement[bool], default_classes='nicegui-footer'):
+class Footer(ValueElement[bool], component='footer.js', default_classes='nicegui-footer'):
 
     @resolve_defaults
     def __init__(self, *,
@@ -19,6 +19,8 @@ class Footer(ValueElement[bool], default_classes='nicegui-footer'):
         """Footer
 
         This element is based on Quasar's `QFooter <https://quasar.dev/layout/header-and-footer#qfooter-api>`_ component.
+        It has the background and text color of the page and a thin line at its inner edge,
+        which a custom background hides.
 
         Like other layout elements, the footer can not be nested inside other elements.
 
@@ -27,13 +29,13 @@ class Footer(ValueElement[bool], default_classes='nicegui-footer'):
 
         :param value: whether the footer is already opened (default: ``True``)
         :param fixed: whether the footer is fixed or scrolls with the content (default: ``True``)
-        :param bordered: whether the footer should have a border (default: ``False``)
+        :param bordered: whether the border stays visible on a custom background (default: ``False``)
         :param elevated: whether the footer should have a shadow (default: ``False``)
         :param wrap: whether the footer should wrap its content (default: ``True``)
         """
         require_top_level_layout(self)
         with context.client.layout:
-            super().__init__(tag='q-footer', value=value, on_value_change=None)
+            super().__init__(value=value, on_value_change=None)
         self._props['bordered'] = bordered
         self._props['elevated'] = elevated
         if wrap:

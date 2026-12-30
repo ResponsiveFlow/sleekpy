@@ -2,7 +2,7 @@
 from nicegui import ui
 
 with ui.header().classes(replace='row items-center') as header:
-    ui.button(on_click=lambda: left_drawer.toggle(), icon='menu').props('flat color=white')
+    ui.button(on_click=lambda: left_drawer.toggle(), icon='menu').props('flat')
     with ui.tabs() as tabs:
         ui.tab('A')
         ui.tab('B')
@@ -11,7 +11,7 @@ with ui.header().classes(replace='row items-center') as header:
 with ui.footer(value=False) as footer:
     ui.label('Footer')
 
-with ui.left_drawer().classes('bg-blue-100') as left_drawer:
+with ui.left_drawer().classes('bg-blue-100 dark:bg-blue-900') as left_drawer:
     ui.label('Side menu')
 
 with ui.page_sticky(position='bottom-right', x_offset=20, y_offset=20):
