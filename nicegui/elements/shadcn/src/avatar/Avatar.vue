@@ -39,9 +39,10 @@ const colorClasses = computed(() => {
   <div
     data-slot="avatar"
     :class="[
-      'q-avatar sk:shrink-0 sk:select-none',
+      'q-avatar sk:isolate sk:shrink-0 sk:select-none',
       square ? 'q-avatar--square sk:rounded-none' : rounded ? 'sk:rounded-lg' : 'sk:rounded-full',
-      // the subtle ring which separates the avatar from the background
+      // the subtle ring which separates the avatar from the background; without isolating the root,
+      // its blend mode would affect the whole page, and Chrome would draw text above the blurred backdrop of dialogs
       'sk:after:pointer-events-none sk:after:absolute sk:after:inset-0 sk:after:box-border sk:after:rounded-[inherit]',
       'sk:after:border sk:after:border-border sk:after:mix-blend-darken sk:dark:after:mix-blend-lighten',
       colorClasses,

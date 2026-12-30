@@ -27,7 +27,7 @@ var e = {
 			return C(), a("div", {
 				"data-slot": "avatar",
 				class: g([
-					"q-avatar sk:shrink-0 sk:select-none",
+					"q-avatar sk:isolate sk:shrink-0 sk:select-none",
 					e.square ? "q-avatar--square sk:rounded-none" : e.rounded ? "sk:rounded-lg" : "sk:rounded-full",
 					"sk:after:pointer-events-none sk:after:absolute sk:after:inset-0 sk:after:box-border sk:after:rounded-[inherit]",
 					"sk:after:border sk:after:border-border sk:after:mix-blend-darken sk:dark:after:mix-blend-lighten",
