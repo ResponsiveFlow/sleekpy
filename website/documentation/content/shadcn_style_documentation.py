@@ -6,10 +6,11 @@ doc.title('*shadcn* Style')
 
 
 @doc.demo('shadcn Style', '''
-    The most common controls are designed like the components of [shadcn-vue](https://www.shadcn-vue.com/):
+    The most common elements are designed like the components of [shadcn-vue](https://www.shadcn-vue.com/):
     [`ui.button`](button), [`ui.dropdown_button`](button_dropdown), [`ui.checkbox`](checkbox), [`ui.switch`](switch),
     [`ui.radio`](radio), [`ui.input`](input), [`ui.textarea`](textarea), [`ui.number`](number), [`ui.select`](select),
-    [`ui.slider`](slider) and [`ui.range`](range).
+    [`ui.slider`](slider), [`ui.range`](range), [`ui.card`](card), [`ui.dialog`](dialog), [`ui.menu`](menu),
+    [`ui.context_menu`](context_menu), [`ui.tabs`](tabs) and [`ui.tooltip`](tooltip).
 
     The Python API is the same as in NiceGUI.
     Existing code keeps working, and the new parameters `variant`, `size` and `required` are optional.
@@ -28,6 +29,9 @@ def main_demo() -> None:
     [`ui.button`](button) and [`ui.dropdown_button`](button_dropdown) have a `variant` and a `size`.
     To use another variant for all buttons of an app, change the default with
     [`default_props`](element#default_props).
+
+    [`ui.tabs`](tabs) can be underlined with `variant='line'`,
+    and [`ui.menu_item`](menu) has the variant "destructive" for actions like deleting data.
 ''')
 def variants() -> None:
     with ui.row():
@@ -64,7 +68,7 @@ def theme_colors() -> None:
     Themes for shadcn use the selector `.dark` for dark mode, which you need to replace with `.body--dark`.
 
     These variables are used:
-    `--background`, `--foreground`, `--primary`, `--secondary`, `--muted`, `--accent`, `--popover`
+    `--background`, `--foreground`, `--primary`, `--secondary`, `--muted`, `--accent`, `--card`, `--popover`
     (each of them, except the first two, with a matching `-foreground`),
     `--destructive`, `--border`, `--input`, `--ring` and `--radius`.
 
@@ -127,7 +131,7 @@ def required_fields() -> None:
 doc.text('What still uses Quasar', '''
     The components are replaced step by step.
     All elements which are not listed at the top of this page are still based on [Quasar](https://quasar.dev/)
-    and look like Material Design, e.g. `ui.card`, `ui.dialog`, `ui.tabs` and `ui.table`.
+    and look like Material Design, e.g. `ui.table`, `ui.expansion`, `ui.date` and `ui.toggle`.
     They can be combined freely with the new components.
 
     Some features of the new components are not available in the new style yet.
@@ -142,5 +146,9 @@ doc.text('What still uses Quasar', '''
     | `ui.radio`              | the props `type=checkbox` and `type=toggle`                                                       |
     | `ui.slider`, `ui.range` | the props `marker-labels`, `track-img`, `inner-track-img`, `selection-img` and `thumb-path`       |
 
-    There are no such exceptions for `ui.button`, `ui.dropdown_button`, `ui.checkbox` and `ui.switch`.
+    There are no such exceptions for the other elements.
+
+    `ui.dialog`, `ui.menu`, `ui.tabs` and `ui.tooltip` have the new look,
+    but still use Quasar for the behavior, e.g. for positioning and closing.
+    That's why they support all props of their Quasar counterparts.
 ''')

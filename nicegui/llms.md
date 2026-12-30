@@ -226,9 +226,9 @@ ui.table(...).props('flat bordered')
 
 ### Component Style: shadcn and Quasar
 
-These controls are rendered by Vue components based on shadcn-vue, not by Quasar:
-`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.textarea`, `ui.number`, `ui.select`, `ui.slider`, `ui.range`.
-All other elements are still Quasar components with Material Design. Both can be combined freely.
+These elements have a shadcn style:
+`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.textarea`, `ui.number`, `ui.select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.menu`, `ui.context_menu`, `ui.tabs`, `ui.tooltip`.
+The last five use Quasar for positioning and behavior, but not for their look. All other elements are still Quasar components with Material Design. Both can be combined freely.
 
 The Python API is the one of NiceGUI plus these optional parameters:
 
@@ -248,6 +248,9 @@ ui.button(icon='close', variant='ghost', size='icon').props('aria-label=Close')
 - Don't select or style Quasar's internal classes (`.q-btn`, `.q-field__control`, …) of these controls: they don't exist there. Use `variant`, `color`, `.classes()` or theme variables. Tailwind classes override these controls without `!important`.
 - Most Quasar props still work (`flat`, `outline`, `round`, `dense`, `loading`, `clearable`, `use-chips`, `label-always`, …). Prefer `variant` and `size` over `flat`, `outline`, `dense` in new code.
 - With `variant='outline'` or `'ghost'`, pass a Quasar color name or a registered custom color: Tailwind and CSS colors always fill the background.
+- `ui.tabs(variant='line')` underlines the active tab, e.g. in a `ui.header`; the default is a gray list with a raised active tab.
+- `ui.menu_item('Delete', on_click=handler, variant='destructive')` is a red item.
+- When changing the background of a `ui.tooltip`, set the text color, too: `.classes('bg-green text-white')`.
 - Quasar's design props for fields (`outlined`, `filled`, `standout`, `borderless`) are unnecessary.
 - `ui.number` has stepper buttons; `.props('hide-controls')` hides them.
 - With some features a control is rendered by Quasar automatically and looks different: `ui.select` with `with_input` or `new_value_mode`; `ui.input`, `ui.textarea` and `ui.number` with the props `mask`, `rules` or `debounce`; `ui.slider` and `ui.range` with `marker-labels`. Avoid them if a uniform look matters more than the feature.
@@ -308,7 +311,7 @@ with ui.column():            # vertical flex column
     ui.label('Top')
     ui.label('Bottom')
 
-with ui.card():              # Quasar QCard with shadow
+with ui.card():              # shadcn-style card with outline and subtle shadow
     with ui.card_section():
         ui.label('Title')
 
@@ -595,13 +598,13 @@ with ui.tab_panels(tabs, value='home'):
         ui.label('Settings content')
 
 # Dialog
-with ui.dialog() as dialog:
-    with ui.card():
-        ui.label('Are you sure?')
-        with ui.row():
-            ui.button('Yes', on_click=dialog.close)
-            ui.button('No', on_click=dialog.close)
+with ui.dialog() as dialog, ui.card():  # the card directly inside provides frame and padding
+    ui.label('Are you sure?')
+    with ui.row().classes('w-full justify-end gap-2'):
+        ui.button('Cancel', variant='outline', on_click=dialog.close)
+        ui.button('Delete', variant='destructive', on_click=lambda: dialog.submit(True))
 ui.button('Open', on_click=dialog.open)
+# or `result = await dialog` in an async handler (None if canceled)
 # dialog, menu and popup share open() / close() / toggle()
 
 # Popup (since 3.15): placed *inside* the element that should open it;

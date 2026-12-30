@@ -203,20 +203,98 @@ def page() -> None:
                 ui.switch('Notifiche')
             ui.dropdown_button('Disabilitato', variant='secondary').disable()
 
+        with section('Card').classes('items-start'):
+            with ui.card():
+                ui.label('Abbonamento Pro').classes('font-semibold')
+                ui.label('Rinnovo il 12 marzo').classes('text-sm opacity-60')
+                ui.button('Gestisci', variant='outline')
+            with ui.card().tight().classes('w-72'):
+                ui.image('https://nicegui.io/images/hikers/640/360')
+                with ui.card_section():
+                    ui.label('Escursione').classes('font-semibold')
+                    ui.label('Tre giorni in montagna').classes('text-sm opacity-60')
+                with ui.card_actions().props('align=right').classes('w-full'):
+                    ui.button('Annulla', variant='ghost')
+                    ui.button('Prenota')
+            with ui.card().props('flat bordered'):
+                ui.label('Senza ombra')
+
+        with section('Dialog'):
+            with ui.dialog() as profile, ui.card().classes('w-96 items-stretch'):
+                with ui.row().classes('items-center justify-between'):
+                    ui.label('Modifica profilo').classes('text-lg font-semibold')
+                    ui.button(icon='close', variant='ghost', size='icon-sm', on_click=profile.close) \
+                        .props('aria-label=Chiudi')
+                ui.input('Il tuo nome', value='Ada')
+                ui.select(['Italiano', 'Inglese'], label='Lingua', value='Italiano')
+                with ui.row().classes('justify-end gap-2'):
+                    ui.button('Annulla', variant='outline', on_click=profile.close)
+                    ui.button('Salva', on_click=profile.close)
+            ui.button('Modifica profilo', on_click=profile.open, variant='outline')
+
+            with ui.dialog().props('persistent') as confirm, ui.card().classes('w-96'):
+                ui.label('Eliminare il progetto?').classes('text-lg font-semibold')
+                ui.label('Questa azione non si può annullare.').classes('text-sm opacity-60')
+                with ui.row().classes('w-full justify-end gap-2'):
+                    ui.button('Annulla', variant='outline', on_click=confirm.close)
+                    ui.button('Elimina', variant='destructive', on_click=lambda: confirm.submit(True))
+
+            async def delete() -> None:
+                if await confirm:
+                    ui.notify('Progetto eliminato')
+
+            ui.button('Elimina progetto', variant='destructive', on_click=delete)
+
+        with section('Menu'):
+            with ui.button('Progetto', variant='outline'), ui.menu():
+                ui.item_label('Il mio progetto').props('header')
+                ui.menu_item('Rinomina', on_click=lambda: ui.notify('Rinomina'))
+                with ui.menu_item('Condividi', auto_close=False):
+                    with ui.item_section().props('side'):
+                        ui.icon('keyboard_arrow_right')
+                    with ui.menu().props('anchor="top end" self="top start" auto-close'):
+                        ui.menu_item('Email')
+                        ui.menu_item('Copia link')
+                ui.menu_item('Archivia').props('disable')
+                ui.separator()
+                ui.menu_item('Elimina', variant='destructive', on_click=lambda: ui.notify('Eliminato'))
+            with ui.button('Con una card', variant='outline'), ui.menu(), ui.card():
+                ui.label('Contenuto libero').classes('font-semibold')
+                ui.switch('Notifiche')
+            with ui.card():
+                ui.label('Clic destro qui')
+                with ui.context_menu():
+                    ui.menu_item('Apri')
+                    ui.separator()
+                    ui.menu_item('Elimina', variant='destructive')
+
+        with section('Tabs').classes('gap-10 items-start'):
+            with ui.column().classes('w-80'):
+                with ui.tabs(value='Profilo').classes('w-full') as tabs:
+                    ui.tab('Profilo', icon='person')
+                    ui.tab('Messaggi', icon='mail')
+                    ui.tab('Archivio').disable()
+                with ui.tab_panels(tabs).classes('w-full'):
+                    with ui.tab_panel('Profilo'):
+                        ui.label('I tuoi dati')
+                    with ui.tab_panel('Messaggi'):
+                        ui.label('Due messaggi nuovi')
+            with ui.tabs(variant='line', value='Giorno'):
+                for name in ['Giorno', 'Settimana', 'Mese']:
+                    ui.tab(name)
+
+        with section('Tooltip'):
+            ui.button('Passa sopra', variant='outline').tooltip('Informazioni aggiuntive')
+            with ui.button('Sopra', variant='outline'):
+                ui.tooltip('Compare sopra').props('anchor="top middle" self="bottom middle"')
+            with ui.button('Colorato', variant='outline'):
+                ui.tooltip('Ottima scelta').classes('bg-green text-white')
+            ui.input(placeholder='Campo').tooltip('Funziona anche sui campi').props('aria-label=Campo')
+
         with section('Accanto a Quasar', 'Questi componenti non sono ancora rifatti.'):
             with ui.card():
                 ui.date_input('Data')
-                with ui.row():
-                    ui.button('Annulla', variant='outline')
-                    ui.button('Invia')
             with ui.column():
-                with ui.button('Menu', icon='expand_more', variant='outline'), ui.menu():
-                    ui.menu_item('Prima voce')
-                    ui.menu_item('Seconda voce')
-                with ui.dialog() as dialog, ui.card():
-                    ui.label('Dialog di Quasar con bottoni nuovi')
-                    ui.button('Chiudi', on_click=dialog.close)
-                ui.button('Apri dialog', on_click=dialog.open, variant='secondary')
                 with ui.button_group():
                     ui.button('Uno', variant='outline')
                     ui.button('Due', variant='outline')

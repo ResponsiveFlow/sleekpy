@@ -76,22 +76,4 @@
     border-bottom-left-radius: inherit;
     border-bottom-right-radius: inherit;
   }
-
-  /* dialogs attached to an edge of the screen (Quasar's "left" and "right" are mirrored in RTL layouts) */
-  .q-dialog__inner--maximized > [data-slot="card"] {
-    border-width: 0;
-    box-shadow: none;
-  }
-  .q-dialog__inner:is(.q-dialog__inner--top, .q-dialog__inner--left) > [data-slot="card"] {
-    border-start-start-radius: 0;
-  }
-  .q-dialog__inner:is(.q-dialog__inner--top, .q-dialog__inner--right) > [data-slot="card"] {
-    border-start-end-radius: 0;
-  }
-  .q-dialog__inner:is(.q-dialog__inner--bottom, .q-dialog__inner--left) > [data-slot="card"] {
-    border-end-start-radius: 0;
-  }
-  .q-dialog__inner:is(.q-dialog__inner--bottom, .q-dialog__inner--right) > [data-slot="card"] {
-    border-end-end-radius: 0;
-  }
 }

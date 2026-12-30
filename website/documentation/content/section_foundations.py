@@ -45,8 +45,8 @@ def _():
         ui.markdown('''
             ##### shadcn-vue
 
-            The most common controls — like [buttons](/documentation/button), [inputs](/documentation/input)
-            and [selects](/documentation/select) — are Vue components based on
+            The most common elements — like [buttons](/documentation/button), [inputs](/documentation/input)
+            and [cards](/documentation/card) — are Vue components based on
             [shadcn-vue](https://www.shadcn-vue.com/), a clean and neutral design built with Tailwind CSS.
             They understand most props of their Quasar counterparts, so existing code keeps working.
             See [shadcn Style](/documentation/shadcn_style) for the list of components, variants and themes.
@@ -54,8 +54,8 @@ def _():
             ##### Quasar
 
             [Quasar](https://quasar.dev/) provides 70+ production-ready, Material Design UI components —
-            from [cards](/documentation/card) and [tabs](/documentation/tabs)
-            to [dialogs](/documentation/dialog) and [tables](/documentation/table).
+            from [badges](/documentation/badge) and [expansions](/documentation/expansion)
+            to [date pickers](/documentation/date) and [tables](/documentation/table).
             NiceGUI wraps these as Python elements, giving you a polished interface out of the box.
 
             Each NiceGUI element exposes the most commonly used options as `__init__` parameters.
@@ -71,15 +71,15 @@ def _():
             so NiceGUI can provide high-level Python elements without reinventing every widget from scratch.
         ''')
         ui.markdown('''
-            | NiceGUI       | Based on   | Props like   | Example `.props()`          |
-            | ------------- | ---------- | ------------ | --------------------------- |
-            | `ui.button`   | shadcn-vue | `q-btn`      | `'loading'`                 |
-            | `ui.slider`   | shadcn-vue | `q-slider`   | `'label-always snap'`       |
-            | `ui.checkbox` | shadcn-vue | `q-checkbox` | `'left-label'`              |
-            | `ui.switch`   | shadcn-vue | `q-toggle`   | `'icon=alarm'`              |
-            | `ui.card`     | Quasar     | `q-card`     | `'bordered flat'`           |
-            | `ui.badge`    | Quasar     | `q-badge`    | `'floating color=negative'` |
-            | `ui.tabs`     | Quasar     | `q-tabs`     | `'dense inline-label'`      |
+            | NiceGUI       | Based on   | Props like     | Example `.props()`          |
+            | ------------- | ---------- | -------------- | --------------------------- |
+            | `ui.button`   | shadcn-vue | `q-btn`        | `'loading'`                 |
+            | `ui.slider`   | shadcn-vue | `q-slider`     | `'label-always snap'`       |
+            | `ui.checkbox` | shadcn-vue | `q-checkbox`   | `'left-label'`              |
+            | `ui.switch`   | shadcn-vue | `q-toggle`     | `'icon=alarm'`              |
+            | `ui.card`     | shadcn-vue | `q-card`       | `'bordered flat'`           |
+            | `ui.badge`    | Quasar     | `q-badge`      | `'floating color=negative'` |
+            | `ui.toggle`   | Quasar     | `q-btn-toggle` | `'spread'`                  |
         ''')
 
 

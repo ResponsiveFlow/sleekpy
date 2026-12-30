@@ -22,7 +22,7 @@ def create() -> None:
                 f' hover:text-[{d._TEXT_SECONDARY_LIGHT}] dark:hover:text-[{d._TEXT_SECONDARY_DARK}]'
                 f' [&.q-tab--active]:!text-[{d.BLUE}]'
             )
-            with ui.tabs().classes(f'w-full {d.BORDER_B}').props('no-caps align=left') as tabs:
+            with ui.tabs(variant='line').classes(f'w-full {d.BORDER_B}').props('no-caps align=left') as tabs:
                 spa_tab = ui.tab(t('Single Page App')).classes(tab_classes)
                 reactive_tab = ui.tab(t('Reactive UI')).classes(tab_classes)
                 events_tab = ui.tab(t('Custom Events')).classes(tab_classes)

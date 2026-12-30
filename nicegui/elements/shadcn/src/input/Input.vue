@@ -136,9 +136,10 @@ onMounted(() => {
       <span
         data-slot="input-wrapper"
         :class="[
-          'sk:relative sk:flex sk:min-w-0 sk:flex-1',
+          // stretched, so that the control and its tooltip react to the entire height of the box
+          'sk:relative sk:flex sk:min-w-0 sk:flex-1 sk:self-stretch',
           // without anything to its right the scrollbar and the resize handle belong to the edge of the box
-          isTextarea ? 'sk:self-stretch sk:last:-mr-3 sk:last:*:pr-3' : 'sk:items-center',
+          isTextarea && 'sk:last:-mr-3 sk:last:*:pr-3',
         ]"
       >
         <component

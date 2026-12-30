@@ -1,4 +1,4 @@
-/* [data-menu] is ui.menu and ui.context_menu, [data-slot="popover"] also includes ui.dropdown_button and ui.select */
+/* [data-menu] is ui.menu, ui.context_menu and ui.dropdown_button, [data-slot="popover"] also includes ui.select */
 @layer utilities {
   .q-item[data-variant="destructive"],
   .q-item[data-variant="destructive"] .q-item__section--side {

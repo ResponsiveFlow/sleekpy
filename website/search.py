@@ -41,7 +41,7 @@ class Search:
         ''')
         with ui.dialog() as self.dialog, ui.card().tight().props('flat') \
                 .classes(f'w-[800px] h-[600px] {d.BG_SURFACE} {d.BORDER} rounded-xl'):
-            with ui.row().classes(f'w-full items-center gap-3 px-4 {d.BORDER_B}'):
+            with ui.row().classes(f'w-full items-center gap-3 px-4 py-2.5 {d.BORDER_B}'):
                 phosphor_icon('ph-magnifying-glass').classes(f'text-xl {d.TEXT_MUTED}')
                 self.input = ui.input(placeholder=t('Search documentation'), on_change=self._handle_input) \
                     .classes('flex-grow').props('borderless autofocus') \
