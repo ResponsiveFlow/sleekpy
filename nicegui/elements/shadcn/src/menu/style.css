@@ -1,0 +1,95 @@
+/* [data-menu] is ui.menu and ui.context_menu, [data-slot="popover"] also includes ui.dropdown_button and ui.select */
+@layer utilities {
+  .q-item[data-variant="destructive"],
+  .q-item[data-variant="destructive"] .q-item__section--side {
+    color: var(--destructive);
+  }
+  .q-item[data-variant="destructive"]:is(:hover, :focus),
+  [data-slot="popover"] .q-item[data-variant="destructive"]:is(:hover, :focus) {
+    background: color-mix(in oklab, var(--destructive) 10%, transparent);
+    color: var(--destructive);
+  }
+  .body--dark .q-item[data-variant="destructive"]:is(:hover, :focus) {
+    background: color-mix(in oklab, var(--destructive) 20%, transparent);
+  }
+
+  /* only items need the padding and the minimum width, everything else brings its own */
+  [data-menu]:not(:has(.q-item)) {
+    min-width: 0;
+    padding: 0;
+  }
+  [data-menu]:has(.q-item) {
+    overflow-x: hidden;
+  }
+  [data-menu].q-menu--square {
+    border-radius: 0;
+  }
+
+  /* the menu is the frame of its content */
+  [data-menu] :is(.q-date, .q-time, .q-color-picker) {
+    background: transparent;
+    box-shadow: none;
+  }
+  [data-menu] > :is(.nicegui-card, .q-date, .q-time, .q-color-picker):only-child {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  [data-menu]:has(.q-item) > .q-separator--horizontal:not([class*="-inset"]),
+  [data-menu] > .q-list > .q-separator--horizontal:not([class*="-inset"]) {
+    width: auto;
+    margin: 0.25rem -0.25rem;
+    background: var(--border);
+  }
+
+  [data-menu] .q-item {
+    align-items: center;
+    outline: none;
+    user-select: none;
+  }
+  [data-menu] .q-item[aria-expanded="true"]:not(.q-expansion-item .q-item) {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  [data-menu] .q-item--active {
+    background: var(--accent);
+    color: var(--accent-foreground);
+    font-weight: 500;
+  }
+  /* the mouse moves the focus, so this only applies after using the keyboard */
+  [data-menu]:has(.q-item--clickable:focus) .q-item--clickable:hover:not(:focus, .q-item--active) {
+    background: transparent;
+  }
+  [data-menu] .q-item__section--side:not(.q-item__section--thumbnail) {
+    min-width: 0;
+    padding: 0;
+  }
+  [data-menu] .q-item:not([data-variant="destructive"]) :is(.q-item__section--side, .q-item > .q-icon) {
+    color: var(--muted-foreground);
+  }
+  [data-menu] .q-item > .q-icon,
+  [data-menu] .q-item__section--side > .q-icon {
+    font-size: 1.125rem;
+  }
+  [data-menu] .q-item__label--header {
+    padding: 0.375rem 0.5rem;
+    color: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  .q-transition--shadcn-menu-enter-active,
+  .q-transition--shadcn-menu-leave-active {
+    transition:
+      opacity var(--q-transition-duration) ease-out,
+      transform var(--q-transition-duration) ease-out;
+  }
+  .q-transition--shadcn-menu-enter-from,
+  .q-transition--shadcn-menu-leave-to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}

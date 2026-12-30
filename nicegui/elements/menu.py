@@ -1,3 +1,5 @@
+from typing import Literal
+
 from ..defaults import DEFAULT_PROPS, resolve_defaults
 from ..events import ClickEventArguments, Handler
 from .context_menu import ContextMenu
@@ -5,13 +7,14 @@ from .item import Item
 from .mixins.openable_element import OpenableElement
 
 
-class Menu(OpenableElement):
+class Menu(OpenableElement, component='menu.js'):
 
     @resolve_defaults
     def __init__(self, *, value: bool = DEFAULT_PROPS['model-value'] | False) -> None:
         """Menu
 
-        Creates a menu based on Quasar's `QMenu <https://quasar.dev/vue-components/menu>`_ component.
+        Creates a menu in the style of shadcn.
+        It is based on Quasar's `QMenu <https://quasar.dev/vue-components/menu>`_ component and supports its props.
         The menu should be placed inside the element where it should be shown.
 
         Advanced tip:
@@ -19,7 +22,7 @@ class Menu(OpenableElement):
 
         :param value: whether the menu is already opened (default: ``False``)
         """
-        super().__init__(tag='q-menu', value=value)
+        super().__init__(value=value)
 
         # https://github.com/zauberzeug/nicegui/issues/1738
         self._props.add_warning('touch-position',
@@ -33,6 +36,7 @@ class MenuItem(Item):
                  text: str = '',
                  on_click: Handler[ClickEventArguments] | None = None, *,
                  auto_close: bool = True,
+                 variant: Literal['default', 'destructive'] | None = None,
                  ) -> None:
         """Menu Item
 
@@ -42,10 +46,12 @@ class MenuItem(Item):
         :param text: label of the menu item
         :param on_click: callback to be executed when selecting the menu item
         :param auto_close: whether the menu should be closed after a click event (default: ``True``)
+        :param variant: "default" or "destructive" for actions like deleting data (default: ``None``, meaning "default")
         """
         super().__init__(text=text, on_click=on_click)
 
         self._props['clickable'] = True
+        self._props.set_optional('data-variant', variant)
 
         self.menu = next((e for e in self.ancestors() if isinstance(e, (Menu, ContextMenu))), None)
         if self.menu and auto_close:

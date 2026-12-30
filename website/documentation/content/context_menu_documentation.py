@@ -13,6 +13,20 @@ def main_demo() -> None:
             ui.menu_item('Reset', auto_close=False)
 
 
+@doc.demo('Destructive items', '''
+    A context menu looks and behaves like [`ui.menu`](menu) and contains the same items.
+    Use `variant='destructive'` for actions like deleting data.
+''')
+def destructive_items() -> None:
+    with ui.card().classes('w-full items-center'):
+        ui.label('report.pdf (right-click me)')
+        with ui.context_menu():
+            ui.menu_item('Open', on_click=lambda: ui.notify('Open'))
+            ui.menu_item('Rename', on_click=lambda: ui.notify('Rename'))
+            ui.separator()
+            ui.menu_item('Delete', variant='destructive', on_click=lambda: ui.notify('Deleted'))
+
+
 @doc.demo('Context menus with dynamic content', '''
     To show a context menu with content that changes dynamically, e.g. based on the position of the mouse,
     it is recommended to reuse the same context menu instance.

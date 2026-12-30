@@ -9,6 +9,7 @@
 @import "tailwindcss/utilities.css" layer(utilities) prefix(sk) source("./");
 @import "./card/style.css";
 @import "./dialog/style.css";
+@import "./menu/style.css";
 
 @custom-variant dark (&:where(body.body--dark, body.body--dark *));
 
