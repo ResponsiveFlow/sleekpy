@@ -304,3 +304,19 @@ def test_changing_format(screen: Screen):
 
     screen.click('No format')
     screen.should_contain_input('3.1')
+
+
+def test_required(screen: Screen):
+    @ui.page('/')
+    def page():
+        ui.number('Number', required=True)
+
+    screen.open('/')
+    screen.should_not_contain('This field is required.')
+
+    element = screen.find_by_tag('input')
+    element.send_keys(Keys.TAB)
+    screen.should_contain('This field is required.')
+
+    element.send_keys('0')
+    screen.should_not_contain('This field is required.')

@@ -8,7 +8,7 @@ from .mixins.label_element import LabelElement
 from .mixins.validation_element import ValidationDict, ValidationElement, ValidationFunction
 
 
-class Number(LabelElement, ValidationElement[float | None], DisableableElement):
+class Number(LabelElement, ValidationElement[float | None], DisableableElement, component='number.js'):
     LOOPBACK = False
 
     @resolve_defaults
@@ -25,10 +25,14 @@ class Number(LabelElement, ValidationElement[float | None], DisableableElement):
                  format: str | None = None,  # pylint: disable=redefined-builtin
                  on_change: Handler[ValueChangeEventArguments[float | None]] | None = None,
                  validation: ValidationFunction[float | None] | ValidationDict[float | None] | None = None,
+                 required: bool | str = DEFAULT_PROP | False,
                  ) -> None:
         """Number Input
 
-        This element is based on Quasar's `QInput <https://quasar.dev/vue-components/input>`_ component.
+        This element is based on the `shadcn-vue input <https://www.shadcn-vue.com/docs/components/input>`_
+        and supports most props of Quasar's QInput.
+        With the props "mask", "rules", "debounce" or "autogrow" it is still rendered by Quasar.
+        The prop "hide-controls" hides the stepper buttons.
 
         You can use the ``validation`` parameter to define a dictionary of validation rules,
         e.g. ``{'Too small!': lambda value: value > 3}``.
@@ -48,9 +52,10 @@ class Number(LabelElement, ValidationElement[float | None], DisableableElement):
         :param format: a string like "%.2f" to format the displayed value (the value itself is not rounded, use ``precision`` for that)
         :param on_change: callback to execute when the value changes
         :param validation: dictionary of validation rules or a callable that returns an optional error message (default: None for no validation)
+        :param required: whether a value is required, or the error message to show if it is missing (default: ``False``)
         """
         self._format = format
-        super().__init__(tag='q-input', label=label, value=value, on_value_change=on_change, validation=validation)
+        super().__init__(label=label, value=value, on_value_change=on_change, validation=validation, required=required)
         self._props['for'] = self.html_id
         self._props['type'] = 'number'
         self._props.set_optional('placeholder', placeholder)
