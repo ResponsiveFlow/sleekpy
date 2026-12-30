@@ -11,6 +11,7 @@
 @import "./dialog/style.css";
 @import "./menu/style.css";
 @import "./tabs/style.css";
+@import "./tooltip/style.css";
 
 @custom-variant dark (&:where(body.body--dark, body.body--dark *));
 

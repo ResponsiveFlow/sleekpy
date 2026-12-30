@@ -1,0 +1,60 @@
+@layer base {
+  /* QTooltip scrolls its content, which would cut off the arrow */
+  [data-slot="tooltip"] {
+    overflow: visible;
+  }
+  @supports (overflow-clip-margin: 8px) {
+    [data-slot="tooltip"] {
+      overflow: clip;
+      overflow-clip-margin: 8px;
+    }
+  }
+
+  /* a rotated square with the background and border of the tooltip, of which only the outer half is visible */
+  [data-slot="tooltip-arrow"] {
+    position: absolute;
+    box-sizing: border-box;
+    width: 8px;
+    height: 8px;
+    border: inherit;
+    border-radius: 1px;
+    background: inherit;
+    rotate: 45deg;
+  }
+  [data-slot="tooltip-arrow"][data-side="none"] {
+    display: none;
+  }
+  [data-slot="tooltip-arrow"]:is([data-side="top"], [data-side="bottom"]) {
+    left: calc(var(--arrow-position) - 4px);
+  }
+  [data-slot="tooltip-arrow"]:is([data-side="left"], [data-side="right"]) {
+    top: calc(var(--arrow-position) - 4px);
+  }
+  [data-slot="tooltip-arrow"][data-side="top"] {
+    top: -3.5px;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+  [data-slot="tooltip-arrow"][data-side="bottom"] {
+    bottom: -3.5px;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+  [data-slot="tooltip-arrow"][data-side="left"] {
+    left: -3.5px;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+  }
+  [data-slot="tooltip-arrow"][data-side="right"] {
+    right: -3.5px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+
+  /* used by QTooltip through transition-show and transition-hide */
+  :is(.q-transition--shadcn-tooltip-enter-active, .q-transition--shadcn-tooltip-leave-active) {
+    transition:
+      opacity var(--q-transition-duration) ease-out,
+      transform var(--q-transition-duration) ease-out;
+  }
+  :is(.q-transition--shadcn-tooltip-enter-from, .q-transition--shadcn-tooltip-leave-to) {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
