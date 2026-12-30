@@ -24,6 +24,7 @@ class Input(LabelElement, ValidationElement[str], DisableableElement, component=
                  on_change: Handler[ValueChangeEventArguments[str]] | None = None,
                  autocomplete: list[str] | None = DEFAULT_PROPS['_autocomplete'] | None,
                  validation: ValidationFunction[str] | ValidationDict[str] | None = None,
+                 required: bool | str = DEFAULT_PROP | False,
                  ) -> None:
         """Text Input
 
@@ -56,8 +57,9 @@ class Input(LabelElement, ValidationElement[str], DisableableElement, component=
         :param on_change: callback to execute when the value changes
         :param autocomplete: optional list of strings for autocompletion
         :param validation: dictionary of validation rules or a callable that returns an optional error message (default: None for no validation)
+        :param required: whether a value is required, or the error message to show if it is missing (default: ``False``)
         """
-        super().__init__(label=label, value=value, on_value_change=on_change, validation=validation)
+        super().__init__(label=label, value=value, on_value_change=on_change, validation=validation, required=required)
         self._props['for'] = self.html_id
         self._props.set_optional('placeholder', placeholder)
         self._props['type'] = 'password' if password else 'text'

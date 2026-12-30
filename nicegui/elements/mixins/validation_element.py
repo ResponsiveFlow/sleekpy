@@ -4,6 +4,7 @@ from typing import Any, Self, TypeAlias, cast
 
 from ... import background_tasks, helpers
 from ...events import ValueT
+from ...translations import translations
 from .value_element import ValueElement
 
 ValidationFunction: TypeAlias = Callable[[ValueT], str | Awaitable[str | None] | None]
@@ -12,14 +13,20 @@ ValidationDict: TypeAlias = Mapping[str, Callable[[ValueT], bool | Awaitable[boo
 
 class ValidationElement(ValueElement[ValueT]):
 
-    def __init__(self, validation: ValidationFunction[ValueT] | ValidationDict[ValueT] | None, **kwargs: Any) -> None:
+    def __init__(self,
+                 validation: ValidationFunction[ValueT] | ValidationDict[ValueT] | None,
+                 required: bool | str = False,
+                 **kwargs: Any) -> None:
         self._validation = validation
         self._auto_validation = True
         self._error: str | None = None
         self._validation_counter = 0
+        self._required: bool | str = False
+        self._validates_on_blur = False
         super().__init__(**kwargs)
         with self._props.suspend_updates():
             self._props['error'] = None if validation is None else False  # reserve bottom space for error message
+            self._set_required(required)
 
     @property
     def validation(self) -> ValidationFunction[ValueT] | ValidationDict[ValueT] | None:
@@ -34,6 +41,28 @@ class ValidationElement(ValueElement[ValueT]):
         """
         self._validation = validation
         self.validate(return_result=False)
+
+    @property
+    def required(self) -> bool | str:
+        """Whether a value is required, or the error message to show if it is missing."""
+        return self._required
+
+    @required.setter
+    def required(self, required: bool | str) -> None:
+        self._set_required(required)
+        if self.error is not None:
+            self.validate(return_result=False)
+
+    def _set_required(self, required: bool | str) -> None:
+        self._required = required
+        self._props.set_bool('required', bool(required))
+        if required and not self._validates_on_blur:
+            self._validates_on_blur = True
+            self.on('blur', self._handle_blur, [])
+
+    def _handle_blur(self) -> None:
+        if self._required and self._auto_validation:
+            self.validate(return_result=False)
 
     @property
     def error(self) -> str | None:
@@ -83,6 +112,10 @@ class ValidationElement(ValueElement[ValueT]):
     def _run_validation(self, return_result: bool) -> str | Awaitable[str | None] | None:
         """Run the validation function or the checks of the validation dictionary and return the (awaitable) error."""
         value = self.value
+        if self._required and (value is None or value is False or value in ('', [])):
+            if isinstance(self._required, str):
+                return self._required
+            return translations.get(self.client.page.resolve_language() or 'en-US', translations['en-US'])['required']
         if callable(self._validation):
             result = self._validation(value)
             if return_result:

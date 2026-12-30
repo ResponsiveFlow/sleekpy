@@ -408,3 +408,28 @@ def test_prefix_and_suffix(screen: Screen):
     screen.click('Change')
     screen.should_contain('NewPrefix')
     screen.should_contain('NewSuffix')
+
+
+def test_required(screen: Screen):
+    @ui.page('/')
+    def page():
+        name = ui.input('Name', required=True)
+        terms = ui.checkbox('Terms', required='Please accept')
+        ui.button('Submit', on_click=lambda: ui.label(f'valid: {[name.validate(), terms.validate()]}'))
+
+    screen.open('/')
+    screen.should_not_contain('This field is required.')
+
+    screen.find_by_tag('input').send_keys(Keys.TAB)
+    screen.should_contain('This field is required.')
+
+    screen.click('Submit')
+    screen.should_contain('valid: [False, False]')
+    screen.should_contain('Please accept')
+
+    screen.find_by_tag('input').send_keys('Alice')
+    screen.should_not_contain('This field is required.')
+    screen.click('Terms')
+    screen.should_not_contain('Please accept')
+    screen.click('Submit')
+    screen.should_contain('valid: [True, True]')

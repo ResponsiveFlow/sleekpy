@@ -1,9 +1,40 @@
+import { Select } from "nicegui-shadcn";
+
+// features of QSelect without a shadcn-style implementation
+const QUASAR_PROPS = [
+  "behavior",
+  "display-value-html",
+  "emit-value",
+  "hide-selected",
+  "map-options",
+  "max-values",
+  "new-value-mode",
+  "option-disable",
+  "option-label",
+  "option-value",
+  "options-html",
+  "rules",
+  "use-input",
+];
+const QUASAR_SLOTS = [
+  "after-options",
+  "before-options",
+  "loading-options",
+  "no-option",
+  "option",
+  "selected",
+  "selected-item",
+];
+
 export default {
+  components: { "shadcn-select": Select },
   props: ["options"],
   template: `
-    <q-select
+    <component
+      :is="needsQuasar ? 'q-select' : 'shadcn-select'"
       ref="qRef"
       :options="filteredOptions"
+      :[quasarLabelProp]="$attrs.label + ' *'"
       @filter="filterFn"
       @popup-show="addClass"
       @popup-hide="removeClass"
@@ -13,7 +44,7 @@ export default {
       <template v-for="(_, slot) in $slots" v-slot:[slot]="slotProps">
         <slot :name="slot" v-bind="slotProps || {}" />
       </template>
-    </q-select>
+    </component>
   `,
   emits: ["input-value", "update:model-value"],
   data() {
@@ -21,6 +52,18 @@ export default {
       filteredOptions: this.options,
       modelValueChanged: false,
     };
+  },
+  computed: {
+    needsQuasar() {
+      return (
+        Object.keys(this.$attrs).some((key) =>
+          QUASAR_PROPS.includes(key.replace(/[A-Z]/g, (letter) => "-" + letter.toLowerCase())),
+        ) || QUASAR_SLOTS.some((slot) => slot in this.$slots)
+      );
+    },
+    quasarLabelProp() {
+      return this.needsQuasar && this.$attrs.required && this.$attrs.label ? "label" : null;
+    },
   },
   methods: {
     forwardModelValue(...args) {

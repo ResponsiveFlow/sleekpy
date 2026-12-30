@@ -96,11 +96,50 @@ def page() -> None:
             ui.input(placeholder='Senza etichetta, rounded').props('rounded')
             ui.input('Data con maschera (Quasar)').props('mask="##/##/####"')
 
+        with section('Campi obbligatori', "L'errore appare uscendo dal campo o inviando il modulo."), \
+                ui.column().classes('w-80 gap-4 items-stretch'):
+            fields = [
+                ui.input('Nome completo', required=True),
+                ui.input('Azienda', required='Scrivi la tua azienda'),
+                ui.select(['Italia', 'Francia', 'Spagna'], label='Paese', required=True),
+                ui.checkbox('Accetto le condizioni', required=True),
+            ]
+
+            def submit() -> None:
+                valid = [field.validate() for field in fields]
+                result.text = 'Modulo valido' if all(valid) else 'Completa i campi obbligatori'
+
+            ui.button('Invia modulo', on_click=submit)
+            result = ui.label().classes('text-sm opacity-60')
+
+        with section('Select'), ui.grid(columns=2).classes('w-full gap-6 items-start'):
+            fruits = {'mela': 'Mela', 'pera': 'Pera', 'uva': 'Uva', 'kiwi': 'Kiwi'}
+            ui.select(fruits, label='Singola', value='mela', on_change=lambda e: fruit.set_text(f'Valore: {e.value}'))
+            fruit = ui.label('Valore: mela').classes('text-sm opacity-60 self-center')
+            ui.select(fruits, label='Multipla', value=['mela', 'uva'], multiple=True, clearable=True)
+            ui.select(fruits, label='Multipla con chip', value=['mela', 'uva'], multiple=True).props('use-chips')
+            ui.select(fruits, label='Segnaposto').props('placeholder="Scegli un frutto"')
+            ui.select([f'Opzione {i}' for i in range(1, 51)], label='Lista lunga')
+            ui.select(fruits, label='Disabilitata', value='pera').disable()
+            ui.select(fruits, label='Con ricerca (Quasar)', with_input=True)
+
+        with section('Dropdown button'):
+            with ui.dropdown_button('Azioni', auto_close=True):
+                ui.item('Modifica', on_click=lambda: ui.notify('Modifica'))
+                ui.item('Duplica', on_click=lambda: ui.notify('Duplica'))
+            with ui.dropdown_button('Esporta', icon='download', variant='outline', auto_close=True):
+                ui.item('PDF', on_click=lambda: ui.notify('PDF'))
+                ui.item('CSV', on_click=lambda: ui.notify('CSV'))
+            with ui.dropdown_button('Salva', split=True, auto_close=True, on_click=lambda: ui.notify('Salvato')):
+                ui.item('Salva con nome', on_click=lambda: ui.notify('Salva con nome'))
+            with ui.dropdown_button('Impostazioni', split=True, variant='outline'):
+                ui.switch('Notifiche')
+            ui.dropdown_button('Disabilitato', variant='secondary').disable()
+
         with section('Accanto a Quasar', 'Questi componenti non sono ancora rifatti.'):
             with ui.card():
                 ui.number('Quantità', value=1)
                 ui.textarea('Note')
-                ui.select(['Uno', 'Due', 'Tre'], value='Uno').classes('w-full')
                 ui.switch('Notifiche')
                 ui.slider(min=0, max=100, value=40)
                 with ui.row():
@@ -118,9 +157,8 @@ def page() -> None:
                     ui.button('Uno', variant='outline')
                     ui.button('Due', variant='outline')
                     ui.button('Tre', variant='outline')
-                ui.dropdown_button('Ancora Quasar')
                 ui.toggle(['A', 'B', 'C'], value='A')
                 ui.color_input('Colore', value='#4f46e5', preview=True)
 
 
-ui.run(title='Componenti in stile shadcn', port=8123, show=False, reload=False)
+ui.run(title='Componenti in stile shadcn', language='it', port=8123, show=False, reload=False)

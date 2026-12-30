@@ -1,6 +1,8 @@
 <script setup>
 // Based on the checkbox and label of shadcn-vue (MIT, see LICENSE-shadcn-vue) with the interface of Quasar's QCheckbox.
-import { computed, ref } from "vue";
+import { computed, ref, useAttrs, useId } from "vue";
+
+defineOptions({ inheritAttrs: false });
 
 const props = defineProps({
   modelValue: { default: null },
@@ -17,6 +19,9 @@ const props = defineProps({
   indeterminateIcon: String,
   color: String,
   disable: Boolean,
+  required: Boolean,
+  error: { type: Boolean, default: null },
+  errorMessage: String,
   tabindex: { type: [String, Number], default: 0 },
   name: String,
   size: String,
@@ -29,7 +34,14 @@ const props = defineProps({
 });
 const emit = defineEmits(["update:modelValue", "update:model-value"]);
 
-const root = ref(null);
+const attrs = useAttrs();
+const controlAttrs = computed(() => {
+  const { id: _id, class: _class, style: _style, ...rest } = attrs;
+  return rest;
+});
+const errorId = useId();
+
+const control = ref(null);
 const index = computed(() => (Array.isArray(props.modelValue) ? props.modelValue.indexOf(props.val) : -1));
 const isArray = computed(() => props.val !== undefined && Array.isArray(props.modelValue));
 const isTrue = computed(() => (isArray.value ? index.value > -1 : props.modelValue === props.trueValue));
@@ -39,6 +51,7 @@ const icon = computed(
   () => ({ checked: props.checkedIcon, unchecked: props.uncheckedIcon, indeterminate: props.indeterminateIcon })[state.value],
 );
 const boxColor = computed(() => {
+  if (state.value === "unchecked" && props.error) return "sk:border-destructive sk:dark:bg-input/30";
   if (state.value === "unchecked") return "sk:border-input sk:dark:bg-input/30";
   // "primary" means the primary color of the shadcn theme
   if (props.color && props.color !== "primary") return `sk:border-transparent bg-${props.color} text-white`;
@@ -62,55 +75,70 @@ function toggle() {
   if (!props.disable) emit("update:modelValue", nextValue());
 }
 
-defineExpose({ toggle, focus: () => root.value?.focus(), blur: () => root.value?.blur() });
+defineExpose({ toggle, focus: () => control.value?.focus(), blur: () => control.value?.blur() });
 </script>
 
 <template>
   <div
-    ref="root"
-    data-slot="checkbox"
-    role="checkbox"
-    :aria-label="label"
-    :aria-checked="state === 'indeterminate' ? 'mixed' : isTrue"
-    :aria-disabled="disable || undefined"
-    :data-state="state"
-    :data-disabled="disable ? '' : undefined"
-    :tabindex="disable ? -1 : tabindex"
-    :class="[
-      'sk:group/checkbox sk:inline-flex sk:items-center sk:gap-2 sk:align-middle sk:outline-none sk:select-none',
-      'sk:cursor-pointer sk:data-disabled:cursor-not-allowed sk:data-disabled:opacity-50',
-      leftLabel && 'sk:flex-row-reverse',
-    ]"
-    @click="toggle"
-    @keydown.enter.space.prevent
-    @keyup.enter.space="toggle"
+    :id="attrs.id"
+    data-slot="checkbox-field"
+    :class="['sk:inline-flex sk:flex-col sk:items-start sk:gap-1.5 sk:align-middle', attrs.class]"
+    :style="attrs.style"
   >
-    <q-icon v-if="icon" :name="icon" :class="['sk:text-xl', isTrue && color && `text-${color}`]" aria-hidden="true" />
-    <span
-      v-else
-      data-slot="checkbox-box"
+    <div
+      ref="control"
+      data-slot="checkbox"
+      role="checkbox"
+      :aria-label="label"
+      :aria-checked="state === 'indeterminate' ? 'mixed' : isTrue"
+      :aria-disabled="disable || undefined"
+      :aria-required="required || undefined"
+      :aria-invalid="error || undefined"
+      :aria-describedby="error && errorMessage ? errorId : undefined"
+      v-bind="controlAttrs"
+      :data-state="state"
+      :data-disabled="disable ? '' : undefined"
+      :tabindex="disable ? -1 : tabindex"
       :class="[
-        'sk:relative sk:flex sk:size-4 sk:shrink-0 sk:items-center sk:justify-center sk:rounded-[4px] sk:border',
-        'sk:shadow-xs sk:transition-shadow sk:group-focus-visible/checkbox:border-ring',
-        'sk:group-focus-visible/checkbox:ring-3 sk:group-focus-visible/checkbox:ring-ring/50',
-        boxColor,
+        'sk:group/checkbox sk:inline-flex sk:items-center sk:gap-2 sk:align-middle sk:outline-none sk:select-none',
+        'sk:cursor-pointer sk:data-disabled:cursor-not-allowed sk:data-disabled:opacity-50',
+        leftLabel && 'sk:flex-row-reverse',
       ]"
+      @click="toggle"
+      @keydown.enter.space.prevent
+      @keyup.enter.space="toggle"
     >
-      <svg
-        v-if="state !== 'unchecked'"
-        class="sk:size-3.5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
+      <q-icon v-if="icon" :name="icon" :class="['sk:text-xl', isTrue && color && `text-${color}`]" aria-hidden="true" />
+      <span
+        v-else
+        data-slot="checkbox-box"
+        :class="[
+          'sk:relative sk:flex sk:size-4 sk:shrink-0 sk:items-center sk:justify-center sk:rounded-[4px] sk:border',
+          'sk:shadow-xs sk:transition-shadow sk:group-focus-visible/checkbox:border-ring',
+          'sk:group-focus-visible/checkbox:ring-3 sk:group-focus-visible/checkbox:ring-ring/50',
+          boxColor,
+        ]"
       >
-        <path :d="isTrue ? 'M20 6 9 17l-5-5' : 'M5 12h14'" />
-      </svg>
+        <svg
+          v-if="state !== 'unchecked'"
+          class="sk:size-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path :d="isTrue ? 'M20 6 9 17l-5-5' : 'M5 12h14'" />
+        </svg>
+      </span>
+      <input v-if="name && isTrue && !disable" type="hidden" :name="name" :value="isArray ? val : trueValue" />
+      <span class="sk:text-sm sk:font-medium sk:empty:hidden">{{ label }}<slot /></span>
+      <span v-if="required" class="sk:-ml-1 sk:text-sm sk:leading-none sk:text-destructive" aria-hidden="true">*</span>
+    </div>
+    <span v-if="error && errorMessage" :id="errorId" role="alert" class="sk:text-sm sk:text-destructive">
+      {{ errorMessage }}
     </span>
-    <input v-if="name && isTrue && !disable" type="hidden" :name="name" :value="isArray ? val : trueValue" />
-    <span class="sk:text-sm sk:font-medium sk:empty:hidden">{{ label }}<slot /></span>
   </div>
 </template>

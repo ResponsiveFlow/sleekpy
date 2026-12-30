@@ -2,6 +2,7 @@ from typing import Self
 
 from ..defaults import DEFAULT_PROP, resolve_defaults
 from ..events import ClickEventArguments, Handler, ValueChangeEventArguments, handle_event
+from .button import ButtonSize, ButtonVariant
 from .mixins.color_elements import BackgroundColorElement
 from .mixins.disableable_element import DisableableElement
 from .mixins.icon_element import IconElement
@@ -9,7 +10,8 @@ from .mixins.text_element import TextElement
 from .mixins.value_element import ValueElement
 
 
-class DropdownButton(IconElement, TextElement, DisableableElement, BackgroundColorElement, ValueElement[bool]):
+class DropdownButton(IconElement, TextElement, DisableableElement, BackgroundColorElement, ValueElement[bool],
+                     component='button_dropdown.js'):
 
     @resolve_defaults
     def __init__(self,
@@ -21,10 +23,13 @@ class DropdownButton(IconElement, TextElement, DisableableElement, BackgroundCol
                  icon: str | None = DEFAULT_PROP | None,
                  auto_close: bool | None = DEFAULT_PROP | False,
                  split: bool | None = DEFAULT_PROP | False,
+                 variant: ButtonVariant | None = DEFAULT_PROP | None,
+                 size: ButtonSize | None = DEFAULT_PROP | None,
                  ) -> None:
         """Dropdown Button
 
-        This element is based on Quasar's `QBtnDropDown <https://quasar.dev/vue-components/button-dropdown>`_ component.
+        This element combines the shadcn-style ``ui.button`` with a menu which can contain arbitrary elements
+        and supports most props of Quasar's QBtnDropdown.
 
         The ``color`` parameter accepts a Quasar color, a Tailwind color, or a CSS color.
         If a Quasar color is used, the button will be styled according to the Quasar theme including the color of the text.
@@ -39,12 +44,15 @@ class DropdownButton(IconElement, TextElement, DisableableElement, BackgroundCol
         :param icon: the name of an icon to be displayed on the button (default: ``None``)
         :param auto_close: whether the dropdown should close automatically when an item is clicked (default: ``False``)
         :param split: whether to split the dropdown icon into a separate button (default: ``False``)
+        :param variant: the variant of the button, see ``ui.button``
+        :param size: the size of the button, see ``ui.button``
         """
-        super().__init__(tag='q-btn-dropdown',
-                         icon=icon, text=text, background_color=color, value=value, on_value_change=on_value_change)
+        super().__init__(icon=icon, text=text, background_color=color, value=value, on_value_change=on_value_change)
 
         self._props.set_bool('auto-close', auto_close)
         self._props.set_bool('split', split)
+        self._props.set_optional('variant', variant)
+        self._props.set_optional('size', size)
 
         if on_click:
             self.on_click(on_click)

@@ -5,78 +5,91 @@ translations: dict[Language, dict[str, str]] = {
         'connection_lost': 'Verbindung verloren',
         'trying_to_reconnect': 'Versuche erneut zu verbinden...',
         'message_too_long': 'Nachricht zu lang',
-        'message_too_long_body': 'Die Nachricht ist zu groß für die Übertragung via WebSocket.'
+        'message_too_long_body': 'Die Nachricht ist zu groß für die Übertragung via WebSocket.',
+        'required': 'Dieses Feld ist erforderlich.',
     },
     'de-CH': {
         'connection_lost': 'Verbindung verloren',
         'trying_to_reconnect': 'Versuche erneut zu verbinden...',
         'message_too_long': 'Nachricht zu lang',
-        'message_too_long_body': 'Die Nachricht ist zu groß für die Übertragung via WebSocket.'
+        'message_too_long_body': 'Die Nachricht ist zu groß für die Übertragung via WebSocket.',
+        'required': 'Dieses Feld ist erforderlich.',
     },
     'de-DE': {
         'connection_lost': 'Verbindung verloren',
         'trying_to_reconnect': 'Versuche erneut zu verbinden...',
         'message_too_long': 'Nachricht zu lang',
-        'message_too_long_body': 'Die Nachricht ist zu groß für die Übertragung via WebSocket.'
+        'message_too_long_body': 'Die Nachricht ist zu groß für die Übertragung via WebSocket.',
+        'required': 'Dieses Feld ist erforderlich.',
     },
     'en-GB': {
         'connection_lost': 'Connection lost.',
         'trying_to_reconnect': 'Trying to reconnect...',
         'message_too_long': 'Message too long',
-        'message_too_long_body': 'The message is too large for WebSocket transmission.'
+        'message_too_long_body': 'The message is too large for WebSocket transmission.',
+        'required': 'This field is required.',
     },
     'en-US': {
         'connection_lost': 'Connection lost.',
         'trying_to_reconnect': 'Trying to reconnect...',
         'message_too_long': 'Message too long',
-        'message_too_long_body': 'The message is too large for WebSocket transmission.'
+        'message_too_long_body': 'The message is too large for WebSocket transmission.',
+        'required': 'This field is required.',
     },
     'es': {
         'connection_lost': 'Conexión perdida',
         'trying_to_reconnect': 'Intentando reconectar...',
         'message_too_long': 'Mensaje demasiado largo',
-        'message_too_long_body': 'El mensaje excede el límite de tamaño de WebSocket.'
+        'message_too_long_body': 'El mensaje excede el límite de tamaño de WebSocket.',
+        'required': 'Este campo es obligatorio.',
     },
     'fr': {
         'connection_lost': 'Connexion perdue',
         'trying_to_reconnect': 'Tentative de reconnexion...',
         'message_too_long': 'Message trop long',
-        'message_too_long_body': 'Le message dépasse la limite de taille WebSocket.'
+        'message_too_long_body': 'Le message dépasse la limite de taille WebSocket.',
+        'required': 'Ce champ est obligatoire.',
     },
     'it': {
         'connection_lost': 'Connessione persa',
         'trying_to_reconnect': 'Tentativo di riconnessione...',
         'message_too_long': 'Messaggio troppo lungo',
-        'message_too_long_body': 'Il messaggio supera il limite di dimensione WebSocket.'
+        'message_too_long_body': 'Il messaggio supera il limite di dimensione WebSocket.',
+        'required': 'Campo obbligatorio.',
     },
     'ja': {
         'connection_lost': '接続が切断されました',
         'trying_to_reconnect': '再接続を試みています...',
         'message_too_long': 'メッセージが長すぎます',
-        'message_too_long_body': 'メッセージがWebSocketの送信制限を超えています。'
+        'message_too_long_body': 'メッセージがWebSocketの送信制限を超えています。',
+        'required': 'この項目は必須です。',
     },
     'ko-KR': {
         'connection_lost': '연결이 끊어졌습니다',
         'trying_to_reconnect': '다시 연결하는 중...',
         'message_too_long': '메시지가 너무 깁니다',
-        'message_too_long_body': '메시지가 WebSocket 크기 제한을 초과합니다.'
+        'message_too_long_body': '메시지가 WebSocket 크기 제한을 초과합니다.',
+        'required': '필수 항목입니다.',
     },
     'ru': {
         'connection_lost': 'Соединение потеряно',
         'trying_to_reconnect': 'Попытка переподключения...',
         'message_too_long': 'Сообщение слишком длинное',
-        'message_too_long_body': 'Сообщение превышает ограничение размера WebSocket.'
+        'message_too_long_body': 'Сообщение превышает ограничение размера WebSocket.',
+        'required': 'Обязательное поле.',
     },
     'zh-CN': {
         'connection_lost': '连接丢失',
         'trying_to_reconnect': '正在尝试重新连接...',
         'message_too_long': '消息太长',
-        'message_too_long_body': '消息超过WebSocket大小限制。'
+        'message_too_long_body': '消息超过WebSocket大小限制。',
+        'required': '此字段为必填项。',
     },
     'zh-TW': {
         'connection_lost': '連線丟失',
         'trying_to_reconnect': '正在嘗試重新連線...',
         'message_too_long': '訊息過長',
-        'message_too_long_body': '訊息超過WebSocket大小限制。'
+        'message_too_long_body': '訊息超過WebSocket大小限制。',
+        'required': '此欄位為必填。',
     },
 }

@@ -24,11 +24,14 @@ class Select(LabelElement, ValidationElement[Any], ChoiceElement, DisableableEle
                  multiple: bool = DEFAULT_PROP | False,
                  clearable: bool = DEFAULT_PROP | False,
                  validation: ValidationFunction[Any] | ValidationDict[Any] | None = None,
+                 required: bool | str = DEFAULT_PROP | False,
                  key_generator: Callable[[Any], Any] | Iterator[Any] | None = None,
                  ) -> None:
         """Dropdown Selection
 
-        This element is based on Quasar's `QSelect <https://quasar.dev/vue-components/select>`_ component.
+        This element is based on the `shadcn-vue select <https://www.shadcn-vue.com/docs/components/select>`_.
+        With ``with_input``, ``new_value_mode`` or slots for customizing the options it is still rendered
+        by Quasar's `QSelect <https://quasar.dev/vue-components/select>`_ component.
 
         The options can be specified as a list of values, or as a dictionary mapping values to labels.
         After manipulating the options, call ``update()`` to update the options in the UI.
@@ -58,6 +61,7 @@ class Select(LabelElement, ValidationElement[Any], ChoiceElement, DisableableEle
         :param multiple: whether to allow multiple selections
         :param clearable: whether to add a button to clear the selection
         :param validation: dictionary of validation rules or a callable that returns an optional error message (default: None for no validation)
+        :param required: whether a value is required, or the error message to show if it is missing (default: ``False``)
         :param key_generator: a callback or iterator to generate a dictionary key for new values
         """
         self.multiple = multiple
@@ -72,7 +76,8 @@ class Select(LabelElement, ValidationElement[Any], ChoiceElement, DisableableEle
             raise ValueError('new_value_mode "add" is not supported for dict options without key_generator')
         if isinstance(key_generator, Generator):
             next(key_generator)  # prime the key generator, prepare it to receive the first value
-        super().__init__(label=label, options=options, value=value, on_change=on_change, validation=validation)
+        super().__init__(label=label, options=options, value=value, on_change=on_change,
+                         validation=validation, required=required)
         self.key_generator = key_generator
         self._is_showing_popup = False
         with self._props.suspend_updates():

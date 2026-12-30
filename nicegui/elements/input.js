@@ -9,6 +9,7 @@ export default {
       v-bind="$attrs"
       v-model="inputValue"
       :shadow-text="shadowText"
+      :[quasarLabelProp]="$attrs.label + ' *'"
       @keydown.tab="perform_autocomplete"
       :list="id + '-datalist'"
     >
@@ -53,6 +54,9 @@ export default {
         ["textarea", "file"].includes(this.$attrs.type) ||
         ["autogrow", "debounce", "mask", "rules"].some((prop) => prop in this.$attrs)
       );
+    },
+    quasarLabelProp() {
+      return this.needsQuasar && this.$attrs.required && this.$attrs.label ? "label" : null;
     },
     shadowText() {
       if (!this.inputValue) return "";
