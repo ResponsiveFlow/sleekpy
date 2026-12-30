@@ -90,7 +90,7 @@ const colorClasses = computed(() => {
   }
   // no color at all: the button is transparent or gets its background from a user-defined class or style
   if (!props.color && variant.value === "default" && !props.variant) return FILLED + textColor;
-  return VARIANTS[variant.value] + textColor;
+  return `sk:transition-all ${VARIANTS[variant.value]}${textColor}`;
 });
 
 const namedSize = computed(() => {

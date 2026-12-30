@@ -4,7 +4,7 @@
 
 export const BASE =
   "sk:inline-flex sk:items-center sk:justify-center sk:gap-1.5 sk:shrink-0 sk:relative sk:align-middle " +
-  "sk:text-sm sk:font-medium sk:whitespace-nowrap sk:transition-all sk:outline-none " +
+  "sk:text-sm sk:font-medium sk:whitespace-nowrap sk:outline-none " +
   "sk:cursor-pointer sk:select-none " +
   // pressing moves the button down by 1px, except if it opens a popup
   "sk:active:not-data-disabled:not-aria-[haspopup]:translate-y-px " +
@@ -31,10 +31,12 @@ export const VARIANTS = {
   link: "sk:text-primary sk:underline-offset-4 sk:not-data-disabled:hover:underline",
 };
 
-// used instead of a variant if the color is given by the user
-export const FILLED = "sk:not-data-disabled:hover:brightness-90";
-export const COLORED_OUTLINE = "sk:border sk:border-current sk:not-data-disabled:hover:bg-current/10";
-export const COLORED_TEXT = "sk:not-data-disabled:hover:bg-current/10";
+// Used instead of a variant if the color is given by the user.
+// The color itself is not animated, because the CSS of Tailwind classes can arrive after the button has been rendered.
+const TRANSITION = "sk:transition-[box-shadow,translate,filter]";
+export const FILLED = TRANSITION + " sk:not-data-disabled:hover:brightness-90";
+export const COLORED_OUTLINE = TRANSITION + " sk:border sk:border-current sk:not-data-disabled:hover:bg-current/10";
+export const COLORED_TEXT = TRANSITION + " sk:not-data-disabled:hover:bg-current/10";
 
 export const SIZES = {
   xs: "sk:min-h-6 sk:min-w-6 sk:gap-1 sk:px-2 sk:text-xs",
