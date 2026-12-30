@@ -394,6 +394,19 @@ def page() -> None:
         with section('Drawer', 'Un pannello laterale ha bisogno di una pagina intera.'):
             ui.button('Apri la pagina di esempio', variant='outline', on_click=lambda: ui.navigate.to('/drawer'))
 
+        with section('Sheet', 'Un pannello temporaneo che galleggia sopra la pagina.'):
+            for side, label in [('right', 'Destra'), ('left', 'Sinistra'), ('top', 'Alto'), ('bottom', 'Basso')]:
+                with ui.sheet(side).props('aria-label="Modifica profilo"') as sheet:
+                    with ui.column().classes('gap-0'):
+                        ui.label('Modifica profilo').classes('text-base font-medium')
+                        ui.label('Premi Salva quando hai finito.').classes('opacity-60')
+                    ui.input('Email', value='ada@example.com').classes('w-full')
+                    ui.input('Utente', value='ada').classes('w-full')
+                    with ui.column().classes('w-full mt-auto gap-2'):
+                        ui.button('Salva', on_click=sheet.close).classes('w-full')
+                        ui.button('Annulla', variant='outline', on_click=sheet.close).classes('w-full')
+                ui.button(label, variant='outline', on_click=sheet.open)
+
         with section('Accanto a Quasar', 'Questi componenti non sono ancora rifatti.'):
             with ui.column():
                 with ui.button_group():

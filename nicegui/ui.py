@@ -98,6 +98,7 @@ _LAZY_IMPORTS = {
     'scroll_area': ('.elements.scroll_area', 'ScrollArea'),
     'select': ('.elements.select', 'Select'),
     'separator': ('.elements.separator', 'Separator'),
+    'sheet': ('.elements.sheet', 'Sheet'),
     'skeleton': ('.elements.skeleton', 'Skeleton'),
     'skip_link': ('.elements.skip_link', 'SkipLink'),
     'slide_item': ('.elements.slide_item', 'SlideItem'),
@@ -258,6 +259,7 @@ __all__ = [
     'scroll_area',
     'select',
     'separator',
+    'sheet',
     'skeleton',
     'skip_link',
     'slide_item',
@@ -386,6 +388,7 @@ if TYPE_CHECKING:
     from .elements.scroll_area import ScrollArea as scroll_area
     from .elements.select import Select as select
     from .elements.separator import Separator as separator
+    from .elements.sheet import Sheet as sheet
     from .elements.skeleton import Skeleton as skeleton
     from .elements.skip_link import SkipLink as skip_link
     from .elements.slide_item import SlideItem as slide_item

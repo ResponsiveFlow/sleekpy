@@ -15,6 +15,7 @@ export { default as Pagination } from "./pagination/Pagination.vue";
 export { default as Progress } from "./progress/Progress.vue";
 export { default as Radio } from "./radio/Radio.vue";
 export { default as Select } from "./select/Select.vue";
+export { default as Sheet } from "./sheet/Sheet.vue";
 export { default as Switch } from "./switch/Switch.vue";
 export { Range, Slider } from "./slider/index.mjs";
 export { default as Tab } from "./tabs/Tab.vue";

@@ -274,6 +274,7 @@ def map_of_nicegui():
             - [`ui.scroll_area`](/documentation/scroll_area)
             - [`ui.select`](/documentation/select)
             - [`ui.separator`](/documentation/separator)
+            - [`ui.sheet`](/documentation/sheet)
             - [`ui.skeleton`](/documentation/skeleton)
             - [`ui.skip_link`](/documentation/skip_link)
             - [`ui.slide_item`](/documentation/slide_item)

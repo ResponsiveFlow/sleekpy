@@ -227,7 +227,7 @@ ui.table(...).props('flat bordered')
 ### Component Style: shadcn and Quasar
 
 These elements have a shadcn style:
-`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.textarea`, `ui.number`, `ui.select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.menu`, `ui.context_menu`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.badge`, `ui.toggle`, `ui.linear_progress`, `ui.notify`, `ui.notification`, `ui.date`, `ui.date_input`, `ui.time`, `ui.time_input`, `ui.expansion`, `ui.pagination`, `ui.left_drawer`, `ui.right_drawer`.
+`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.textarea`, `ui.number`, `ui.select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.sheet`, `ui.menu`, `ui.context_menu`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.badge`, `ui.toggle`, `ui.linear_progress`, `ui.notify`, `ui.notification`, `ui.date`, `ui.date_input`, `ui.time`, `ui.time_input`, `ui.expansion`, `ui.pagination`, `ui.left_drawer`, `ui.right_drawer`.
 Dialogs, menus, tabs, tooltips, tables, notifications, date and time pickers, expansions and drawers use Quasar for positioning and behavior, but not for their look. All other elements are still Quasar components with Material Design. Both can be combined freely.
 
 The Python API is the one of NiceGUI plus these optional parameters:
@@ -609,6 +609,12 @@ with ui.dialog() as dialog, ui.card():  # the card directly inside provides fram
 ui.button('Open', on_click=dialog.open)
 # or `result = await dialog` in an async handler (None if canceled)
 # dialog, menu and popup share open() / close() / toggle()
+
+# Sheet: a floating panel at an edge ('left', 'right', 'top', 'bottom') with the API of ui.dialog, no card needed
+with ui.sheet('right') as sheet:
+    ui.label('Edit profile')
+    ui.button('Save', on_click=lambda: sheet.submit(True)).classes('mt-auto')
+# not for navigation: use ui.left_drawer / ui.right_drawer
 
 # Popup (since 3.15): placed *inside* the element that should open it;
 # shown as a menu, or as a dialog below the "breakpoint" prop (default 450px)
@@ -1170,6 +1176,7 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 | Element                | Description             |
 | ---------------------- | ----------------------- |
 | `ui.dialog()`          | Modal dialog            |
+| `ui.sheet(side)`       | Panel at an edge        |
 | `ui.menu()`            | Dropdown menu           |
 | `ui.popup()`           | Popup inside its anchor |
 | `ui.context_menu()`    | Right-click menu        |

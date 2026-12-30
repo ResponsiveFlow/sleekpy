@@ -9,7 +9,8 @@ doc.title('*shadcn* Style')
     The most common elements are designed like the components of [shadcn-vue](https://www.shadcn-vue.com/):
     [`ui.button`](button), [`ui.dropdown_button`](button_dropdown), [`ui.checkbox`](checkbox), [`ui.switch`](switch),
     [`ui.radio`](radio), [`ui.input`](input), [`ui.textarea`](textarea), [`ui.number`](number), [`ui.select`](select),
-    [`ui.slider`](slider), [`ui.range`](range), [`ui.card`](card), [`ui.dialog`](dialog), [`ui.menu`](menu),
+    [`ui.slider`](slider), [`ui.range`](range), [`ui.card`](card), [`ui.dialog`](dialog), [`ui.sheet`](sheet),
+    [`ui.menu`](menu),
     [`ui.context_menu`](context_menu), [`ui.tabs`](tabs), [`ui.tooltip`](tooltip), [`ui.table`](table),
     [`ui.badge`](badge), [`ui.toggle`](toggle), [`ui.linear_progress`](linear_progress), [`ui.notify`](notify),
     [`ui.notification`](notification), [`ui.date`](date), [`ui.date_input`](date_input), [`ui.time`](time),
@@ -159,7 +160,7 @@ doc.text('What still uses Quasar', '''
 
     There are no such exceptions for the other elements.
 
-    `ui.dialog`, `ui.menu`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.notify`, `ui.date`, `ui.time`, `ui.expansion` and drawers have the new look,
+    `ui.dialog`, `ui.sheet`, `ui.menu`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.notify`, `ui.date`, `ui.time`, `ui.expansion` and drawers have the new look,
     but still use Quasar for the behavior, e.g. for positioning and closing.
     That's why they support all props and options of their Quasar counterparts.
 ''')

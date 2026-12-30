@@ -1,0 +1,99 @@
+/*
+ * The floating drawer of shadcn's documentation: 8px away from the edges, with a stronger backdrop than ui.dialog.
+ * The panel fills its frame, but the user may choose another width or height.
+ */
+@layer base {
+  [data-slot="sheet"] {
+    --sheet-inset: 0.5rem;
+    > .q-dialog__backdrop {
+      /* fades out while the sheet is swiped away; the opacity belongs to Quasar's transition */
+      background: rgb(0 0 0 / calc(30% * (1 - var(--sheet-progress))));
+      backdrop-filter: blur(calc(8px * (1 - var(--sheet-progress))));
+    }
+    > .q-dialog__inner {
+      padding: 0;
+    }
+  }
+
+  [data-slot="sheet-frame"][data-slot] {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    align-self: stretch; /* because Tailwind centers the class "items-center" which Quasar adds to the parent */
+    margin: var(--sheet-inset);
+    max-width: calc(100% - 2 * var(--sheet-inset));
+    max-height: calc(var(--q-dialog-viewport-height, 100dvh) - 2 * var(--sheet-inset));
+    border-radius: 0;
+    overflow: visible;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    &[data-swiping] {
+      transition: none;
+      user-select: none;
+    }
+    :is(.q-dialog__inner--top, .q-dialog__inner--bottom) > & {
+      width: 100%;
+      max-height: calc(var(--q-dialog-viewport-height, 100dvh) - 6rem);
+    }
+  }
+
+  [data-slot="sheet-content"] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--nicegui-default-gap);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    border-radius: calc(var(--radius) + 4px);
+    padding: var(--nicegui-default-padding);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    > * {
+      flex-shrink: 0; /* scroll instead of squeezing the content */
+    }
+    :is(.q-dialog__inner--left, .q-dialog__inner--right) & {
+      width: 24rem;
+    }
+    &:has(+ [data-slot="sheet-handle"]) {
+      padding-top: calc(var(--nicegui-default-padding) + 0.5rem);
+    }
+  }
+
+  [data-slot="sheet-handle"] {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 4rem);
+    width: 8rem;
+    height: 1.25rem;
+    cursor: grab;
+    touch-action: none;
+    &::after {
+      position: absolute;
+      top: 0.5rem;
+      left: 1rem;
+      width: 6rem;
+      height: 0.25rem;
+      border-radius: 999px;
+      background: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+      content: "";
+    }
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="sheet-frame"][data-slot] {
+      transition: none;
+    }
+    [data-slot="sheet"] > .q-animate--scale {
+      animation: none;
+    }
+  }
+}

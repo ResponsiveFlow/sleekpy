@@ -20,6 +20,7 @@ from . import (
     row_documentation,
     scroll_area_documentation,
     separator_documentation,
+    sheet_documentation,
     skeleton_documentation,
     skip_link_documentation,
     slide_item_documentation,
@@ -112,3 +113,4 @@ doc.intro(tooltip_documentation)
 doc.intro(notify_documentation)
 doc.intro(notification_documentation)
 doc.intro(dialog_documentation)
+doc.intro(sheet_documentation)

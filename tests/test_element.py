@@ -170,7 +170,7 @@ def test_props(screen: Screen):
     assert_attributes(placeholder=None, readonly=False)
 
     input_.props('placeholder=Name readonly')
-    screen.wait_for(lambda: screen.find_by_tag('input').get_property('readOnly'))
+    screen.wait_for(lambda: bool(screen.find_by_tag('input').get_property('readOnly')))
     assert_attributes(placeholder='Name', readonly=True)
 
     input_.props('readonly')
@@ -182,7 +182,7 @@ def test_props(screen: Screen):
     assert_attributes(placeholder='Name', readonly=False)
 
     input_.props.update({'readonly': True})
-    screen.wait_for(lambda: screen.find_by_tag('input').get_property('readOnly'))
+    screen.wait_for(lambda: bool(screen.find_by_tag('input').get_property('readOnly')))
     assert_attributes(placeholder='Name', readonly=True)
 
 

@@ -52,7 +52,7 @@ class Tabs(ValueElement[str | Tab | TabPanel | None], component='tabs.js'):
 
     @resolve_defaults
     def __init__(self, *,
-                 value: Tab | TabPanel | None = None,
+                 value: Tab | TabPanel | str | None = None,
                  on_change: Handler[ValueChangeEventArguments[str | Tab | TabPanel | None]] | None = None,
                  variant: TabsVariant | None = DEFAULT_PROP | None,
                  ) -> None:

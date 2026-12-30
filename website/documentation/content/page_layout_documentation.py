@@ -18,6 +18,7 @@ from . import doc
     A drawer which covers the page, on a narrow screen or with the prop `overlay`, looks like a sheet.
     The background is only dimmed on a narrow screen.
     Headers and footers still look like Quasar.
+    For a temporary panel, e.g. with a form, use [`ui.sheet`](sheet) instead.
 
     A thin line separates a drawer from the page.
     A custom background covers this line.
