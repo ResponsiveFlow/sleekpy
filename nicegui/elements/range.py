@@ -6,7 +6,7 @@ from .mixins.bounded_value_element import BoundedValueElement
 from .mixins.disableable_element import DisableableElement
 
 
-class Range(BoundedValueElement[dict[str, float] | None, float], DisableableElement):
+class Range(BoundedValueElement[dict[str, float] | None, float], DisableableElement, component='range.js'):
 
     @resolve_defaults
     def __init__(self, *,
@@ -18,7 +18,8 @@ class Range(BoundedValueElement[dict[str, float] | None, float], DisableableElem
                  ) -> None:
         """Range
 
-        This element is based on Quasar's `QRange <https://quasar.dev/vue-components/range>`_ component.
+        This element is based on the `shadcn-vue slider <https://www.shadcn-vue.com/docs/components/slider>`_
+        and supports the props of Quasar's `QRange <https://quasar.dev/vue-components/range>`_.
 
         *Updated in version 4.2.0: The value is kept inside the bounds.
         Endpoints outside ``min`` and ``max`` are clamped to the nearest bound,
@@ -31,7 +32,7 @@ class Range(BoundedValueElement[dict[str, float] | None, float], DisableableElem
         :param on_change: callback to execute when the value changes, including while dragging
             (to react only when the range is released, use ``.on('change', ...)`` instead)
         """
-        super().__init__(tag='q-range', min=min, max=max, value=value or {'min': min, 'max': max},
+        super().__init__(min=min, max=max, value=value or {'min': min, 'max': max},
                          on_value_change=on_change, throttle=0.05)
         self._props['step'] = step
 

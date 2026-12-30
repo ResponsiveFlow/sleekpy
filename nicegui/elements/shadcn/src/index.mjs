@@ -8,3 +8,4 @@ export { default as Number } from "./number/Number.vue";
 export { default as Radio } from "./radio/Radio.vue";
 export { default as Select } from "./select/Select.vue";
 export { default as Switch } from "./switch/Switch.vue";
+export { Range, Slider } from "./slider/index.mjs";

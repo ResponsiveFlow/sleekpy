@@ -4,7 +4,7 @@ from .mixins.bounded_value_element import BoundedValueElement
 from .mixins.disableable_element import DisableableElement
 
 
-class Slider(BoundedValueElement[float | None, float], DisableableElement):
+class Slider(BoundedValueElement[float | None, float], DisableableElement, component='slider.js'):
 
     @resolve_defaults
     def __init__(self, *,
@@ -16,7 +16,8 @@ class Slider(BoundedValueElement[float | None, float], DisableableElement):
                  ) -> None:
         """Slider
 
-        This element is based on Quasar's `QSlider <https://quasar.dev/vue-components/slider>`_ component.
+        This element is based on the `shadcn-vue slider <https://www.shadcn-vue.com/docs/components/slider>`_
+        and supports the props of Quasar's `QSlider <https://quasar.dev/vue-components/slider>`_.
 
         *Updated in version 4.2.0: The value is kept between ``min`` and ``max``.
         A value outside the bounds is clamped,
@@ -30,5 +31,5 @@ class Slider(BoundedValueElement[float | None, float], DisableableElement):
         :param on_change: callback to execute when the value changes, including while dragging
             (to react only when the slider is released, use ``.on('change', ...)`` instead)
         """
-        super().__init__(tag='q-slider', min=min, max=max, value=value, on_value_change=on_change, throttle=0.05)
+        super().__init__(min=min, max=max, value=value, on_value_change=on_change, throttle=0.05)
         self._props['step'] = step
