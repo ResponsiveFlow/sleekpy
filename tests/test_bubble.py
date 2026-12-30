@@ -37,7 +37,7 @@ def test_children_and_user_classes(screen: Screen):
             ui.label('inside')
 
     screen.open('/')
-    assert screen.find_by_class('my-bubble').find_element(By.XPATH, './/*[text()="inside"]')
+    screen.find_by_class('my-bubble').find_element(By.XPATH, './/*[text()="inside"]')
 
 
 @pytest.mark.parametrize('content', ['Hello', '🔥'])

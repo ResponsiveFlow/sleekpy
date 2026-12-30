@@ -1359,3 +1359,28 @@ async def test_switching_between_sub_pages(user: User) -> None:
     user.find('Go to "/other"').click()
     await user.should_see('Other page')
     assert calls == {'index': 2, 'a': 5, 'b': 3, 'other': 1}, 'navigating to sibling page falls back to full page open'
+
+
+async def test_clicking_questionnaire_and_menubar(user: User):
+    @ui.page('/')
+    def page():
+        questionnaire = ui.questionnaire([
+            {'name': 'color', 'title': 'Color?', 'options': {1: 'Red', 2: 'Blue'}},
+            {'name': 'sizes', 'title': 'Sizes?', 'options': ['Small', 'Large'], 'multiple': True},
+        ])
+        ui.label().bind_text_from(questionnaire, 'value', lambda value: f'value: {value}')
+        with ui.menubar(), ui.menubar_menu('File') as menu:
+            ui.menu_item('Open')
+        ui.label().bind_text_from(menu, 'value', lambda value: f'menu: {value}')
+
+    await user.open('/')
+    user.find('Red').click()
+    user.find('Blue').click()
+    user.find('Large').click()
+    user.find('Small').click()
+    await user.should_see("value: {'color': 2, 'sizes': ['Small', 'Large']}")
+    user.find('Large').click()
+    await user.should_see("value: {'color': 2, 'sizes': ['Small']}")
+
+    user.find('File').click()
+    await user.should_see('menu: True')

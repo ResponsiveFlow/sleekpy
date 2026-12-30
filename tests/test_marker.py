@@ -15,7 +15,7 @@ def test_marker(screen: Screen):
     screen.open('/')
     screen.should_contain('Working')
     status = screen.selenium.find_element(By.CSS_SELECTOR, '[role=status]')
-    assert status.find_element(By.LINK_TEXT, 'details')
+    status.find_element(By.LINK_TEXT, 'details')
     screen.click('Finish')
     screen.should_contain('Done')
 

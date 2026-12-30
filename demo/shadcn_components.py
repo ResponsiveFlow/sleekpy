@@ -537,6 +537,90 @@ def page() -> None:
             ui.button('ui.notify', variant='secondary',
                       on_click=lambda: ui.notify('Salvato', type='positive', close_button='Chiudi'))
 
+        with section('Menubar', 'Con un menu aperto, passa sopra gli altri o usa le frecce.'):
+            with ui.menubar():
+                with ui.menubar_menu('File'):
+                    ui.menu_item('Nuova scheda', lambda: ui.notify('Nuova scheda'))
+                    ui.menu_item('Apri', lambda: ui.notify('Apri'))
+                    ui.separator()
+                    ui.menu_item('Stampa', lambda: ui.notify('Stampa'))
+                with ui.menubar_menu('Modifica'):
+                    ui.menu_item('Annulla', lambda: ui.notify('Annulla'))
+                    ui.menu_item('Ripeti', lambda: ui.notify('Ripeti'))
+                with ui.menubar_menu('Vista'):
+                    ui.menu_item('Schermo intero', lambda: ui.notify('Schermo intero'))
+
+        with section('Navigation menu', 'Per la barra di un sito: link semplici o pannelli.'):
+            with ui.navigation_menu():
+                with ui.navigation_menu_item('Componenti'):
+                    with ui.element('div').classes('grid grid-cols-2 gap-1 w-96'):
+                        ui.navigation_menu_link('Pulsante', '#', description="Avvia un'azione.")
+                        ui.navigation_menu_link('Card', '#', description='Raggruppa contenuti.')
+                        ui.navigation_menu_link('Dialog', '#', description='Chiede una conferma.')
+                        ui.navigation_menu_link('Toast', '#', description='Un messaggio breve.')
+                ui.navigation_menu_item('Documentazione', '#', active=True)
+                ui.navigation_menu_item('Prezzi', '#')
+
+        with section('Attachment', 'Un file con il suo stato; i pulsanti a destra sono normali ui.button.').classes('items-start'):
+            for title, description, state in [('relazione.pdf', '2,4 MB', 'done'),
+                                              ('video.mp4', 'Caricamento · 64%', 'uploading'),
+                                              ('archivio.zip', 'Caricamento non riuscito', 'error')]:
+                with ui.attachment(title, description=description, state=state) as attachment:
+                    ui.button(icon='close', variant='ghost', size='icon-xs', on_click=attachment.delete) \
+                        .props(f'aria-label="Rimuovi {title}"')
+            ui.attachment('fattura.pdf', description='Cliccabile', on_click=lambda: ui.notify('Anteprima'))
+            ui.attachment('montagna.jpg', image='https://picsum.photos/id/29/640/360', orientation='vertical')
+
+        with section('Chat: bubble, marker e chat message'):
+            with ui.column().classes('w-full max-w-md gap-3'):
+                ui.marker('Oggi', variant='separator')
+                ui.chat_message('Hai pubblicato la nuova versione?', name='Ada', stamp='10:41',
+                                avatar='https://picsum.photos/id/64/80/80')
+                ui.chat_message(['Sì, cinque minuti fa.', 'Funziona tutto.'], stamp='10:42', sent=True)
+                bubble = ui.bubble('Ottimo lavoro!', variant='secondary', reactions=['🎉'])
+                ui.button('Aggiungi una reazione', variant='outline', size='xs',
+                          on_click=lambda: bubble.set_reactions(['🎉', '👍']))
+                with ui.marker().props('role=status'):
+                    ui.spinner(size='1em')
+                    ui.label('Ada sta scrivendo...')
+            with ui.column().classes('gap-2'):
+                for variant in ['default', 'secondary', 'muted', 'tinted', 'outline', 'ghost', 'destructive']:
+                    ui.bubble(variant, variant=variant)
+
+        with section('Questionnaire', 'Una domanda alla volta. Puoi rispondere anche con i tasti numerici.'):
+            with ui.card().classes('w-96 max-w-full items-stretch'):
+                ui.questionnaire([
+                    {'name': 'progetto', 'title': 'Cosa costruiamo adesso?', 'description': 'Scegli una risposta.',
+                     'options': {'sito': {'label': 'Il sito', 'description': 'Home e documentazione.'},
+                                 'app': {'label': 'Una app', 'description': 'Un esempio completo.'}},
+                     'input': 'Altra risposta', 'required': True},
+                    {'name': 'funzioni', 'title': 'Quali funzioni ti servono?', 'options': ['Ricerca', 'Esportazione', 'Temi'],
+                     'multiple': True},
+                    {'name': 'commento', 'title': 'Vuoi aggiungere qualcosa?', 'input': 'Il tuo commento'},
+                ], shortcuts=True, on_submit=lambda e: ui.notify(f'Risposte: {e.value}')).props(
+                    'previous-label="Indietro" skip-label="Salta" next-label="Avanti" submit-label="Invia" '
+                    'progress-label="Domanda {current} di {total}" error-message="Rispondi alla domanda."')
+
+        with section('Chart', 'Disegnati con ECharts; passa sopra per i valori.').classes('items-start'):
+            visits = [{'mese': 'Gen', 'computer': 186, 'telefono': 80}, {'mese': 'Feb', 'computer': 305, 'telefono': 200},
+                      {'mese': 'Mar', 'computer': 237, 'telefono': 120}, {
+                          'mese': 'Apr', 'computer': 73, 'telefono': 190},
+                      {'mese': 'Mag', 'computer': 209, 'telefono': 130}]
+            series = {'computer': 'Computer', 'telefono': 'Telefono'}
+            with ui.element('div').classes('grid sm:grid-cols-2 gap-4 w-full'):
+                for title, options in {
+                    'Barre': {'y': series},
+                    'Area': {'type': 'area', 'y': series, 'stacked': True},
+                    'Linee': {'type': 'line', 'y': series},
+                    'Barre orizzontali': {'y': 'computer', 'horizontal': True},
+                    'Ciambella': {'type': 'donut', 'y': 'computer',
+                                  'on_click': lambda e: ui.notify(f'{e.name}: {e.value}')},
+                    'Radar': {'type': 'radar', 'y': series},
+                }.items():
+                    with ui.card().classes('items-stretch'):
+                        ui.label(title).classes('font-medium')
+                        ui.chart(visits, x='mese', **options)
+
         with section('Accanto a Quasar', 'Questi componenti non sono ancora rifatti.'):
             with ui.column():
                 with ui.button_group():

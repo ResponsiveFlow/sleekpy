@@ -126,6 +126,23 @@ class UserInteraction(Generic[T]):
                     target_value = self.target
                 element.value = target_value
 
+            elif isinstance(element, ui.questionnaire):
+                for question, props in zip(element._questions, element.props['questions'], strict=True):  # pylint: disable=protected-access
+                    labels = [option['label'] for option in props['options']]
+                    if self.target in labels:
+                        index = labels.index(self.target)
+                        indices, text = question.split(element.value.get(question.name))
+                        if question.multiple:
+                            indices = sorted(set(indices) ^ {index})
+                        else:
+                            indices, text = [index], ''
+                        element.value = {**element.value, question.name: question.join(indices, text)}
+                        break
+
+            elif isinstance(element, ui.menubar_menu):
+                element.toggle()
+                self._dispatch_event(element, 'click')
+
             elif isinstance(element, ui.toast) and self.target == element.action:
                 self._dispatch_event(element, 'action')
                 self._dispatch_event(element, 'dismiss')

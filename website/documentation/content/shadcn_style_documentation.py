@@ -11,13 +11,16 @@ doc.title('*shadcn* Style')
     [`ui.radio`](radio), [`ui.input`](input), [`ui.input_otp`](input_otp), [`ui.textarea`](textarea),
     [`ui.number`](number), [`ui.select`](select), [`ui.native_select`](native_select),
     [`ui.slider`](slider), [`ui.range`](range), [`ui.card`](card), [`ui.dialog`](dialog), [`ui.sheet`](sheet),
-    [`ui.menu`](menu), [`ui.context_menu`](context_menu), [`ui.popup`](popup),
+    [`ui.menu`](menu), [`ui.context_menu`](context_menu), [`ui.menubar`](menubar),
+    [`ui.navigation_menu`](navigation_menu), [`ui.popup`](popup),
     [`ui.hover_card`](hover_card), [`ui.tabs`](tabs), [`ui.tooltip`](tooltip), [`ui.table`](table),
     [`ui.badge`](badge), [`ui.toggle`](toggle), [`ui.linear_progress`](linear_progress), [`ui.notify`](notify), [`ui.toast`](toast),
     [`ui.notification`](notification), [`ui.date`](date), [`ui.date_input`](date_input), [`ui.time`](time),
     [`ui.time_input`](time_input), [`ui.expansion`](expansion), [`ui.pagination`](pagination),
     [`ui.breadcrumb`](breadcrumb), [`ui.separator`](separator), [`ui.avatar`](avatar), [`ui.skeleton`](skeleton),
-    [`ui.spinner`](spinner), [`ui.circular_progress`](circular_progress)
+    [`ui.spinner`](spinner), [`ui.circular_progress`](circular_progress),
+    [`ui.chart`](chart), [`ui.chat_message`](chat_message), [`ui.bubble`](bubble), [`ui.marker`](marker),
+    [`ui.attachment`](attachment), [`ui.questionnaire`](questionnaire)
     and [headers, footers and drawers](page_layout).
 
     The Python API is the same as in NiceGUI.
@@ -164,7 +167,8 @@ doc.text('What still uses Quasar', '''
 
     There are no such exceptions for the other elements.
 
-    `ui.dialog`, `ui.sheet`, `ui.menu`, `ui.popup`, `ui.hover_card`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.notify`, `ui.date`, `ui.time`, `ui.expansion`,
+    `ui.dialog`, `ui.sheet`, `ui.menu`, `ui.menubar`, `ui.navigation_menu`, `ui.popup`, `ui.hover_card`, `ui.tabs`,
+    `ui.tooltip`, `ui.table`, `ui.notify`, `ui.date`, `ui.time`, `ui.expansion`,
     headers, footers and drawers have the new look,
     but still use Quasar for the behavior, e.g. for positioning and closing.
     That's why they support all props and options of their Quasar counterparts.

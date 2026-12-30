@@ -227,8 +227,8 @@ ui.table(...).props('flat bordered')
 ### Component Style: shadcn and Quasar
 
 These elements have a shadcn style:
-`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.input_otp`, `ui.textarea`, `ui.number`, `ui.select`, `ui.native_select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.sheet`, `ui.menu`, `ui.context_menu`, `ui.popup`, `ui.hover_card`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.badge`, `ui.toggle`, `ui.linear_progress`, `ui.notify`, `ui.notification`, `ui.toast`, `ui.date`, `ui.date_input`, `ui.time`, `ui.time_input`, `ui.expansion`, `ui.pagination`, `ui.breadcrumb`, `ui.separator`, `ui.avatar`, `ui.skeleton`, `ui.spinner` (default type), `ui.circular_progress`, `ui.header`, `ui.footer`, `ui.left_drawer`, `ui.right_drawer`.
-Dialogs, menus, popups, hover cards, tabs, tooltips, tables, notifications, date and time pickers, expansions, headers, footers and drawers use Quasar for positioning and behavior, but not for their look. All other elements are still Quasar components with Material Design. Both can be combined freely.
+`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.input_otp`, `ui.textarea`, `ui.number`, `ui.select`, `ui.native_select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.sheet`, `ui.menu`, `ui.context_menu`, `ui.menubar`, `ui.navigation_menu`, `ui.popup`, `ui.hover_card`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.badge`, `ui.toggle`, `ui.linear_progress`, `ui.notify`, `ui.notification`, `ui.toast`, `ui.date`, `ui.date_input`, `ui.time`, `ui.time_input`, `ui.expansion`, `ui.pagination`, `ui.breadcrumb`, `ui.separator`, `ui.avatar`, `ui.skeleton`, `ui.spinner` (default type), `ui.circular_progress`, `ui.chart`, `ui.chat_message`, `ui.bubble`, `ui.marker`, `ui.attachment`, `ui.questionnaire`, `ui.header`, `ui.footer`, `ui.left_drawer`, `ui.right_drawer`.
+Dialogs, menus, menubars, navigation menus, popups, hover cards, tabs, tooltips, tables, notifications, date and time pickers, expansions, headers, footers and drawers use Quasar for positioning and behavior, but not for their look. All other elements are still Quasar components with Material Design. Both can be combined freely.
 
 The Python API is the one of NiceGUI plus these optional parameters:
 
@@ -390,6 +390,15 @@ ui.upload(on_upload=handler, multiple=True,
           auto_upload=True, max_file_size=10_000_000, max_files=5, max_total_size=50_000_000)
 ui.input_chips('Tags')                  # chip-based multi-value input
 ui.input_otp(6, groups=[3, 3], on_complete=handler)  # one-time code, value is a str; pattern='digits'|'alphanumeric'|regex
+
+with ui.attachment('report.pdf', description='2.4 MB', state='uploading') as file:  # also image=, icon=, size=, orientation=, on_click=
+    ui.button(icon='close', variant='ghost', size='icon-xs', on_click=file.delete).props('aria-label="Remove"')
+file.state = 'done'  # 'idle', 'uploading', 'processing', 'error', 'done'; title and description are settable, too
+
+ui.questionnaire([  # one question at a time; the value is a dict name -> answer, skipped questions are absent
+    {'name': 'goal', 'title': 'What next?', 'options': ['Search', 'Export'], 'input': 'Something else', 'required': True},
+    {'name': 'extras', 'title': 'Which extras?', 'options': {1: 'Icons', 2: 'Themes'}, 'multiple': True},
+], on_submit=lambda e: print(e.value))
 ui.input('Email', required=True)        # also on textarea, number, select, checkbox, switch and radio
 ui.checkbox('I accept the terms', required='Please accept the terms')  # custom error message
 ```
@@ -451,6 +460,8 @@ ui.element('div').classes('grid grid-cols-3 gap-2')  # generic escape hatch for 
 with ui.timeline():                                  # activity feed
     ui.timeline_entry('Did the thing', title='Step 1', subtitle='10:00')
 ui.chat_message('Hello!', name='Alice', stamp='now', avatar='...')
+ui.bubble('Sure!', variant='secondary', align='start', reactions=['👍'])  # only the surface of a message
+ui.marker('Today', variant='separator')  # status line or divider in a conversation; unrelated to .mark()
 ui.log(max_lines=100)                  # live-updating log display
 ````
 
@@ -505,6 +516,10 @@ ui.json_editor({'content': {'json': {'key': 'value'}}})
 
 ```python
 # ECharts (versatile, good default for most chart types)
+ui.chart([{'month': 'Jan', 'desktop': 186, 'mobile': 80}, {'month': 'Feb', 'desktop': 305, 'mobile': 200}],
+         type='bar', x='month', y=['desktop', 'mobile'])  # or 'line', 'area', 'pie', 'donut', 'radar'; set .data to update
+
+# For anything else, use ECharts directly:
 ui.echart({
     'xAxis': {'type': 'category', 'data': ['Mon', 'Tue', 'Wed']},
     'yAxis': {'type': 'value'},
@@ -1111,6 +1126,8 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 | `ui.chip(text)`                            | Chip / tag                                           |
 | `ui.link(text, target)`                    | Hyperlink                                            |
 | `ui.chat_message(text, name)`              | Chat bubble                                          |
+| `ui.bubble(text, variant)`                 | Message bubble without avatar and name               |
+| `ui.marker(text, variant, icon)`           | Status line or labelled divider in a conversation    |
 | `ui.log(max_lines)`                        | Auto-scrolling log                                   |
 | `ui.link_target(name)`                     | In-page anchor (pair with `ui.link(target='#name')`) |
 | `ui.timeline()` / `ui.timeline_entry(...)` | Activity feed / timeline                             |
@@ -1119,31 +1136,33 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 
 ### Input
 
-| Element                     | Description                                    |
-| --------------------------- | ---------------------------------------------- |
-| `ui.input(label)`           | Text input                                     |
-| `ui.textarea(label)`        | Multi-line text                                |
-| `ui.number(label)`          | Numeric input                                  |
-| `ui.select(options)`        | Dropdown select                                |
-| `ui.native_select(options)` | HTML select, options can be grouped            |
-| `ui.input_otp(length)`      | One-time code input                            |
-| `ui.radio(options)`         | Radio group                                    |
-| `ui.toggle(options)`        | Toggle button group                            |
-| `ui.checkbox(text)`         | Checkbox                                       |
-| `ui.switch(text)`           | Toggle switch                                  |
-| `ui.slider(min, max)`       | Range slider                                   |
-| `ui.range(min, max)`        | Dual-handle range                              |
-| `ui.knob(value)`            | Rotary knob                                    |
-| `ui.rating(max)`            | Star rating                                    |
-| `ui.color_input(label)`     | Color picker input                             |
-| `ui.color_picker()`         | Popover color picker (attach to a button/icon) |
-| `ui.date(value)`            | Date picker                                    |
-| `ui.time(value)`            | Time picker                                    |
-| `ui.date_input(label)`      | Date input with picker                         |
-| `ui.time_input(label)`      | Time input with picker                         |
-| `ui.upload()`               | File upload                                    |
-| `ui.input_chips(label)`     | Multi-value chip input                         |
-| `ui.editor(value)`          | WYSIWYG rich text editor                       |
+| Element                       | Description                                    |
+| ----------------------------- | ---------------------------------------------- |
+| `ui.input(label)`             | Text input                                     |
+| `ui.textarea(label)`          | Multi-line text                                |
+| `ui.number(label)`            | Numeric input                                  |
+| `ui.select(options)`          | Dropdown select                                |
+| `ui.native_select(options)`   | HTML select, options can be grouped            |
+| `ui.input_otp(length)`        | One-time code input                            |
+| `ui.radio(options)`           | Radio group                                    |
+| `ui.toggle(options)`          | Toggle button group                            |
+| `ui.checkbox(text)`           | Checkbox                                       |
+| `ui.switch(text)`             | Toggle switch                                  |
+| `ui.slider(min, max)`         | Range slider                                   |
+| `ui.range(min, max)`          | Dual-handle range                              |
+| `ui.knob(value)`              | Rotary knob                                    |
+| `ui.rating(max)`              | Star rating                                    |
+| `ui.color_input(label)`       | Color picker input                             |
+| `ui.color_picker()`           | Popover color picker (attach to a button/icon) |
+| `ui.date(value)`              | Date picker                                    |
+| `ui.time(value)`              | Time picker                                    |
+| `ui.date_input(label)`        | Date input with picker                         |
+| `ui.time_input(label)`        | Time input with picker                         |
+| `ui.upload()`                 | File upload                                    |
+| `ui.attachment(title)`        | Card for a file with upload state and actions  |
+| `ui.questionnaire(questions)` | One question at a time, with progress          |
+| `ui.input_chips(label)`       | Multi-value chip input                         |
+| `ui.editor(value)`            | WYSIWYG rich text editor                       |
 
 ### Layout & Structure
 
@@ -1189,21 +1208,24 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 
 ### Overlay & Feedback
 
-| Element                      | Description                                              |
-| ---------------------------- | -------------------------------------------------------- |
-| `ui.dialog()`                | Modal dialog                                             |
-| `ui.sheet(side)`             | Panel at an edge                                         |
-| `ui.menu()`                  | Dropdown menu                                            |
-| `ui.popup()`                 | Popover in its anchor                                    |
-| `ui.context_menu()`          | Right-click menu                                         |
-| `ui.tooltip(text)`           | Hover tooltip                                            |
-| `ui.hover_card(side, align)` | Card with any content, shown on hover and keyboard focus |
-| `ui.notification(msg)`       | Persistent notification                                  |
-| `ui.toast(title)`            | Stacked toast with description and action                |
-| `ui.spinner()`               | Loading spinner                                          |
-| `ui.skeleton()`              | Placeholder skeleton                                     |
-| `ui.fab(icon)`               | Floating action button                                   |
-| `ui.fab_action(icon)`        | FAB sub-action                                           |
+| Element                                                         | Description                                              |
+| --------------------------------------------------------------- | -------------------------------------------------------- |
+| `ui.dialog()`                                                   | Modal dialog                                             |
+| `ui.sheet(side)`                                                | Panel at an edge                                         |
+| `ui.menu()`                                                     | Dropdown menu                                            |
+| `ui.popup()`                                                    | Popover in its anchor                                    |
+| `ui.context_menu()`                                             | Right-click menu                                         |
+| `ui.menubar()`, `ui.menubar_menu(label)`                        | Desktop-style menu bar, filled with `ui.menu_item`       |
+| `ui.navigation_menu()`, `ui.navigation_menu_item(text, target)` | Site navigation; an item with children opens a panel     |
+| `ui.navigation_menu_link(text, target, description=)`           | Link in such a panel                                     |
+| `ui.tooltip(text)`                                              | Hover tooltip                                            |
+| `ui.hover_card(side, align)`                                    | Card with any content, shown on hover and keyboard focus |
+| `ui.notification(msg)`                                          | Persistent notification                                  |
+| `ui.toast(title)`                                               | Stacked toast with description and action                |
+| `ui.spinner()`                                                  | Loading spinner                                          |
+| `ui.skeleton()`                                                 | Placeholder skeleton                                     |
+| `ui.fab(icon)`                                                  | Floating action button                                   |
+| `ui.fab_action(icon)`                                           | FAB sub-action                                           |
 
 ### Data & Charts
 
@@ -1213,6 +1235,7 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 | `ui.aggrid(options)`              | AG Grid                        |
 | `ui.tree(nodes)`                  | Foldable tree                  |
 | `ui.json_editor(content)`         | JSON editor                    |
+| `ui.chart(data, type, x, y)`      | Simple charts in shadcn style  |
 | `ui.echart(options)`              | Apache ECharts                 |
 | `ui.plotly(figure)`               | Plotly chart                   |
 | `ui.matplotlib()` / `ui.pyplot()` | Matplotlib figure              |

@@ -71,6 +71,7 @@ doc.text('', '''
     - `ui.link()`,
     - `element.style()`,
     - the `source` of `ui.image()`, `ui.interactive_image()`, `ui.audio()` and `ui.video()`,
+    - the `image` of `ui.attachment()`,
     - `ui.download()`
 
     **Never use with untrusted input:**
@@ -134,7 +135,7 @@ doc.text('', '''
 
 @doc.demo('Local File Paths', '''
     Media elements like `ui.image()`, `ui.interactive_image()`, `ui.audio()` and `ui.video()`
-    as well as `ui.download()` accept a URL or a local file path as their source.
+    as well as `ui.attachment()` and `ui.download()` accept a URL or a local file path as their source.
     A string that names an existing file on the server is treated as a path,
     and NiceGUI serves that file to the browser.
 
