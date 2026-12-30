@@ -60,6 +60,10 @@ class ValidationElement(ValueElement[ValueT]):
             self._validates_on_blur = True
             self.on('blur', self._handle_blur, [])
 
+    def _is_missing(self, value: Any) -> bool:
+        """Whether the given value does not satisfy the ``required`` option."""
+        return value is None or value is False or value in ('', [])
+
     def _handle_blur(self) -> None:
         if self._required and self._auto_validation:
             self.validate(return_result=False)
@@ -112,7 +116,7 @@ class ValidationElement(ValueElement[ValueT]):
     def _run_validation(self, return_result: bool) -> str | Awaitable[str | None] | None:
         """Run the validation function or the checks of the validation dictionary and return the (awaitable) error."""
         value = self.value
-        if self._required and (value is None or value is False or value in ('', [])):
+        if self._required and self._is_missing(value):
             if isinstance(self._required, str):
                 return self._required
             return translations.get(self.client.page.resolve_language() or 'en-US', translations['en-US'])['required']

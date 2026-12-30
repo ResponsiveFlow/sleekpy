@@ -71,8 +71,8 @@ function nextValue() {
   return props.indeterminateValue;
 }
 
-function toggle() {
-  if (!props.disable) emit("update:modelValue", nextValue());
+function toggle(event) {
+  if (!props.disable) emit("update:modelValue", nextValue(), event);
 }
 
 defineExpose({ toggle, focus: () => control.value?.focus(), blur: () => control.value?.blur() });
@@ -85,6 +85,7 @@ defineExpose({ toggle, focus: () => control.value?.focus(), blur: () => control.
     :class="['sk:inline-flex sk:flex-col sk:items-start sk:gap-1.5 sk:align-middle', attrs.class]"
     :style="attrs.style"
   >
+    <!-- the listeners come before the attributes, so that click handlers of the user run after the value has changed -->
     <div
       ref="control"
       data-slot="checkbox"
@@ -95,6 +96,9 @@ defineExpose({ toggle, focus: () => control.value?.focus(), blur: () => control.
       :aria-required="required || undefined"
       :aria-invalid="error || undefined"
       :aria-describedby="error && errorMessage ? errorId : undefined"
+      @click.stop.prevent="toggle"
+      @keydown.enter.space.stop.prevent
+      @keyup.enter.space.stop.prevent="toggle"
       v-bind="controlAttrs"
       :data-state="state"
       :data-disabled="disable ? '' : undefined"
@@ -104,9 +108,6 @@ defineExpose({ toggle, focus: () => control.value?.focus(), blur: () => control.
         'sk:cursor-pointer sk:data-disabled:cursor-not-allowed sk:data-disabled:opacity-50',
         leftLabel && 'sk:flex-row-reverse',
       ]"
-      @click="toggle"
-      @keydown.enter.space.prevent
-      @keyup.enter.space="toggle"
     >
       <q-icon v-if="icon" :name="icon" :class="['sk:text-xl', isTrue && color && `text-${color}`]" aria-hidden="true" />
       <span

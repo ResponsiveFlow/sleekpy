@@ -123,6 +123,38 @@ def page() -> None:
             ui.select(fruits, label='Disabilitata', value='pera').disable()
             ui.select(fruits, label='Con ricerca (Quasar)', with_input=True)
 
+        with section('Textarea'), ui.grid(columns=2).classes('w-full gap-6 items-start'):
+            ui.textarea('Messaggio', placeholder='Scrivi qui...').props('rows=3 counter maxlength=100')
+            ui.textarea('Cresce con il testo', value='Premi Invio').props('autogrow')
+            ui.textarea('Obbligatoria', required=True).props('rows=3')
+            ui.textarea('Disabilitata', value='Non modificabile').props('rows=3').disable()
+
+        with section('Numero'), ui.grid(columns=2).classes('w-full gap-6 items-start'):
+            ui.number('Da 0 a 10', value=1, min=0, max=10, on_change=lambda e: number.set_text(f'Valore: {e.value}'))
+            number = ui.label('Valore: 1').classes('text-sm opacity-60 self-center')
+            ui.number('Prezzo', value=42, format='%.2f', precision=2, step=0.5, prefix='€')
+            ui.number('Senza pulsanti', value=3).props('hide-controls')
+            ui.number('Obbligatorio', required=True)
+            ui.number('Disabilitato', value=5).disable()
+
+        with section('Switch'):
+            ui.switch('Notifiche', on_change=lambda e: switch.set_text(f'Valore: {e.value}'))
+            switch = ui.label('Valore: False').classes('text-sm opacity-60')
+            ui.switch('Attivo', value=True)
+            ui.switch('Parziale', value=None)
+            ui.switch('Disabilitato', value=True).disable()
+            ui.switch('Colore', value=True).props('color=positive')
+            ui.switch('Icone', value=True).props('checked-icon=check unchecked-icon=close')
+            ui.switch('Obbligatorio', required=True)
+
+        with section('Radio').classes('gap-10 items-start'):
+            ui.radio(['Mela', 'Pera', 'Uva'], value='Mela')
+            ui.radio({1: 'Mensile', 2: 'Annuale'}, value=1).props('inline')
+            ui.radio(['Verde', 'Altro'], value='Verde').props('color=positive')
+            ui.radio(['Sì', 'No'], value='Sì').disable()
+            plan = ui.radio(['Base', 'Pro'], required='Scegli un piano')
+            ui.button('Verifica', on_click=plan.validate, variant='outline')
+
         with section('Dropdown button'):
             with ui.dropdown_button('Azioni', auto_close=True):
                 ui.item('Modifica', on_click=lambda: ui.notify('Modifica'))
@@ -138,9 +170,7 @@ def page() -> None:
 
         with section('Accanto a Quasar', 'Questi componenti non sono ancora rifatti.'):
             with ui.card():
-                ui.number('Quantità', value=1)
-                ui.textarea('Note')
-                ui.switch('Notifiche')
+                ui.date_input('Data')
                 ui.slider(min=0, max=100, value=40)
                 with ui.row():
                     ui.button('Annulla', variant='outline')

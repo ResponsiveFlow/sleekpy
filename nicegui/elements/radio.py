@@ -1,4 +1,3 @@
-from collections.abc import Awaitable
 from typing import Any
 
 from ..defaults import DEFAULT_PROP, DEFAULT_PROPS, resolve_defaults
@@ -32,14 +31,8 @@ class Radio(ValidationElement[Any], ChoiceElement, DisableableElement, component
         """
         super().__init__(options=options, value=value, on_change=on_change, validation=None, required=required)
 
-    def _run_validation(self, return_result: bool) -> str | Awaitable[str | None] | None:
-        required = self._required
-        if self.value in self._values:
-            self._required = False  # a selected option is never missing, even if its value is None, False or ''
-        try:
-            return super()._run_validation(return_result)
-        finally:
-            self._required = required
+    def _is_missing(self, value: Any) -> bool:
+        return value not in self._values  # options like None, False or '' are valid choices
 
     def _event_args_to_value(self, e: GenericEventArguments) -> Any:
         return self._values[e.args]

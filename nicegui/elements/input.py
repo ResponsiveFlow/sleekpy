@@ -30,7 +30,7 @@ class Input(LabelElement, ValidationElement[str], DisableableElement, component=
 
         This element is based on the `shadcn-vue input <https://www.shadcn-vue.com/docs/components/input>`_
         and supports most props of Quasar's QInput.
-        With the props "mask", "rules", "debounce" or "autogrow" it is still rendered by Quasar.
+        With the props "mask", "rules" or "debounce" it is still rendered by Quasar.
 
         The ``on_change`` event is called on every keystroke and the value updates accordingly.
         If you want to wait until the user confirms the input, you can register a custom event callback, e.g.

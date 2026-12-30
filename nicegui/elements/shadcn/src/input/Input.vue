@@ -24,7 +24,7 @@ const props = defineProps({
   inputClass: [String, Array, Object],
   inputStyle: [String, Array, Object],
 });
-const emit = defineEmits(["update:modelValue", "clear"]);
+const emit = defineEmits(["update:modelValue", "clear", "change"]);
 
 const attrs = useAttrs();
 const nativeAttrs = computed(() => {
@@ -47,8 +47,11 @@ const counterText = computed(() => {
   return props.maxlength === undefined ? String(text.value.length) : `${text.value.length} / ${props.maxlength}`;
 });
 
+// Android keyboards compose every word, but only these scripts need to wait for the end of the composition
+const COMPOSED_SCRIPTS = /[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}\p{scx=Hangul}]/u;
+
 function onInput(event) {
-  if (event.isComposing) draft.value = event.target.value;
+  if (event.isComposing && (draft.value !== null || COMPOSED_SCRIPTS.test(event.data))) draft.value = event.target.value;
   else commit(event);
 }
 
@@ -160,6 +163,7 @@ onMounted(() => {
           :style="inputStyle"
           @input="onInput"
           @compositionend="commit"
+          @change="emit('change', $event.target.value)"
         />
         <span
           v-if="shadowText"
