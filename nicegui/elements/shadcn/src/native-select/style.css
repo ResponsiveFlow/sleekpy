@@ -1,0 +1,28 @@
+@layer base {
+  [data-slot="native-select"] {
+    box-sizing: border-box;
+    appearance: none;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    color-scheme: light; /* of the list of options, which is drawn by the browser */
+  }
+  body.body--dark [data-slot="native-select"] {
+    color-scheme: dark;
+  }
+  [data-slot="native-select"]:disabled {
+    opacity: 1 !important; /* the whole field is dimmed, but Quasar dims [disabled] with !important */
+  }
+}
+@layer utilities {
+  [data-slot="input-group"]:has(> [data-slot="native-select-wrapper"][data-size="sm"]:not([data-pill])) {
+    border-radius: min(calc(var(--radius) - 2px), 10px);
+  }
+  body.body--dark [data-slot="input-group"]:has(> [data-slot="native-select-wrapper"][data-plain]):hover {
+    background-color: color-mix(in oklab, var(--input) 50%, transparent);
+  }
+}

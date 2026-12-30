@@ -14,6 +14,7 @@ export { default as Checkbox } from "./checkbox/Checkbox.vue";
 export { default as Dialog } from "./dialog/Dialog.vue";
 export { default as Input } from "./input/Input.vue";
 export { default as Menu } from "./menu/Menu.vue";
+export { default as NativeSelect } from "./native-select/NativeSelect.vue";
 export { default as Number } from "./number/Number.vue";
 export { default as Pagination } from "./pagination/Pagination.vue";
 export { default as Popup } from "./popup/Popup.vue";

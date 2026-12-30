@@ -77,6 +77,7 @@ _LAZY_IMPORTS = {
     'menu': ('.elements.menu', 'Menu'),
     'menu_item': ('.elements.menu', 'MenuItem'),
     'mermaid': ('.elements.mermaid', 'Mermaid'),
+    'native_select': ('.elements.native_select', 'NativeSelect'),
     'notification': ('.elements.notification', 'Notification'),
     'number': ('.elements.number', 'Number'),
     'page_scroller': ('.elements.page_scroller', 'PageScroller'),
@@ -231,6 +232,7 @@ __all__ = [
     'menu',
     'menu_item',
     'mermaid',
+    'native_select',
     'navigate',
     'notification',
     'notify',
@@ -371,6 +373,7 @@ if TYPE_CHECKING:
     from .elements.menu import Menu as menu
     from .elements.menu import MenuItem as menu_item
     from .elements.mermaid import Mermaid as mermaid
+    from .elements.native_select import NativeSelect as native_select
     from .elements.notification import Notification as notification
     from .elements.number import Number as number
     from .elements.page_scroller import PageScroller as page_scroller

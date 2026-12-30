@@ -16,6 +16,7 @@ from . import (
     input_documentation,
     joystick_documentation,
     knob_documentation,
+    native_select_documentation,
     number_documentation,
     radio_documentation,
     range_documentation,
@@ -42,6 +43,7 @@ doc.intro(chip_documentation)
 doc.intro(toggle_documentation)
 doc.intro(radio_documentation)
 doc.intro(select_documentation)
+doc.intro(native_select_documentation)
 doc.intro(input_chips_documentation)
 doc.intro(checkbox_documentation)
 doc.intro(switch_documentation)
