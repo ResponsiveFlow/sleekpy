@@ -1,6 +1,6 @@
 from typing import Any
 
-from ..defaults import DEFAULT_PROP, DEFAULT_PROPS, resolve_defaults
+from ..defaults import DEFAULT_PROP, resolve_defaults
 from ..events import GenericEventArguments, Handler, ValueChangeEventArguments
 from .button import Button as button
 from .menu import Menu as menu
@@ -18,7 +18,7 @@ class TimeInput(LabelElement, ValueElement[str], DisableableElement, component='
     def __init__(self,
                  label: str | None = DEFAULT_PROP | None, *,
                  placeholder: str | None = DEFAULT_PROP | None,
-                 value: str = DEFAULT_PROPS['model-value'] | '',
+                 value: str = DEFAULT_PROP | '',
                  on_change: Handler[ValueChangeEventArguments[str]] | None = None,
                  ) -> None:
         """Time Input
@@ -39,9 +39,9 @@ class TimeInput(LabelElement, ValueElement[str], DisableableElement, component='
         self._props.set_optional('placeholder', placeholder)
 
         with self.add_slot('append'):
-            with button(icon='schedule', color=None).props('flat size=xs') \
-                    .style('margin-right: -0.25rem') as self.button:
-                with menu() as self.menu:
+            with button(icon='schedule', color=None) as self.button:
+                self.button.props('flat dense size=sm aria-label="Open time picker"')
+                with menu().props('anchor="bottom right" self="top right"') as self.menu:
                     self.picker = time()
 
         self.button.bind_enabled_from(self, 'enabled')

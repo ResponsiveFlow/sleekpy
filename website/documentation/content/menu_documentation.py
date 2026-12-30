@@ -93,7 +93,6 @@ def submenus():
     Use a `ui.card` or a layout element with a padding like "p-4" for everything else.
 
     A single `ui.card`, `ui.date`, `ui.time` or color picker has no frame of its own inside a menu.
-    `ui.date` and `ui.time` still look like Quasar.
 ''')
 def other_content() -> None:
     with ui.button('Settings'):

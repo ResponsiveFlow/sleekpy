@@ -147,6 +147,23 @@
     > .q-item__section--avatar {
       min-width: 0;
       padding-inline-end: 0.5rem;
+      > .q-icon {
+        font-size: 1.125rem;
+      }
+    }
+  }
+  /* the header of an expansion is a menu button, too, and the items inside are a submenu */
+  .q-drawer:not(.q-drawer--mini) [data-slot="expansion"] > .q-expansion-item__container {
+    > .q-item {
+      padding-inline: 0.5rem;
+      &.q-item--clickable > .q-item__section--main > .q-item__label:not(.q-item__label--caption) {
+        text-decoration: none;
+      }
+    }
+    > .q-expansion-item__content > .nicegui-expansion-content:has(> .q-item) {
+      gap: 0;
+      padding: 0;
+      padding-inline-start: 1.125rem;
     }
   }
 }

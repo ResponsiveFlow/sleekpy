@@ -227,8 +227,8 @@ ui.table(...).props('flat bordered')
 ### Component Style: shadcn and Quasar
 
 These elements have a shadcn style:
-`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.textarea`, `ui.number`, `ui.select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.menu`, `ui.context_menu`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.badge`, `ui.toggle`, `ui.linear_progress`, `ui.notify`, `ui.notification`.
-Dialogs, menus, tabs, tooltips, tables and notifications use Quasar for positioning and behavior, but not for their look. All other elements are still Quasar components with Material Design. Both can be combined freely.
+`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.textarea`, `ui.number`, `ui.select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.menu`, `ui.context_menu`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.badge`, `ui.toggle`, `ui.linear_progress`, `ui.notify`, `ui.notification`, `ui.date`, `ui.date_input`, `ui.time`, `ui.time_input`, `ui.expansion`, `ui.pagination`, `ui.left_drawer`, `ui.right_drawer`.
+Dialogs, menus, tabs, tooltips, tables, notifications, date and time pickers, expansions and drawers use Quasar for positioning and behavior, but not for their look. All other elements are still Quasar components with Material Design. Both can be combined freely.
 
 The Python API is the one of NiceGUI plus these optional parameters:
 

@@ -54,7 +54,7 @@ def _():
             ##### Quasar
 
             [Quasar](https://quasar.dev/) provides 70+ production-ready, Material Design UI components —
-            from [chips](/documentation/chip) and [expansions](/documentation/expansion)
+            from [chips](/documentation/chip) and [steppers](/documentation/stepper)
             to [date pickers](/documentation/date) and [tables](/documentation/table).
             NiceGUI wraps these as Python elements, giving you a polished interface out of the box.
 

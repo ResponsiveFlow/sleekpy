@@ -39,7 +39,6 @@ class DateInput(LabelElement, ValueElement[str], DisableableElement, component='
         with self.add_slot('append'):
             with button(icon='edit_calendar', color=None) as self.button:
                 self.button.props('flat dense size=sm aria-label="Open date picker"')
-                self.button.classes('nicegui-date-input-button')
                 with menu().props('anchor="bottom right" self="top right"') as self.menu:
                     self.picker = date().props('range' if range_input else '')
 

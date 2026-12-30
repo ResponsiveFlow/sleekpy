@@ -46,7 +46,7 @@ def expansion_with_grouping():
     Classes style the whole expansion and the "header-class" prop styles the header.
 ''')
 def expansion_styling():
-    with ui.expansion('Boxed', icon='inventory_2').classes('w-full border rounded-lg'):
+    with ui.expansion('Boxed', icon='inventory_2').classes('w-full border border-gray-500/30 rounded-lg'):
         ui.label('inside the box')
     with ui.expansion('Colored header').classes('w-full').props('header-class="bg-secondary text-white"'):
         ui.label('inside the expansion')

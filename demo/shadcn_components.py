@@ -358,15 +358,74 @@ def page() -> None:
             ui.toggle(['Sì', 'No'], value='Sì').props('toggle-color=primary')
             ui.toggle(['Uno', 'Due'], value='Uno').disable()
 
+        with section('Date').classes('items-start gap-6'):
+            ui.date('2026-12-15')
+            ui.date({'from': '2026-12-08', 'to': '2026-12-17'}).props('range')
+            ui.date('2026-12-15').props('title="Ferie" subtitle="Calendario aziendale" color=teal')
+            with ui.column():
+                ui.date_input('Data di nascita', placeholder='AAAA-MM-GG')
+                ui.date_input('Periodo', range_input=True).classes('w-64')
+                ui.date_input('Disabilitata', value='2026-12-10').disable()
+
+        with section('Time').classes('items-start gap-6'):
+            ui.time('09:30')
+            ui.time('18:45').props('format24h now-btn')
+            with ui.column():
+                ui.time_input('Orario riunione', value='14:30')
+                ui.time_input('Disabilitato', value='08:00').disable()
+
+        with section('Expansion').classes('items-start flex-col items-stretch w-96'):
+            with ui.column().classes('w-full'):
+                with ui.expansion('Spedizione', group='faq', value=True):
+                    ui.label('Spediamo in tutto il mondo.')
+                with ui.expansion('Resi', group='faq', icon='undo'):
+                    ui.label('Hai 30 giorni per restituire un articolo.')
+                with ui.expansion('Assistenza', group='faq', caption='Dal lunedì al venerdì'):
+                    ui.label('Scrivici una mail.')
+            with ui.expansion('Con bordo', icon='inventory_2').classes('w-full border border-gray-500/30 rounded-lg'):
+                ui.label('Contenuto nel riquadro')
+
+        with section('Pagination').classes('flex-col items-start'):
+            pages = ui.pagination(1, 20, value=8, direction_links=True).props('max-pages=7')
+            ui.label().classes('text-sm').bind_text_from(pages, 'value', lambda value: f'Pagina {value} di 20')
+            ui.pagination(1, 100, direction_links=True).props('input')
+            ui.pagination(1, 5).props('active-color=primary')
+
+        with section('Drawer', 'Un pannello laterale ha bisogno di una pagina intera.'):
+            ui.button('Apri la pagina di esempio', variant='outline', on_click=lambda: ui.navigate.to('/drawer'))
+
         with section('Accanto a Quasar', 'Questi componenti non sono ancora rifatti.'):
-            with ui.card():
-                ui.date_input('Data')
             with ui.column():
                 with ui.button_group():
                     ui.button('Uno', variant='outline')
                     ui.button('Due', variant='outline')
                     ui.button('Tre', variant='outline')
                 ui.color_input('Colore', value='#4f46e5', preview=True)
+
+
+@ui.page('/drawer')
+def drawer_page() -> None:
+    ui.page_title('Drawer in stile shadcn')
+    dark = ui.dark_mode(False)
+    with ui.left_drawer() as drawer:
+        with ui.list().classes('w-full'):
+            for title, icon in [('Panoramica', 'home'), ('Ordini', 'list'), ('Impostazioni', 'settings')]:
+                with ui.item(on_click=lambda title=title: ui.notify(title)) as item:
+                    with ui.item_section().props('avatar'):
+                        ui.icon(icon)
+                    with ui.item_section():
+                        ui.item_label(title)
+                if title == 'Panoramica':
+                    item.props('active')
+            with ui.expansion('Archivio', icon='folder').classes('w-full'):
+                ui.item('Fatture', on_click=lambda: ui.notify('Fatture'))
+                ui.item('Contratti', on_click=lambda: ui.notify('Contratti'))
+    with ui.row().classes('items-center'):
+        ui.button(icon='menu', variant='ghost', on_click=drawer.toggle).props('aria-label=Menu')
+        ui.label('Contenuto della pagina')
+        ui.button('Tema', variant='outline', on_click=dark.toggle)
+        ui.button('Torna alla demo', variant='outline', on_click=lambda: ui.navigate.to('/'))
+    ui.label('Restringi la finestra: il pannello si apre sopra la pagina.').classes('text-sm opacity-60')
 
 
 ui.run(title='Componenti in stile shadcn', language='it', port=8123, show=False, reload=False)
