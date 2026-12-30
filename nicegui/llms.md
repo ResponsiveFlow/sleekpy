@@ -441,7 +441,9 @@ ui.image('/path/to/image.png')          # or URL or base64; a string naming an e
                                         # so validate untrusted input (also for ui.audio, ui.video, ui.download)
 ui.audio('/path/to/audio.mp3')
 ui.video('/path/to/video.mp4')
-ui.icon('thumb_up', size='2rem', color='green')   # Material Design icons
+ui.icon('lucide:thumbs-up', size='2rem', color='green')   # any name from lucide.dev, wherever an icon is accepted
+ui.icon('thumb_up')                     # common Material names show their Lucide equivalent, others the Material icon
+ui.icon('material:thumb_up')            # always the Material icon; also 'o_', 'r_', 's_', 'sym_o_', ... prefixes
 ui.avatar('person')                     # icon or 'img:...'; gray by default, color='primary' for the theme color
 with ui.avatar(size='lg'):              # initials (ui.label) or a photo (ui.image)
     ui.label('JD')
@@ -1120,7 +1122,7 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 | `ui.interactive_image(source)`             | Image with click/hover events                        |
 | `ui.audio(source)`                         | Audio player                                         |
 | `ui.video(source)`                         | Video player                                         |
-| `ui.icon(name)`                            | Material Design icon                                 |
+| `ui.icon(name)`                            | Lucide (`lucide:name`) or Material icon              |
 | `ui.avatar(icon)`                          | Avatar (icon, or initials/photo as content)          |
 | `ui.badge(text)`                           | Small badge label                                    |
 | `ui.chip(text)`                            | Chip / tag                                           |

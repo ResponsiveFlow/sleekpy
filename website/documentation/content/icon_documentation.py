@@ -5,7 +5,36 @@ from . import doc
 
 @doc.demo(ui.icon)
 def main_demo() -> None:
-    ui.icon('thumb_up', color='primary').classes('text-5xl')
+    ui.icon('lucide:thumbs-up', color='primary').classes('text-5xl')
+
+
+@doc.demo('Lucide icons', '''
+    The components use icons from [Lucide](https://lucide.dev/icons), like *shadcn* does.
+    Put "lucide:" in front of a name to use any of them, wherever an element accepts an icon.
+    The font is part of the library, so nothing is loaded from the internet.
+''')
+def lucide_icons():
+    with ui.row().classes('text-4xl'):
+        ui.icon('lucide:house')
+        ui.icon('lucide:git-branch')
+        ui.icon('lucide:party-popper')
+    ui.button('Sign', icon='lucide:signature')
+
+
+@doc.demo('Material names', '''
+    Code written with Material names keeps working.
+    The most common names show their Lucide equivalent, names without an equivalent the original icon.
+    Put "material:" in front of a name to always get the original icon.
+
+    "star", "favorite" and "bookmark" stay Material icons:
+    Lucide only has outlines, so "star" and "star_border" would look the same.
+''')
+def material_names():
+    with ui.row().classes('text-4xl'):
+        ui.icon('home')
+        ui.icon('material:home')
+        ui.icon('star')
+        ui.icon('star_border')
 
 
 @doc.demo('Material icons and symbols', r'''
@@ -13,7 +42,7 @@ def main_demo() -> None:
     The [Quasar documentation](https://quasar.dev/vue-components/icon\#webfont-usage)
     gives an overview of all available icon sets and their name prefix:
 
-    * None for [filled icons](https://fonts.google.com/icons?icon.set=Material+Icons&icon.style=Filled)
+    * "material:" for [filled icons](https://fonts.google.com/icons?icon.set=Material+Icons&icon.style=Filled)
     * "o\_" for [outline icons](https://fonts.google.com/icons?icon.set=Material+Icons&icon.style=Outlined)
     * "r\_" for [round icons](https://fonts.google.com/icons?icon.set=Material+Icons&icon.style=Rounded)
     * "s\_" for [sharp icons](https://fonts.google.com/icons?icon.set=Material+Icons&icon.style=Sharp)
@@ -23,7 +52,7 @@ def main_demo() -> None:
 ''')
 def material_icons():
     with ui.row().classes('text-4xl'):
-        ui.icon('home')
+        ui.icon('material:home')
         ui.icon('o_home')
         ui.icon('r_home')
         ui.icon('sym_o_home')

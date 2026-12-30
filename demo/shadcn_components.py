@@ -44,6 +44,12 @@ def page() -> None:
                 ui.label('Con badge')
                 ui.badge('3')
 
+        with section('Icone Lucide', 'I nomi Material comuni mostrano il disegno Lucide; "material:" riporta quello originale.'):
+            for name in ['lucide:house', 'lucide:party-popper', 'home', 'material:home', 'star', 'star_border']:
+                with ui.column().classes('items-center gap-1'):
+                    ui.icon(name, size='1.75rem')
+                    ui.label(name).classes('text-xs text-gray-500')
+
         with section('Click', "L'evento arriva a Python e aggiorna il contatore."):
             count = {'value': 0}
 

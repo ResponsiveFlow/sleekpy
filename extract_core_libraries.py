@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import copy
 import difflib
+import json
 import re
 import shutil
 import subprocess
@@ -9,6 +10,9 @@ from pathlib import Path
 import cssbeautifier
 import rcssmin
 import tinycss2
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables._g_l_y_f import Glyph
 from tinycss2 import ast
 
 ROOT = Path(__file__).parent
@@ -53,6 +57,43 @@ def _extract_headwind_css(quasar_css_path: Path) -> None:
     (STATIC / 'headwind.css').write_text(css)
 
 
+def _extract_lucide(package_path: Path) -> None:
+    """Build an icon font with ligatures for "lucide:<name>" and for the Material names listed in icons.js.
+
+    The ligatures of the original font are broken (their table exceeds the size limit), so we replace them.
+    """
+    codepoints = json.loads((package_path / 'font' / 'codepoints.json').read_text(encoding='utf-8'))
+    icons_js = (STATIC / 'lucide' / 'icons.js').read_text(encoding='utf-8')
+    font = TTFont(package_path / 'font' / 'lucide.ttf')
+    font.setGlyphOrder(['.notdef', *(f'g{i}' for i in range(1, font['maxp'].numGlyphs))])  # some names are keywords
+    font['post'].formatType = 3  # without glyph names
+    cmap = font.getBestCmap()
+    names = {f'lucide:{name}': name for name, codepoint in codepoints.items() if codepoint in cmap}  # some were removed
+    for lucide_name, material_names in re.findall(r'^    "([^"]+)": "([^"]+)",$', icons_js, re.MULTILINE):
+        names.update(dict.fromkeys(material_names.split(), lucide_name))
+
+    letters = {**{chr(codepoint): glyph for codepoint, glyph in cmap.items()}, ':': 'colon', '_': 'underscore'}
+    font['cmap'].tables = [table for table in font['cmap'].tables if table.isUnicode()]
+    for character in ':_':
+        font['glyf'][letters[character]] = Glyph()
+        font['hmtx'][letters[character]] = (0, 0)
+        for table in font['cmap'].tables:
+            table.cmap[ord(character)] = letters[character]
+    for name, (width, _) in font['hmtx'].metrics.items():
+        glyph = font['glyf'][name]
+        glyph.recalcBounds(font['glyf'])  # the original bounds and bearings are wrong and would shift the icons
+        font['hmtx'][name] = (width, glyph.xMin)
+    # NOTE: a table is limited to 64 KB, so we need several; long names first because the first match wins
+    rules = [f'sub {" ".join(letters[character] for character in name)} by {cmap[codepoints[names[name]]]};'
+             for name in sorted(names, key=len, reverse=True)]
+    lookups = [f'lookup l{i} {{\n' + '\n'.join(rules[i:i + 500]) + f'\n}} l{i};' for i in range(0, len(rules), 500)]
+    del font['GSUB']
+    addOpenTypeFeaturesFromString(font, 'feature liga {\n' + '\n'.join(lookups) + '\n} liga;')
+    font.flavor = 'woff2'
+    font.save(STATIC / 'lucide' / 'lucide.woff2')
+    shutil.copy2(package_path / 'LICENSE', STATIC / 'lucide' / 'LICENSE')
+
+
 def _minify_js(input_path: Path, output_path: Path) -> None:
     subprocess.run(['npx', '--yes', 'terser', str(input_path), '--compress', '--mangle', '--output', str(output_path)],
                    capture_output=True, text=True, check=True)
@@ -82,3 +123,5 @@ shutil.copy2(NODE_MODULES / '@unocss' / 'runtime' / 'preset-wind4.global.js',
              STATIC / 'unocss' / 'preset-wind4.global.js')
 
 _minify_js(NODE_MODULES / 'dompurify' / 'dist' / 'purify.es.mjs', STATIC / 'dompurify.mjs')
+
+_extract_lucide(NODE_MODULES / 'lucide-static')

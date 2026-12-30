@@ -42,6 +42,7 @@ class Tree(FilterElement):
         self._props['node-key'] = node_key
         self._props['label-key'] = label_key
         self._props['children-key'] = children_key
+        self._props['icon'] = 'chevron_right'
         if on_select:
             self._props['selected'] = None
         if on_expand:

@@ -142,6 +142,13 @@ def required_fields() -> None:
     ui.button('Submit', on_click=submit)
 
 
+doc.text('Icons', '''
+    Icons come from [Lucide](https://lucide.dev/icons), e.g. `ui.button('Save', icon='lucide:save')`.
+    The most common Material names like `icon='save'` show their Lucide equivalent.
+    See [ui.icon](/documentation/icon) for details.
+''')
+
+
 doc.text('What still uses Quasar', '''
     The components are replaced step by step.
     All elements which are not listed at the top of this page are still based on [Quasar](https://quasar.dev/)
