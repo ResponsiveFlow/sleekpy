@@ -227,14 +227,14 @@ ui.table(...).props('flat bordered')
 ### Component Style: shadcn and Quasar
 
 These elements have a shadcn style:
-`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.textarea`, `ui.number`, `ui.select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.menu`, `ui.context_menu`, `ui.tabs`, `ui.tooltip`.
-The last five use Quasar for positioning and behavior, but not for their look. All other elements are still Quasar components with Material Design. Both can be combined freely.
+`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.textarea`, `ui.number`, `ui.select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.menu`, `ui.context_menu`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.badge`, `ui.toggle`, `ui.linear_progress`, `ui.notify`, `ui.notification`.
+Dialogs, menus, tabs, tooltips, tables and notifications use Quasar for positioning and behavior, but not for their look. All other elements are still Quasar components with Material Design. Both can be combined freely.
 
 The Python API is the one of NiceGUI plus these optional parameters:
 
 | Parameter  | Elements                                                               | Values                                                                                |
 | ---------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `variant`  | `button`, `dropdown_button`                                            | `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`                     |
+| `variant`  | `button`, `dropdown_button`, `badge`                                   | `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`                     |
 | `size`     | `button`, `dropdown_button`                                            | `xs`, `sm`, `default`, `lg`; icon only: `icon-xs`, `icon-sm`, `icon`, `icon-lg`       |
 | `required` | `input`, `textarea`, `number`, `select`, `checkbox`, `switch`, `radio` | `True` (default message in the language of the page) or the error message as a string |
 
@@ -251,6 +251,7 @@ ui.button(icon='close', variant='ghost', size='icon').props('aria-label=Close')
 - `ui.tabs(variant='line')` underlines the active tab, e.g. in a `ui.header`; the default is a gray list with a raised active tab.
 - `ui.card_actions()` at the end of a `ui.card` is a gray band from edge to edge. Use `.props('vertical')` for buttons over the full width.
 - `variant='destructive'` buttons are light red with red text; use `color='red'` for solid red.
+- `ui.notify(..., type='positive')` shows a neutral box with a colored icon; `color='red'` fills the whole box.
 - `ui.menu_item('Delete', on_click=handler, variant='destructive')` is a red item.
 - When changing the background of a `ui.tooltip`, set the text color, too: `.classes('bg-green text-white')`.
 - Quasar's design props for fields (`outlined`, `filled`, `standout`, `borderless`) are unnecessary.
@@ -373,7 +374,7 @@ ui.select({1: 'Option A', 2: 'Option B'}, value=1)  # dict: value→label
 ui.checkbox('Agree', value=False, on_change=handler)
 ui.switch('Dark mode', value=False)
 ui.radio(['Yes', 'No', 'Maybe'], value='Yes')
-ui.toggle(['Left', 'Center', 'Right'], value='Left')
+ui.toggle(['Left', 'Center', 'Right'], value='Left')  # variant='default' for a look without border
 ui.slider(min=0, max=100, step=1, value=50)
 ui.range(min=0, max=100, value={'min': 20, 'max': 80})
 ui.knob(value=0.5, min=0, max=1, step=0.01)
@@ -430,7 +431,7 @@ ui.audio('/path/to/audio.mp3')
 ui.video('/path/to/video.mp4')
 ui.icon('thumb_up', size='2rem', color='green')   # Material Design icons
 ui.avatar('JD', color='blue')           # initials or image
-ui.badge('3', color='red')
+ui.badge('3', color='red')              # .props('floating') for a corner badge
 ui.chip('Tag', icon='label', color='primary')
 ui.separator()
 ui.space()                              # flexible spacer (flex: 1)
@@ -1183,7 +1184,7 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 
 | Element                           | Description                    |
 | --------------------------------- | ------------------------------ |
-| `ui.table(columns, rows)`         | Quasar data table              |
+| `ui.table(columns, rows)`         | Data table (Quasar's QTable)   |
 | `ui.aggrid(options)`              | AG Grid                        |
 | `ui.tree(nodes)`                  | Foldable tree                  |
 | `ui.json_editor(content)`         | JSON editor                    |

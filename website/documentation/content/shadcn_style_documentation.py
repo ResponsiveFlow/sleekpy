@@ -10,7 +10,9 @@ doc.title('*shadcn* Style')
     [`ui.button`](button), [`ui.dropdown_button`](button_dropdown), [`ui.checkbox`](checkbox), [`ui.switch`](switch),
     [`ui.radio`](radio), [`ui.input`](input), [`ui.textarea`](textarea), [`ui.number`](number), [`ui.select`](select),
     [`ui.slider`](slider), [`ui.range`](range), [`ui.card`](card), [`ui.dialog`](dialog), [`ui.menu`](menu),
-    [`ui.context_menu`](context_menu), [`ui.tabs`](tabs) and [`ui.tooltip`](tooltip).
+    [`ui.context_menu`](context_menu), [`ui.tabs`](tabs), [`ui.tooltip`](tooltip), [`ui.table`](table),
+    [`ui.badge`](badge), [`ui.toggle`](toggle), [`ui.linear_progress`](linear_progress), [`ui.notify`](notify)
+    and [`ui.notification`](notification).
 
     The Python API is the same as in NiceGUI.
     Existing code keeps working, and the new parameters `variant`, `size` and `required` are optional.
@@ -34,6 +36,7 @@ def main_demo() -> None:
 
     [`ui.tabs`](tabs) can be underlined with `variant='line'`,
     and [`ui.menu_item`](menu) has the variant "destructive" for actions like deleting data.
+    [`ui.badge`](badge) has the same variants as a button, and [`ui.toggle`](toggle) can be "outline" or "default".
 ''')
 def variants() -> None:
     with ui.row():
@@ -133,7 +136,8 @@ def required_fields() -> None:
 doc.text('What still uses Quasar', '''
     The components are replaced step by step.
     All elements which are not listed at the top of this page are still based on [Quasar](https://quasar.dev/)
-    and look like Material Design, e.g. `ui.table`, `ui.expansion`, `ui.date` and `ui.toggle`.
+    and look like Material Design, e.g. `ui.expansion`, `ui.date`, `ui.chip` and `ui.stepper`.
+    Quasar components in templates, like `<q-btn>` in a slot of `ui.table`, keep the look of Quasar, too.
     They can be combined freely with the new components.
 
     Some features of the new components are not available in the new style yet.
@@ -150,7 +154,7 @@ doc.text('What still uses Quasar', '''
 
     There are no such exceptions for the other elements.
 
-    `ui.dialog`, `ui.menu`, `ui.tabs` and `ui.tooltip` have the new look,
+    `ui.dialog`, `ui.menu`, `ui.tabs`, `ui.tooltip`, `ui.table` and `ui.notify` have the new look,
     but still use Quasar for the behavior, e.g. for positioning and closing.
-    That's why they support all props of their Quasar counterparts.
+    That's why they support all props and options of their Quasar counterparts.
 ''')

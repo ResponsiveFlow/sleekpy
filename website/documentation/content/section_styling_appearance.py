@@ -121,11 +121,11 @@ doc.text('', '''
     At NiceGUI, we deviate from Quasar's design by moving Quasar's `!important` styles to a less powerful CSS layer.
     While still important enough to ensure Quasar works as expected, you can now overrule Quasar for more customization.
 
-    Try out class `!bg-red-500` on a `ui.badge` to see important Tailwind classes overruling Quasar.
+    Try out class `!bg-red-500` on a `ui.chip` to see important Tailwind classes overruling Quasar.
     Similarly, you can set the style `background-color:red !important` to achieve the same effect.
 
     The components with [shadcn style](shadcn_style) do not use `!important` for their colors,
-    so class `bg-red-500` or style `background-color:red` is sufficient for a `ui.button`.
+    so class `bg-red-500` or style `background-color:red` is sufficient for a `ui.button` or `ui.badge`.
 ''')
 
 
@@ -141,7 +141,7 @@ doc.text('', '''
     because Quasar defines most of its CSS with `!important`,
     which would otherwise take precedence.
 
-    In the example below, we override a badge's background color using the "utilities" layer.
+    In the example below, we override a chip's background color using the "utilities" layer.
     The components with [shadcn style](shadcn_style) live in the "components" layer,
     so classes in the "utilities" layer override them even without `!important`.
 
@@ -155,7 +155,7 @@ def css_layers():
             }
         }
     ''')
-    ui.badge('Red Badge').classes('red-background')
+    ui.chip('Red Chip').classes('red-background')
 
 
 @doc.demo('Tailwind CSS Layers', '''

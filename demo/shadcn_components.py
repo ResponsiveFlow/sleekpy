@@ -302,6 +302,62 @@ def page() -> None:
                 ui.tooltip('Ottima scelta').classes('bg-green text-white')
             ui.input(placeholder='Campo').tooltip('Funziona anche sui campi').props('aria-label=Campo')
 
+        with section('Table').classes('items-start'):
+            ui.table(
+                title='Fatture',
+                columns=[
+                    {'name': 'id', 'label': 'Fattura', 'field': 'id', 'align': 'left', 'sortable': True},
+                    {'name': 'state', 'label': 'Stato', 'field': 'state', 'align': 'left'},
+                    {'name': 'total', 'label': 'Importo', 'field': 'total', 'sortable': True, ':format': 'v => v + " €"'},
+                ],
+                rows=[
+                    {'id': 'INV001', 'state': 'Pagata', 'total': 250},
+                    {'id': 'INV002', 'state': 'In attesa', 'total': 150},
+                    {'id': 'INV003', 'state': 'Non pagata', 'total': 350},
+                    {'id': 'INV004', 'state': 'Pagata', 'total': 450},
+                ],
+                row_key='id', selection='multiple', pagination=3,
+            ).classes('w-full')
+
+        with section('Badge').classes('gap-4'):
+            ui.badge('Predefinito')
+            ui.badge('Secondario', variant='secondary')
+            ui.badge('Errore', variant='destructive')
+            ui.badge('Bozza', variant='outline')
+            ui.badge('Attivo', color='green-8')
+            with ui.badge('Verificato', variant='secondary'):
+                ui.icon('check')
+            with ui.button('Messaggi', variant='outline'):
+                ui.badge('3', color='red').props('floating')
+            with ui.button(icon='notifications', variant='outline').props('aria-label=Notifiche'):
+                ui.badge(color='red').props('floating')
+
+        with section('Notify'):
+            for text, message, kind in [
+                ('Successo', 'Modifiche salvate', 'positive'),
+                ('Errore', 'Salvataggio non riuscito', 'negative'),
+                ('Attenzione', 'Spazio quasi esaurito', 'warning'),
+                ('Info', 'Nuova versione disponibile', 'info'),
+            ]:
+                ui.button(text, variant='outline', on_click=lambda m=message, k=kind: ui.notify(m, type=k))
+            ui.button('Con descrizione', variant='outline', on_click=lambda: ui.notify(
+                'Evento creato', caption='Domenica, 9:00', close_button='Chiudi', progress=True))
+            ui.button('Colore pieno', variant='outline', on_click=lambda: ui.notify('Eliminato', color='negative'))
+
+        with section('Progress').classes('gap-6 flex-col items-stretch w-96'):
+            progress = ui.linear_progress(0.6)
+            ui.linear_progress(show_value=False).bind_value_from(progress, 'value')
+            ui.linear_progress(0.4, show_value=False, color='positive')
+            ui.linear_progress(show_value=False).props('indeterminate')
+            ui.slider(min=0, max=1, step=0.01).bind_value(progress, 'value').props('aria-label=Avanzamento')
+
+        with section('Toggle'):
+            ui.toggle(['Giorno', 'Settimana', 'Mese'], value='Settimana')
+            ui.toggle(['Giorno', 'Settimana', 'Mese'], value='Giorno', variant='default')
+            ui.toggle(['Piccolo', 'Medio', 'Grande'], value='Medio', clearable=True)
+            ui.toggle(['Sì', 'No'], value='Sì').props('toggle-color=primary')
+            ui.toggle(['Uno', 'Due'], value='Uno').disable()
+
         with section('Accanto a Quasar', 'Questi componenti non sono ancora rifatti.'):
             with ui.card():
                 ui.date_input('Data')
@@ -310,7 +366,6 @@ def page() -> None:
                     ui.button('Uno', variant='outline')
                     ui.button('Due', variant='outline')
                     ui.button('Tre', variant='outline')
-                ui.toggle(['A', 'B', 'C'], value='A')
                 ui.color_input('Colore', value='#4f46e5', preview=True)
 
 

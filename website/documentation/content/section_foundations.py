@@ -54,7 +54,7 @@ def _():
             ##### Quasar
 
             [Quasar](https://quasar.dev/) provides 70+ production-ready, Material Design UI components —
-            from [badges](/documentation/badge) and [expansions](/documentation/expansion)
+            from [chips](/documentation/chip) and [expansions](/documentation/expansion)
             to [date pickers](/documentation/date) and [tables](/documentation/table).
             NiceGUI wraps these as Python elements, giving you a polished interface out of the box.
 
@@ -78,8 +78,8 @@ def _():
             | `ui.checkbox` | shadcn-vue | `q-checkbox`   | `'left-label'`              |
             | `ui.switch`   | shadcn-vue | `q-toggle`     | `'icon=alarm'`              |
             | `ui.card`     | shadcn-vue | `q-card`       | `'bordered flat'`           |
-            | `ui.badge`    | Quasar     | `q-badge`      | `'floating color=negative'` |
-            | `ui.toggle`   | Quasar     | `q-btn-toggle` | `'spread'`                  |
+            | `ui.badge`    | shadcn-vue | `q-badge`      | `'floating color=negative'` |
+            | `ui.chip`     | Quasar     | `q-chip`       | `'square outline'`          |
         ''')
 
 
