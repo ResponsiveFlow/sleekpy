@@ -27,7 +27,9 @@ class Input(LabelElement, ValidationElement[str], DisableableElement, component=
                  ) -> None:
         """Text Input
 
-        This element is based on Quasar's `QInput <https://quasar.dev/vue-components/input>`_ component.
+        This element is based on the `shadcn-vue input <https://www.shadcn-vue.com/docs/components/input>`_
+        and supports most props of Quasar's QInput.
+        With the props "mask", "rules", "debounce" or "autogrow" it is still rendered by Quasar.
 
         The ``on_change`` event is called on every keystroke and the value updates accordingly.
         If you want to wait until the user confirms the input, you can register a custom event callback, e.g.
@@ -40,10 +42,9 @@ class Input(LabelElement, ValidationElement[str], DisableableElement, component=
         To disable the automatic validation on every value change, you can use the ``without_auto_validation`` method.
 
         Note about styling the input:
-        Quasar's ``QInput`` component is a wrapper around a native ``input`` element.
+        The component is a wrapper around a native ``input`` element.
         This means that you cannot style the input directly,
         but you can use the ``input-class`` and ``input-style`` props to style the native input element.
-        See the "Style" props section on the `QInput <https://quasar.dev/vue-components/input>`_ documentation for more details.
 
         :param label: displayed label for the text input
         :param placeholder: text to show if no value is entered

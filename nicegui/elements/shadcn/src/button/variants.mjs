@@ -1,0 +1,53 @@
+// Based on the "new-york-v4" button of shadcn-vue (MIT, see LICENSE-shadcn-vue).
+// The press effect is taken from the newer styles ("vega", "nova", ...).
+// Differences: fixed heights are minimum heights so that buttons can contain arbitrary NiceGUI elements,
+// and disabled buttons keep pointer events so that tooltips still work.
+
+export const BASE =
+  "sk:inline-flex sk:items-center sk:justify-center sk:gap-2 sk:shrink-0 sk:relative sk:align-middle " +
+  "sk:text-sm sk:font-medium sk:whitespace-nowrap sk:transition-all sk:outline-none " +
+  "sk:cursor-pointer sk:select-none " +
+  // pressing moves the button down by 1px, except if it opens a popup (like in all current shadcn styles)
+  "sk:active:not-data-disabled:not-aria-[haspopup]:translate-y-px " +
+  "sk:focus-visible:border-ring sk:focus-visible:ring-3 sk:focus-visible:ring-ring/50 " +
+  // Quasar sets the opacity of [disabled] with !important
+  "sk:data-disabled:opacity-50! sk:data-disabled:cursor-not-allowed";
+
+export const VARIANTS = {
+  default: "sk:bg-primary sk:text-primary-foreground sk:not-data-disabled:hover:bg-primary/90",
+  destructive:
+    "sk:bg-destructive sk:text-white sk:not-data-disabled:hover:bg-destructive/90 " +
+    "sk:focus-visible:ring-destructive/20 sk:dark:focus-visible:ring-destructive/40 sk:dark:bg-destructive/60",
+  outline:
+    "sk:border sk:border-border sk:bg-background sk:text-foreground sk:shadow-xs " +
+    "sk:not-data-disabled:hover:bg-accent sk:not-data-disabled:hover:text-accent-foreground " +
+    "sk:dark:bg-input/30 sk:dark:border-input sk:dark:not-data-disabled:hover:bg-input/50",
+  secondary: "sk:bg-secondary sk:text-secondary-foreground sk:not-data-disabled:hover:bg-secondary/80",
+  ghost:
+    "sk:not-data-disabled:hover:bg-accent sk:not-data-disabled:hover:text-accent-foreground " +
+    "sk:dark:not-data-disabled:hover:bg-accent/50",
+  link: "sk:text-primary sk:underline-offset-4 sk:not-data-disabled:hover:underline",
+};
+
+// used instead of a variant if the color is given by the user
+export const FILLED = "sk:not-data-disabled:hover:brightness-90";
+export const COLORED_OUTLINE = "sk:border sk:border-current sk:not-data-disabled:hover:bg-current/10";
+export const COLORED_TEXT = "sk:not-data-disabled:hover:bg-current/10";
+
+export const SIZES = {
+  xs: "sk:min-h-6 sk:min-w-6 sk:gap-1 sk:px-2 sk:text-xs",
+  sm: "sk:min-h-8 sk:min-w-8 sk:gap-1.5 sk:px-3",
+  default: "sk:min-h-9 sk:min-w-9 sk:px-4 sk:py-2",
+  lg: "sk:min-h-10 sk:min-w-10 sk:px-6",
+};
+
+export const ICON_SIZES = {
+  xs: "sk:min-h-6 sk:min-w-6 sk:p-0.5 sk:text-xs",
+  sm: "sk:min-h-8 sk:min-w-8 sk:p-1",
+  default: "sk:min-h-9 sk:min-w-9 sk:p-1",
+  lg: "sk:min-h-10 sk:min-w-10 sk:p-1",
+};
+
+// Quasar names (as in `.props('size=md')`) without a shadcn counterpart
+export const SIZE_ALIASES = { md: "default", xl: "lg" };
+export const SMALLER = { lg: "default", default: "sm", sm: "xs", xs: "xs" };

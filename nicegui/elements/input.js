@@ -1,6 +1,10 @@
+import { Input } from "nicegui-shadcn";
+
 export default {
+  components: { "shadcn-input": Input },
   template: `
-    <q-input
+    <component
+      :is="needsQuasar ? 'q-input' : 'shadcn-input'"
       ref="qRef"
       v-bind="$attrs"
       v-model="inputValue"
@@ -11,7 +15,7 @@ export default {
       <template v-for="(_, slot) in $slots" v-slot:[slot]="slotProps">
         <slot :name="slot" v-bind="slotProps || {}" />
       </template>
-    </q-input>
+    </component>
     <datalist v-if="withDatalist" :id="id + '-datalist'">
       <option v-for="option in this._autocomplete" :value="option"></option>
     </datalist>
@@ -43,6 +47,13 @@ export default {
     },
   },
   computed: {
+    needsQuasar() {
+      // textareas and these features of QInput have no shadcn-style implementation yet
+      return (
+        ["textarea", "file"].includes(this.$attrs.type) ||
+        ["autogrow", "debounce", "mask", "rules"].some((prop) => prop in this.$attrs)
+      );
+    },
     shadowText() {
       if (!this.inputValue) return "";
       const matchingOption = this._autocomplete?.find((option) =>

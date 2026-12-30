@@ -9,6 +9,7 @@ export default {
     document.body.style.setProperty("--q-negative", this.negative);
     document.body.style.setProperty("--q-info", this.info);
     document.body.style.setProperty("--q-warning", this.warning);
+    applyPrimaryColor(this.primary);
     applyColors(this.customColors);
   },
   props: {

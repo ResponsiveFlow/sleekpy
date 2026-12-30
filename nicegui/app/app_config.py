@@ -22,6 +22,7 @@ class AppConfig:
         })
     vue_config_script: str = r'''
         app.use(Quasar, {config: vue_config});
+        applyPrimaryColor(vue_config.brand.primary);
         applyColors(vue_config.brand);
         Quasar.lang.set(Quasar.lang[language.replace('-', '')]);
         darkSetter = (dark) => Quasar.Dark.set(dark === None ? "auto" : dark);

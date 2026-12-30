@@ -43,6 +43,18 @@ function initUnoCss() {
   }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
 }
 
+function applyPrimaryColor(color) {
+  // The shadcn theme has its own primary color, which is only replaced if the user sets one.
+  const isCustom = color && color !== "#5898d4"; // the default value of app.colors and ui.colors
+  for (const [name, value] of [
+    ["--primary", color],
+    ["--primary-foreground", "white"], // like the text on Quasar's primary color
+  ]) {
+    if (isCustom) document.body.style.setProperty(name, value);
+    else document.body.style.removeProperty(name);
+  }
+}
+
 function applyColors(colors) {
   const quasarColors = [
     "primary",

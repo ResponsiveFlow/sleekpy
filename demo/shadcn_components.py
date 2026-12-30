@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Demo of the shadcn-style components next to those which are still rendered by Quasar."""
+from nicegui import ui
+
+VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'destructive', 'link']
+
+
+def section(title: str, description: str = '') -> ui.row:
+    with ui.column().classes('w-full gap-3'):
+        with ui.column().classes('gap-0'):
+            ui.label(title).classes('text-base font-semibold')
+            if description:
+                ui.label(description).classes('text-sm opacity-60')
+        return ui.row().classes('items-center gap-3')
+
+
+@ui.page('/')
+def page() -> None:
+    ui.page_title('Componenti in stile shadcn')
+    dark = ui.dark_mode(False)
+
+    with ui.column().classes('w-full max-w-3xl mx-auto p-6 gap-10'):
+        with ui.row().classes('w-full items-center justify-between'):
+            ui.label('Componenti in stile shadcn').classes('text-2xl font-semibold tracking-tight')
+            ui.button('Tema', icon='dark_mode', on_click=dark.toggle, variant='outline', size='sm').mark('theme')
+
+        with section('Varianti'):
+            for variant in VARIANTS:
+                ui.button(variant.capitalize(), variant=variant)
+
+        with section('Dimensioni'):
+            for size in ['xs', 'sm', 'default', 'lg']:
+                ui.button(size, size=size)
+            for size in ['icon-xs', 'icon-sm', 'icon', 'icon-lg']:
+                ui.button(icon='add', size=size, variant='outline').props(f'aria-label="{size}"')
+
+        with section('Icone e contenuto'):
+            ui.button('Salva', icon='save')
+            ui.button('Avanti', variant='outline').props('icon-right=arrow_forward')
+            ui.button(icon='delete', variant='destructive').props('aria-label=Elimina').tooltip('Elimina')
+            with ui.button(variant='secondary'):
+                ui.label('Con badge')
+                ui.badge('3')
+
+        with section('Click', "L'evento arriva a Python e aggiorna il contatore."):
+            count = {'value': 0}
+
+            def increment() -> None:
+                count['value'] += 1
+                counter.text = f'Click: {count["value"]}'
+
+            ui.button('Cliccami', on_click=increment)
+            counter = ui.label('Click: 0')
+
+        with section('Disabilitato e caricamento'):
+            for variant in VARIANTS[:-1]:
+                ui.button(variant.capitalize(), variant=variant).disable()
+            ui.button('Attendi').props('loading')
+            target = ui.button('Attivabile', variant='outline')
+            ui.switch('Attivo', value=True).bind_value_to(target, 'enabled')
+
+        with section('Colori espliciti', "color= ha la precedenza, come nell'API originale."):
+            ui.button('positive', color='positive')
+            ui.button('indigo-500', color='indigo-500').classes('text-white')
+            ui.button('#0f766e', color='#0f766e').classes('text-white')
+            ui.button('outline + negative', color='negative', variant='outline')
+            ui.button('.classes()').classes('bg-pink-600 text-white rounded-full')
+
+        with section('Vecchi props Quasar', 'Il codice NiceGUI esistente viene tradotto.'):
+            ui.button('flat').props('flat')
+            ui.button('outline').props('outline')
+            ui.button('rounded').props('rounded')
+            ui.button('dense').props('dense')
+            ui.button(icon='menu').props('flat round').props('aria-label=Menu')
+            ui.button('link').props('href=https://ui.shadcn.com target=_blank outline')
+
+        with section('Checkbox'):
+            ui.checkbox('Accetto i termini', on_change=lambda e: box_state.set_text(f'Valore: {e.value}'))
+            box_state = ui.label('Valore: False').classes('text-sm opacity-60')
+            ui.checkbox('Selezionato', value=True)
+            ui.checkbox('Parziale', value=None)
+            ui.checkbox('Disabilitato', value=True).disable()
+            ui.checkbox('Colore', value=True).props('color=positive')
+            ui.checkbox('Icone', value=True).props('checked-icon=star unchecked-icon=star_border')
+
+        with section('Input'), ui.grid(columns=2).classes('w-full gap-6 items-start'):
+            name = ui.input('Nome', placeholder='Mario Rossi').props('hint="Come appare nel profilo"')
+            ui.input('Copia del nome').bind_value(name)
+            ui.input('Email', validation={'Email non valida': lambda v: '@' in v}).props('type=email')
+            ui.input('Password', password=True, password_toggle_button=True, value='segreta')
+            ui.input('Prezzo', value='100', prefix='€', suffix='EUR')
+            ui.input('Colore preferito', autocomplete=['rosso', 'verde', 'blu'], placeholder='Scrivi "r" e premi Tab')
+            with ui.input('Cerca', value='shadcn').props('clearable').add_slot('prepend'):
+                ui.icon('search')
+            ui.input('Disabilitato', value='Non modificabile').disable()
+            ui.input(placeholder='Senza etichetta, rounded').props('rounded')
+            ui.input('Data con maschera (Quasar)').props('mask="##/##/####"')
+
+        with section('Accanto a Quasar', 'Questi componenti non sono ancora rifatti.'):
+            with ui.card():
+                ui.number('Quantità', value=1)
+                ui.textarea('Note')
+                ui.select(['Uno', 'Due', 'Tre'], value='Uno').classes('w-full')
+                ui.switch('Notifiche')
+                ui.slider(min=0, max=100, value=40)
+                with ui.row():
+                    ui.button('Annulla', variant='outline')
+                    ui.button('Invia')
+            with ui.column():
+                with ui.button('Menu', icon='expand_more', variant='outline'), ui.menu():
+                    ui.menu_item('Prima voce')
+                    ui.menu_item('Seconda voce')
+                with ui.dialog() as dialog, ui.card():
+                    ui.label('Dialog di Quasar con bottoni nuovi')
+                    ui.button('Chiudi', on_click=dialog.close)
+                ui.button('Apri dialog', on_click=dialog.open, variant='secondary')
+                with ui.button_group():
+                    ui.button('Uno', variant='outline')
+                    ui.button('Due', variant='outline')
+                    ui.button('Tre', variant='outline')
+                ui.dropdown_button('Ancora Quasar')
+                ui.toggle(['A', 'B', 'C'], value='A')
+                ui.color_input('Colore', value='#4f46e5', preview=True)
+
+
+ui.run(title='Componenti in stile shadcn', port=8123, show=False, reload=False)

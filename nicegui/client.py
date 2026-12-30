@@ -19,6 +19,7 @@ from . import background_tasks, binding, core, helpers, json, storage
 from .awaitable_response import AwaitableResponse
 from .dependencies import generate_resources
 from .element import Element
+from .elements import shadcn
 from .favicon import get_favicon_url
 from .javascript_request import JavaScriptRequest
 from .logging import log
@@ -254,6 +255,7 @@ class Client:
                 'prefix': prefix,
                 'tailwind': core.app.config.tailwind,
                 'unocss': core.app.config.unocss,
+                'shadcn_style_path': shadcn.STYLE_PATH,
                 'headwind_css': HEADWIND_CONTENT if core.app.config.tailwind else '',
                 'prod_js': core.app.config.prod_js,
                 'socket_io_js_query_params': socket_io_js_query_params,

@@ -1,0 +1,131 @@
+/*
+ * This file is compiled to dist/style.css and imported into the "components" cascade layer (see templates/index.html).
+ * So it wins over Quasar and NiceGUI, but user classes ("utilities" layer) and inline styles win over it.
+ *
+ * All utilities are prefixed with "sk:", because Quasar defines .bg-primary, .bg-secondary etc. with !important.
+ */
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(sk);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(sk) source("./");
+
+@custom-variant dark (&:where(body.body--dark, body.body--dark *));
+
+/* design tokens with the same names as in shadcn, so that existing shadcn themes can be pasted */
+@layer theme {
+  :root {
+    --radius: 0.625rem;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+  }
+  body.body--dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+  }
+}
+
+@theme inline {
+  --radius-md: calc(var(--radius) - 2px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  /* the part of Tailwind's preflight needed here, because ui.run(tailwind=False) serves no preflight at all */
+  [data-slot="button"] {
+    box-sizing: border-box;
+    margin: 0;
+    border: 0 solid var(--border);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+  }
+  [data-slot="checkbox-box"],
+  [data-slot="input-group"] {
+    box-sizing: border-box;
+    border: 0 solid var(--border);
+  }
+  [data-slot="input"],
+  [data-slot="input-clear"] {
+    appearance: none;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  [data-slot="input"]:disabled {
+    opacity: 1 !important; /* the whole field is dimmed, but Quasar dims [disabled] with !important */
+  }
+  [data-slot="input"]::-webkit-search-cancel-button {
+    display: none;
+  }
+  [data-slot="input-addon"],
+  [data-slot="input-clear"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+  [data-slot="input-clear"] {
+    cursor: pointer;
+  }
+
+  /* ui.button_group is still Quasar's QBtnGroup, which only knows how to join QBtn elements */
+  .q-btn-group:has(> [data-slot="button"]) {
+    border-radius: calc(var(--radius) - 2px);
+    box-shadow: none;
+  }
+}
+@layer utilities {
+  .q-btn-group > [data-slot="button"]:not(:first-child) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    border-inline-start-width: 0;
+  }
+  .q-btn-group > [data-slot="button"]:not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+}

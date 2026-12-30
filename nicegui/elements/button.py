@@ -1,5 +1,5 @@
 import asyncio
-from typing import Self
+from typing import Literal, Self
 
 from ..defaults import DEFAULT_PROP, resolve_defaults
 from ..events import ClickEventArguments, Handler, handle_event
@@ -9,8 +9,12 @@ from .mixins.disableable_element import DisableableElement
 from .mixins.icon_element import IconElement
 from .mixins.text_element import TextElement
 
+ButtonVariant = Literal['default', 'outline', 'ghost', 'secondary', 'destructive', 'link']
+ButtonSize = Literal['default', 'xs', 'sm', 'lg', 'icon', 'icon-xs', 'icon-sm', 'icon-lg']
 
-class Button(IconElement, TextElement, DisableableElement, BackgroundColorElement, CancelableWaitElement):
+
+class Button(IconElement, TextElement, DisableableElement, BackgroundColorElement, CancelableWaitElement,
+             component='button.js'):
 
     @resolve_defaults
     def __init__(self,
@@ -18,12 +22,17 @@ class Button(IconElement, TextElement, DisableableElement, BackgroundColorElemen
                  on_click: Handler[ClickEventArguments] | None = None,
                  color: str | None = DEFAULT_PROP | 'primary',
                  icon: str | None = DEFAULT_PROP | None,
+                 variant: ButtonVariant | None = DEFAULT_PROP | None,
+                 size: ButtonSize | None = DEFAULT_PROP | None,
                  ) -> None:
         """Button
 
-        This element is based on Quasar's `QBtn <https://quasar.dev/vue-components/button>`_ component.
+        This element is based on the `shadcn-vue button <https://www.shadcn-vue.com/docs/components/button>`_.
+        Common props of Quasar's QBtn like "flat", "outline", "round" and "dense" are translated to the shadcn look.
 
         The ``color`` parameter accepts a Quasar color, a Tailwind color, or a CSS color.
+        The default "primary" is the primary color of the shadcn theme (CSS variable ``--primary``).
+        Any other color takes precedence over the colors of the ``variant``.
         If a Quasar color is used, the button will be styled according to the Quasar theme including the color of the text.
         Note that there are colors like "red" being both a Quasar color and a CSS color.
         In such cases the Quasar color will be used.
@@ -32,10 +41,14 @@ class Button(IconElement, TextElement, DisableableElement, BackgroundColorElemen
         :param on_click: callback which is invoked when the button is pressed
         :param color: the color of the button (either a Quasar, Tailwind, or CSS color or ``None``, default: 'primary')
         :param icon: the name of an icon to be displayed on the button (default: ``None``)
+        :param variant: "default", "outline", "ghost", "secondary", "destructive" or "link" (default: ``None``, i.e. "default" unless props like "flat" are set)
+        :param size: "xs", "sm", "default", "lg" or, for square icon buttons, "icon", "icon-xs", "icon-sm", "icon-lg" (default: ``None``, i.e. "default")
         """
         self._clicked_waiters: set[asyncio.Event] = set()
         self._clicked_waiters_registered = False
-        super().__init__(tag='q-btn', text=text, background_color=color, icon=icon)
+        super().__init__(text=text, background_color=color, icon=icon)
+        self._props.set_optional('variant', variant)
+        self._props.set_optional('size', size)
 
         if on_click:
             self.on_click(on_click)
