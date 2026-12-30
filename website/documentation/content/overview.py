@@ -210,6 +210,7 @@ def map_of_nicegui():
             - [`ui.aggrid`](/documentation/aggrid)
             - [`ui.altair`](/documentation/altair)
             - [`ui.anywidget`](/documentation/anywidget)
+            - [`ui.attachment`](/documentation/attachment)
             - [`ui.audio`](/documentation/audio)
             - [`ui.avatar`](/documentation/avatar)
             - [`ui.badge`](/documentation/badge)

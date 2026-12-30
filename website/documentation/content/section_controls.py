@@ -1,4 +1,5 @@
 from . import (
+    attachment_documentation,
     badge_documentation,
     button_documentation,
     button_dropdown_documentation,
@@ -66,3 +67,4 @@ doc.intro(date_documentation)
 doc.intro(time_input_documentation)
 doc.intro(time_documentation)
 doc.intro(upload_documentation)
+doc.intro(attachment_documentation)

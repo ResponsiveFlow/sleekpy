@@ -12,6 +12,7 @@ _LAZY_IMPORTS = {
     'aggrid': ('.elements.aggrid', 'AgGrid'),
     'altair': ('.elements.altair', 'Altair'),
     'anywidget': ('.elements.anywidget', 'AnyWidget'),
+    'attachment': ('.elements.attachment', 'Attachment'),
     'audio': ('.elements.audio', 'Audio'),
     'avatar': ('.elements.avatar', 'Avatar'),
     'badge': ('.elements.badge', 'Badge'),
@@ -164,6 +165,7 @@ __all__ = [
     'aggrid',
     'altair',
     'anywidget',
+    'attachment',
     'audio',
     'avatar',
     'badge',
@@ -314,6 +316,7 @@ if TYPE_CHECKING:
     from .elements.aggrid import AgGrid as aggrid
     from .elements.altair import Altair as altair
     from .elements.anywidget import AnyWidget as anywidget
+    from .elements.attachment import Attachment as attachment
     from .elements.audio import Audio as audio
     from .elements.avatar import Avatar as avatar
     from .elements.badge import Badge as badge
