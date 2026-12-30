@@ -88,3 +88,24 @@ async def test_radio_click_with_user(user: User):
 
     user.find('B').click()  # already selected, should not change
     await user.should_see('Value: B')
+
+
+async def test_radio_required(user: User):
+    radio: ui.radio
+
+    @ui.page('/')
+    def page():
+        nonlocal radio
+        radio = ui.radio({False: 'No', '': 'Unknown', None: 'None'}, value=False, required='Please choose')
+
+    await user.open('/')
+    for value in [False, '', None]:
+        radio.value = value
+        assert radio.validate(), 'falsy options are valid choices'
+
+    radio.set_options(['A', 'B'], value=None)
+    assert not radio.validate()
+    assert radio.error == 'Please choose'
+
+    user.find('A').click()
+    assert radio.error is None

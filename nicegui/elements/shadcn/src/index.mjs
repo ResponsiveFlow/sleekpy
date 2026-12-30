@@ -5,4 +5,5 @@ export { default as DropdownButton } from "./button/DropdownButton.vue";
 export { default as Checkbox } from "./checkbox/Checkbox.vue";
 export { default as Input } from "./input/Input.vue";
 export { default as Number } from "./number/Number.vue";
+export { default as Radio } from "./radio/Radio.vue";
 export { default as Select } from "./select/Select.vue";
