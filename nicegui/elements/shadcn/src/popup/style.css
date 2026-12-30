@@ -1,0 +1,81 @@
+/*
+ * ui.popup is a QMenu on large screens and a QDialog on small ones, where the content is wrapped in [data-slot="popup-content"].
+ * A card, picker or table which is the only child is the popup itself, so that there is no second frame and padding.
+ */
+@layer utilities {
+  [data-slot="popup"].q-menu,
+  [data-slot="popup-content"] {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    width: 18rem;
+    min-width: min-content; /* grow with wider content */
+    padding: 0.625rem;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  [data-slot="popup"].q-menu {
+    border-radius: var(--radius);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
+      0 4px 6px -1px rgb(0 0 0 / 10%),
+      0 2px 4px -2px rgb(0 0 0 / 10%);
+  }
+  [data-slot="popup"].q-menu--square {
+    border-radius: 0;
+  }
+  [data-slot="popup"].q-menu > *,
+  [data-slot="popup-content"] > * {
+    flex-shrink: 0; /* scroll instead of squeezing the content */
+  }
+
+  [data-slot="popup"] > .q-dialog__backdrop {
+    background: rgb(0 0 0 / 10%);
+    backdrop-filter: blur(4px);
+  }
+  [data-slot="popup-content"] {
+    padding: 1rem;
+    border-radius: calc(var(--radius) + 4px);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+
+  /* items bring their own padding */
+  [data-slot="popup"].q-menu:has(> :is(.q-item, .q-list)),
+  [data-slot="popup-content"]:has(> :is(.q-item, .q-list)) {
+    align-items: stretch;
+    gap: 0;
+    padding: 0.25rem;
+  }
+
+  [data-slot="popup"].q-menu:has(> :is(.nicegui-card, .q-date, .q-time, .q-color-picker, .q-table__container):only-child) {
+    width: auto; /* the content decides */
+    min-width: 0; /* a table wider than the screen scrolls */
+    padding: 0;
+  }
+  [data-slot="popup"].q-menu > :is(.nicegui-card, .q-date, .q-time, .q-color-picker, .q-table__container):only-child {
+    align-self: stretch;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  [data-slot="popup-content"]:has(> :is(.nicegui-card, .q-date, .q-time, .q-color-picker, .q-table__container):only-child) {
+    display: contents;
+  }
+  [data-slot="popup-content"] > :is(.nicegui-card, .q-date, .q-time, .q-color-picker, .q-table__container):only-child {
+    box-sizing: border-box;
+    max-width: 100%;
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    border: 0;
+    border-radius: calc(var(--radius) + 4px);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+}
