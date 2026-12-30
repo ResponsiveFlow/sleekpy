@@ -71,14 +71,14 @@
   }
   [data-menu] .q-item > .q-icon,
   [data-menu] .q-item__section--side > .q-icon {
-    font-size: 1.125rem;
+    font-size: 1rem;
   }
   [data-menu] .q-item__label--header {
-    padding: 0.375rem 0.5rem;
-    color: inherit;
-    font-size: 0.875rem;
+    padding: 0.25rem 0.375rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
     font-weight: 500;
-    line-height: 1.25rem;
+    line-height: 1rem;
   }
 
   .q-transition--shadcn-menu-enter-active,

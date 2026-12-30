@@ -27,7 +27,7 @@ def structure_demo():
                 .props('aria-label=Close')
         ui.label('The new name is visible to all members.').classes('text-sm opacity-70')
         name = ui.input('Name', value='My project').classes('w-full')
-        with ui.row().classes('w-full justify-end gap-2'):
+        with ui.card_actions().props('align=right'):
             ui.button('Cancel', variant='outline', on_click=dialog.close)
             ui.button('Save', on_click=lambda: (dialog.close(), ui.notify(name.value)))
 
@@ -65,7 +65,7 @@ def destructive_demo():
             ui.card().classes('w-96'):
         ui.label('Delete file?').classes('text-lg font-semibold')
         ui.label('This action cannot be undone.').classes('text-sm opacity-70')
-        with ui.row().classes('w-full justify-end gap-2'):
+        with ui.card_actions().props('align=right'):
             ui.button('Cancel', variant='outline', on_click=dialog.close)
             ui.button('Delete', variant='destructive', on_click=lambda: dialog.submit(True))
 
@@ -119,9 +119,9 @@ doc.text('Size, position and animation', '''
     | `full-width`, `full-height`          | the dialog uses the available width or height                             |
     | `position`                           | places the dialog at an edge: "top", "bottom", "left" or "right"          |
     | `seamless`                           | there is no backdrop and the page behind the dialog remains usable        |
-    | `backdrop-filter`                    | a CSS filter for the page behind the dialog, e.g. "blur(8px)"             |
+    | `backdrop-filter`                    | a CSS filter for the page behind the dialog (default: "blur(4px)")        |
     | `transition-show`, `transition-hide` | the name of a [Quasar transition](https://quasar.dev/options/transitions) |
-    | `transition-duration`                | the duration of the animation in milliseconds (default: 200)              |
+    | `transition-duration`                | the duration of the animation in milliseconds (default: 100)              |
 
     If the user prefers reduced motion, the dialog only fades in and out, unless you have chosen a transition yourself.
 

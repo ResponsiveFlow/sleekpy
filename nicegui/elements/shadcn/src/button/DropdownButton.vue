@@ -89,7 +89,7 @@ defineExpose({
     v-if="split"
     :id="attrs.id"
     data-slot="button-group"
-    :class="['sk:inline-flex sk:rounded-md sk:align-middle', attrs.class]"
+    :class="['sk:inline-flex sk:rounded-lg sk:align-middle', attrs.class]"
     :style="attrs.style"
   >
     <Button v-bind="mainAttrs" :disable="disable || disableMainBtn" @click="isOpen = false">
@@ -101,10 +101,10 @@ defineExpose({
       :aria-label="toggleAriaLabel || attrs.label"
       :aria-expanded="isOpen"
       aria-haspopup="true"
-      class="sk:px-2!"
+      class="sk:px-1.5!"
     >
       <span :class="['sk:inline-flex sk:transition-transform', isOpen && !noIconAnimation && 'sk:rotate-180']">
-        <q-icon v-if="dropdownIcon" :name="dropdownIcon" class="sk:text-[1.3em]" aria-hidden="true" />
+        <q-icon v-if="dropdownIcon" :name="dropdownIcon" class="sk:text-[1.15em]" aria-hidden="true" />
         <svg v-else class="sk:size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -134,7 +134,7 @@ defineExpose({
   >
     <slot name="label" />
     <span :class="['sk:inline-flex sk:transition-transform', isOpen && !noIconAnimation && 'sk:rotate-180']">
-      <q-icon v-if="dropdownIcon" :name="dropdownIcon" class="sk:text-[1.3em]" aria-hidden="true" />
+      <q-icon v-if="dropdownIcon" :name="dropdownIcon" class="sk:text-[1.15em]" aria-hidden="true" />
       <svg v-else class="sk:size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
       </svg>

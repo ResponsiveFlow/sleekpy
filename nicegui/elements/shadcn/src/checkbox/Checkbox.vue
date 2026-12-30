@@ -115,7 +115,7 @@ defineExpose({ toggle, focus: () => control.value?.focus(), blur: () => control.
         data-slot="checkbox-box"
         :class="[
           'sk:relative sk:flex sk:size-4 sk:shrink-0 sk:items-center sk:justify-center sk:rounded-[4px] sk:border',
-          'sk:shadow-xs sk:transition-shadow sk:group-focus-visible/checkbox:border-ring',
+          'sk:transition-colors sk:group-focus-visible/checkbox:border-ring',
           'sk:group-focus-visible/checkbox:ring-3 sk:group-focus-visible/checkbox:ring-ring/50',
           boxColor,
         ]"

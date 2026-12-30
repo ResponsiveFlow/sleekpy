@@ -24,7 +24,7 @@ def icons() -> None:
 @doc.demo('Variants', '''
     The `variant` parameter defines the look of a button.
     Use "default" for the main action and the quieter variants for everything else.
-    "destructive" is meant for actions like deleting data.
+    "destructive" is meant for actions like deleting data. It is light red; use `color='red'` for a solid red button.
 
     Quasar's props are translated, so existing code keeps working:
     "flat" looks like "ghost" and "outline" looks like the variant of the same name.

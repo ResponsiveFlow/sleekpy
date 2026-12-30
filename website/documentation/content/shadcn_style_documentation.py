@@ -27,6 +27,8 @@ def main_demo() -> None:
 
 @doc.demo('Variants', '''
     [`ui.button`](button) and [`ui.dropdown_button`](button_dropdown) have a `variant` and a `size`.
+    The look follows the style "Nova" of shadcn.
+
     To use another variant for all buttons of an app, change the default with
     [`default_props`](element#default_props).
 

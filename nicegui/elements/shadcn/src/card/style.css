@@ -54,6 +54,34 @@
   --color-card-foreground: var(--card-foreground);
 }
 
+@layer base {
+  [data-slot="card-footer"] {
+    box-sizing: border-box;
+    padding: 0.5rem;
+  }
+
+  /*
+   * At the end of a card the actions are a gray band from edge to edge, separated by a line.
+   * The padding of the card is up to the user, so the band is painted beyond the element and cut off by the card.
+   * In contrast to negative margins or a pseudo element, the image of a border doesn't cause scrollbars.
+   */
+  [data-slot="card"]:has(> [data-slot="card-footer"]:last-child) {
+    overflow: clip;
+  }
+  [data-slot="card"] > [data-slot="card-footer"]:last-child {
+    align-self: stretch;
+    padding: var(--nicegui-default-padding) 0 0;
+  }
+  [data-slot="card"] > [data-slot="card-footer"]:last-child:not([class*="bg-"]) {
+    border: 0 solid;
+    border-image: linear-gradient(var(--border) 1px, color-mix(in oklab, var(--muted) 50%, transparent) 1px) 0 fill /
+      0 / 0 4rem 4rem;
+  }
+  [data-slot="card"]:is(.nicegui-card-tight, .p-0) > [data-slot="card-footer"]:last-child {
+    padding: var(--nicegui-default-padding);
+  }
+}
+
 @layer utilities {
   /* a border added by the user replaces the ring */
   [data-slot="card"].border {

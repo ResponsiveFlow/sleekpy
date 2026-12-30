@@ -68,7 +68,7 @@ function clear() {
 
 const textareaClasses = computed(() => [
   "sk:box-border sk:self-stretch sk:max-h-full",
-  props.dense ? "sk:min-h-7.5 sk:py-[5px]" : "sk:min-h-8.5 sk:py-[7px]",
+  props.dense ? "sk:min-h-6.5 sk:py-[3px]" : "sk:min-h-7.5 sk:py-[5px]",
   props.autogrow
     ? "sk:resize-none sk:field-sizing-content sk:[contain:inline-size] sk:[contain-intrinsic-inline-size:10em]"
     : props.disable
@@ -81,12 +81,12 @@ const textareaFieldClasses = computed(() => [
   "sk:[&>div:has(>[data-slot=input-group])]:min-h-0 sk:[&>div:has(>[data-slot=input-group])]:grow",
   "sk:[&>div:has(>[data-slot=input-group])]:items-start",
   "sk:[&>div>[data-slot=input-group]]:self-stretch sk:[&>div>[data-slot=input-group]]:items-start",
-  "sk:[&>div>[data-slot=input-group]>svg]:my-2",
+  "sk:[&>div>[data-slot=input-group]>svg]:my-1.5",
   // half the height of a single line, because rounded-full would cut off the corners of the text
-  props.rounded && "sk:[&>div>[data-slot=input-group]]:rounded-[1.125rem]",
+  props.rounded && "sk:[&>div>[data-slot=input-group]]:rounded-[1rem]",
   props.dense
-    ? "sk:[&>div>[data-slot=input-group]>:is(span,button)]:min-h-7.5 sk:[&>div>[data-slot=input-group]>span:not([data-slot])]:py-[5px]"
-    : "sk:[&>div>[data-slot=input-group]>:is(span,button)]:min-h-8.5 sk:[&>div>[data-slot=input-group]>span:not([data-slot])]:py-[7px]",
+    ? "sk:[&>div>[data-slot=input-group]>:is(span,button)]:min-h-6.5 sk:[&>div>[data-slot=input-group]>span:not([data-slot])]:py-[3px]"
+    : "sk:[&>div>[data-slot=input-group]>:is(span,button)]:min-h-7.5 sk:[&>div>[data-slot=input-group]>span:not([data-slot])]:py-[5px]",
 ]);
 
 // browsers without "field-sizing: content" need to measure the height
@@ -139,7 +139,7 @@ onMounted(() => {
           // stretched, so that the control and its tooltip react to the entire height of the box
           'sk:relative sk:flex sk:min-w-0 sk:flex-1 sk:self-stretch',
           // without anything to its right the scrollbar and the resize handle belong to the edge of the box
-          isTextarea && 'sk:last:-mr-3 sk:last:*:pr-3',
+          isTextarea && 'sk:last:-mr-2.5 sk:last:*:pr-2.5',
         ]"
       >
         <component

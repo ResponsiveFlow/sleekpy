@@ -204,6 +204,17 @@ def page() -> None:
             ui.dropdown_button('Disabilitato', variant='secondary').disable()
 
         with section('Card').classes('items-start'):
+            with ui.card().classes('w-96 items-stretch'):
+                with ui.row(wrap=False).classes('items-start justify-between'):
+                    with ui.column().classes('gap-1'):
+                        ui.label('Accedi al tuo account').classes('text-base font-medium leading-snug')
+                        ui.label('Inserisci la tua email per accedere').classes('text-sm opacity-60')
+                    ui.button('Registrati', variant='link')
+                ui.input('Email', placeholder='m@esempio.it')
+                ui.input('Password', password=True)
+                with ui.card_actions().props('vertical'):
+                    ui.button('Accedi')
+                    ui.button('Accedi con Google', variant='outline')
             with ui.card():
                 ui.label('Abbonamento Pro').classes('font-semibold')
                 ui.label('Rinnovo il 12 marzo').classes('text-sm opacity-60')
@@ -213,11 +224,11 @@ def page() -> None:
                 with ui.card_section():
                     ui.label('Escursione').classes('font-semibold')
                     ui.label('Tre giorni in montagna').classes('text-sm opacity-60')
-                with ui.card_actions().props('align=right').classes('w-full'):
+                with ui.card_actions().props('align=right'):
                     ui.button('Annulla', variant='ghost')
                     ui.button('Prenota')
-            with ui.card().props('flat bordered'):
-                ui.label('Senza ombra')
+            with ui.card().classes('shadow-lg'):
+                ui.label('Con ombra')
 
         with section('Dialog'):
             with ui.dialog() as profile, ui.card().classes('w-96 items-stretch'):
@@ -227,7 +238,7 @@ def page() -> None:
                         .props('aria-label=Chiudi')
                 ui.input('Il tuo nome', value='Ada')
                 ui.select(['Italiano', 'Inglese'], label='Lingua', value='Italiano')
-                with ui.row().classes('justify-end gap-2'):
+                with ui.card_actions().props('align=right'):
                     ui.button('Annulla', variant='outline', on_click=profile.close)
                     ui.button('Salva', on_click=profile.close)
             ui.button('Modifica profilo', on_click=profile.open, variant='outline')
@@ -235,7 +246,7 @@ def page() -> None:
             with ui.dialog().props('persistent') as confirm, ui.card().classes('w-96'):
                 ui.label('Eliminare il progetto?').classes('text-lg font-semibold')
                 ui.label('Questa azione non si può annullare.').classes('text-sm opacity-60')
-                with ui.row().classes('w-full justify-end gap-2'):
+                with ui.card_actions().props('align=right'):
                     ui.button('Annulla', variant='outline', on_click=confirm.close)
                     ui.button('Elimina', variant='destructive', on_click=lambda: confirm.submit(True))
 

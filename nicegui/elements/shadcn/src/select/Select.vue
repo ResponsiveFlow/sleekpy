@@ -227,10 +227,10 @@ onMounted(() => {
       <input v-if="name" type="hidden" :name="name" :value="text" :disabled="disable" />
     </template>
     <template v-if="!hideDropdownIcon" #indicator>
-      <q-icon v-if="dropdownIcon" :name="dropdownIcon" class="sk:text-lg sk:opacity-50" aria-hidden="true" />
+      <q-icon v-if="dropdownIcon" :name="dropdownIcon" class="sk:text-lg sk:text-muted-foreground" aria-hidden="true" />
       <svg
         v-else
-        :class="['sk:size-4 sk:shrink-0 sk:opacity-50', isInteractive && 'sk:cursor-pointer']"
+        :class="['sk:size-4 sk:shrink-0 sk:text-muted-foreground', isInteractive && 'sk:cursor-pointer']"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -271,7 +271,7 @@ onMounted(() => {
           :aria-selected="selectedValues.has(valueOf(option))"
           :aria-disabled="isDisabled(option) || undefined"
           :class="[
-            'sk:relative sk:flex sk:min-h-8 sk:cursor-default sk:items-center sk:rounded-sm sk:py-1.5 sk:pr-8 sk:pl-2 sk:select-none',
+            'sk:relative sk:flex sk:min-h-7 sk:cursor-default sk:items-center sk:rounded-md sk:py-1 sk:pr-8 sk:pl-1.5 sk:select-none',
             isDisabled(option) && 'sk:opacity-50',
             index === activeIndex && 'sk:bg-accent sk:text-accent-foreground',
           ]"

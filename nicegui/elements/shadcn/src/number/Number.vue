@@ -15,6 +15,7 @@ const props = defineProps({
   disable: Boolean,
   readonly: Boolean,
   hideControls: Boolean,
+  dense: Boolean,
   inputClass: [String, Array, Object],
 });
 
@@ -113,6 +114,7 @@ defineExpose({
     :step="step"
     :disable="disable"
     :readonly="readonly"
+    :dense="dense"
     :input-class="[
       'sk:[appearance:textfield] sk:[&::-webkit-inner-spin-button]:hidden sk:[&::-webkit-outer-spin-button]:hidden',
       inputClass,
@@ -123,7 +125,7 @@ defineExpose({
       <slot :name="name" v-bind="slotProps || {}" />
     </template>
     <template v-if="type === 'number' && !hideControls" #indicator>
-      <span data-slot="number-controls" class="sk:-mr-1.5 sk:flex sk:shrink-0 sk:flex-col" @mousedown.prevent>
+      <span data-slot="number-controls" class="sk:-mr-1 sk:flex sk:shrink-0 sk:flex-col" @mousedown.prevent>
         <!-- aria-disabled, because a click on a natively disabled button would take the focus from the field -->
         <span
           v-for="{ direction, label, path } in BUTTONS"
@@ -132,7 +134,8 @@ defineExpose({
           :aria-label="label"
           :aria-disabled="!canStep[direction] || undefined"
           :class="[
-            'sk:flex sk:h-3.5 sk:w-5 sk:items-center sk:justify-center sk:rounded-sm sk:select-none',
+            'sk:flex sk:w-5 sk:items-center sk:justify-center sk:rounded-sm sk:select-none',
+            dense ? 'sk:h-3' : 'sk:h-3.5',
             'sk:text-muted-foreground sk:transition-colors',
             canStep[direction] ? 'sk:cursor-pointer sk:hover:bg-accent sk:hover:text-accent-foreground' : 'sk:opacity-40',
           ]"

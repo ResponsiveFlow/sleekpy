@@ -13,7 +13,7 @@ class Card(SortableElement, component='card.js', default_classes='nicegui-card')
 
         This element is based on the `shadcn-vue card <https://www.shadcn-vue.com/docs/components/card>`_
         and supports the props of Quasar's `QCard <https://quasar.dev/vue-components/card>`_.
-        It provides a container with a thin outline, rounded corners and a subtle shadow.
+        It provides a container with a thin outline and rounded corners.
 
         Note:
         In contrast to Quasar's QCard,
@@ -50,6 +50,8 @@ class CardActions(Element, component='card_actions.js'):
         """Card Actions
 
         This element is a container which arranges the buttons of a card.
+        At the end of a card it is a gray band from edge to edge.
+        Set the background with a class like ``bg-transparent`` to remove it.
         It supports the props of Quasar's `QCardActions <https://quasar.dev/vue-components/card#qcardactions-api>`_.
         """
         super().__init__()

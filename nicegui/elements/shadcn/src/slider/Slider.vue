@@ -424,7 +424,7 @@ const thumbData = computed(() =>
     const isColored = labelColor && labelColor !== "primary";
     return {
       label: labelValue ?? value,
-      thumbClass: thumbColor && thumbColor !== "primary" ? `sk:border-current text-${thumbColor}` : "sk:border-primary",
+      thumbClass: thumbColor && thumbColor !== "primary" ? `sk:border-current text-${thumbColor}` : "sk:border-ring",
       labelClass: [
         isColored ? `bg-${labelColor}` : "sk:bg-primary",
         labelTextColor ? `text-${labelTextColor}` : isColored ? "text-white" : "sk:text-primary-foreground",
@@ -489,7 +489,7 @@ defineExpose({ focus });
               ? 'sk:cursor-grab'
               : 'sk:cursor-grabbing',
       ]"
-      :style="{ '--slider-thumb': thumbSize || '1rem' }"
+      :style="{ '--slider-thumb': thumbSize || '0.75rem' }"
       @mousedown.prevent
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
@@ -501,7 +501,7 @@ defineExpose({ focus });
         data-slot="slider-track"
         :class="[
           'sk:relative sk:shrink-0 sk:overflow-hidden sk:rounded-full',
-          vertical ? 'sk:h-full sk:w-1.5' : 'sk:h-1.5 sk:w-full',
+          vertical ? 'sk:h-full sk:w-1' : 'sk:h-1 sk:w-full',
           trackColor ? `bg-${trackColor}` : 'sk:bg-muted',
         ]"
         :style="{ [vertical ? 'width' : 'height']: trackSize }"
@@ -542,8 +542,8 @@ defineExpose({ focus });
         :aria-valuetext="`${thumbData[0].label}–${thumbData[1].label}`"
         v-bind="stateAttrs"
         :class="[
-          'sk:absolute sk:rounded-full sk:outline-none sk:ring-ring/50 sk:focus-visible:ring-4',
-          vertical ? 'sk:w-1.5' : 'sk:h-1.5',
+          'sk:absolute sk:rounded-full sk:outline-none sk:ring-ring/50 sk:focus-visible:ring-3',
+          vertical ? 'sk:w-1' : 'sk:h-1',
         ]"
         :style="selectionStyle"
         @keydown="onKeydown($event, RANGE_HANDLE)"
@@ -558,10 +558,10 @@ defineExpose({ focus });
         v-bind="dragOnlyRange && range ? {} : { ...thumb.aria, ...attrsOf(true) }"
         :class="[
           'sk:group/thumb sk:absolute sk:box-border sk:size-(--slider-thumb) sk:rounded-full sk:border sk:border-solid',
-          'sk:bg-white sk:shadow-sm sk:ring-ring/50 sk:outline-none sk:transition-[box-shadow,opacity]',
-          'sk:focus-visible:ring-4',
-          editable && 'sk:hover:ring-4',
-          (activeIndex === index || activeIndex === RANGE_HANDLE) && 'sk:ring-4',
+          'sk:bg-white sk:ring-ring/50 sk:outline-none sk:transition-[box-shadow,opacity]',
+          'sk:focus-visible:ring-3 sk:after:absolute sk:after:-inset-2',
+          editable && 'sk:hover:ring-3',
+          (activeIndex === index || activeIndex === RANGE_HANDLE) && 'sk:ring-3',
           activeIndex === index && 'sk:z-1',
           hasNoValue && !dragRatios && 'sk:not-focus-visible:not-group-hover/slider:opacity-0',
           thumb.thumbClass,

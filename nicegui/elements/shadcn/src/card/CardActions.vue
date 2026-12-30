@@ -1,5 +1,6 @@
 <script setup>
 // Based on the card footer of shadcn-vue (MIT, see LICENSE-shadcn-vue) with the interface of Quasar's QCardActions.
+// The padding and the gray band at the bottom of the card are in style.css, because they depend on the card.
 import { computed } from "vue";
 
 const props = defineProps({
@@ -31,7 +32,7 @@ const layout = computed(() =>
 </script>
 
 <template>
-  <div data-slot="card-footer" :class="['q-card__actions sk:flex sk:gap-2 sk:p-2', layout]">
+  <div data-slot="card-footer" :class="['q-card__actions sk:flex sk:gap-2', layout]">
     <slot />
   </div>
 </template>

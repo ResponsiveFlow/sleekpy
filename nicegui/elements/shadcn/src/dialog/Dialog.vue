@@ -6,7 +6,7 @@ const props = defineProps({
   position: { type: String, default: "standard" },
   transitionShow: String,
   transitionHide: String,
-  transitionDuration: { type: [String, Number], default: 200 },
+  transitionDuration: { type: [String, Number], default: 100 },
 });
 
 // undefined means Quasar's default, which is sliding in from the given position

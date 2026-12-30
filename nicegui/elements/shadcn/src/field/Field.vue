@@ -13,11 +13,11 @@ const props = defineProps({
 defineEmits(["clear", "box-click"]);
 
 const boxClasses = computed(() => {
-  const shape = props.rounded ? "sk:rounded-full sk:px-4" : props.square ? "sk:px-3" : "sk:rounded-md sk:px-3";
-  const size = props.dense ? "sk:min-h-8" : "sk:min-h-9";
+  const shape = props.rounded ? "sk:rounded-full sk:px-3" : props.square ? "sk:px-2.5" : "sk:rounded-lg sk:px-2.5";
+  const size = props.dense ? "sk:min-h-7" : "sk:min-h-8";
   if (props.borderless) return [shape, size, "sk:border-transparent"];
   if (props.filled || props.standout) return [shape, size, "sk:border-transparent sk:bg-muted"];
-  return [shape, size, "sk:border-input sk:shadow-xs sk:dark:bg-input/30"];
+  return [shape, size, "sk:border-input", props.disable ? "sk:bg-input/50 sk:dark:bg-input/80" : "sk:dark:bg-input/30"];
 });
 </script>
 
@@ -42,7 +42,7 @@ const boxClasses = computed(() => {
       <div
         data-slot="input-group"
         :class="[
-          'sk:relative sk:flex sk:min-w-0 sk:flex-1 sk:items-center sk:gap-2 sk:border sk:text-base sk:md:text-sm',
+          'sk:relative sk:flex sk:min-w-0 sk:flex-1 sk:items-center sk:gap-1.5 sk:border sk:text-base sk:md:text-sm',
           'sk:transition-[color,box-shadow] sk:has-[[data-control]:focus-visible]:border-ring',
           'sk:has-[[data-control]:focus-visible]:ring-3 sk:has-[[data-control]:focus-visible]:ring-ring/50',
           error && 'sk:border-destructive! sk:has-[[data-control]:focus-visible]:ring-destructive/20!',

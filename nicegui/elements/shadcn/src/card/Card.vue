@@ -21,8 +21,8 @@ defineProps({
       'q-card sk:bg-card sk:text-card-foreground',
       square ? 'sk:rounded-none' : 'sk:rounded-xl',
       bordered && 'sk:border sk:border-border',
-      !flat && !bordered && 'sk:ring-1 sk:ring-border',
-      flat ? 'sk:shadow-none' : 'sk:shadow-sm',
+      !flat && !bordered && 'sk:ring-1 sk:ring-foreground/10',
+      (flat || bordered) && 'sk:shadow-none',
     ]"
   >
     <slot />

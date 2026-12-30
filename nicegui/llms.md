@@ -249,6 +249,8 @@ ui.button(icon='close', variant='ghost', size='icon').props('aria-label=Close')
 - Most Quasar props still work (`flat`, `outline`, `round`, `dense`, `loading`, `clearable`, `use-chips`, `label-always`, …). Prefer `variant` and `size` over `flat`, `outline`, `dense` in new code.
 - With `variant='outline'` or `'ghost'`, pass a Quasar color name or a registered custom color: Tailwind and CSS colors always fill the background.
 - `ui.tabs(variant='line')` underlines the active tab, e.g. in a `ui.header`; the default is a gray list with a raised active tab.
+- `ui.card_actions()` at the end of a `ui.card` is a gray band from edge to edge. Use `.props('vertical')` for buttons over the full width.
+- `variant='destructive'` buttons are light red with red text; use `color='red'` for solid red.
 - `ui.menu_item('Delete', on_click=handler, variant='destructive')` is a red item.
 - When changing the background of a `ui.tooltip`, set the text color, too: `.classes('bg-green text-white')`.
 - Quasar's design props for fields (`outlined`, `filled`, `standout`, `borderless`) are unnecessary.
@@ -311,7 +313,7 @@ with ui.column():            # vertical flex column
     ui.label('Top')
     ui.label('Bottom')
 
-with ui.card():              # shadcn-style card with outline and subtle shadow
+with ui.card():              # shadcn-style card with outline, but without shadow
     with ui.card_section():
         ui.label('Title')
 
@@ -600,7 +602,7 @@ with ui.tab_panels(tabs, value='home'):
 # Dialog
 with ui.dialog() as dialog, ui.card():  # the card directly inside provides frame and padding
     ui.label('Are you sure?')
-    with ui.row().classes('w-full justify-end gap-2'):
+    with ui.card_actions().props('align=right'):
         ui.button('Cancel', variant='outline', on_click=dialog.close)
         ui.button('Delete', variant='destructive', on_click=lambda: dialog.submit(True))
 ui.button('Open', on_click=dialog.open)

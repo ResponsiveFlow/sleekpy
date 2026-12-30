@@ -58,10 +58,14 @@ const tabStop = computed(() => {
   return index > -1 ? index : items.value.findIndex((item) => !item.disable);
 });
 
+const CHECKED = "sk:border-primary sk:bg-primary sk:text-primary-foreground";
+
 function circleColor(color, checked, keepColor) {
   // "primary" means the primary color of the shadcn theme
-  if (color && color !== "primary" && (checked || keepColor)) return `sk:border-current text-${color}`;
-  return ["sk:text-primary", props.error ? "sk:border-destructive" : "sk:border-input"];
+  const isCustom = color && color !== "primary";
+  if (checked) return isCustom ? `sk:border-transparent bg-${color} text-white` : CHECKED;
+  if (isCustom && keepColor) return `sk:border-current text-${color}`;
+  return ["sk:dark:bg-input/30", props.error ? "sk:border-destructive" : "sk:border-input"];
 }
 
 function select(item) {
@@ -102,7 +106,7 @@ function onFocusChange(name, event) {
     :class="[
       'sk:flex',
       inline ? 'sk:flex-wrap sk:items-center' : 'sk:flex-col sk:items-start',
-      inline ? (dense ? 'sk:gap-x-3 sk:gap-y-1.5' : 'sk:gap-x-4 sk:gap-y-3') : dense ? 'sk:gap-1.5' : 'sk:gap-3',
+      inline ? (dense ? 'sk:gap-x-3 sk:gap-y-1.5' : 'sk:gap-x-4 sk:gap-y-3') : dense ? 'sk:gap-1' : 'sk:gap-2',
     ]"
     @focusin="onFocusChange('focus', $event)"
     @focusout="onFocusChange('blur', $event)"
@@ -139,7 +143,7 @@ function onFocusChange(name, event) {
         data-slot="radio-group-circle"
         :class="[
           'sk:box-border sk:flex sk:size-4 sk:shrink-0 sk:items-center sk:justify-center sk:rounded-full sk:border',
-          'sk:shadow-xs sk:transition-shadow sk:dark:bg-input/30 sk:group-focus-visible/radio:border-ring',
+          'sk:transition-colors sk:group-focus-visible/radio:border-ring',
           'sk:group-focus-visible/radio:ring-3 sk:group-focus-visible/radio:ring-ring/50',
           item.color,
         ]"

@@ -141,7 +141,7 @@ defineExpose({ toggle, focus: () => control.value?.focus(), blur: () => control.
         :style="{ fontSize }"
         :class="[
           'sk:box-border sk:inline-flex sk:h-[1.15em] sk:w-[2em] sk:shrink-0 sk:items-center sk:rounded-full sk:border',
-          'sk:shadow-xs sk:transition-all sk:group-focus-visible/switch:border-ring',
+          'sk:transition-all sk:group-focus-visible/switch:border-ring',
           'sk:group-focus-visible/switch:ring-3 sk:group-focus-visible/switch:ring-ring/50',
           error && !isTrue ? 'sk:border-destructive' : 'sk:border-transparent',
           trackColor,

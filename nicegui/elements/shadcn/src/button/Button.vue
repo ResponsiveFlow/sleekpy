@@ -104,17 +104,19 @@ const isIconOnly = computed(
   () => props.size?.startsWith("icon") || props.round || (props.icon && !hasLabel.value && !props.iconRight),
 );
 
+const actualSize = computed(() => (props.dense ? SMALLER[namedSize.value] : namedSize.value));
+
 const sizeClasses = computed(() => {
   if (props.fab) return "sk:min-h-14 sk:min-w-14 sk:p-4 sk:shadow-lg";
   if (props.fabMini) return "sk:min-h-10 sk:min-w-10 sk:p-2 sk:shadow-lg";
   if (!namedSize.value) return isIconOnly.value ? "sk:p-[0.4em]" : "sk:px-[1em] sk:py-[0.4em]";
-  const size = props.dense ? SMALLER[namedSize.value] : namedSize.value;
-  return (isIconOnly.value ? ICON_SIZES : SIZES)[size];
+  return (isIconOnly.value ? ICON_SIZES : SIZES)[actualSize.value];
 });
 
 const shapeClasses = computed(() => {
   if (props.round || props.rounded || props.fab || props.fabMini) return "sk:rounded-full";
-  return props.square ? "sk:rounded-none" : "sk:rounded-md";
+  if (props.square) return "sk:rounded-none";
+  return ["xs", "sm"].includes(actualSize.value) ? "sk:rounded-md" : "sk:rounded-lg";
 });
 
 const ALIGNMENTS = {
@@ -165,9 +167,9 @@ function blockWhenDisabled(event) {
         <path d="M21 12a9 9 0 1 1-6.219-8.56" stroke-linecap="round" />
       </svg>
     </slot>
-    <q-icon v-if="icon && !loading" :name="icon" class="sk:text-[1.3em]" aria-hidden="true" />
+    <q-icon v-if="icon && !loading" :name="icon" class="sk:text-[1.15em]" aria-hidden="true" />
     <span v-if="hasLabel">{{ label }}</span>
-    <q-icon v-if="iconRight" :name="iconRight" class="sk:text-[1.3em]" aria-hidden="true" />
+    <q-icon v-if="iconRight" :name="iconRight" class="sk:text-[1.15em]" aria-hidden="true" />
     <slot />
   </component>
 </template>

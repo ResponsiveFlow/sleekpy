@@ -22,6 +22,8 @@ class ColorPicker(Menu):
         :param value: whether the menu is already opened (default: ``False``)
         """
         super().__init__(value=value)
+        # fade only, because scaling the picker would shift the color below the mouse while it opens
+        self._props['transition-show'] = 'fade'
         self._pick_handlers = [on_pick] if on_pick else []
         with self:
             def handle_change(e: GenericEventArguments):
