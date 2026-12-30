@@ -1,25 +1,28 @@
 /*
- * Toasts in the look of shadcn's "sonner", used by ui.notify and ui.notification. The DOM is created by Quasar's Notify plugin.
+ * Notifications in the look of shadcn's "toast", used by ui.notify and ui.notification. The DOM is created by Quasar's Notify plugin.
  * Without a color given by the user, they have the class "text-popover-foreground" and, if there is a type, "bg-popover" and [data-type].
+ * [data-icon] replaces the default icon of the type by shadcn's (Lucide) icon, [data-close] marks that the last action closes.
  */
 @layer base {
   .q-notification {
     box-sizing: border-box;
+    width: 24rem;
     min-height: 0;
-    max-width: min(28rem, calc(100vw - 20px));
-    border-radius: var(--radius);
-    padding: 0.75rem 1rem;
+    max-width: calc(100vw - 20px); /* Quasar's margins */
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) * 1.8); /* shadcn's "rounded-2xl" */
+    padding: 1rem;
     box-shadow:
-      0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
-      0 4px 6px -1px rgb(0 0 0 / 10%),
-      0 2px 4px -2px rgb(0 0 0 / 10%);
+      0 10px 15px -3px rgb(0 0 0 / 10%),
+      0 4px 6px -4px rgb(0 0 0 / 10%);
     font-size: 0.875rem;
     line-height: 1.25rem;
     transition:
-      transform 0.4s ease,
-      opacity 0.4s ease;
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .q-notification.text-popover-foreground {
+    border-color: var(--border);
     background: var(--popover);
     color: var(--popover-foreground);
   }
@@ -43,14 +46,17 @@
 
   .q-notification__content {
     flex-wrap: nowrap;
-    gap: 0.5rem;
+    gap: 0.75rem;
+    min-width: 0;
   }
   .q-notification__message {
+    min-width: 0;
     padding: 0;
     font-weight: 500;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
   }
   .q-notification__caption {
+    margin-top: 0.25rem;
     opacity: 0.8;
     font-size: inherit;
     font-weight: 400;
@@ -63,48 +69,48 @@
   .q-notification .q-notification__icon,
   .q-notification .q-notification__spinner,
   .q-notification .q-notification__avatar {
-    flex-shrink: 0;
+    flex: none;
     margin: 0;
-    font-size: 1.125rem;
+    font-size: 1rem;
   }
   .q-notification .q-notification__avatar {
     font-size: 1.5rem;
   }
-  /* the colors of ui.colors, darker or lighter where the default colors have too little contrast */
-  .q-notification.bg-popover[data-type="positive"] .q-notification__icon {
-    color: color-mix(in oklab, var(--q-positive), black 20%);
-  }
   .q-notification.bg-popover[data-type="negative"] .q-notification__icon {
-    color: var(--q-negative);
+    color: var(--destructive);
   }
-  .q-notification.bg-popover[data-type="warning"] .q-notification__icon {
-    color: color-mix(in oklab, var(--q-warning), black 25%);
+  /* the icon font is replaced by a mask in the color of the text; its ligature is hidden by the font size */
+  .q-notification[data-icon] .q-notification__icon {
+    width: 1rem;
+    height: 1rem;
+    overflow: hidden;
+    font-size: 0;
+    background-color: currentColor;
+    mask-repeat: no-repeat;
+    mask-size: 100%;
   }
-  .q-notification.bg-popover[data-type="info"] .q-notification__icon {
-    color: color-mix(in oklab, var(--q-info), black 25%);
+  .q-notification[data-icon="positive"] .q-notification__icon {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='m9 12 2 2 4-4'/></svg>");
   }
-  .body--dark .q-notification.bg-popover[data-type="positive"] .q-notification__icon {
-    color: var(--q-positive);
+  .q-notification[data-icon="info"] .q-notification__icon {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><path d='M12 16v-4'/><path d='M12 8h.01'/></svg>");
   }
-  .body--dark .q-notification.bg-popover[data-type="negative"] .q-notification__icon {
-    color: color-mix(in oklab, var(--q-negative), white 30%);
+  .q-notification[data-icon="warning"] .q-notification__icon {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/><path d='M12 9v4'/><path d='M12 17h.01'/></svg>");
   }
-  .body--dark .q-notification.bg-popover[data-type="warning"] .q-notification__icon {
-    color: var(--q-warning);
-  }
-  .body--dark .q-notification.bg-popover[data-type="info"] .q-notification__icon {
-    color: var(--q-info);
+  .q-notification[data-icon="negative"] .q-notification__icon {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m15 9-6 6'/><path d='M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z'/><path d='m9 9 6 6'/></svg>");
   }
 
   .q-notification .q-notification__actions {
     gap: 0.5rem;
     margin: 0;
-    margin-inline-start: 1rem;
+    margin-inline-start: 0.75rem;
     padding: 0;
     color: inherit;
   }
   .q-notification--multi-line .q-notification__actions {
-    margin: 0.5rem 0 0;
+    margin: 0.75rem 0 0;
   }
   .q-notification__actions .q-btn {
     min-height: 1.75rem;
@@ -133,10 +139,44 @@
   .q-notification__actions .q-btn--flat > .q-focus-helper {
     display: none;
   }
+  .q-notification.text-popover-foreground:is(.bg-popover, :not([class*=" bg-"])) .q-btn--flat {
+    border-color: var(--border);
+  }
+  .q-notification.text-popover-foreground:is(.bg-popover, :not([class*=" bg-"])) .q-btn--flat:hover {
+    background: var(--muted);
+  }
+  .body--dark .q-notification.text-popover-foreground:is(.bg-popover, :not([class*=" bg-"])) .q-btn--flat {
+    border-color: var(--input);
+    background: color-mix(in oklab, var(--input) 30%, transparent);
+  }
+  .body--dark .q-notification.text-popover-foreground:is(.bg-popover, :not([class*=" bg-"])) .q-btn--flat:hover {
+    background: color-mix(in oklab, var(--input) 50%, transparent);
+  }
+  /* the close button is a ghost button */
+  .q-notification[data-close] .q-notification__actions .q-btn:last-child {
+    min-width: 1.75rem;
+    padding: 0 0.5rem;
+    border-color: transparent;
+    background: transparent;
+  }
+  .q-notification[data-close] .q-notification__actions .q-btn:last-child:hover {
+    background: color-mix(in oklab, currentColor 8%, transparent);
+  }
+  .body--dark .q-notification.text-popover-foreground:is(.bg-popover, :not([class*=" bg-"]))[data-close] .q-notification__actions .q-btn:last-child,
+  .q-notification.text-popover-foreground:is(.bg-popover, :not([class*=" bg-"]))[data-close] .q-notification__actions .q-btn:last-child {
+    border-color: transparent;
+    background: transparent;
+    color: var(--muted-foreground);
+  }
+  .body--dark .q-notification.text-popover-foreground:is(.bg-popover, :not([class*=" bg-"]))[data-close] .q-notification__actions .q-btn:last-child:hover,
+  .q-notification.text-popover-foreground:is(.bg-popover, :not([class*=" bg-"]))[data-close] .q-notification__actions .q-btn:last-child:hover {
+    background: var(--muted);
+    color: var(--foreground);
+  }
   .q-notification__actions .q-btn:focus-visible {
     box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
   }
-  .q-notification__actions .q-btn--flat:focus-visible {
+  .q-notification.q-notification.q-notification .q-notification__actions .q-btn--flat:focus-visible {
     border-color: var(--ring);
   }
   .q-notification:not(.text-popover-foreground) .q-btn:focus-visible {
@@ -148,9 +188,9 @@
   }
 
   .q-notification .q-notification__progress {
-    right: calc(var(--radius) - 1rem);
-    bottom: -0.75rem;
-    left: calc(var(--radius) - 1rem);
+    right: calc(var(--radius) * 1.8 - 1rem);
+    bottom: -1rem;
+    left: calc(var(--radius) * 1.8 - 1rem);
     height: 2px;
   }
 
@@ -174,6 +214,27 @@
     bottom: -1.25rem;
   }
 
+  /* slide in and out from the edge of the screen */
+  .q-notification:is(
+    .q-notification--top-left-enter-from,
+    .q-notification--top-left-leave-to,
+    .q-notification--top-enter-from,
+    .q-notification--top-leave-to,
+    .q-notification--top-right-enter-from,
+    .q-notification--top-right-leave-to
+  ) {
+    transform: translateY(-100%);
+  }
+  .q-notification:is(
+    .q-notification--bottom-left-enter-from,
+    .q-notification--bottom-left-leave-to,
+    .q-notification--bottom-enter-from,
+    .q-notification--bottom-leave-to,
+    .q-notification--bottom-right-enter-from,
+    .q-notification--bottom-right-leave-to
+  ) {
+    transform: translateY(100%);
+  }
   /* Quasar rotates the toasts at these positions */
   .q-notification:is(
     .q-notification--left-enter-from,

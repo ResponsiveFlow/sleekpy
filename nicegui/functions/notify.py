@@ -40,6 +40,7 @@ def notify(message: Any, *,
 
     Displays a notification on the screen.
     It is based on Quasar's `Notify <https://quasar.dev/quasar-plugins/notify>`_ plugin, but looks like a toast of shadcn.
+    For a title with a description or an action, see ``ui.toast``.
 
     :param message: content of the notification
     :param position: position on the screen ("top-left", "top-right", "bottom-left", "bottom-right", "top", "bottom", "left", "right" or "center", default: "bottom")
@@ -58,13 +59,23 @@ def notify(message: Any, *,
 
 
 def _apply_default_colors(options: dict[str, Any]) -> None:
-    """Replace Quasar's default colors with those of the theme, see "shadcn/src/notify/style.css" (same logic as in "notification.js")."""
-    if options.get('color') is not None:
-        return
+    """Replace Quasar's default colors with those of the theme, see "shadcn/src/notify/style.css" (same logic as in "notification.js").
+
+    The added attributes select shadcn's icon of the type and mark the close button.
+    """
+    defaults = core.app.config.quasar_config.get('notify', {})
     type_ = options.get('type')
-    if type_ in TYPES:
-        options['color'] = 'popover'
-        options['attrs'] = {'data-type': type_, **(options.get('attrs') or {})}
-    elif type_ is not None or {'type', 'color', 'textColor'} & core.app.config.quasar_config.get('notify', {}).keys():
-        return
-    options.setdefault('textColor', 'popover-foreground')
+    attrs = {}
+    if type_ in TYPES - {'ongoing'} and options.get('icon', defaults.get('icon')) is None:
+        attrs['data-icon'] = type_
+    if options.get('closeBtn'):
+        attrs['data-close'] = ''
+    if options.get('color') is None:
+        if type_ in TYPES:
+            options['color'] = 'popover'
+            attrs['data-type'] = type_
+            options.setdefault('textColor', 'popover-foreground')
+        elif type_ is None and not {'type', 'color', 'textColor'} & defaults.keys():
+            options.setdefault('textColor', 'popover-foreground')
+    if attrs:
+        options['attrs'] = {**attrs, **(options.get('attrs') or {})}

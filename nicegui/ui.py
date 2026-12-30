@@ -128,6 +128,7 @@ _LAZY_IMPORTS = {
     'timeline': ('.elements.timeline', 'Timeline'),
     'timeline_entry': ('.elements.timeline', 'TimelineEntry'),
     'timer': ('.elements.timer', 'Timer'),
+    'toast': ('.elements.toast', 'Toast'),
     'toggle': ('.elements.toggle', 'Toggle'),
     'tooltip': ('.elements.tooltip', 'Tooltip'),
     'tree': ('.elements.tree', 'Tree'),
@@ -296,6 +297,7 @@ __all__ = [
     'timeline',
     'timeline_entry',
     'timer',
+    'toast',
     'toggle',
     'tooltip',
     'tree',
@@ -428,6 +430,7 @@ if TYPE_CHECKING:
     from .elements.timeline import Timeline as timeline
     from .elements.timeline import TimelineEntry as timeline_entry
     from .elements.timer import Timer as timer
+    from .elements.toast import Toast as toast
     from .elements.toggle import Toggle as toggle
     from .elements.tooltip import Tooltip as tooltip
     from .elements.tree import Tree as tree

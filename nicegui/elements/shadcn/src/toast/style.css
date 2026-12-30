@@ -1,0 +1,82 @@
+/* One viewport per position holds the stack of toasts, see "store.mjs". Their transforms are set by "Toast.vue". */
+@layer base {
+  [data-slot="toast-viewport"] {
+    position: fixed;
+    z-index: 9500; /* like Quasar's notifications, above dialogs */
+    width: min(24rem, calc(100vw - 2rem));
+    pointer-events: none;
+  }
+  [data-slot="toast-viewport"][data-position^="top"] {
+    top: 1rem;
+  }
+  [data-slot="toast-viewport"][data-position^="bottom"] {
+    bottom: 1rem;
+  }
+  [data-slot="toast-viewport"][data-position$="left"] {
+    left: 1rem;
+  }
+  [data-slot="toast-viewport"][data-position$="right"] {
+    right: 1rem;
+  }
+  [data-slot="toast-viewport"]:is([data-position="top"], [data-position="bottom"]) {
+    left: 50%;
+    translate: -50%;
+  }
+
+  [data-slot="toast"] {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    transition:
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.5s,
+      height 0.15s;
+  }
+  [data-position^="top"] > [data-slot="toast"] {
+    top: 0;
+    transform-origin: top;
+  }
+  [data-position^="bottom"] > [data-slot="toast"] {
+    bottom: 0;
+    transform-origin: bottom;
+  }
+  /* keeps the pointer inside the expanded stack between two toasts */
+  [data-slot="toast"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: calc(0.75rem + 1px);
+  }
+  [data-position^="top"] > [data-slot="toast"]::after {
+    bottom: 100%;
+  }
+  [data-position^="bottom"] > [data-slot="toast"]::after {
+    top: 100%;
+  }
+  [data-slot="toast"][data-limited],
+  [data-slot="toast"][data-leaving] {
+    pointer-events: none;
+    opacity: 0;
+  }
+  [data-slot="toast"][data-swiping] {
+    transition: none;
+  }
+  [data-slot="toast-clip"] {
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+    transition: opacity 0.25s;
+  }
+  [data-slot="toast"][data-behind] > [data-slot="toast-clip"] {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="toast"] {
+      transition: opacity 0.5s;
+    }
+  }
+}

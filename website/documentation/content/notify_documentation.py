@@ -10,7 +10,9 @@ def main_demo() -> None:
 
 @doc.demo('Notification Types', '''
     There are different types that can be used to indicate the nature of the notification.
-    Each of these types adds a colored icon. The background stays neutral.
+    Each of these types adds an icon. The background stays neutral.
+    Only the icon of "negative" is colored.
+    For a title with a description or an action, see [`ui.toast`](toast).
 
     There is also the type "ongoing", which shows a spinner and has no timeout, so add a `close_button`.
     To remove such a notification from Python, use [`ui.notification`](notification) with `spinner=True` instead.

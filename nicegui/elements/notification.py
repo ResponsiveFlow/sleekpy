@@ -47,6 +47,7 @@ class Notification(Element, component='notification.js'):
         In contrast to ``ui.notify``, this element allows updating the notification message and other properties once the notification is displayed.
         The notification can be removed with ``dismiss()``.
         It is based on Quasar's `Notify <https://quasar.dev/quasar-plugins/notify>`_ plugin, but looks like a toast of shadcn.
+        For a title with a description or an action, see ``ui.toast``.
 
         :param message: content of the notification
         :param position: position on the screen ("top-left", "top-right", "bottom-left", "bottom-right", "top", "bottom", "left", "right" or "center", default: "bottom")

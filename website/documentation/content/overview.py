@@ -296,6 +296,7 @@ def map_of_nicegui():
             - [`ui.time`](/documentation/time)
             - [`ui.time_input`](/documentation/time_input)
             - [`ui.timeline`](/documentation/timeline), `ui.timeline_entry`
+            - [`ui.toast`](/documentation/toast)
             - [`ui.toggle`](/documentation/toggle)
             - [`ui.tooltip`](/documentation/tooltip)
             - [`ui.tree`](/documentation/tree)

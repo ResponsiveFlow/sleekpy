@@ -23,7 +23,7 @@ def main_demo() -> None:
 
 @doc.demo('Updating type and color', '''
     You can change the type while the notification is visible, for example when a task has finished.
-    The type adds a colored icon. Set `color` to fill the whole notification instead.
+    The type adds an icon. Set `color` to fill the whole notification instead.
 ''')
 def update_type() -> None:
     import asyncio

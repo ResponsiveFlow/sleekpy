@@ -3,23 +3,22 @@ import { convertDynamicProperties } from "../../static/utils/dynamic_properties.
 const TYPES = ["positive", "negative", "warning", "info", "ongoing"];
 
 // Replace Quasar's default colors with those of the theme, see "shadcn/src/notify/style.css" (same logic as in "notify.py").
-// Quasar merges the options of an update into the previous ones, so both colors are always set.
+// Quasar merges the options of an update into the previous ones, so both colors and the attributes are always set.
 function withDefaultColors(options, defaults = {}) {
-  const { type, color, textColor } = options;
-  if (type && !TYPES.includes(type)) return options;
+  const { type, color, textColor, closeBtn } = options;
+  const attrs = {};
+  if (TYPES.includes(type) && type !== "ongoing" && !(options.icon ?? defaults.icon)) attrs["data-icon"] = type;
+  if (closeBtn) attrs["data-close"] = "";
+  const result = (colors) => ({ ...options, ...colors, attrs: { ...attrs, ...colors.attrs, ...options.attrs } });
+  if (type && !TYPES.includes(type)) return result({});
   if (color !== undefined && color !== null) {
-    return { ...options, textColor: textColor ?? (type === "warning" ? "dark" : (defaults.textColor ?? "white")) };
+    return result({ textColor: textColor ?? (type === "warning" ? "dark" : (defaults.textColor ?? "white")) });
   }
   if (type) {
-    return {
-      ...options,
-      color: "popover",
-      textColor: textColor ?? "popover-foreground",
-      attrs: { "data-type": type, ...options.attrs },
-    };
+    return result({ color: "popover", textColor: textColor ?? "popover-foreground", attrs: { "data-type": type } });
   }
-  if (defaults.type || defaults.color || defaults.textColor) return options;
-  return { ...options, color: undefined, textColor: textColor ?? "popover-foreground" };
+  if (defaults.type || defaults.color || defaults.textColor) return result({});
+  return result({ color: undefined, textColor: textColor ?? "popover-foreground" });
 }
 
 export default {
