@@ -52,11 +52,16 @@ def test_update_loading_toast(screen: Screen):
 
 def test_timeout(screen: Screen):
     button: ui.button
+    dismissed: list[bool] = []
 
     @ui.page('/')
     def page():
         nonlocal button
-        button = ui.button('Show', on_click=lambda: ui.toast('Short-lived', timeout=1))
+
+        def show() -> None:
+            ui.toast('Short-lived', timeout=1).on_dismiss(lambda: dismissed.append(True))
+
+        button = ui.button('Show', on_click=show)
 
     screen.open('/')
     screen.click('Show')
@@ -64,3 +69,4 @@ def test_timeout(screen: Screen):
     screen.wait(2)
     screen.should_not_contain('Short-lived')
     assert len(button.client.layout.default_slot.children) == 1
+    assert dismissed == [True]

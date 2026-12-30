@@ -1,9 +1,14 @@
 import pytest
 from selenium.webdriver.common.by import By
+from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support.ui import Select
 
 from nicegui import ui
 from nicegui.testing import Screen
+
+
+def _get_text(option: WebElement) -> str:
+    return (option.get_attribute('textContent') or '').strip()  # also if the list is closed
 
 
 def test_selecting_keeps_the_type_of_the_value(screen: Screen):
@@ -38,7 +43,7 @@ def test_groups_and_set_options(screen: Screen):
 
     screen.click('Replace')
     screen.should_contain('value: None')
-    assert [option.get_attribute('textContent').strip() for option in Select(element).options] == ['', 'Xylophone']
+    assert [_get_text(option) for option in Select(element).options] == ['', 'Xylophone']
 
 
 def test_placeholder_is_shown_until_a_value_is_selected(screen: Screen):
@@ -50,21 +55,24 @@ def test_placeholder_is_shown_until_a_value_is_selected(screen: Screen):
 
     screen.open('/')
     element = screen.selenium.find_element(By.TAG_NAME, 'select')
-    assert Select(element).first_selected_option.get_attribute('textContent').strip() == 'Choose'
+    assert _get_text(Select(element).first_selected_option) == 'Choose'
     screen.click('Set')
     screen.wait_for(lambda: Select(element).first_selected_option.text == 'B')
     assert len(Select(element).options) == 2
     screen.click('Reset')
     screen.wait_for(lambda: len(Select(element).options) == 3)
-    assert Select(element).first_selected_option.get_attribute('textContent').strip() == 'Choose'
+    assert _get_text(Select(element).first_selected_option) == 'Choose'
 
 
 def test_value_refused_by_the_server_is_not_kept_in_the_browser(screen: Screen):
     @ui.page('/')
     def page():
-        ui.native_select(['A', 'B'], value='A', on_change=lambda e: (
-            e.sender.set_value('A'), ui.notify(f'refused {e.value}'),
-        ) if e.value == 'B' else None)
+        def refuse(e):
+            if e.value == 'B':
+                e.sender.value = 'A'
+                ui.notify('refused B')
+
+        ui.native_select(['A', 'B'], value='A', on_change=refuse)
 
     screen.open('/')
     element = screen.selenium.find_element(By.TAG_NAME, 'select')

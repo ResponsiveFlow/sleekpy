@@ -89,7 +89,7 @@ class InputOtp(LabelElement, ValidationElement[str], DisableableElement, compone
             self.run_method('updateValue')
 
     def _event_args_to_value(self, e: GenericEventArguments) -> str:
-        return e.args or ''
+        return self._to_valid_value(e.args)
 
     def _render_markdown(self) -> str:
         return f'{self.label}: {self.value}' if self.label else self.value

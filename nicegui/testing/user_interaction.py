@@ -61,6 +61,11 @@ class UserInteraction(Generic[T]):
                 if isinstance(element, ui.number):
                     current = element._value_to_model_value(element.value) or ''  # pylint: disable=protected-access
                     element.value = float(current + text)
+                elif isinstance(element, ui.input_otp):
+                    previous = element.value
+                    element.value = previous + text
+                    if len(previous) < element.length == len(element.value):
+                        self._dispatch_event(element, 'complete', {'value': element.value, 'previous': previous})
                 elif isinstance(element, (ui.input, ui.editor, ui.codemirror)):
                     element.value = (element.value or '') + text
                 else:
@@ -104,12 +109,26 @@ class UserInteraction(Generic[T]):
                     element._is_showing_popup = True  # pylint: disable=protected-access
                     self._dispatch_event(element, 'click')
 
+            elif isinstance(element, ui.native_select):
+                if element._is_showing_popup:  # pylint: disable=protected-access
+                    labels = element._labels  # pylint: disable=protected-access
+                    if self.target in labels:
+                        element.value = element._values[labels.index(self.target)]  # pylint: disable=protected-access
+                    element._is_showing_popup = False  # pylint: disable=protected-access
+                else:
+                    element._is_showing_popup = True  # pylint: disable=protected-access
+                    self._dispatch_event(element, 'click')
+
             elif isinstance(element, ui.radio):
                 if isinstance(element.options, dict):
                     target_value = next((k for k, v in element.options.items() if v == self.target), '')
                 else:
                     target_value = self.target
                 element.value = target_value
+
+            elif isinstance(element, ui.toast) and self.target == element.action:
+                self._dispatch_event(element, 'action')
+                self._dispatch_event(element, 'dismiss')
 
             elif isinstance(element, ui.tab):
                 element.tabs.value = element.props['name']
@@ -177,5 +196,5 @@ class UserInteraction(Generic[T]):
                     continue
                 assert isinstance(element, ValueElement)
                 element.value = '' if isinstance(
-                    element, (ui.input, ui.date_input, ui.time_input, ui.color_input)) else None
+                    element, (ui.input, ui.input_otp, ui.date_input, ui.time_input, ui.color_input)) else None
         return self

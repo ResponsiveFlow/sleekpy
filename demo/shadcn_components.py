@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Demo of the shadcn-style components next to those which are still rendered by Quasar."""
+import asyncio
+
 from nicegui import ui
 
 VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'destructive', 'link']
@@ -463,6 +465,68 @@ def page() -> None:
                         ui.button('Salva', on_click=sheet.close).classes('w-full')
                         ui.button('Annulla', variant='outline', on_click=sheet.close).classes('w-full')
                 ui.button(label, variant='outline', on_click=sheet.open)
+
+        with section('Popover', 'ui.popup si apre al click, ora con il look del popover di shadcn.'):
+            with ui.button('Dimensioni', variant='outline'):
+                with ui.popup() as popup:
+                    with ui.column().classes('gap-0.5'):
+                        ui.label('Dimensioni').classes('font-medium')
+                        ui.label('Imposta le dimensioni del livello.').classes('opacity-60')
+                    ui.input('Larghezza', value='100%').classes('w-full')
+                    ui.input('Altezza', value='25px').classes('w-full')
+                    ui.button('Salva', on_click=popup.close)
+
+        with section('Hover card', 'Passa sopra un profilo: puoi anche entrare nella scheda e cliccare.'):
+            for side, name in [('bottom', '@ada'), ('right', '@grace')]:
+                with ui.button(name, variant='link'):
+                    with ui.hover_card(side=side):
+                        with ui.row(wrap=False).classes('gap-3'):
+                            with ui.avatar():
+                                ui.label(name[1].upper())
+                            with ui.column().classes('gap-1 items-start'):
+                                ui.label(name).classes('font-medium')
+                                ui.label('Matematica e programmatrice.')
+                                ui.button('Segui', size='sm', on_click=lambda n=name: ui.notify(f'Ora segui {n}'))
+
+        with section('Native select', 'La lista la disegna il browser: comoda sui telefoni.'):
+            ui.native_select({'Frutta': ['Mela', 'Pera'], 'Verdura': {'c': 'Carota'}},
+                             label='Cibo', placeholder='Scegli un alimento').classes('w-48')
+            ui.native_select(['Italia', 'Francia'], label='Paese', value='Italia', size='sm').classes('w-48')
+
+        with section('Input OTP', 'Il codice giusto è 123456. Prova anche a incollare "123-456".'):
+            def check(e) -> None:
+                if e.value == '123456':
+                    e.sender.error = None
+                    ui.notify('Accesso verificato', type='positive')
+                else:
+                    e.sender.value = ''
+                    e.sender.error = 'Codice errato, riprova.'
+
+            with ui.card().classes('w-full max-w-sm items-stretch'):
+                with ui.column().classes('gap-1'):
+                    ui.label('Verifica il codice').classes('text-base font-medium')
+                    ui.label('Lo abbiamo inviato a m@example.com.').classes('text-sm opacity-60')
+                otp = ui.input_otp(label='Codice di verifica', groups=[3, 3], on_complete=check)
+                ui.button('Cancella', variant='outline', on_click=lambda: otp.set_value(''))
+            ui.input_otp(4, label='Codice invito', pattern='alphanumeric')
+
+        with section('Toast', 'Premi più volte: i messaggi si impilano e si aprono al passaggio del mouse.'):
+            ui.button('Elimina file', variant='outline', on_click=lambda: ui.toast(
+                'File eliminato', description='report.pdf è nel cestino.',
+                action='Annulla', on_action=lambda: ui.toast('File ripristinato', type='success')))
+
+            async def upload() -> None:
+                toast = ui.toast('Caricamento in corso...', type='loading')
+                await asyncio.sleep(2)
+                toast.title = 'Caricamento completato'
+                toast.type = 'success'
+
+            ui.button('Carica', variant='outline', on_click=upload)
+            for type_ in ['success', 'info', 'warning', 'error']:
+                ui.button(type_, variant='outline',
+                          on_click=lambda t=type_: ui.toast(f'Messaggio "{t}"', description='Con una descrizione.', type=t))
+            ui.button('ui.notify', variant='secondary',
+                      on_click=lambda: ui.notify('Salvato', type='positive', close_button='Chiudi'))
 
         with section('Accanto a Quasar', 'Questi componenti non sono ancora rifatti.'):
             with ui.column():

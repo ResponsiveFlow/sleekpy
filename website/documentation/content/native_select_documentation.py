@@ -6,7 +6,7 @@ from . import doc
 @doc.demo(ui.native_select)
 def main_demo() -> None:
     select1 = ui.native_select([1, 2, 3], value=1)
-    select2 = ui.native_select({1: 'One', 2: 'Two', 3: 'Three'}).bind_value(select1, 'value')
+    ui.native_select({1: 'One', 2: 'Two', 3: 'Three'}).bind_value(select1, 'value')
 
 
 @doc.demo('Groups', '''

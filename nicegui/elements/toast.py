@@ -56,12 +56,13 @@ class Toast(Element, component='toast.js'):
         self._props['close-button'] = close_button
         self._update_timeout()
 
+        self._dismiss_handlers: list[Handler[UiEventArguments]] = [on_dismiss] if on_dismiss else []
         if on_action:
             self.on_action(on_action)
-        if on_dismiss:
-            self.on_dismiss(on_dismiss)
 
         def handle_dismiss() -> None:
+            for handler in self._dismiss_handlers:
+                handle_event(handler, UiEventArguments(sender=self, client=self.client))
             if not self.is_deleted:
                 self.delete()
         self.on('dismiss', handle_dismiss, [])
@@ -144,7 +145,7 @@ class Toast(Element, component='toast.js'):
 
     def on_dismiss(self, callback: Handler[UiEventArguments]) -> Self:
         """Add a callback to be invoked when the toast is dismissed."""
-        self.on('dismiss', lambda _: handle_event(callback, UiEventArguments(sender=self, client=self.client)), [])
+        self._dismiss_handlers.append(callback)
         return self
 
     def dismiss(self) -> None:
