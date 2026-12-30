@@ -10,12 +10,13 @@ doc.title('*shadcn* Style')
     [`ui.button`](button), [`ui.dropdown_button`](button_dropdown), [`ui.checkbox`](checkbox), [`ui.switch`](switch),
     [`ui.radio`](radio), [`ui.input`](input), [`ui.textarea`](textarea), [`ui.number`](number), [`ui.select`](select),
     [`ui.slider`](slider), [`ui.range`](range), [`ui.card`](card), [`ui.dialog`](dialog), [`ui.sheet`](sheet),
-    [`ui.menu`](menu),
-    [`ui.context_menu`](context_menu), [`ui.tabs`](tabs), [`ui.tooltip`](tooltip), [`ui.table`](table),
+    [`ui.menu`](menu), [`ui.context_menu`](context_menu), [`ui.tabs`](tabs), [`ui.tooltip`](tooltip), [`ui.table`](table),
     [`ui.badge`](badge), [`ui.toggle`](toggle), [`ui.linear_progress`](linear_progress), [`ui.notify`](notify),
     [`ui.notification`](notification), [`ui.date`](date), [`ui.date_input`](date_input), [`ui.time`](time),
-    [`ui.time_input`](time_input), [`ui.expansion`](expansion), [`ui.pagination`](pagination)
-    and [drawers](page_layout).
+    [`ui.time_input`](time_input), [`ui.expansion`](expansion), [`ui.pagination`](pagination),
+    [`ui.breadcrumb`](breadcrumb), [`ui.separator`](separator), [`ui.avatar`](avatar), [`ui.skeleton`](skeleton),
+    [`ui.spinner`](spinner), [`ui.circular_progress`](circular_progress)
+    and [headers, footers and drawers](page_layout).
 
     The Python API is the same as in NiceGUI.
     Existing code keeps working, and the new parameters `variant`, `size` and `required` are optional.
@@ -139,7 +140,7 @@ def required_fields() -> None:
 doc.text('What still uses Quasar', '''
     The components are replaced step by step.
     All elements which are not listed at the top of this page are still based on [Quasar](https://quasar.dev/)
-    and look like Material Design, e.g. `ui.header`, `ui.chip`, `ui.tree` and `ui.stepper`.
+    and look like Material Design, e.g. `ui.chip`, `ui.tree` and `ui.stepper`.
     Quasar components in templates, like `<q-btn>` in a slot of `ui.table`, keep the look of Quasar, too.
     They can be combined freely with the new components.
 
@@ -156,11 +157,13 @@ doc.text('What still uses Quasar', '''
     | `ui.select`             | `with_input`, `new_value_mode`, slots for the options, and props like `behavior` and `max-values` |
     | `ui.radio`              | the props `type=checkbox` and `type=toggle`                                                       |
     | `ui.pagination`         | a custom slot `ellipsis`                                                                          |
+    | `ui.spinner`            | all types except "default"                                                                        |
     | `ui.slider`, `ui.range` | the props `marker-labels`, `track-img`, `inner-track-img`, `selection-img` and `thumb-path`       |
 
     There are no such exceptions for the other elements.
 
-    `ui.dialog`, `ui.sheet`, `ui.menu`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.notify`, `ui.date`, `ui.time`, `ui.expansion` and drawers have the new look,
+    `ui.dialog`, `ui.sheet`, `ui.menu`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.notify`, `ui.date`, `ui.time`, `ui.expansion`,
+    headers, footers and drawers have the new look,
     but still use Quasar for the behavior, e.g. for positioning and closing.
     That's why they support all props and options of their Quasar counterparts.
 ''')

@@ -10,15 +10,35 @@
     background: var(--background);
     color: var(--foreground);
   }
+  body.body--dark :is([data-slot="header"], [data-slot="footer"]) {
+    background: var(--q-dark-page, var(--background)); /* the background which Quasar gives the page */
+  }
   /*
    * The hairline at the inner edge is a shadow, so that it doesn't change the height.
    * Like the one of the drawers, it is hidden by a custom background. The prop "bordered" draws a real border instead.
    */
-  [data-slot="header"]:not(.q-header--bordered, [class*="bg-"], [style*="background"]) {
+  [data-slot="header"]:not(.q-header--bordered, [class^="bg-"], [class*=" bg-"], [style*="background"]) {
     box-shadow: inset 0 -1px 0 0 var(--border);
   }
-  [data-slot="footer"]:not(.q-footer--bordered, [class*="bg-"], [style*="background"]) {
+  [data-slot="footer"]:not(.q-footer--bordered, [class^="bg-"], [class*=" bg-"], [style*="background"]) {
     box-shadow: inset 0 1px 0 0 var(--border);
+  }
+
+  /*
+   * Compatibility with NiceGUI, where headers and footers are blue with white text:
+   * The text on a custom background is still white, unless it is one of the light Tailwind colors.
+   * White buttons without background, which are meant for the blue, are visible on the default background.
+   */
+  :is([data-slot="header"], [data-slot="footer"]):is([class^="bg-"], [class*=" bg-"], [style*="background"]):not(
+      [class*="bg-white"], [class*="bg-transparent"],
+      [class*="-50 "], [class*="-100 "], [class*="-200 "], [class*="-300 "],
+      [class$="-50"], [class$="-100"], [class$="-200"], [class$="-300"]
+    ) {
+    color: white;
+  }
+  :is([data-slot="header"], [data-slot="footer"]):not([class^="bg-"], [class*=" bg-"], [style*="background"])
+    [data-slot="button"]:is([data-variant="ghost"], [data-variant="outline"]).text-white {
+    color: var(--foreground) !important;
   }
 
   /* the prop "elevated" */

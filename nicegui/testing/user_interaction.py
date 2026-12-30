@@ -75,7 +75,7 @@ class UserInteraction(Generic[T]):
 
         assert self.user.client
         with self.user.client:
-            if isinstance(element, ui.link):
+            if isinstance(element, ui.link) or (isinstance(element, ui.breadcrumb_item) and 'href' in element.props):
                 self._dispatch_event(element, 'click')
                 self.user.navigate.to(element.props.get('href', '#'))
 

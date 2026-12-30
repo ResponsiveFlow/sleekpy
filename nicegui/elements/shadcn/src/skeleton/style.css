@@ -68,9 +68,14 @@
   [data-slot="skeleton"]:is([data-type="QSlider"], [data-type="QRange"]) {
     height: 1.75rem;
   }
-  [data-slot="skeleton"]:is([data-type="circle"], [data-type="QAvatar"]) {
+  [data-slot="skeleton"][data-type="circle"] {
     width: 3rem;
     height: 3rem;
+    border-radius: 50%;
+  }
+  [data-slot="skeleton"][data-type="QAvatar"] {
+    width: 2rem;
+    height: 2rem;
     border-radius: 50%;
   }
   [data-slot="skeleton"][data-square] {

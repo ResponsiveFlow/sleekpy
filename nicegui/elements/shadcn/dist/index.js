@@ -1,6 +1,51 @@
-import { Fragment as ne, computed as B, createBlock as Y, createCommentVNode as X, createElementBlock as i, createElementVNode as a, createSlots as o, createTextVNode as s, createVNode as c, getCurrentInstance as l, guardReactiveProps as u, h as d, mergeProps as f, nextTick as p, normalizeClass as m, normalizeProps as h, normalizeStyle as g, onBeforeUnmount as _, onMounted as v, onUnmounted as y, openBlock as b, provide as x, ref as S, renderList as C, renderSlot as w, resolveComponent as T, resolveDynamicComponent as E, toDisplayString as D, toRaw as O, unref as k, useAttrs as A, useId as j, useSlots as ee, vModelText as M, watch as N, withCtx as P, withDirectives as te, withKeys as F, withModifiers as I } from "vue";
+import { Fragment as te, computed as V, createBlock as U, createCommentVNode as G, createElementBlock as i, createElementVNode as a, createSlots as o, createTextVNode as s, createVNode as c, getCurrentInstance as l, guardReactiveProps as u, h as d, inject as f, mergeProps as p, nextTick as m, normalizeClass as h, normalizeProps as g, normalizeStyle as _, onBeforeUnmount as v, onMounted as y, onUnmounted as b, openBlock as x, provide as S, ref as C, renderList as w, renderSlot as T, resolveComponent as E, resolveDynamicComponent as D, toDisplayString as O, toRaw as k, toRef as ee, unref as A, useAttrs as j, useId as M, useSlots as N, vModelText as P, watch as F, withCtx as I, withDirectives as L, withKeys as R, withModifiers as z } from "vue";
+// src/avatar/Avatar.vue
+var e = {
+	__name: "Avatar",
+	props: {
+		size: String,
+		fontSize: String,
+		color: String,
+		textColor: String,
+		icon: String,
+		square: Boolean,
+		rounded: Boolean
+	},
+	setup(e) {
+		let t = e, n = j(), r = {
+			xs: "20px",
+			sm: "24px",
+			md: "32px",
+			lg: "40px",
+			xl: "48px"
+		}, o = V(() => [n.class].flat(1e400).some((e) => /(^|\s)bg-/.test(e)) || Object.keys(n.style ?? {}).some((e) => e.startsWith("background"))), s = V(() => {
+			let e = t.textColor ? `text-${t.textColor}` : "";
+			return t.color === "primary" ? ["sk:bg-primary", e || "sk:text-primary-foreground"] : t.color ? [`bg-${t.color}`, e] : o.value ? [e] : ["sk:bg-muted", e || "sk:text-muted-foreground"];
+		});
+		return (t, n) => {
+			let o = E("q-icon");
+			return x(), i("div", {
+				"data-slot": "avatar",
+				class: h([
+					"q-avatar sk:shrink-0 sk:select-none",
+					e.square ? "q-avatar--square sk:rounded-none" : e.rounded ? "sk:rounded-lg" : "sk:rounded-full",
+					"sk:after:pointer-events-none sk:after:absolute sk:after:inset-0 sk:after:box-border sk:after:rounded-[inherit]",
+					"sk:after:border sk:after:border-border sk:after:mix-blend-darken sk:dark:after:mix-blend-lighten",
+					s.value
+				]),
+				style: _(e.size && { fontSize: r[e.size] ?? e.size })
+			}, [a("div", {
+				class: h(["q-avatar__content row flex-center overflow-hidden sk:leading-none", !e.fontSize && "sk:text-[0.4375em] sk:[&>.q-icon]:text-[1.1428em]"]),
+				style: _({ fontSize: e.fontSize })
+			}, [e.icon === void 0 ? G("", !0) : (x(), U(o, {
+				key: 0,
+				name: e.icon
+			}, null, 8, ["name"])), T(t.$slots, "default")], 6)], 6);
+		};
+	}
+},
 // src/badge/Badge.vue
-var L = ["data-variant"], e = {
+B = ["data-variant"], t = {
 	__name: "Badge",
 	props: {
 		variant: String,
@@ -15,26 +60,26 @@ var L = ["data-variant"], e = {
 		align: String
 	},
 	setup(e) {
-		let t = e, n = A(), r = {
+		let t = e, n = j(), r = {
 			default: "sk:border-transparent sk:bg-primary sk:text-primary-foreground",
 			secondary: "sk:border-transparent sk:bg-secondary sk:text-secondary-foreground",
 			destructive: "sk:border-transparent sk:bg-destructive/10 sk:text-destructive sk:dark:bg-destructive/20 sk:focus-visible:ring-destructive/20 sk:dark:focus-visible:ring-destructive/40",
 			outline: "sk:border-border sk:bg-transparent sk:text-foreground",
 			ghost: "sk:border-transparent sk:bg-transparent sk:text-inherit sk:hover:bg-muted sk:hover:text-muted-foreground sk:dark:hover:bg-muted/50",
 			link: "sk:border-transparent sk:bg-transparent sk:text-primary sk:underline-offset-4 sk:hover:underline"
-		}, a = B(() => t.variant ? t.variant in r ? t.variant : "default" : t.outline ? "outline" : "default"), o = B(() => [n.class].flat(1e400).some((e) => /(^|\s)bg-/.test(e)) || Object.keys(n.style ?? {}).some((e) => e.startsWith("background"))), c = B(() => {
+		}, a = V(() => t.variant ? t.variant in r ? t.variant : "default" : t.outline ? "outline" : "default"), o = V(() => [n.class].flat(1e400).some((e) => /(^|\s)bg-/.test(e)) || Object.keys(n.style ?? {}).some((e) => e.startsWith("background"))), c = V(() => {
 			let e = t.textColor ? ` text-${t.textColor}` : "";
 			if (t.color && t.color !== "primary") {
 				let n = t.textColor || t.color;
 				return a.value === "outline" ? `sk:border-current sk:bg-transparent text-${n}` : a.value === "ghost" ? `sk:border-transparent sk:bg-transparent sk:hover:bg-current/10 text-${n}` : a.value === "link" ? `${r.link} text-${n}` : `sk:border-transparent bg-${t.color} sk:text-white${e}`;
 			}
 			return !t.color && o.value ? `sk:border-transparent sk:text-white${e}` : r[a.value] + e;
-		}), l = B(() => t.multiLine ? `${t.rounded ? "sk:rounded-2xl" : "sk:rounded-lg"} sk:whitespace-normal sk:wrap-anywhere` : "sk:rounded-4xl sk:whitespace-nowrap");
-		return (t, n) => (b(), i("span", {
+		}), l = V(() => t.multiLine ? `${t.rounded ? "sk:rounded-2xl" : "sk:rounded-lg"} sk:whitespace-normal sk:wrap-anywhere` : "sk:rounded-4xl sk:whitespace-nowrap");
+		return (t, n) => (x(), i("span", {
 			"data-slot": "badge",
 			"data-variant": a.value,
 			role: "status",
-			class: m([
+			class: h([
 				"q-badge sk:box-border sk:inline-flex sk:items-center sk:justify-center sk:gap-1",
 				"sk:border sk:text-xs sk:font-medium sk:outline-none",
 				"sk:focus-visible:border-ring sk:focus-visible:ring-3 sk:focus-visible:ring-ring/50",
@@ -46,39 +91,129 @@ var L = ["data-variant"], e = {
 				c.value,
 				l.value
 			]),
-			style: g({ verticalAlign: e.align })
-		}, [s(D(e.label), 1), w(t.$slots, "default")], 14, L));
+			style: _({ verticalAlign: e.align })
+		}, [s(O(e.label), 1), T(t.$slots, "default")], 14, B));
 	}
 },
+// src/breadcrumb/Breadcrumb.vue
+ne = {
+	"aria-label": "breadcrumb",
+	"data-slot": "breadcrumb",
+	class: "sk:text-sm sk:text-muted-foreground"
+}, H = {
+	"data-slot": "breadcrumb-list",
+	class: "sk:m-0 sk:flex sk:list-none sk:flex-wrap sk:items-center sk:gap-1.5 sk:p-0 sk:wrap-anywhere"
+}, n = {
+	__name: "Breadcrumb",
+	props: { separator: {
+		type: String,
+		default: "chevron_right"
+	} },
+	setup(e) {
+		let t = e;
+		return S("breadcrumbSeparator", ee(() => t.separator)), (e, t) => (x(), i("nav", ne, [a("ol", H, [T(e.$slots, "default")])]));
+	}
+},
+// src/breadcrumb/BreadcrumbItem.vue
+W = {
+	"data-slot": "breadcrumb-separator",
+	"aria-hidden": "true",
+	class: "sk:text-muted-foreground"
+}, re = { key: 1 }, r = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
+	__name: "BreadcrumbItem",
+	props: {
+		label: String,
+		icon: String,
+		href: String,
+		hasMenu: Boolean
+	},
+	setup(e) {
+		let t = e, n = j(), r = f("breadcrumbSeparator", C("chevron_right")), o = V(() => /^[a-z0-9_]{2,}$/.test(r.value)), c = (e) => Object.fromEntries(Object.entries(n).filter(([t]) => ((e) => /^(onClick|aria-|target$|rel$|download$|tabindex$)/.test(e))(t) === e)), l = C("");
+		y(() => setTimeout(() => l.value = window.path_prefix ?? ""));
+		let u = V(() => (t.href?.startsWith("/") ? l.value : "") + t.href);
+		function d() {
+			return t.href === void 0 ? t.hasMenu || Object.keys(n).some((e) => e.startsWith("onClick")) ? {
+				is: "button",
+				attrs: {
+					type: "button",
+					...t.hasMenu ? {
+						"aria-haspopup": "menu",
+						"aria-label": t.label ? void 0 : "More"
+					} : {}
+				}
+			} : {
+				is: "span",
+				attrs: {
+					role: "link",
+					"aria-disabled": "true",
+					"aria-current": "page"
+				}
+			} : {
+				is: "a",
+				attrs: { href: u.value }
+			};
+		}
+		return (t, n) => {
+			let l = E("q-icon");
+			return x(), i("li", p({ "data-slot": "breadcrumb-item" }, c(!1), { class: ["sk:inline-flex sk:items-center sk:gap-1.5", d().is === "span" && "sk:text-foreground"] }), [a("span", W, [o.value ? (x(), U(l, {
+				key: 0,
+				name: A(r),
+				class: "sk:text-[14px] sk:rtl:-scale-x-100"
+			}, null, 8, ["name"])) : (x(), i(te, { key: 1 }, [s(O(A(r)), 1)], 64))]), (x(), U(D(d().is), p({
+				...d().attrs,
+				...c(!0)
+			}, {
+				"data-slot": d().is === "span" ? "breadcrumb-page" : "breadcrumb-link",
+				class: [
+					"sk:m-0 sk:inline-flex sk:items-center sk:gap-1 sk:border-0 sk:bg-transparent sk:p-0 sk:no-underline",
+					"sk:[font:inherit] sk:text-inherit",
+					d().is !== "span" && "sk:cursor-pointer sk:rounded-sm sk:outline-none sk:transition-colors sk:hover:text-foreground sk:focus-visible:ring-3 sk:focus-visible:ring-ring/50"
+				]
+			}), {
+				default: I(() => [
+					e.icon ? (x(), U(l, {
+						key: 0,
+						name: e.icon,
+						class: "sk:text-base",
+						"aria-hidden": "true"
+					}, null, 8, ["name"])) : G("", !0),
+					e.label ? (x(), i("span", re, O(e.label), 1)) : G("", !0),
+					T(t.$slots, "default")
+				]),
+				_: 3
+			}, 16, ["data-slot", "class"]))], 16);
+		};
+	}
+}),
 // src/button/variants.mjs
-R = "sk:inline-flex sk:items-center sk:justify-center sk:gap-1.5 sk:shrink-0 sk:relative sk:align-middle sk:text-sm sk:font-medium sk:whitespace-nowrap sk:outline-none sk:cursor-pointer sk:select-none sk:active:not-data-disabled:not-aria-[haspopup]:translate-y-px sk:focus-visible:border-ring sk:focus-visible:ring-3 sk:focus-visible:ring-ring/50 sk:data-disabled:opacity-50! sk:data-disabled:cursor-not-allowed", z = {
+ie = "sk:inline-flex sk:items-center sk:justify-center sk:gap-1.5 sk:shrink-0 sk:relative sk:align-middle sk:text-sm sk:font-medium sk:whitespace-nowrap sk:outline-none sk:cursor-pointer sk:select-none sk:active:not-data-disabled:not-aria-[haspopup]:translate-y-px sk:focus-visible:border-ring sk:focus-visible:ring-3 sk:focus-visible:ring-ring/50 sk:data-disabled:opacity-50! sk:data-disabled:cursor-not-allowed", K = {
 	default: "sk:bg-primary sk:text-primary-foreground sk:not-data-disabled:hover:bg-primary/80",
 	destructive: "sk:bg-destructive/10 sk:text-destructive sk:not-data-disabled:hover:bg-destructive/20 sk:dark:bg-destructive/20 sk:dark:not-data-disabled:hover:bg-destructive/30 sk:focus-visible:border-destructive/40 sk:focus-visible:ring-destructive/20 sk:dark:focus-visible:ring-destructive/40",
 	outline: "sk:border sk:border-border sk:bg-background sk:text-foreground sk:not-data-disabled:hover:bg-muted sk:aria-expanded:bg-muted sk:dark:bg-input/30 sk:dark:border-input sk:dark:not-data-disabled:hover:bg-input/50",
 	secondary: "sk:bg-secondary sk:text-secondary-foreground sk:not-data-disabled:hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
 	ghost: "sk:not-data-disabled:hover:bg-muted sk:not-data-disabled:hover:text-foreground sk:aria-expanded:bg-muted sk:dark:not-data-disabled:hover:bg-muted/50",
 	link: "sk:text-primary sk:underline-offset-4 sk:not-data-disabled:hover:underline"
-}, t = "sk:transition-[box-shadow,translate,filter]", V = t + " sk:not-data-disabled:hover:brightness-90", H = t + " sk:border sk:border-current sk:not-data-disabled:hover:bg-current/10", U = t + " sk:not-data-disabled:hover:bg-current/10", W = {
+}, q = "sk:transition-[box-shadow,translate,filter]", J = q + " sk:not-data-disabled:hover:brightness-90", ae = q + " sk:border sk:border-current sk:not-data-disabled:hover:bg-current/10", oe = q + " sk:not-data-disabled:hover:bg-current/10", se = {
 	xs: "sk:min-h-6 sk:min-w-6 sk:gap-1 sk:px-2 sk:text-xs",
 	sm: "sk:min-h-7 sk:min-w-7 sk:gap-1 sk:px-2.5 sk:text-[0.8rem]",
 	default: "sk:min-h-8 sk:min-w-8 sk:px-2.5 sk:py-1",
 	lg: "sk:min-h-9 sk:min-w-9 sk:px-2.5 sk:py-1"
-}, re = {
+}, ce = {
 	xs: "sk:min-h-6 sk:min-w-6 sk:p-0.5 sk:text-xs",
 	sm: "sk:min-h-7 sk:min-w-7 sk:p-1",
 	default: "sk:min-h-8 sk:min-w-8 sk:p-1",
 	lg: "sk:min-h-9 sk:min-w-9 sk:p-1"
-}, G = {
+}, Y = {
 	md: "default",
 	xl: "lg"
-}, K = {
+}, le = {
 	lg: "default",
 	default: "sm",
 	sm: "xs",
 	xs: "xs"
 },
 // src/button/Button.vue
-q = { key: 2 }, J = {
+ue = { key: 2 }, X = {
 	__name: "Button",
 	props: {
 		variant: String,
@@ -120,13 +255,13 @@ q = { key: 2 }, J = {
 		}
 	},
 	setup(e, { expose: t }) {
-		let n = e, r = S(null);
+		let n = e, r = C(null);
 		t({
 			click: () => r.value?.click(),
 			focus: () => r.value?.focus(),
 			blur: () => r.value?.blur()
 		});
-		let o = B(() => n.tag === "a" || n.href !== void 0), s = B(() => n.disable || n.loading), c = B(() => n.label !== void 0 && n.label !== null && n.label !== ""), l = B(() => o.value ? {
+		let o = V(() => n.tag === "a" || n.href !== void 0), s = V(() => n.disable || n.loading), c = V(() => n.label !== void 0 && n.label !== null && n.label !== ""), l = V(() => o.value ? {
 			href: s.value ? void 0 : n.href,
 			target: n.target,
 			role: n.href === void 0 ? "button" : void 0,
@@ -135,14 +270,14 @@ q = { key: 2 }, J = {
 		} : {
 			type: n.type,
 			disabled: s.value
-		}), u = B(() => n.variant ? n.variant in z ? n.variant : "default" : n.flat ? "ghost" : n.outline ? "outline" : "default"), d = B(() => {
+		}), u = V(() => n.variant ? n.variant in K ? n.variant : "default" : n.flat ? "ghost" : n.outline ? "outline" : "default"), d = V(() => {
 			let e = n.textColor ? ` text-${n.textColor}` : "";
-			return n.color && n.color !== "primary" ? u.value === "outline" ? `${H} text-${n.textColor || n.color}` : ["ghost", "link"].includes(u.value) ? `${U} text-${n.textColor || n.color}` : `${V} bg-${n.color} text-${n.textColor || "white"}` : !n.color && u.value === "default" && !n.variant ? V + e : `sk:transition-all ${z[u.value]}${e}`;
-		}), p = B(() => {
+			return n.color && n.color !== "primary" ? u.value === "outline" ? `${ae} text-${n.textColor || n.color}` : ["ghost", "link"].includes(u.value) ? `${oe} text-${n.textColor || n.color}` : `${J} bg-${n.color} text-${n.textColor || "white"}` : !n.color && u.value === "default" && !n.variant ? J + e : `sk:transition-all ${K[u.value]}${e}`;
+		}), f = V(() => {
 			if (!n.size) return "default";
-			let e = n.size.replace(/^icon-/, "").replace(/^icon$/, "default"), t = G[e] || e;
-			return t in W ? t : null;
-		}), m = B(() => n.size?.startsWith("icon") || n.round || n.icon && !c.value && !n.iconRight), h = B(() => n.dense ? K[p.value] : p.value), g = B(() => n.fab ? "sk:min-h-14 sk:min-w-14 sk:p-4 sk:shadow-lg" : n.fabMini ? "sk:min-h-10 sk:min-w-10 sk:p-2 sk:shadow-lg" : p.value ? (m.value ? re : W)[h.value] : m.value ? "sk:p-[0.4em]" : "sk:px-[1em] sk:py-[0.4em]"), _ = B(() => n.round || n.rounded || n.fab || n.fabMini ? "sk:rounded-full" : n.square ? "sk:rounded-none" : ["xs", "sm"].includes(h.value) ? "sk:rounded-md" : "sk:rounded-lg"), v = {
+			let e = n.size.replace(/^icon-/, "").replace(/^icon$/, "default"), t = Y[e] || e;
+			return t in se ? t : null;
+		}), m = V(() => n.size?.startsWith("icon") || n.round || n.icon && !c.value && !n.iconRight), h = V(() => n.dense ? le[f.value] : f.value), g = V(() => n.fab ? "sk:min-h-14 sk:min-w-14 sk:p-4 sk:shadow-lg" : n.fabMini ? "sk:min-h-10 sk:min-w-10 sk:p-2 sk:shadow-lg" : f.value ? (m.value ? ce : se)[h.value] : m.value ? "sk:p-[0.4em]" : "sk:px-[1em] sk:py-[0.4em]"), _ = V(() => n.round || n.rounded || n.fab || n.fabMini ? "sk:rounded-full" : n.square ? "sk:rounded-none" : ["xs", "sm"].includes(h.value) ? "sk:rounded-md" : "sk:rounded-lg"), v = {
 			left: "sk:justify-start",
 			right: "sk:justify-end",
 			between: "sk:justify-between",
@@ -155,41 +290,41 @@ q = { key: 2 }, J = {
 			md: "16px",
 			lg: "24px",
 			xl: "32px"
-		}, x = B(() => ({
-			fontSize: p.value ? void 0 : n.size,
+		}, b = V(() => ({
+			fontSize: f.value ? void 0 : n.size,
 			...n.padding && {
 				padding: n.padding.split(/\s+/).map((e) => y[e] || e).join(" "),
 				minWidth: "0",
 				minHeight: "0"
 			}
 		}));
-		function C(e) {
+		function S(e) {
 			s.value && (e.preventDefault(), e.stopImmediatePropagation());
 		}
 		return (t, n) => {
-			let m = T("q-icon");
-			return b(), Y(E(o.value ? "a" : "button"), f({
+			let m = E("q-icon");
+			return x(), U(D(o.value ? "a" : "button"), p({
 				ref_key: "root",
 				ref: r,
 				"data-slot": "button",
 				"data-variant": u.value,
-				"data-size": p.value || e.size,
+				"data-size": f.value || e.size,
 				"data-disabled": s.value ? "" : void 0,
 				"aria-busy": e.loading || void 0
 			}, l.value, {
 				class: [
-					k(R),
+					A(ie),
 					g.value,
 					d.value,
 					_.value,
 					v[e.align],
 					e.stack && "sk:flex-col"
 				],
-				style: x.value,
-				onClickCapture: C
+				style: b.value,
+				onClickCapture: S
 			}), {
-				default: P(() => [
-					e.loading ? w(t.$slots, "loading", {}, () => [n[0] ||= a("svg", {
+				default: I(() => [
+					e.loading ? T(t.$slots, "loading", {}, () => [n[0] ||= a("svg", {
 						class: "sk:size-4 sk:animate-spin",
 						viewBox: "0 0 24 24",
 						fill: "none",
@@ -198,21 +333,21 @@ q = { key: 2 }, J = {
 					}, [a("path", {
 						d: "M21 12a9 9 0 1 1-6.219-8.56",
 						"stroke-linecap": "round"
-					})], -1)], void 0, 0) : X("", !0),
-					e.icon && !e.loading ? (b(), Y(m, {
+					})], -1)], void 0, 0) : G("", !0),
+					e.icon && !e.loading ? (x(), U(m, {
 						key: 1,
 						name: e.icon,
 						class: "sk:text-[1.15em]",
 						"aria-hidden": "true"
-					}, null, 8, ["name"])) : X("", !0),
-					c.value ? (b(), i("span", q, D(e.label), 1)) : X("", !0),
-					e.iconRight ? (b(), Y(m, {
+					}, null, 8, ["name"])) : G("", !0),
+					c.value ? (x(), i("span", ue, O(e.label), 1)) : G("", !0),
+					e.iconRight ? (x(), U(m, {
 						key: 3,
 						name: e.iconRight,
 						class: "sk:text-[1.15em]",
 						"aria-hidden": "true"
-					}, null, 8, ["name"])) : X("", !0),
-					w(t.$slots, "default")
+					}, null, 8, ["name"])) : G("", !0),
+					T(t.$slots, "default")
 				]),
 				_: 3
 			}, 16, [
@@ -227,9 +362,9 @@ q = { key: 2 }, J = {
 	}
 },
 // src/popover.mjs
-ie = "sk:min-w-32 sk:rounded-lg sk:bg-popover sk:p-1 sk:text-sm sk:text-popover-foreground sk:shadow-md sk:ring-1 sk:ring-foreground/10",
+de = "sk:min-w-32 sk:rounded-lg sk:bg-popover sk:p-1 sk:text-sm sk:text-popover-foreground sk:shadow-md sk:ring-1 sk:ring-foreground/10",
 // src/button/DropdownButton.vue
-ae = ["id"], oe = {
+et = ["id"], tt = {
 	key: 1,
 	class: "sk:size-4",
 	viewBox: "0 0 24 24",
@@ -237,7 +372,7 @@ ae = ["id"], oe = {
 	stroke: "currentColor",
 	"stroke-width": "2",
 	"aria-hidden": "true"
-}, se = {
+}, nt = {
 	key: 1,
 	class: "sk:size-4",
 	viewBox: "0 0 24 24",
@@ -245,7 +380,7 @@ ae = ["id"], oe = {
 	stroke: "currentColor",
 	"stroke-width": "2",
 	"aria-hidden": "true"
-}, n = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
+}, Z = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
 	__name: "DropdownButton",
 	props: {
 		modelValue: Boolean,
@@ -296,8 +431,8 @@ ae = ["id"], oe = {
 		"before-hide"
 	],
 	setup(e, { expose: t, emit: n }) {
-		let r = e, o = n, s = A(), l = S(r.modelValue);
-		N(() => r.modelValue, (e) => l.value = e);
+		let r = e, o = n, s = j(), l = C(r.modelValue);
+		F(() => r.modelValue, (e) => l.value = e);
 		let u = [
 			"variant",
 			"color",
@@ -307,10 +442,10 @@ ae = ["id"], oe = {
 			"dense",
 			"square",
 			"rounded"
-		], d = ["textColor", "text-color"], p = B(() => Object.fromEntries(Object.entries(s).filter(([e]) => [...u, ...d].includes(e)))), h = B(() => {
+		], d = ["textColor", "text-color"], f = V(() => Object.fromEntries(Object.entries(s).filter(([e]) => [...u, ...d].includes(e)))), m = V(() => {
 			let { id: e, class: t, style: n, ...r } = s;
 			return r;
-		}), _ = B(() => ({
+		}), g = V(() => ({
 			autoClose: r.autoClose,
 			persistent: r.persistent,
 			cover: r.cover,
@@ -324,7 +459,7 @@ ae = ["id"], oe = {
 			separateClosePopup: !0,
 			fit: !0,
 			transitionDuration: 100,
-			class: [ie, r.contentClass],
+			class: [de, r.contentClass],
 			style: r.contentStyle
 		}));
 		function v(e) {
@@ -338,40 +473,40 @@ ae = ["id"], oe = {
 			hide: () => l.value = !1,
 			toggle: () => l.value = !l.value
 		}), (t, n) => {
-			let r = T("q-icon"), u = T("q-menu");
-			return e.split ? (b(), i("div", {
+			let r = E("q-icon"), u = E("q-menu");
+			return e.split ? (x(), i("div", {
 				key: 0,
-				id: k(s).id,
+				id: A(s).id,
 				"data-slot": "button-group",
-				class: m(["sk:inline-flex sk:rounded-lg sk:align-middle", k(s).class]),
-				style: g(k(s).style)
-			}, [c(J, f(h.value, {
+				class: h(["sk:inline-flex sk:rounded-lg sk:align-middle", A(s).class]),
+				style: _(A(s).style)
+			}, [c(X, p(m.value, {
 				disable: e.disable || e.disableMainBtn,
 				onClick: n[0] ||= (e) => l.value = !1
 			}), {
-				default: P(() => [w(t.$slots, "label")]),
+				default: I(() => [T(t.$slots, "label")]),
 				_: 3
-			}, 16, ["disable"]), c(J, f(p.value, {
+			}, 16, ["disable"]), c(X, p(f.value, {
 				disable: e.disable || e.disableDropdown,
-				"aria-label": e.toggleAriaLabel || k(s).label,
+				"aria-label": e.toggleAriaLabel || A(s).label,
 				"aria-expanded": l.value,
 				"aria-haspopup": "true",
 				class: "sk:px-1.5!"
 			}), {
-				default: P(() => [a("span", { class: m(["sk:inline-flex sk:transition-transform", l.value && !e.noIconAnimation && "sk:rotate-180"]) }, [e.dropdownIcon ? (b(), Y(r, {
+				default: I(() => [a("span", { class: h(["sk:inline-flex sk:transition-transform", l.value && !e.noIconAnimation && "sk:rotate-180"]) }, [e.dropdownIcon ? (x(), U(r, {
 					key: 0,
 					name: e.dropdownIcon,
 					class: "sk:text-[1.15em]",
 					"aria-hidden": "true"
-				}, null, 8, ["name"])) : (b(), i("svg", oe, [...n[7] ||= [a("path", {
+				}, null, 8, ["name"])) : (x(), i("svg", tt, [...n[7] ||= [a("path", {
 					d: "m6 9 6 6 6-6",
 					"stroke-linecap": "round",
 					"stroke-linejoin": "round"
-				}, null, -1)]]))], 2), e.disableDropdown ? X("", !0) : (b(), Y(u, f({
+				}, null, -1)]]))], 2), e.disableDropdown ? G("", !0) : (x(), U(u, p({
 					key: 0,
 					modelValue: l.value,
 					"onUpdate:modelValue": n[1] ||= (e) => l.value = e
-				}, _.value, {
+				}, g.value, {
 					"data-slot": "popover",
 					"data-menu": "",
 					onBeforeShow: n[2] ||= (e) => o("before-show", e),
@@ -379,7 +514,7 @@ ae = ["id"], oe = {
 					onShow: v,
 					onHide: y
 				}), {
-					default: P(() => [w(t.$slots, "default")]),
+					default: I(() => [T(t.$slots, "default")]),
 					_: 3
 				}, 16, ["modelValue"]))]),
 				_: 3
@@ -387,29 +522,29 @@ ae = ["id"], oe = {
 				"disable",
 				"aria-label",
 				"aria-expanded"
-			])], 14, ae)) : (b(), Y(J, f({ key: 1 }, k(s), {
+			])], 14, et)) : (x(), U(X, p({ key: 1 }, A(s), {
 				disable: e.disable || e.disableMainBtn,
 				"aria-label": e.toggleAriaLabel,
 				"aria-expanded": l.value,
 				"aria-haspopup": "true"
 			}), {
-				default: P(() => [
-					w(t.$slots, "label"),
-					a("span", { class: m(["sk:inline-flex sk:transition-transform", l.value && !e.noIconAnimation && "sk:rotate-180"]) }, [e.dropdownIcon ? (b(), Y(r, {
+				default: I(() => [
+					T(t.$slots, "label"),
+					a("span", { class: h(["sk:inline-flex sk:transition-transform", l.value && !e.noIconAnimation && "sk:rotate-180"]) }, [e.dropdownIcon ? (x(), U(r, {
 						key: 0,
 						name: e.dropdownIcon,
 						class: "sk:text-[1.15em]",
 						"aria-hidden": "true"
-					}, null, 8, ["name"])) : (b(), i("svg", se, [...n[8] ||= [a("path", {
+					}, null, 8, ["name"])) : (x(), i("svg", nt, [...n[8] ||= [a("path", {
 						d: "m6 9 6 6 6-6",
 						"stroke-linecap": "round",
 						"stroke-linejoin": "round"
 					}, null, -1)]]))], 2),
-					e.disableDropdown ? X("", !0) : (b(), Y(u, f({
+					e.disableDropdown ? G("", !0) : (x(), U(u, p({
 						key: 0,
 						modelValue: l.value,
 						"onUpdate:modelValue": n[4] ||= (e) => l.value = e
-					}, _.value, {
+					}, g.value, {
 						"data-slot": "popover",
 						"data-menu": "",
 						onBeforeShow: n[5] ||= (e) => o("before-show", e),
@@ -417,7 +552,7 @@ ae = ["id"], oe = {
 						onShow: v,
 						onHide: y
 					}), {
-						default: P(() => [w(t.$slots, "default")]),
+						default: I(() => [T(t.$slots, "default")]),
 						_: 3
 					}, 16, ["modelValue"]))
 				]),
@@ -431,7 +566,7 @@ ae = ["id"], oe = {
 	}
 }),
 // src/card/Card.vue
-r = {
+Q = {
 	__name: "Card",
 	props: {
 		tag: {
@@ -447,10 +582,10 @@ r = {
 		}
 	},
 	setup(e) {
-		return (t, n) => (b(), Y(E(e.tag), {
+		return (t, n) => (x(), U(D(e.tag), {
 			"data-slot": "card",
 			"data-theme": e.dark === null ? void 0 : e.dark ? "dark" : "light",
-			class: m([
+			class: h([
 				"q-card sk:bg-card sk:text-card-foreground",
 				e.square ? "sk:rounded-none" : "sk:rounded-xl",
 				e.bordered && "sk:border sk:border-border",
@@ -458,13 +593,13 @@ r = {
 				(e.flat || e.bordered) && "sk:shadow-none"
 			])
 		}, {
-			default: P(() => [w(t.$slots, "default")]),
+			default: I(() => [T(t.$slots, "default")]),
 			_: 3
 		}, 8, ["data-theme", "class"]));
 	}
 },
 // src/card/CardActions.vue
-ce = {
+$ = {
 	__name: "CardActions",
 	props: {
 		align: String,
@@ -484,15 +619,15 @@ ce = {
 			center: "sk:items-center",
 			right: "sk:items-end",
 			stretch: "sk:items-stretch"
-		}, a = B(() => t.vertical ? ["sk:flex-col", r[t.align] || r.stretch] : ["sk:flex-wrap sk:items-center", n[t.align] || n.left]);
-		return (e, t) => (b(), i("div", {
+		}, a = V(() => t.vertical ? ["sk:flex-col", r[t.align] || r.stretch] : ["sk:flex-wrap sk:items-center", n[t.align] || n.left]);
+		return (e, t) => (x(), i("div", {
 			"data-slot": "card-footer",
-			class: m(["q-card__actions sk:flex sk:gap-2", a.value])
-		}, [w(e.$slots, "default")], 2));
+			class: h(["q-card__actions sk:flex sk:gap-2", a.value])
+		}, [T(e.$slots, "default")], 2));
 	}
 },
 // src/card/CardSection.vue
-le = {
+rt = {
 	__name: "CardSection",
 	props: {
 		tag: {
@@ -502,17 +637,151 @@ le = {
 		horizontal: Boolean
 	},
 	setup(e) {
-		return (t, n) => (b(), Y(E(e.tag), {
+		return (t, n) => (x(), U(D(e.tag), {
 			"data-slot": "card-content",
-			class: m(["q-card__section", e.horizontal ? "q-card__section--horiz row no-wrap" : "q-card__section--vert"])
+			class: h(["q-card__section", e.horizontal ? "q-card__section--horiz row no-wrap" : "q-card__section--vert"])
 		}, {
-			default: P(() => [w(t.$slots, "default")]),
+			default: I(() => [T(t.$slots, "default")]),
 			_: 3
 		}, 8, ["class"]));
 	}
 },
+// src/circular-progress/CircularProgress.vue
+it = [
+	"aria-valuemin",
+	"aria-valuemax",
+	"aria-valuenow",
+	"data-state",
+	"data-instant"
+], at = ["viewBox"], ot = [
+	"cx",
+	"cy",
+	"r"
+], st = [
+	"stroke-width",
+	"cx",
+	"cy"
+], ct = [
+	"stroke-width",
+	"stroke-linecap",
+	"stroke-dashoffset",
+	"data-empty",
+	"cx",
+	"cy"
+], lt = { key: 1 }, ut = 50, dt = {
+	__name: "CircularProgress",
+	props: {
+		value: { default: 0 },
+		min: {
+			type: [Number, String],
+			default: 0
+		},
+		max: {
+			type: [Number, String],
+			default: 100
+		},
+		size: String,
+		thickness: {
+			type: [Number, String],
+			default: .2
+		},
+		color: String,
+		centerColor: String,
+		trackColor: String,
+		fontSize: String,
+		rounded: {
+			type: Boolean,
+			default: !0
+		},
+		reverse: Boolean,
+		instantFeedback: Boolean,
+		indeterminate: Boolean,
+		showValue: Boolean,
+		angle: {
+			type: [Number, String],
+			default: 0
+		},
+		animationSpeed: [Number, String],
+		loopback: Boolean
+	},
+	setup(e) {
+		let t = e, n = {
+			xs: "18px",
+			sm: "24px",
+			md: "32px",
+			lg: "38px",
+			xl: "46px"
+		}, r = 2 * Math.PI * ut, o = l().appContext.config.globalProperties.$q.lang, s = V(() => Math.max(Number(t.min), Math.min(Number(t.max), Number(t.value) || 0))), c = V(() => (s.value - t.min) / (t.max - t.min) || 0), u = V(() => 100 / (1 - t.thickness / 2)), d = V(() => t.thickness / 2 * u.value), f = V(() => {
+			if (t.indeterminate) return r * .75;
+			let e = 1 - c.value, n = t.rounded && e > 0 && e < .25 ? d.value / 2 * (1 - e / .25) : 0;
+			return r * e + n;
+		}), p = V(() => {
+			if (t.indeterminate) return;
+			let e = (o.rtl ? -1 : 1) * t.angle;
+			return t.reverse === (o.rtl === !0) ? `rotate(${e - 90}deg)` : `scaleX(-1) rotate(${-90 - e}deg)`;
+		}), m = (e) => e && (e === "primary" ? "sk:text-primary" : `text-${e}`);
+		return (t, o) => (x(), i("div", {
+			"data-slot": "circular-progress",
+			role: "progressbar",
+			"aria-valuemin": e.min,
+			"aria-valuemax": e.max,
+			"aria-valuenow": e.indeterminate ? void 0 : s.value,
+			"data-state": e.indeterminate ? "indeterminate" : "determinate",
+			"data-instant": e.instantFeedback ? "" : void 0,
+			class: "sk:relative sk:inline-block sk:size-[1em] sk:shrink-0 sk:align-middle sk:leading-none",
+			style: _({
+				fontSize: n[e.size] ?? e.size,
+				"--circular-duration": e.animationSpeed ? `${Number.parseFloat(e.animationSpeed)}ms` : void 0
+			})
+		}, [(x(), i("svg", {
+			class: h(["sk:block sk:size-full", e.indeterminate && "sk:animate-spin sk:motion-reduce:[animation-duration:3s]"]),
+			style: _({ transform: p.value }),
+			viewBox: `${u.value / 2} ${u.value / 2} ${u.value} ${u.value}`,
+			fill: "none",
+			"aria-hidden": "true"
+		}, [
+			e.centerColor && e.centerColor !== "transparent" ? (x(), i("circle", {
+				key: 0,
+				"data-slot": "circular-progress-center",
+				class: h(m(e.centerColor)),
+				fill: "currentColor",
+				cx: u.value,
+				cy: u.value,
+				r: ut - d.value / 2
+			}, null, 10, ot)) : G("", !0),
+			e.trackColor === "transparent" ? G("", !0) : (x(), i("circle", {
+				key: 1,
+				"data-slot": "circular-progress-track",
+				class: h(m(e.trackColor) || "sk:text-muted"),
+				stroke: "currentColor",
+				"stroke-width": d.value,
+				cx: u.value,
+				cy: u.value,
+				r: ut
+			}, null, 10, st)),
+			a("circle", {
+				"data-slot": "circular-progress-indicator",
+				class: h(m(e.color)),
+				stroke: "currentColor",
+				"stroke-width": d.value,
+				"stroke-linecap": e.rounded ? "round" : "butt",
+				"stroke-dasharray": r,
+				"stroke-dashoffset": f.value,
+				"data-empty": c.value === 0 && !e.indeterminate ? "" : void 0,
+				cx: u.value,
+				cy: u.value,
+				r: ut
+			}, null, 10, ct)
+		], 14, at)), e.showValue ? (x(), i("div", {
+			key: 0,
+			"data-slot": "circular-progress-value",
+			class: "sk:absolute sk:inset-0 sk:flex sk:items-center sk:justify-center sk:text-[0.25em] sk:tabular-nums",
+			style: _({ fontSize: e.fontSize })
+		}, [t.$slots.default ? T(t.$slots, "default", {}, void 0, void 0, 0) : (x(), i("div", lt, O(s.value), 1))], 4)) : G("", !0)], 12, it));
+	}
+},
 // src/checkbox/Checkbox.vue
-ue = ["id"], de = [
+en = ["id"], tn = [
 	"aria-label",
 	"aria-checked",
 	"aria-disabled",
@@ -523,7 +792,7 @@ ue = ["id"], de = [
 	"data-state",
 	"data-disabled",
 	"tabindex"
-], et = {
+], nn = {
 	key: 0,
 	class: "sk:size-3.5",
 	viewBox: "0 0 24 24",
@@ -533,11 +802,11 @@ ue = ["id"], de = [
 	"stroke-linecap": "round",
 	"stroke-linejoin": "round",
 	"aria-hidden": "true"
-}, tt = ["d"], nt = ["name", "value"], Z = { class: "sk:text-sm sk:font-medium sk:empty:hidden" }, Q = {
+}, rn = ["d"], an = ["name", "value"], on = { class: "sk:text-sm sk:font-medium sk:empty:hidden" }, sn = {
 	key: 3,
 	class: "sk:-ml-1 sk:text-sm sk:leading-none sk:text-destructive",
 	"aria-hidden": "true"
-}, $ = ["id"], rt = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
+}, cn = ["id"], ln = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
 	__name: "Checkbox",
 	props: {
 		modelValue: { default: null },
@@ -576,19 +845,19 @@ ue = ["id"], de = [
 	},
 	emits: ["update:modelValue", "update:model-value"],
 	setup(e, { expose: t, emit: n }) {
-		let r = e, o = n, c = A(), l = B(() => {
+		let r = e, o = n, c = j(), l = V(() => {
 			let { id: e, class: t, style: n, ...r } = c;
 			return r;
-		}), u = j(), d = S(null), p = B(() => Array.isArray(r.modelValue) ? r.modelValue.indexOf(r.val) : -1), h = B(() => r.val !== void 0 && Array.isArray(r.modelValue)), _ = B(() => h.value ? p.value > -1 : r.modelValue === r.trueValue), v = B(() => h.value ? p.value === -1 : r.modelValue === r.falseValue), y = B(() => _.value ? "checked" : v.value ? "unchecked" : "indeterminate"), x = B(() => ({
+		}), u = M(), d = C(null), f = V(() => Array.isArray(r.modelValue) ? r.modelValue.indexOf(r.val) : -1), m = V(() => r.val !== void 0 && Array.isArray(r.modelValue)), g = V(() => m.value ? f.value > -1 : r.modelValue === r.trueValue), v = V(() => m.value ? f.value === -1 : r.modelValue === r.falseValue), y = V(() => g.value ? "checked" : v.value ? "unchecked" : "indeterminate"), b = V(() => ({
 			checked: r.checkedIcon,
 			unchecked: r.uncheckedIcon,
 			indeterminate: r.indeterminateIcon
-		})[y.value]), C = B(() => y.value === "unchecked" && r.error ? "sk:border-destructive sk:dark:bg-input/30" : y.value === "unchecked" ? "sk:border-input sk:dark:bg-input/30" : r.color && r.color !== "primary" ? `sk:border-transparent bg-${r.color} text-white` : "sk:border-primary sk:bg-primary sk:text-primary-foreground");
-		function E(e) {
+		})[y.value]), S = V(() => y.value === "unchecked" && r.error ? "sk:border-destructive sk:dark:bg-input/30" : y.value === "unchecked" ? "sk:border-input sk:dark:bg-input/30" : r.color && r.color !== "primary" ? `sk:border-transparent bg-${r.color} text-white` : "sk:border-primary sk:bg-primary sk:text-primary-foreground");
+		function w(e) {
 			r.disable || o("update:modelValue", function() {
-				if (h.value) return _.value ? r.modelValue.filter((e, t) => t !== p.value) : [...r.modelValue, r.val];
+				if (m.value) return g.value ? r.modelValue.filter((e, t) => t !== f.value) : [...r.modelValue, r.val];
 				let e = r.toggleOrder === "ft";
-				if (_.value) {
+				if (g.value) {
 					if (!e || !r.toggleIndeterminate) return r.falseValue;
 				} else if (v.value) {
 					if (e || !r.toggleIndeterminate) return r.trueValue;
@@ -597,30 +866,30 @@ ue = ["id"], de = [
 			}(), e);
 		}
 		return t({
-			toggle: E,
+			toggle: w,
 			focus: () => d.value?.focus(),
 			blur: () => d.value?.blur()
 		}), (t, n) => {
-			let r = T("q-icon");
-			return b(), i("div", {
-				id: k(c).id,
+			let r = E("q-icon");
+			return x(), i("div", {
+				id: A(c).id,
 				"data-slot": "checkbox-field",
-				class: m(["sk:inline-flex sk:flex-col sk:items-start sk:gap-1.5 sk:align-middle", k(c).class]),
-				style: g(k(c).style)
-			}, [a("div", f({
+				class: h(["sk:inline-flex sk:flex-col sk:items-start sk:gap-1.5 sk:align-middle", A(c).class]),
+				style: _(A(c).style)
+			}, [a("div", p({
 				ref_key: "control",
 				ref: d,
 				"data-slot": "checkbox",
 				role: "checkbox",
 				"aria-label": e.label,
-				"aria-checked": y.value === "indeterminate" ? "mixed" : _.value,
+				"aria-checked": y.value === "indeterminate" ? "mixed" : g.value,
 				"aria-disabled": e.disable || void 0,
 				"aria-required": e.required || void 0,
 				"aria-invalid": e.error || void 0,
-				"aria-describedby": e.error && e.errorMessage ? k(u) : void 0,
-				onClick: I(E, ["stop", "prevent"]),
-				onKeydown: n[0] ||= F(I(() => {}, ["stop", "prevent"]), ["enter", "space"]),
-				onKeyup: F(I(E, ["stop", "prevent"]), ["enter", "space"])
+				"aria-describedby": e.error && e.errorMessage ? A(u) : void 0,
+				onClick: z(w, ["stop", "prevent"]),
+				onKeydown: n[0] ||= R(z(() => {}, ["stop", "prevent"]), ["enter", "space"]),
+				onKeyup: R(z(w, ["stop", "prevent"]), ["enter", "space"])
 			}, l.value, {
 				"data-state": y.value,
 				"data-disabled": e.disable ? "" : void 0,
@@ -631,40 +900,40 @@ ue = ["id"], de = [
 					e.leftLabel && "sk:flex-row-reverse"
 				]
 			}), [
-				x.value ? (b(), Y(r, {
+				b.value ? (x(), U(r, {
 					key: 0,
-					name: x.value,
-					class: m(["sk:text-xl", _.value && e.color && `text-${e.color}`]),
+					name: b.value,
+					class: h(["sk:text-xl", g.value && e.color && `text-${e.color}`]),
 					"aria-hidden": "true"
-				}, null, 8, ["name", "class"])) : (b(), i("span", {
+				}, null, 8, ["name", "class"])) : (x(), i("span", {
 					key: 1,
 					"data-slot": "checkbox-box",
-					class: m([
+					class: h([
 						"sk:relative sk:flex sk:size-4 sk:shrink-0 sk:items-center sk:justify-center sk:rounded-[4px] sk:border",
 						"sk:transition-colors sk:group-focus-visible/checkbox:border-ring",
 						"sk:group-focus-visible/checkbox:ring-3 sk:group-focus-visible/checkbox:ring-ring/50",
-						C.value
+						S.value
 					])
-				}, [y.value === "unchecked" ? X("", !0) : (b(), i("svg", et, [a("path", { d: _.value ? "M20 6 9 17l-5-5" : "M5 12h14" }, null, 8, tt)]))], 2)),
-				e.name && _.value && !e.disable ? (b(), i("input", {
+				}, [y.value === "unchecked" ? G("", !0) : (x(), i("svg", nn, [a("path", { d: g.value ? "M20 6 9 17l-5-5" : "M5 12h14" }, null, 8, rn)]))], 2)),
+				e.name && g.value && !e.disable ? (x(), i("input", {
 					key: 2,
 					type: "hidden",
 					name: e.name,
-					value: h.value ? e.val : e.trueValue
-				}, null, 8, nt)) : X("", !0),
-				a("span", Z, [s(D(e.label), 1), w(t.$slots, "default")]),
-				e.required ? (b(), i("span", Q, "*")) : X("", !0)
-			], 16, de), e.error && e.errorMessage ? (b(), i("span", {
+					value: m.value ? e.val : e.trueValue
+				}, null, 8, an)) : G("", !0),
+				a("span", on, [s(O(e.label), 1), T(t.$slots, "default")]),
+				e.required ? (x(), i("span", sn, "*")) : G("", !0)
+			], 16, tn), e.error && e.errorMessage ? (x(), i("span", {
 				key: 0,
-				id: k(u),
+				id: A(u),
 				role: "alert",
 				class: "sk:text-sm sk:text-destructive"
-			}, D(e.errorMessage), 9, $)) : X("", !0)], 14, ue);
+			}, O(e.errorMessage), 9, cn)) : G("", !0)], 14, en);
 		};
 	}
 }),
 // src/dialog/Dialog.vue
-it = {
+un = {
 	__name: "Dialog",
 	props: {
 		position: {
@@ -689,9 +958,9 @@ it = {
 		function i() {
 			document.documentElement.classList.remove("nicegui-dialog-open");
 		}
-		return y(i), (t, a) => {
-			let o = T("q-dialog");
-			return b(), Y(o, {
+		return b(i), (t, a) => {
+			let o = E("q-dialog");
+			return x(), U(o, {
 				ref: "qRef",
 				"data-slot": "dialog",
 				position: e.position,
@@ -701,7 +970,7 @@ it = {
 				onShow: r,
 				onHide: i
 			}, {
-				default: P(() => [w(t.$slots, "default")]),
+				default: I(() => [T(t.$slots, "default")]),
 				_: 3
 			}, 8, [
 				"position",
@@ -713,7 +982,7 @@ it = {
 	}
 },
 // src/field/props.mjs
-at = {
+dn = {
 	label: String,
 	required: Boolean,
 	hint: String,
@@ -742,7 +1011,7 @@ at = {
 		type: [Boolean, String],
 		default: !1
 	}
-}, ot = {
+}, er = {
 	color: String,
 	dark: {
 		type: Boolean,
@@ -758,40 +1027,40 @@ at = {
 	lazyRules: [Boolean, String],
 	loopback: Boolean
 };
-function st(e) {
-	return Object.fromEntries(Object.keys(at).map((t) => [t, e[t]]));
+function tr(e) {
+	return Object.fromEntries(Object.keys(dn).map((t) => [t, e[t]]));
 }
 // src/field/Field.vue
-var ct = ["data-invalid", "data-disabled"], lt = ["for"], ut = {
+var nr = ["data-invalid", "data-disabled"], rr = ["for"], ir = {
 	key: 0,
 	class: "sk:ml-1 sk:text-destructive",
 	"aria-hidden": "true"
-}, dt = { class: "sk:flex sk:w-full sk:items-center sk:gap-2" }, en = {
+}, ar = { class: "sk:flex sk:w-full sk:items-center sk:gap-2" }, or = {
 	key: 0,
 	"data-slot": "input-addon"
-}, tn = {
+}, sr = {
 	key: 1,
 	class: "sk:text-muted-foreground sk:whitespace-nowrap"
-}, nn = {
+}, cr = {
 	key: 2,
 	class: "sk:text-muted-foreground sk:whitespace-nowrap"
-}, rn = {
+}, lr = {
 	key: 5,
 	"data-slot": "input-addon"
-}, an = {
+}, ur = {
 	key: 1,
 	class: "sk:flex sk:justify-between sk:gap-2 sk:text-sm sk:text-muted-foreground"
-}, on = ["id"], sn = ["id"], cn = { key: 0 }, ln = {
+}, dr = ["id"], ei = ["id"], ti = { key: 0 }, ni = {
 	__name: "Field",
 	props: {
-		...at,
+		...dn,
 		controlId: String,
 		showClear: Boolean,
 		counterText: String
 	},
 	emits: ["clear", "box-click"],
 	setup(e) {
-		let t = e, n = B(() => {
+		let t = e, n = V(() => {
 			let e = t.rounded ? "sk:rounded-full sk:px-3" : t.square ? "sk:px-2.5" : "sk:rounded-lg sk:px-2.5", n = t.dense ? "sk:min-h-7" : "sk:min-h-8";
 			return t.borderless ? [
 				e,
@@ -809,24 +1078,24 @@ var ct = ["data-invalid", "data-disabled"], lt = ["for"], ut = {
 			];
 		});
 		return (t, r) => {
-			let o = T("q-icon");
-			return b(), i("div", {
+			let o = E("q-icon");
+			return x(), i("div", {
 				"data-slot": "field",
 				"data-invalid": t.error || void 0,
 				"data-disabled": t.disable ? "" : void 0,
 				class: "sk:inline-flex sk:min-w-0 sk:flex-col sk:gap-2 sk:data-disabled:cursor-not-allowed sk:data-disabled:opacity-50"
 			}, [
-				t.label || t.$slots.label ? (b(), i("label", {
+				t.label || t.$slots.label ? (x(), i("label", {
 					key: 0,
 					"data-slot": "label",
 					for: e.controlId,
-					class: m(["sk:text-sm sk:leading-none sk:font-medium sk:select-none", t.labelColor && `text-${t.labelColor}`])
-				}, [w(t.$slots, "label", {}, () => [s(D(t.label), 1)]), t.required ? (b(), i("span", ut, "*")) : X("", !0)], 10, lt)) : X("", !0),
-				a("div", dt, [
-					w(t.$slots, "before"),
+					class: h(["sk:text-sm sk:leading-none sk:font-medium sk:select-none", t.labelColor && `text-${t.labelColor}`])
+				}, [T(t.$slots, "label", {}, () => [s(O(t.label), 1)]), t.required ? (x(), i("span", ir, "*")) : G("", !0)], 10, rr)) : G("", !0),
+				a("div", ar, [
+					T(t.$slots, "before"),
 					a("div", {
 						"data-slot": "input-group",
-						class: m([
+						class: h([
 							"sk:relative sk:flex sk:min-w-0 sk:flex-1 sk:items-center sk:gap-1.5 sk:border sk:text-base sk:md:text-sm",
 							"sk:transition-[color,box-shadow] sk:has-[[data-control]:focus-visible]:border-ring",
 							"sk:has-[[data-control]:focus-visible]:ring-3 sk:has-[[data-control]:focus-visible]:ring-ring/50",
@@ -836,11 +1105,11 @@ var ct = ["data-invalid", "data-disabled"], lt = ["for"], ut = {
 						]),
 						onClick: r[1] ||= (e) => t.$emit("box-click", e)
 					}, [
-						t.$slots.prepend ? (b(), i("span", en, [w(t.$slots, "prepend")])) : X("", !0),
-						t.prefix ? (b(), i("span", tn, D(t.prefix), 1)) : X("", !0),
-						w(t.$slots, "control"),
-						t.suffix ? (b(), i("span", nn, D(t.suffix), 1)) : X("", !0),
-						e.showClear ? (b(), i("button", {
+						t.$slots.prepend ? (x(), i("span", or, [T(t.$slots, "prepend")])) : G("", !0),
+						t.prefix ? (x(), i("span", sr, O(t.prefix), 1)) : G("", !0),
+						T(t.$slots, "control"),
+						t.suffix ? (x(), i("span", cr, O(t.suffix), 1)) : G("", !0),
+						e.showClear ? (x(), i("button", {
 							key: 3,
 							type: "button",
 							"data-slot": "input-clear",
@@ -850,8 +1119,8 @@ var ct = ["data-invalid", "data-disabled"], lt = ["for"], ut = {
 						}, [c(o, {
 							name: t.clearIcon,
 							"aria-hidden": "true"
-						}, null, 8, ["name"])])) : X("", !0),
-						t.loading ? w(t.$slots, "loading", {}, () => [r[2] ||= a("svg", {
+						}, null, 8, ["name"])])) : G("", !0),
+						t.loading ? T(t.$slots, "loading", {}, () => [r[2] ||= a("svg", {
 							class: "sk:size-4 sk:shrink-0 sk:animate-spin sk:text-muted-foreground",
 							viewBox: "0 0 24 24",
 							fill: "none",
@@ -860,37 +1129,37 @@ var ct = ["data-invalid", "data-disabled"], lt = ["for"], ut = {
 						}, [a("path", {
 							d: "M21 12a9 9 0 1 1-6.219-8.56",
 							"stroke-linecap": "round"
-						})], -1)], void 0, 4) : X("", !0),
-						w(t.$slots, "indicator"),
-						t.$slots.append ? (b(), i("span", rn, [w(t.$slots, "append")])) : X("", !0),
-						w(t.$slots, "default")
+						})], -1)], void 0, 4) : G("", !0),
+						T(t.$slots, "indicator"),
+						t.$slots.append ? (x(), i("span", lr, [T(t.$slots, "append")])) : G("", !0),
+						T(t.$slots, "default")
 					], 2),
-					w(t.$slots, "after")
+					T(t.$slots, "after")
 				]),
-				t.error && (t.errorMessage || t.$slots.error) || t.hint || t.$slots.hint || e.counterText || t.$slots.counter ? (b(), i("div", an, [t.error && (t.errorMessage || t.$slots.error) ? (b(), i("span", {
+				t.error && (t.errorMessage || t.$slots.error) || t.hint || t.$slots.hint || e.counterText || t.$slots.counter ? (x(), i("div", ur, [t.error && (t.errorMessage || t.$slots.error) ? (x(), i("span", {
 					key: 0,
 					id: `${e.controlId}-description`,
 					role: "alert",
 					class: "sk:text-destructive"
-				}, [w(t.$slots, "error", {}, () => [s(D(t.errorMessage), 1)])], 8, on)) : (b(), i("span", {
+				}, [T(t.$slots, "error", {}, () => [s(O(t.errorMessage), 1)])], 8, dr)) : (x(), i("span", {
 					key: 1,
 					id: `${e.controlId}-description`,
-					class: m(t.hideHint && "sk:invisible sk:in-focus-within:visible")
-				}, [w(t.$slots, "hint", {}, () => [s(D(t.hint), 1)])], 10, sn)), w(t.$slots, "counter", {}, () => [e.counterText ? (b(), i("span", cn, D(e.counterText), 1)) : X("", !0)])])) : X("", !0)
-			], 8, ct);
+					class: h(t.hideHint && "sk:invisible sk:in-focus-within:visible")
+				}, [T(t.$slots, "hint", {}, () => [s(O(t.hint), 1)])], 10, ei)), T(t.$slots, "counter", {}, () => [e.counterText ? (x(), i("span", ti, O(e.counterText), 1)) : G("", !0)])])) : G("", !0)
+			], 8, nr);
 		};
 	}
 },
 // src/input/Input.vue
-un = {
+ri = {
 	key: 0,
 	class: "sk:pointer-events-none sk:absolute sk:inset-0 sk:flex sk:items-center sk:overflow-hidden sk:whitespace-pre",
 	"aria-hidden": "true"
-}, dn = { class: "sk:invisible" }, er = { class: "sk:text-muted-foreground" }, tr = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
+}, ii = { class: "sk:invisible" }, ai = { class: "sk:text-muted-foreground" }, oi = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
 	__name: "Input",
 	props: {
-		...at,
-		...ot,
+		...dn,
+		...er,
 		modelValue: {
 			type: [String, Number],
 			default: ""
@@ -928,29 +1197,29 @@ un = {
 		"change"
 	],
 	setup(e, { expose: t, emit: n }) {
-		let r = e, s = n, c = A(), l = B(() => {
+		let r = e, s = n, c = j(), l = V(() => {
 			let { class: e, style: t, ...n } = c;
 			return n;
-		}), d = S(null), p = j(), g = B(() => r.for || p), y = S(null), x = B(() => r.type === "textarea" || r.autogrow), T = B(() => {
+		}), d = C(null), f = M(), m = V(() => r.for || f), _ = C(null), b = V(() => r.type === "textarea" || r.autogrow), S = V(() => {
 			let e = String(r.modelValue ?? "");
-			return x.value ? e.replace(/\r\n?/g, "\n") : e;
-		}), O = B(() => {
-			if (r.counter) return r.maxlength === void 0 ? String(T.value.length) : `${T.value.length} / ${r.maxlength}`;
-		}), ee = /[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}\p{scx=Hangul}]/u;
-		function M(e) {
-			e.isComposing && (y.value !== null || ee.test(e.data)) ? y.value = e.target.value : te(e);
+			return b.value ? e.replace(/\r\n?/g, "\n") : e;
+		}), E = V(() => {
+			if (r.counter) return r.maxlength === void 0 ? String(S.value.length) : `${S.value.length} / ${r.maxlength}`;
+		}), k = /[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}\p{scx=Hangul}]/u;
+		function ee(e) {
+			e.isComposing && (_.value !== null || k.test(e.data)) ? _.value = e.target.value : N(e);
 		}
-		function te(e) {
-			y.value = null, s("update:modelValue", e.target.value);
+		function N(e) {
+			_.value = null, s("update:modelValue", e.target.value);
 		}
-		function F() {
+		function P() {
 			s("update:modelValue", null), s("clear", r.modelValue), d.value?.focus();
 		}
-		let I = B(() => [
+		let L = V(() => [
 			"sk:box-border sk:self-stretch sk:max-h-full",
 			r.dense ? "sk:min-h-6.5 sk:py-[3px]" : "sk:min-h-7.5 sk:py-[5px]",
 			r.autogrow ? "sk:resize-none sk:field-sizing-content sk:[contain:inline-size] sk:[contain-intrinsic-inline-size:10em]" : r.disable ? "sk:resize-none" : "sk:resize-y sk:pointer-coarse:resize-none"
-		]), L = B(() => [
+		]), R = V(() => [
 			"sk:[&>div:has(>[data-slot=input-group])]:min-h-0 sk:[&>div:has(>[data-slot=input-group])]:grow",
 			"sk:[&>div:has(>[data-slot=input-group])]:items-start",
 			"sk:[&>div>[data-slot=input-group]]:self-stretch sk:[&>div>[data-slot=input-group]]:items-start",
@@ -964,14 +1233,14 @@ un = {
 			}, n = new ResizeObserver(([n]) => {
 				n.contentRect.width !== e && t(), e = n.contentRect.width;
 			});
-			N([
-				T,
-				y,
+			F([
+				S,
+				_,
 				() => r.autogrow,
 				() => r.dense
-			], t, { flush: "post" }), N(d, (e, t) => {
+			], t, { flush: "post" }), F(d, (e, t) => {
 				t && n.unobserve(t), e && n.observe(e);
-			}), _(() => n.disconnect());
+			}), v(() => n.disconnect());
 		}
 		return t({
 			focus: () => d.value?.focus(),
@@ -979,45 +1248,45 @@ un = {
 			select: () => d.value?.select(),
 			getNativeElement: () => d.value,
 			nativeEl: d
-		}), v(() => {
+		}), y(() => {
 			r.autofocus && d.value?.focus();
-		}), (t, n) => (b(), Y(ln, f(k(st)(r), {
-			"control-id": g.value,
-			"show-clear": e.clearable && T.value !== "" && !t.disable && !e.readonly,
-			"counter-text": O.value,
-			class: [x.value && L.value, k(c).class],
-			style: k(c).style,
-			onClear: F
+		}), (t, n) => (x(), U(ni, p(A(tr)(r), {
+			"control-id": m.value,
+			"show-clear": e.clearable && S.value !== "" && !t.disable && !e.readonly,
+			"counter-text": E.value,
+			class: [b.value && R.value, A(c).class],
+			style: A(c).style,
+			onClear: P
 		}), o({
-			control: P(() => [a("span", {
+			control: I(() => [a("span", {
 				"data-slot": "input-wrapper",
-				class: m(["sk:relative sk:flex sk:min-w-0 sk:flex-1 sk:self-stretch", x.value && "sk:last:-mr-2.5 sk:last:*:pr-2.5"])
-			}, [(b(), Y(E(x.value ? "textarea" : "input"), f({
+				class: h(["sk:relative sk:flex sk:min-w-0 sk:flex-1 sk:self-stretch", b.value && "sk:last:-mr-2.5 sk:last:*:pr-2.5"])
+			}, [(x(), U(D(b.value ? "textarea" : "input"), p({
 				ref_key: "native",
 				ref: d,
 				"data-slot": "input",
 				"data-control": "",
 				"aria-label": t.label,
 				"aria-invalid": t.error || void 0,
-				"aria-describedby": t.error || t.hint ? `${g.value}-description` : void 0,
+				"aria-describedby": t.error || t.hint ? `${m.value}-description` : void 0,
 				"data-autofocus": e.autofocus || void 0
 			}, l.value, {
-				id: g.value,
-				type: x.value ? void 0 : e.type,
-				rows: x.value ? e.autogrow ? 1 : e.rows : void 0,
-				value: y.value ?? T.value,
+				id: m.value,
+				type: b.value ? void 0 : e.type,
+				rows: b.value ? e.autogrow ? 1 : e.rows : void 0,
+				value: _.value ?? S.value,
 				maxlength: e.maxlength,
 				required: t.required,
 				disabled: t.disable,
 				readonly: e.readonly,
 				class: [
 					"sk:w-full sk:min-w-0 sk:placeholder:text-muted-foreground",
-					x.value && I.value,
+					b.value && L.value,
 					e.inputClass
 				],
 				style: e.inputStyle,
-				onInput: M,
-				onCompositionend: te,
+				onInput: ee,
+				onCompositionend: N,
 				onChange: n[0] ||= (e) => s("change", e.target.value)
 			}), null, 16, [
 				"aria-label",
@@ -1034,11 +1303,11 @@ un = {
 				"readonly",
 				"class",
 				"style"
-			])), e.shadowText ? (b(), i("span", un, [a("span", dn, D(T.value), 1), a("span", er, D(e.shadowText), 1)])) : X("", !0)], 2)]),
+			])), e.shadowText ? (x(), i("span", ri, [a("span", ii, O(S.value), 1), a("span", ai, O(e.shadowText), 1)])) : G("", !0)], 2)]),
 			_: 2
-		}, [C(t.$slots, (e, n) => ({
+		}, [w(t.$slots, (e, n) => ({
 			name: n,
-			fn: P((e) => [w(t.$slots, n, h(u(e || {})))])
+			fn: I((e) => [T(t.$slots, n, g(u(e || {})))])
 		}))]), 1040, [
 			"control-id",
 			"show-clear",
@@ -1049,22 +1318,22 @@ un = {
 	}
 }),
 // src/menu/Menu.vue
-nr = ".q-item--clickable", rr = "a[href], button, input, select, textarea, [tabindex='0']", ir = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
+si = ".q-item--clickable", ci = "a[href], button, input, select, textarea, [tabindex='0']", li = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
 	__name: "Menu",
 	setup(e, { expose: t }) {
-		let n = A(), { proxy: r } = l(), i = S(null), a = S();
-		x("_q_li_", a);
+		let n = j(), { proxy: r } = l(), i = C(null), a = C();
+		S("_q_li_", a);
 		let o = (...e) => e.some((e) => ![
 			void 0,
 			null,
 			!1
-		].includes(n[e])), s = B(() => f({
+		].includes(n[e])), s = V(() => p({
 			role: a.value,
 			offset: o("anchor", "self", "cover", "touch-position", "touchPosition") ? void 0 : [0, 4],
 			transitionShow: "shadcn-menu",
 			transitionHide: "shadcn-menu",
 			transitionDuration: 100,
-			class: ie,
+			class: de,
 			"data-slot": "popover",
 			"data-menu": "",
 			onBeforeShow: c,
@@ -1072,14 +1341,14 @@ nr = ".q-item--clickable", rr = "a[href], button, input, select, textarea, [tabi
 			onPointermove: d
 		}, n));
 		async function c() {
-			await p();
-			let e = [...i.value?.contentEl?.querySelectorAll(rr) ?? []];
-			a.value = e.length && e.every((e) => e.matches(nr)) ? "menu" : void 0;
+			await m();
+			let e = [...i.value?.contentEl?.querySelectorAll(ci) ?? []];
+			a.value = e.length && e.every((e) => e.matches(si)) ? "menu" : void 0;
 		}
 		function u(e) {
 			let { currentTarget: t, target: n, key: a } = e;
-			if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || n !== t && !n.matches(nr)) return;
-			let o = getComputedStyle(t).direction === "rtl", s = [...t.querySelectorAll(nr)].filter((e) => e.getClientRects().length), c = s.indexOf(n);
+			if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || n !== t && !n.matches(si)) return;
+			let o = getComputedStyle(t).direction === "rtl", s = [...t.querySelectorAll(si)].filter((e) => e.getClientRects().length), c = s.indexOf(n);
 			if (a === "ArrowDown") s[c + 1]?.focus();
 			else if (a === "ArrowUp") s.at(c < 0 ? -1 : Math.max(c - 1, 0))?.focus();
 			else if (a === "Home") s[0]?.focus();
@@ -1090,8 +1359,8 @@ nr = ".q-item--clickable", rr = "a[href], button, input, select, textarea, [tabi
 			s.length && e.preventDefault();
 		}
 		function d(e) {
-			let t = document.activeElement, n = e.target.closest(nr);
-			n && n !== t && e.pointerType !== "touch" && (t === e.currentTarget || e.currentTarget.contains(t) && t.matches(nr)) && n.focus({ preventScroll: !0 });
+			let t = document.activeElement, n = e.target.closest(si);
+			n && n !== t && e.pointerType !== "touch" && (t === e.currentTarget || e.currentTarget.contains(t) && t.matches(si)) && n.focus({ preventScroll: !0 });
 		}
 		return t({
 			show: (e) => i.value?.show(e),
@@ -1100,24 +1369,24 @@ nr = ".q-item--clickable", rr = "a[href], button, input, select, textarea, [tabi
 			focus: () => i.value?.focus(),
 			updatePosition: () => i.value?.updatePosition()
 		}), (e, t) => {
-			let n = T("q-menu");
-			return b(), Y(n, f({
+			let n = E("q-menu");
+			return x(), U(n, p({
 				ref_key: "menu",
 				ref: i
 			}, s.value), {
-				default: P(() => [w(e.$slots, "default")]),
+				default: I(() => [T(e.$slots, "default")]),
 				_: 3
 			}, 16);
 		};
 	}
 }),
 // src/number/Number.vue
-ar = [
+ui = [
 	"aria-label",
 	"aria-disabled",
 	"onPointerdown",
 	"onClick"
-], or = {
+], di = {
 	class: "sk:size-3",
 	viewBox: "0 0 24 24",
 	fill: "none",
@@ -1126,7 +1395,7 @@ ar = [
 	"stroke-linecap": "round",
 	"stroke-linejoin": "round",
 	"aria-hidden": "true"
-}, sr = ["d"], cr = 400, lr = 60, ur = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
+}, ea = ["d"], ta = 400, na = 60, ra = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
 	__name: "Number",
 	props: {
 		modelValue: [String, Number],
@@ -1156,7 +1425,7 @@ ar = [
 			direction: -1,
 			label: "Decrease",
 			path: "m6 9 6 6 6-6"
-		}], s = S(null), c = (e) => e == null || e === "" ? NaN : Number(e), l = B(() => {
+		}], s = C(null), c = (e) => e == null || e === "" ? NaN : Number(e), l = V(() => {
 			let e = c(n.modelValue), t = !n.disable && !n.readonly;
 			return {
 				1: t && !(e >= c(n.max)),
@@ -1173,22 +1442,22 @@ ar = [
 			} else e > 0 ? t.stepUp() : t.stepDown();
 			return t.value !== r && (t.dispatchEvent(new Event("input", { bubbles: !0 })), !0);
 		}
-		let p, g = !1, v = !1;
+		let f, m = !1, _ = !1;
 		function y() {
-			clearTimeout(p), g && s.value?.getNativeElement()?.dispatchEvent(new Event("change", { bubbles: !0 })), g = !1;
+			clearTimeout(f), m && s.value?.getNativeElement()?.dispatchEvent(new Event("change", { bubbles: !0 })), m = !1;
 		}
-		function x({ target: e }) {
+		function b({ target: e }) {
 			e.value = e.value;
 		}
-		_(() => clearTimeout(p));
-		let T = (e) => (...t) => s.value?.[e](...t);
+		v(() => clearTimeout(f));
+		let S = (e) => (...t) => s.value?.[e](...t);
 		return t({
-			focus: T("focus"),
-			blur: T("blur"),
-			select: T("select"),
-			getNativeElement: T("getNativeElement"),
-			nativeEl: B(() => s.value?.nativeEl)
-		}), (t, c) => (b(), Y(tr, f({
+			focus: S("focus"),
+			blur: S("blur"),
+			select: S("select"),
+			getNativeElement: S("getNativeElement"),
+			nativeEl: V(() => s.value?.nativeEl)
+		}), (t, c) => (x(), U(oi, p({
 			ref_key: "input",
 			ref: s
 		}, t.$attrs, {
@@ -1201,43 +1470,43 @@ ar = [
 			readonly: e.readonly,
 			dense: e.dense,
 			"input-class": ["sk:[appearance:textfield] sk:[&::-webkit-inner-spin-button]:hidden sk:[&::-webkit-outer-spin-button]:hidden", e.inputClass],
-			onBlur: x
-		}), o({ _: 2 }, [C(t.$slots, (e, n) => ({
+			onBlur: b
+		}), o({ _: 2 }, [w(t.$slots, (e, n) => ({
 			name: n,
-			fn: P((e) => [w(t.$slots, n, h(u(e || {})))])
+			fn: I((e) => [T(t.$slots, n, g(u(e || {})))])
 		})), e.type === "number" && !e.hideControls ? {
 			name: "indicator",
-			fn: P(() => [a("span", {
+			fn: I(() => [a("span", {
 				"data-slot": "number-controls",
 				class: "sk:-mr-1 sk:flex sk:shrink-0 sk:flex-col",
-				onMousedown: c[0] ||= I(() => {}, ["prevent"])
-			}, [(b(), i(ne, null, C(r, ({ direction: t, label: r, path: o }) => a("span", {
+				onMousedown: c[0] ||= z(() => {}, ["prevent"])
+			}, [(x(), i(te, null, w(r, ({ direction: t, label: r, path: o }) => a("span", {
 				key: t,
 				role: "button",
 				"aria-label": r,
 				"aria-disabled": !l.value[t] || void 0,
-				class: m([
+				class: h([
 					"sk:flex sk:w-5 sk:items-center sk:justify-center sk:rounded-sm sk:select-none",
 					e.dense ? "sk:h-3" : "sk:h-3.5",
 					"sk:text-muted-foreground sk:transition-colors",
 					l.value[t] ? "sk:cursor-pointer sk:hover:bg-accent sk:hover:text-accent-foreground" : "sk:opacity-40"
 				]),
 				onPointerdown: (e) => function(e, t) {
-					if (!(v = e.pointerType === "mouse") || e.button !== 0 || n.disable || (e.currentTarget.setPointerCapture(e.pointerId), s.value?.focus(), clearTimeout(p), !d(t))) return;
-					g = !0;
+					if (!(_ = e.pointerType === "mouse") || e.button !== 0 || n.disable || (e.currentTarget.setPointerCapture(e.pointerId), s.value?.focus(), clearTimeout(f), !d(t))) return;
+					m = !0;
 					let r = () => {
-						d(t) && (p = setTimeout(r, lr));
+						d(t) && (f = setTimeout(r, na));
 					};
-					p = setTimeout(r, cr);
+					f = setTimeout(r, ta);
 				}(e, t),
 				onLostpointercapture: y,
 				onClick: (e) => function(e, t) {
-					if (v && e.detail !== 0) return;
-					g = d(t);
-					let n = s.value?.getNativeElement(), r = g && document.activeElement !== n;
+					if (_ && e.detail !== 0) return;
+					m = d(t);
+					let n = s.value?.getNativeElement(), r = m && document.activeElement !== n;
 					y(), r && n.dispatchEvent(new FocusEvent("blur"));
 				}(e, t)
-			}, [(b(), i("svg", or, [a("path", { d: o }, null, 8, sr)]))], 42, ar)), 64))], 32)]),
+			}, [(x(), i("svg", di, [a("path", { d: o }, null, 8, ea)]))], 42, ui)), 64))], 32)]),
 			key: "0"
 		} : void 0]), 1040, [
 			"model-value",
@@ -1253,13 +1522,13 @@ ar = [
 	}
 }),
 // src/pagination/Pagination.vue
-dr = ["aria-label", "aria-disabled"], ei = [
+ia = ["aria-label", "aria-disabled"], aa = [
 	"min",
 	"max",
 	"placeholder",
 	"aria-label",
 	"disabled"
-], ti = {
+], oa = {
 	__name: "Pagination",
 	props: {
 		modelValue: {
@@ -1340,37 +1609,37 @@ dr = ["aria-label", "aria-disabled"], ei = [
 	},
 	emits: ["update:modelValue"],
 	setup(e, { expose: t, emit: n }) {
-		let r = e, o = n, s = l().proxy.$q, c = S(null), u = B(() => parseInt(r.min, 10)), d = B(() => parseInt(r.max, 10)), h = B(() => r.boundaryLinks ?? r.input), _ = B(() => r.boundaryNumbers ?? !r.input), v = B(() => r.directionLinks ?? r.input), y = B(() => r.ellipses ?? !r.input);
-		function x(e) {
+		let r = e, o = n, s = l().proxy.$q, c = C(null), u = V(() => parseInt(r.min, 10)), d = V(() => parseInt(r.max, 10)), f = V(() => r.boundaryLinks ?? r.input), g = V(() => r.boundaryNumbers ?? !r.input), v = V(() => r.directionLinks ?? r.input), y = V(() => r.ellipses ?? !r.input);
+		function b(e) {
 			let t = parseInt(e, 10);
 			if (r.disable || !Number.isFinite(t)) return;
 			let n = d.value <= u.value ? u.value : Math.min(d.value, Math.max(u.value, t));
 			r.modelValue !== n && o("update:modelValue", n);
 		}
 		t({
-			set: x,
-			setByOffset: (e) => x(r.modelValue + e)
-		}), N([u, d], () => x(r.modelValue)), N(() => [r.modelValue, r.disable], () => {
-			c.value?.contains(document.activeElement) && p(() => {
+			set: b,
+			setByOffset: (e) => b(r.modelValue + e)
+		}), F([u, d], () => b(r.modelValue)), F(() => [r.modelValue, r.disable], () => {
+			c.value?.contains(document.activeElement) && m(() => {
 				let e = document.activeElement;
 				(!c.value?.contains(e) || e.disabled) && c.value?.querySelector("[aria-current=\"page\"]")?.focus();
 			});
 		});
-		let w = B(() => {
+		let S = V(() => {
 			let e = parseInt(r.maxPages, 10), t = {
 				from: u.value,
 				to: d.value
-			}, n = Math.max(e, 1 + (y.value ? 2 : 0) + (_.value ? 2 : 0));
-			return !e || n >= d.value - u.value + 1 || (n = 1 + Math.floor(n / 2) * 2, t.from = Math.max(u.value, Math.min(d.value - n + 1, r.modelValue - Math.floor(n / 2))), t.to = Math.min(d.value, t.from + n - 1), _.value && (t.boundaryStart = !0, t.from++), y.value && t.from > u.value + +!!_.value && (t.ellipsisStart = !0, t.from++), _.value && (t.boundaryEnd = !0, t.to--), y.value && t.to < d.value - +!!_.value && (t.ellipsisEnd = !0, t.to--)), t;
-		}), T = (e) => s.lang.formatNumber?.(String(e)) ?? String(e), E = B(() => {
-			let { from: e, to: t, boundaryStart: n, boundaryEnd: i, ellipsisStart: a, ellipsisEnd: o } = w.value, c = s.lang.pagination, l = [
+			}, n = Math.max(e, 1 + (y.value ? 2 : 0) + (g.value ? 2 : 0));
+			return !e || n >= d.value - u.value + 1 || (n = 1 + Math.floor(n / 2) * 2, t.from = Math.max(u.value, Math.min(d.value - n + 1, r.modelValue - Math.floor(n / 2))), t.to = Math.min(d.value, t.from + n - 1), g.value && (t.boundaryStart = !0, t.from++), y.value && t.from > u.value + +!!g.value && (t.ellipsisStart = !0, t.from++), g.value && (t.boundaryEnd = !0, t.to--), y.value && t.to < d.value - +!!g.value && (t.ellipsisEnd = !0, t.to--)), t;
+		}), T = (e) => s.lang.formatNumber?.(String(e)) ?? String(e), E = V(() => {
+			let { from: e, to: t, boundaryStart: n, boundaryEnd: i, ellipsisStart: a, ellipsisEnd: o } = S.value, c = s.lang.pagination, l = [
 				"first",
 				"prev",
 				"next",
 				"last"
 			].map((e) => r[`icon${e[0].toUpperCase()}${e.slice(1)}`] || s.iconSet.pagination[e]);
 			s.lang.rtl && l.reverse();
-			let f = r.modelValue <= u.value, p = r.modelValue >= d.value, m = (e, t, n, r, i) => ({
+			let p = r.modelValue <= u.value, m = r.modelValue >= d.value, h = (e, t, n, r, i) => ({
 				key: e,
 				page: t,
 				icon: n,
@@ -1388,7 +1657,7 @@ dr = ["aria-label", "aria-disabled"], ei = [
 				icon: "more_horiz",
 				ariaLabel: T(t)
 			}), y = [];
-			if (h.value && y.push(m("bls", u.value, l[0], c.first, f)), v.value && y.push(m("bdp", r.modelValue - 1, l[1], c.prev, f)), r.input) y.push({
+			if (f.value && y.push(h("bls", u.value, l[0], c.first, p)), v.value && y.push(h("bdp", r.modelValue - 1, l[1], c.prev, p)), r.input) y.push({
 				key: "input",
 				input: !0
 			});
@@ -1397,58 +1666,58 @@ dr = ["aria-label", "aria-disabled"], ei = [
 				for (let n = e; n <= t; n++) y.push(g(`bpg${n}`, n));
 				o && y.push(_("bee", t + 1)), i && y.push(g("bne", d.value));
 			}
-			return v.value && y.push(m("bdn", r.modelValue + 1, l[2], c.next, p)), h.value && y.push(m("ble", d.value, l[3], c.last, p)), y;
-		}), D = B(() => [
+			return v.value && y.push(h("bdn", r.modelValue + 1, l[2], c.next, m)), f.value && y.push(h("ble", d.value, l[3], c.last, m)), y;
+		}), D = V(() => [
 			"flat",
 			"outline",
 			"push",
 			"unelevated"
-		].find((e) => r[e]) ?? "flat"), O = B(() => r.activeColor || r.color), A = B(() => r.size ? [
+		].find((e) => r[e]) ?? "flat"), O = V(() => r.activeColor || r.color), k = V(() => r.size ? [
 			"xs",
 			"sm",
 			"md",
 			"lg",
 			"xl"
-		].includes(r.size) ? `icon-${r.size}` : r.size : "icon"), j = B(() => {
+		].includes(r.size) ? `icon-${r.size}` : r.size : "icon"), ee = V(() => {
 			let e = String(d.value).length;
 			return e > 2 ? { minWidth: `calc(${e}ch + 0.75rem)` } : void 0;
-		}), ee = {
+		}), j = {
 			none: 0,
 			xs: 4,
 			sm: 8,
 			md: 16,
 			lg: 24,
 			xl: 32
-		}, P = B(() => r.gutter in ee ? `${ee[r.gutter]}px` : r.gutter), I = S(""), L = B(() => `${r.modelValue} / ${d.value}`);
-		function R() {
-			x(I.value), I.value = "", s.platform.is.mobile && document.activeElement.blur();
+		}, M = V(() => r.gutter in j ? `${j[r.gutter]}px` : r.gutter), N = C(""), I = V(() => `${r.modelValue} / ${d.value}`);
+		function z() {
+			b(N.value), N.value = "", s.platform.is.mobile && document.activeElement.blur();
 		}
-		return (t, n) => (b(), i("nav", {
+		return (t, n) => (x(), i("nav", {
 			ref_key: "root",
 			ref: c,
 			"data-slot": "pagination",
-			"aria-label": k(s).lang.pagination.label,
+			"aria-label": A(s).lang.pagination.label,
 			"aria-disabled": e.disable || void 0,
 			class: "sk:flex sk:max-w-full sk:min-w-0"
 		}, [a("ul", {
 			"data-slot": "pagination-content",
 			class: "sk:m-0 sk:flex sk:min-w-0 sk:list-none sk:flex-wrap sk:items-center sk:gap-0.5 sk:p-0",
-			style: g({ gap: P.value })
-		}, [(b(!0), i(ne, null, C(E.value, (t) => (b(), i("li", {
+			style: _({ gap: M.value })
+		}, [(x(!0), i(te, null, w(E.value, (t) => (x(), i("li", {
 			key: t.key,
 			"data-slot": "pagination-item",
 			class: "sk:flex"
-		}, [t.input ? te((b(), i("input", {
+		}, [t.input ? L((x(), i("input", {
 			key: 0,
-			"onUpdate:modelValue": n[0] ||= (e) => I.value = e,
+			"onUpdate:modelValue": n[0] ||= (e) => N.value = e,
 			type: "number",
 			"data-slot": "pagination-input",
 			min: u.value,
 			max: d.value,
-			placeholder: L.value,
-			"aria-label": k(s).lang.pagination.label,
+			placeholder: I.value,
+			"aria-label": A(s).lang.pagination.label,
 			disabled: e.disable,
-			class: m([
+			class: h([
 				"sk:m-0 sk:box-content sk:h-7.5 sk:appearance-none sk:rounded-lg sk:border sk:border-solid sk:border-input",
 				"sk:bg-transparent sk:px-1.5 sk:py-0 sk:text-center sk:text-sm sk:text-foreground sk:tabular-nums",
 				"sk:outline-none sk:placeholder:text-muted-foreground sk:dark:bg-input/30",
@@ -1457,10 +1726,10 @@ dr = ["aria-label", "aria-disabled"], ei = [
 				"sk:disabled:cursor-not-allowed! sk:disabled:opacity-50!",
 				e.inputClass
 			]),
-			style: g([{ width: `${L.value.length + 1}ch` }, e.inputStyle]),
-			onKeyup: F(R, ["enter"]),
-			onBlur: R
-		}, null, 46, ei)), [[M, I.value]]) : (b(), Y(J, f({
+			style: _([{ width: `${I.value.length + 1}ch` }, e.inputStyle]),
+			onKeyup: R(z, ["enter"]),
+			onBlur: z
+		}, null, 46, aa)), [[P, N.value]]) : (x(), U(X, p({
 			key: 1,
 			ref_for: !0
 		}, {
@@ -1490,21 +1759,21 @@ dr = ["aria-label", "aria-disabled"], ei = [
 				};
 			}(t.active),
 			...function(e) {
-				if (!r.toFn) return { onClick: () => x(e) };
+				if (!r.toFn) return { onClick: () => b(e) };
 				let t = r.toFn(e);
 				return { href: typeof t == "string" ? t : t?.path };
 			}(t.page)
 		}, {
 			label: t.label,
 			icon: t.icon,
-			size: A.value,
+			size: k.value,
 			padding: e.padding,
 			round: e.round,
 			rounded: e.rounded,
 			disable: e.disable || t.disable,
 			"aria-label": t.ariaLabel,
 			"aria-current": t.active ? "page" : void 0,
-			style: t.label ? j.value : void 0,
+			style: t.label ? ee.value : void 0,
 			class: "sk:tabular-nums"
 		}), null, 16, [
 			"label",
@@ -1517,17 +1786,17 @@ dr = ["aria-label", "aria-disabled"], ei = [
 			"aria-label",
 			"aria-current",
 			"style"
-		]))]))), 128))], 4)], 8, dr));
+		]))]))), 128))], 4)], 8, ia));
 	}
 },
 // src/progress/Progress.vue
-ni = [
+sa = [
 	"aria-valuenow",
 	"data-state",
 	"data-reversed",
 	"data-instant",
 	"data-theme"
-], ri = ["data-stripe"], ii = {
+], ca = ["data-stripe"], la = {
 	__name: "Progress",
 	props: {
 		value: { default: 0 },
@@ -1559,12 +1828,12 @@ ni = [
 			md: "6px",
 			lg: "10px",
 			xl: "14px"
-		}, r = l().appContext.config.globalProperties.$q.lang, o = (e) => Math.max(0, Math.min(1, Number(e) || 0)), s = B(() => o(t.value)), c = B(() => t.indeterminate || t.query), u = B(() => (t.reverse || t.query) !== (r.rtl === !0)), d = B(() => u.value ? "sk:right-0" : "sk:left-0"), f = B(() => t.buffer !== void 0 && t.buffer !== null), p = B(() => ({
+		}, r = l().appContext.config.globalProperties.$q.lang, o = (e) => Math.max(0, Math.min(1, Number(e) || 0)), s = V(() => o(t.value)), c = V(() => t.indeterminate || t.query), u = V(() => (t.reverse || t.query) !== (r.rtl === !0)), d = V(() => u.value ? "sk:right-0" : "sk:left-0"), f = V(() => t.buffer !== void 0 && t.buffer !== null), p = V(() => ({
 			fontSize: n[t.size] ?? t.size,
 			"--progress-value": s.value,
 			"--progress-duration": t.animationSpeed ? `${Number.parseFloat(t.animationSpeed)}ms` : void 0
-		})), h = B(() => t.trackColor ? ["sk:opacity-40", t.trackColor === "primary" ? "sk:bg-primary" : `bg-${t.trackColor}`] : null);
-		return (t, n) => (b(), i("div", {
+		})), m = V(() => t.trackColor ? ["sk:opacity-40", t.trackColor === "primary" ? "sk:bg-primary" : `bg-${t.trackColor}`] : null);
+		return (t, n) => (x(), i("div", {
 			"data-slot": "progress",
 			role: "progressbar",
 			"aria-valuemin": "0",
@@ -1574,46 +1843,46 @@ ni = [
 			"data-reversed": u.value ? "" : void 0,
 			"data-instant": e.instantFeedback ? "" : void 0,
 			"data-theme": e.dark === null ? void 0 : e.dark ? "dark" : "light",
-			class: m([
+			class: h([
 				"sk:relative sk:isolate sk:h-[1em] sk:w-full sk:overflow-hidden sk:text-[4px]",
 				e.rounded && !e.square && "sk:rounded-full",
 				e.color && e.color !== "primary" ? `text-${e.color}` : "sk:text-primary"
 			]),
-			style: g(p.value)
+			style: _(p.value)
 		}, [
 			a("div", {
 				"data-slot": "progress-track",
-				class: m(["sk:absolute sk:inset-0", !f.value && h.value || "sk:bg-muted"]),
+				class: h(["sk:absolute sk:inset-0", !f.value && m.value || "sk:bg-muted"]),
 				"aria-hidden": "true"
 			}, null, 2),
-			f.value && !c.value ? (b(), i("div", {
+			f.value && !c.value ? (x(), i("div", {
 				key: 0,
 				"data-slot": "progress-buffer",
-				class: m([
+				class: h([
 					"sk:absolute sk:inset-y-0",
 					d.value,
-					h.value || "sk:bg-current sk:opacity-25"
+					m.value || "sk:bg-current sk:opacity-25"
 				]),
-				style: g({ width: `${o(e.buffer) * 100}%` }),
+				style: _({ width: `${o(e.buffer) * 100}%` }),
 				"aria-hidden": "true"
-			}, null, 6)) : X("", !0),
+			}, null, 6)) : G("", !0),
 			a("div", {
 				"data-slot": "progress-indicator",
 				"data-stripe": e.stripe && !c.value ? "" : void 0,
-				class: m(["sk:absolute sk:inset-y-0 sk:bg-current", d.value]),
+				class: h(["sk:absolute sk:inset-y-0 sk:bg-current", d.value]),
 				"aria-hidden": "true"
-			}, null, 10, ri),
-			w(t.$slots, "default")
-		], 14, ni));
+			}, null, 10, ca),
+			T(t.$slots, "default")
+		], 14, sa));
 	}
 },
 // src/radio/Radio.vue
-ai = [
+ua = [
 	"aria-disabled",
 	"aria-required",
 	"aria-invalid",
 	"aria-describedby"
-], oi = [
+], da = [
 	"aria-checked",
 	"aria-disabled",
 	"data-state",
@@ -1622,11 +1891,11 @@ ai = [
 	"onClick",
 	"onKeydown",
 	"onKeyup"
-], si = {
+], eo = {
 	key: 0,
 	"data-slot": "radio-group-indicator",
 	class: "sk:size-1/2 sk:rounded-full sk:bg-current"
-}, ci = ["name", "value"], li = { class: "q-radio__label sk:min-w-0 sk:text-sm sk:font-medium sk:empty:hidden" }, ui = ["id"], di = "sk:border-primary sk:bg-primary sk:text-primary-foreground", ea = {
+}, to = ["name", "value"], no = { class: "q-radio__label sk:min-w-0 sk:text-sm sk:font-medium sk:empty:hidden" }, ro = ["id"], io = "sk:border-primary sk:bg-primary sk:text-primary-foreground", ao = {
 	__name: "Radio",
 	props: {
 		modelValue: { default: null },
@@ -1671,8 +1940,8 @@ ai = [
 			md: "16px",
 			lg: "20px",
 			xl: "24px"
-		}, c = S(null), l = j(), u = (e, t, n) => typeof t == "function" ? t(e) : e[t ?? n], d = B(() => n.options.map((e) => {
-			let t = u(e, n.optionValue, "value"), r = O(t) === O(n.modelValue), i = e.size ?? n.size;
+		}, c = C(null), l = M(), u = (e, t, n) => typeof t == "function" ? t(e) : e[t ?? n], d = V(() => n.options.map((e) => {
+			let t = u(e, n.optionValue, "value"), r = k(t) === k(n.modelValue), i = e.size ?? n.size;
 			return {
 				option: e,
 				value: t,
@@ -1684,23 +1953,23 @@ ai = [
 				icon: r ? e.checkedIcon : e.uncheckedIcon,
 				color: function(e, t, r) {
 					let i = e && e !== "primary";
-					return t ? i ? `sk:border-transparent bg-${e} text-white` : di : i && r ? `sk:border-current text-${e}` : ["sk:dark:bg-input/30", n.error ? "sk:border-destructive" : "sk:border-input"];
+					return t ? i ? `sk:border-transparent bg-${e} text-white` : io : i && r ? `sk:border-current text-${e}` : ["sk:dark:bg-input/30", n.error ? "sk:border-destructive" : "sk:border-input"];
 				}(e.color ?? n.color, r, e.keepColor ?? n.keepColor),
 				size: i && (o[i] ?? `calc(${i} / 2)`)
 			};
-		})), p = B(() => {
+		})), f = V(() => {
 			let e = d.value.findIndex((e) => e.checked && !e.disable);
 			return e > -1 ? e : d.value.findIndex((e) => !e.disable);
 		});
-		function h(e) {
+		function m(e) {
 			!e.disable && !e.checked && r("update:modelValue", e.value);
 		}
-		function _(e, t) {
+		function g(e, t) {
 			c.value.contains(t.relatedTarget) || r(e, t);
 		}
 		return (t, n) => {
-			let r = T("q-icon");
-			return b(), i("div", {
+			let r = E("q-icon");
+			return x(), i("div", {
 				ref_key: "root",
 				ref: c,
 				"data-slot": "radio-group",
@@ -1708,15 +1977,15 @@ ai = [
 				"aria-disabled": e.disable || void 0,
 				"aria-required": e.required || void 0,
 				"aria-invalid": e.error || void 0,
-				"aria-describedby": e.error && e.errorMessage ? k(l) : void 0,
-				class: m([
+				"aria-describedby": e.error && e.errorMessage ? A(l) : void 0,
+				class: h([
 					"sk:flex",
 					e.inline ? "sk:flex-wrap sk:items-center" : "sk:flex-col sk:items-start",
 					e.inline ? e.dense ? "sk:gap-x-3 sk:gap-y-1.5" : "sk:gap-x-4 sk:gap-y-3" : e.dense ? "sk:gap-1" : "sk:gap-2"
 				]),
-				onFocusin: n[1] ||= (e) => _("focus", e),
-				onFocusout: n[2] ||= (e) => _("blur", e)
-			}, [(b(!0), i(ne, null, C(d.value, (e, o) => (b(), i("div", {
+				onFocusin: n[1] ||= (e) => g("focus", e),
+				onFocusout: n[2] ||= (e) => g("blur", e)
+			}, [(x(!0), i(te, null, w(d.value, (e, o) => (x(), i("div", {
 				key: o,
 				"data-slot": "radio-group-item",
 				role: "radio",
@@ -1724,13 +1993,13 @@ ai = [
 				"aria-disabled": e.disable || void 0,
 				"data-state": e.checked ? "checked" : "unchecked",
 				"data-disabled": e.disable ? "" : void 0,
-				tabindex: o === p.value ? 0 : -1,
-				class: m([
+				tabindex: o === f.value ? 0 : -1,
+				class: h([
 					"sk:group/radio sk:inline-flex sk:max-w-full sk:items-center sk:gap-2 sk:outline-none sk:select-none",
 					"sk:cursor-pointer sk:data-disabled:cursor-not-allowed sk:data-disabled:opacity-50",
 					e.leftLabel && "sk:flex-row-reverse"
 				]),
-				onClick: I((t) => h(e), ["stop"]),
+				onClick: z((t) => m(e), ["stop"]),
 				onKeydown: [(e) => function(e, t) {
 					if (e.altKey || e.ctrlKey || e.metaKey) return;
 					let n = {
@@ -1745,53 +2014,53 @@ ai = [
 					do
 						i = (i + n + r) % r;
 					while (i !== t && d.value[i].disable);
-					i !== t && (c.value.querySelectorAll("[data-slot=\"radio-group-item\"]")[i].focus(), h(d.value[i]));
-				}(e, o), n[0] ||= F(I(() => {}, ["prevent", "stop"]), ["enter", "space"])],
-				onKeyup: F(I((t) => h(e), ["stop"]), ["enter", "space"])
+					i !== t && (c.value.querySelectorAll("[data-slot=\"radio-group-item\"]")[i].focus(), m(d.value[i]));
+				}(e, o), n[0] ||= R(z(() => {}, ["prevent", "stop"]), ["enter", "space"])],
+				onKeyup: R(z((t) => m(e), ["stop"]), ["enter", "space"])
 			}, [
-				e.icon ? (b(), Y(r, {
+				e.icon ? (x(), U(r, {
 					key: 0,
 					name: e.icon,
-					class: m(["sk:rounded-full sk:text-xl sk:group-focus-visible/radio:ring-3 sk:group-focus-visible/radio:ring-ring/50", e.color]),
-					style: g(e.size && { fontSize: e.size }),
+					class: h(["sk:rounded-full sk:text-xl sk:group-focus-visible/radio:ring-3 sk:group-focus-visible/radio:ring-ring/50", e.color]),
+					style: _(e.size && { fontSize: e.size }),
 					"aria-hidden": "true"
 				}, null, 8, [
 					"name",
 					"class",
 					"style"
-				])) : (b(), i("span", {
+				])) : (x(), i("span", {
 					key: 1,
 					"data-slot": "radio-group-circle",
-					class: m([
+					class: h([
 						"sk:box-border sk:flex sk:size-4 sk:shrink-0 sk:items-center sk:justify-center sk:rounded-full sk:border",
 						"sk:transition-colors sk:group-focus-visible/radio:border-ring",
 						"sk:group-focus-visible/radio:ring-3 sk:group-focus-visible/radio:ring-ring/50",
 						e.color
 					]),
-					style: g(e.size && {
+					style: _(e.size && {
 						width: e.size,
 						height: e.size
 					}),
 					"aria-hidden": "true"
-				}, [e.checked ? (b(), i("span", si)) : X("", !0)], 6)),
-				e.name && e.checked && !e.disable ? (b(), i("input", {
+				}, [e.checked ? (x(), i("span", eo)) : G("", !0)], 6)),
+				e.name && e.checked && !e.disable ? (x(), i("input", {
 					key: 2,
 					type: "hidden",
 					name: e.name,
 					value: e.value
-				}, null, 8, ci)) : X("", !0),
-				a("span", li, [t.$slots[`label-${o}`] ? w(t.$slots, `label-${o}`, f({ ref_for: !0 }, e.option), void 0, void 0, 0) : w(t.$slots, "label", f({ ref_for: !0 }, e.option), () => [s(D(e.label), 1)], void 0, 1)])
-			], 42, oi))), 128)), e.error && e.errorMessage ? (b(), i("div", {
+				}, null, 8, to)) : G("", !0),
+				a("span", no, [t.$slots[`label-${o}`] ? T(t.$slots, `label-${o}`, p({ ref_for: !0 }, e.option), void 0, void 0, 0) : T(t.$slots, "label", p({ ref_for: !0 }, e.option), () => [s(O(e.label), 1)], void 0, 1)])
+			], 42, da))), 128)), e.error && e.errorMessage ? (x(), i("div", {
 				key: 0,
-				id: k(l),
+				id: A(l),
 				role: "alert",
 				class: "sk:basis-full sk:text-sm sk:text-destructive"
-			}, D(e.errorMessage), 9, ui)) : X("", !0)], 42, ai);
+			}, O(e.errorMessage), 9, ro)) : G("", !0)], 42, ua);
 		};
 	}
 },
 // src/select/Select.vue
-ta = [
+oo = [
 	"aria-label",
 	"aria-expanded",
 	"aria-controls",
@@ -1804,30 +2073,30 @@ ta = [
 	"data-autofocus",
 	"id",
 	"tabindex"
-], na = {
+], so = {
 	key: 0,
 	class: "sk:flex sk:flex-wrap sk:gap-1 sk:py-1"
-}, ra = {
+}, co = {
 	key: 1,
 	class: "sk:truncate"
-}, ia = {
+}, lo = {
 	key: 2,
 	class: "sk:truncate sk:text-muted-foreground"
-}, aa = [
+}, uo = [
 	"name",
 	"value",
 	"disabled"
-], oa = [
+], es = [
 	"id",
 	"aria-label",
 	"aria-multiselectable"
-], sa = [
+], ts = [
 	"id",
 	"aria-selected",
 	"aria-disabled",
 	"onMousemove",
 	"onClick"
-], ca = {
+], ns = {
 	key: 0,
 	class: "sk:absolute sk:right-2 sk:size-4",
 	viewBox: "0 0 24 24",
@@ -1837,11 +2106,11 @@ ta = [
 	"stroke-linecap": "round",
 	"stroke-linejoin": "round",
 	"aria-hidden": "true"
-}, la = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
+}, rs = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
 	__name: "Select",
 	props: {
-		...at,
-		...ot,
+		...dn,
+		...er,
 		modelValue: { default: null },
 		options: {
 			type: Array,
@@ -1889,120 +2158,120 @@ ta = [
 		"input-value"
 	],
 	setup(e, { expose: t, emit: n }) {
-		let r = e, l = n, d = A(), _ = B(() => {
+		let r = e, l = n, d = j(), f = V(() => {
 			let { class: e, style: t, ...n } = d;
 			return n;
-		}), y = S(null), x = S(null), E = S(!1), O = S(-1), M = j(), te = ee(), F = B(() => Object.keys(te).filter((e) => e !== "default")), L = B(() => r.for || M), R = j(), z = (e) => typeof e == "object" && e ? e.value : e, V = (e) => String((typeof e == "object" && e ? e.label : e) ?? ""), H = (e) => !!e?.disable, U = B(() => r.multiple ? Array.isArray(r.modelValue) ? r.modelValue : [] : r.modelValue === null || r.modelValue === void 0 ? [] : [r.modelValue]), W = B(() => new Set(U.value.map(z))), re = B(() => String(r.displayValue ?? U.value.map(V).join(", "))), G = B(() => !r.disable && !r.readonly);
-		function K() {
-			G.value && !E.value && r.options.length && (O.value = r.options.findIndex((e) => W.value.has(z(e))), E.value = !0);
-		}
+		}), v = C(null), b = C(null), S = C(!1), D = C(-1), k = M(), ee = N(), P = V(() => Object.keys(ee).filter((e) => e !== "default")), L = V(() => r.for || k), R = M(), B = (e) => typeof e == "object" && e ? e.value : e, ne = (e) => String((typeof e == "object" && e ? e.label : e) ?? ""), H = (e) => !!e?.disable, W = V(() => r.multiple ? Array.isArray(r.modelValue) ? r.modelValue : [] : r.modelValue === null || r.modelValue === void 0 ? [] : [r.modelValue]), re = V(() => new Set(W.value.map(B))), ie = V(() => String(r.displayValue ?? W.value.map(ne).join(", "))), K = V(() => !r.disable && !r.readonly);
 		function q() {
-			E.value = !1;
+			K.value && !S.value && r.options.length && (D.value = r.options.findIndex((e) => re.value.has(B(e))), S.value = !0);
 		}
-		N(E, (e) => l(e ? "popup-show" : "popup-hide")), N([E, O], async () => {
-			await p(), E.value && x.value?.children[O.value]?.scrollIntoView({ block: "nearest" });
-		}), N(() => r.options.length, (e) => {
-			e || q(), O.value >= e && (O.value = -1);
+		function J() {
+			S.value = !1;
+		}
+		F(S, (e) => l(e ? "popup-show" : "popup-hide")), F([S, D], async () => {
+			await m(), S.value && b.value?.children[D.value]?.scrollIntoView({ block: "nearest" });
+		}), F(() => r.options.length, (e) => {
+			e || J(), D.value >= e && (D.value = -1);
 		});
-		function J(e) {
-			if (H(e)) return;
-			let t = W.value.has(z(e));
-			r.multiple ? l("update:modelValue", t ? ae(e) : [...U.value, e]) : (t || l("update:modelValue", e), q());
-		}
 		function ae(e) {
-			return U.value.filter((t) => z(t) !== z(e));
+			if (H(e)) return;
+			let t = re.value.has(B(e));
+			r.multiple ? l("update:modelValue", t ? oe(e) : [...W.value, e]) : (t || l("update:modelValue", e), J());
 		}
-		function oe() {
-			l("update:modelValue", null), l("clear", r.modelValue), y.value?.focus();
+		function oe(e) {
+			return W.value.filter((t) => B(t) !== B(e));
 		}
-		function se(e) {
-			e.target.closest("[data-slot=input-addon], [data-slot=input-clear], [data-slot=chip-remove]") || (y.value?.focus(), E.value ? q() : K());
+		function se() {
+			l("update:modelValue", null), l("clear", r.modelValue), v.value?.focus();
 		}
-		function ce(e, t) {
+		function ce(e) {
+			e.target.closest("[data-slot=input-addon], [data-slot=input-clear], [data-slot=chip-remove]") || (v.value?.focus(), S.value ? J() : q());
+		}
+		function Y(e, t) {
 			for (let n = e; n >= 0 && n < r.options.length; n += t) if (!H(r.options[n])) {
-				O.value = n;
+				D.value = n;
 				return;
 			}
 		}
 		let le = "", ue;
-		function de(e) {
-			if (!G.value || e.ctrlKey || e.metaKey) return;
+		function X(e) {
+			if (!K.value || e.ctrlKey || e.metaKey) return;
 			let t = r.options.length - 1;
-			if (e.key === "Tab") return q();
-			if (e.key === "ArrowDown") E.value && !e.altKey ? ce(O.value + 1, 1) : K();
-			else if (e.key === "ArrowUp") E.value ? e.altKey ? q() : ce(O.value < 0 ? t : O.value - 1, -1) : K();
-			else if (e.key === "Home" && E.value) ce(0, 1);
-			else if (e.key === "End" && E.value) ce(t, -1);
-			else if (e.key === "Enter" || e.key === " " && !le) E.value ? O.value >= 0 && J(r.options[O.value]) : K();
+			if (e.key === "Tab") return J();
+			if (e.key === "ArrowDown") S.value && !e.altKey ? Y(D.value + 1, 1) : q();
+			else if (e.key === "ArrowUp") S.value ? e.altKey ? J() : Y(D.value < 0 ? t : D.value - 1, -1) : q();
+			else if (e.key === "Home" && S.value) Y(0, 1);
+			else if (e.key === "End" && S.value) Y(t, -1);
+			else if (e.key === "Enter" || e.key === " " && !le) S.value ? D.value >= 0 && ae(r.options[D.value]) : q();
 			else if (e.key.length === 1 && !e.altKey) {
 				let t = e.key;
 				clearTimeout(ue), ue = setTimeout(() => le = "", 500), le += t.toLocaleLowerCase();
-				let n = (e) => !H(e) && V(e).toLocaleLowerCase().startsWith(le), i = le.length === 1 ? O.value + 1 : Math.max(O.value, 0), a = r.options.findIndex((e, t) => t >= i && n(e));
-				K();
+				let n = (e) => !H(e) && ne(e).toLocaleLowerCase().startsWith(le), i = le.length === 1 ? D.value + 1 : Math.max(D.value, 0), a = r.options.findIndex((e, t) => t >= i && n(e));
+				q();
 				let o = a >= 0 ? a : r.options.findIndex(n);
-				o >= 0 && (O.value = o);
+				o >= 0 && (D.value = o);
 			} else return;
 			e.preventDefault();
 		}
 		return t({
-			focus: () => y.value?.focus(),
-			blur: () => y.value?.blur(),
-			showPopup: K,
-			hidePopup: q
-		}), v(() => {
-			r.autofocus && y.value?.focus();
+			focus: () => v.value?.focus(),
+			blur: () => v.value?.blur(),
+			showPopup: q,
+			hidePopup: J
+		}), y(() => {
+			r.autofocus && v.value?.focus();
 		}), (t, n) => {
-			let p = T("q-icon"), v = T("q-menu");
-			return b(), Y(ln, f(k(st)(r), {
+			let m = E("q-icon"), y = E("q-menu");
+			return x(), U(ni, p(A(tr)(r), {
 				for: L.value,
 				"control-id": L.value,
-				"show-clear": e.clearable && U.value.length > 0 && G.value,
-				class: k(d).class,
-				style: k(d).style,
-				onClear: oe,
-				onBoxClick: se
+				"show-clear": e.clearable && W.value.length > 0 && K.value,
+				class: A(d).class,
+				style: A(d).style,
+				onClear: se,
+				onBoxClick: ce
 			}), o({
-				control: P(() => [a("div", f({
+				control: I(() => [a("div", p({
 					ref_key: "control",
-					ref: y,
+					ref: v,
 					"data-slot": "select-trigger",
 					"data-control": "",
 					role: "combobox",
 					"aria-haspopup": "listbox",
 					"aria-label": t.label,
-					"aria-expanded": E.value,
-					"aria-controls": E.value ? k(R) : void 0,
-					"aria-activedescendant": E.value && O.value >= 0 ? `${k(R)}-${O.value}` : void 0,
+					"aria-expanded": S.value,
+					"aria-controls": S.value ? A(R) : void 0,
+					"aria-activedescendant": S.value && D.value >= 0 ? `${A(R)}-${D.value}` : void 0,
 					"aria-required": t.required || void 0,
 					"aria-invalid": t.error || void 0,
 					"aria-disabled": t.disable || void 0,
 					"aria-readonly": e.readonly || void 0,
 					"aria-describedby": t.error || t.hint ? `${L.value}-description` : void 0,
 					"data-autofocus": e.autofocus || void 0
-				}, _.value, {
+				}, f.value, {
 					id: L.value,
 					tabindex: t.disable ? -1 : e.tabindex,
-					class: ["sk:flex sk:min-h-5 sk:min-w-8 sk:flex-1 sk:items-center sk:outline-none sk:select-none", G.value && "sk:cursor-pointer"],
-					onKeydown: de
-				}), [e.useChips && U.value.length ? (b(), i("span", na, [(b(!0), i(ne, null, C(U.value, (t) => (b(), i("span", {
-					key: z(t),
+					class: ["sk:flex sk:min-h-5 sk:min-w-8 sk:flex-1 sk:items-center sk:outline-none sk:select-none", K.value && "sk:cursor-pointer"],
+					onKeydown: X
+				}), [e.useChips && W.value.length ? (x(), i("span", so, [(x(!0), i(te, null, w(W.value, (t) => (x(), i("span", {
+					key: B(t),
 					class: "sk:inline-flex sk:items-center sk:gap-1 sk:rounded-sm sk:bg-secondary sk:px-1.5 sk:py-0.5 sk:text-xs sk:font-medium sk:text-secondary-foreground"
-				}, [a("span", null, D(V(t)), 1), G.value ? (b(), Y(p, {
+				}, [a("span", null, O(ne(t)), 1), K.value ? (x(), U(m, {
 					key: 0,
 					name: "cancel",
 					"data-slot": "chip-remove",
 					class: "sk:cursor-pointer sk:opacity-60 sk:hover:opacity-100",
-					onClick: (n) => l("update:modelValue", e.multiple ? ae(t) : null)
-				}, null, 8, ["onClick"])) : X("", !0)]))), 128))])) : re.value ? (b(), i("span", ra, D(re.value), 1)) : e.placeholder ? (b(), i("span", ia, D(e.placeholder), 1)) : X("", !0)], 16, ta), e.name ? (b(), i("input", {
+					onClick: (n) => l("update:modelValue", e.multiple ? oe(t) : null)
+				}, null, 8, ["onClick"])) : G("", !0)]))), 128))])) : ie.value ? (x(), i("span", co, O(ie.value), 1)) : e.placeholder ? (x(), i("span", lo, O(e.placeholder), 1)) : G("", !0)], 16, oo), e.name ? (x(), i("input", {
 					key: 0,
 					type: "hidden",
 					name: e.name,
-					value: re.value,
+					value: ie.value,
 					disabled: t.disable
-				}, null, 8, aa)) : X("", !0)]),
-				default: P(() => [w(t.$slots, "default"), c(v, {
-					modelValue: E.value,
-					"onUpdate:modelValue": n[1] ||= (e) => E.value = e,
+				}, null, 8, uo)) : G("", !0)]),
+				default: I(() => [T(t.$slots, "default"), c(y, {
+					modelValue: S.value,
+					"onUpdate:modelValue": n[1] ||= (e) => S.value = e,
 					fit: "",
 					"no-parent-event": "",
 					"no-focus": "",
@@ -2010,31 +2279,31 @@ ta = [
 					offset: [0, 4],
 					"transition-duration": 100,
 					"data-slot": "popover",
-					class: m([k(ie), e.popupContentClass]),
-					style: g(e.popupContentStyle)
+					class: h([A(de), e.popupContentClass]),
+					style: _(e.popupContentStyle)
 				}, {
-					default: P(() => [a("div", {
-						id: k(R),
+					default: I(() => [a("div", {
+						id: A(R),
 						ref_key: "list",
-						ref: x,
+						ref: b,
 						role: "listbox",
 						"aria-label": t.label,
 						"aria-multiselectable": e.multiple || void 0,
-						onMousedown: n[0] ||= I(() => {}, ["prevent"])
-					}, [(b(!0), i(ne, null, C(e.options, (e, t) => (b(), i("div", {
-						id: `${k(R)}-${t}`,
-						key: z(e),
+						onMousedown: n[0] ||= z(() => {}, ["prevent"])
+					}, [(x(!0), i(te, null, w(e.options, (e, t) => (x(), i("div", {
+						id: `${A(R)}-${t}`,
+						key: B(e),
 						role: "option",
-						"aria-selected": W.value.has(z(e)),
+						"aria-selected": re.value.has(B(e)),
 						"aria-disabled": H(e) || void 0,
-						class: m([
+						class: h([
 							"sk:relative sk:flex sk:min-h-7 sk:cursor-default sk:items-center sk:rounded-md sk:py-1 sk:pr-8 sk:pl-1.5 sk:select-none",
 							H(e) && "sk:opacity-50",
-							t === O.value && "sk:bg-accent sk:text-accent-foreground"
+							t === D.value && "sk:bg-accent sk:text-accent-foreground"
 						]),
-						onMousemove: (n) => H(e) || (O.value = t),
-						onClick: (t) => J(e)
-					}, [s(D(V(e)) + " ", 1), W.value.has(z(e)) ? (b(), i("svg", ca, [...n[3] ||= [a("path", { d: "M20 6 9 17l-5-5" }, null, -1)]])) : X("", !0)], 42, sa))), 128))], 40, oa)]),
+						onMousemove: (n) => H(e) || (D.value = t),
+						onClick: (t) => ae(e)
+					}, [s(O(ne(e)) + " ", 1), re.value.has(B(e)) ? (x(), i("svg", ns, [...n[3] ||= [a("path", { d: "M20 6 9 17l-5-5" }, null, -1)]])) : G("", !0)], 42, ts))), 128))], 40, es)]),
 					_: 1
 				}, 8, [
 					"modelValue",
@@ -2044,14 +2313,14 @@ ta = [
 				_: 2
 			}, [e.hideDropdownIcon ? void 0 : {
 				name: "indicator",
-				fn: P(() => [e.dropdownIcon ? (b(), Y(p, {
+				fn: I(() => [e.dropdownIcon ? (x(), U(m, {
 					key: 0,
 					name: e.dropdownIcon,
 					class: "sk:text-lg sk:text-muted-foreground",
 					"aria-hidden": "true"
-				}, null, 8, ["name"])) : (b(), i("svg", {
+				}, null, 8, ["name"])) : (x(), i("svg", {
 					key: 1,
-					class: m(["sk:size-4 sk:shrink-0 sk:text-muted-foreground", G.value && "sk:cursor-pointer"]),
+					class: h(["sk:size-4 sk:shrink-0 sk:text-muted-foreground", K.value && "sk:cursor-pointer"]),
 					viewBox: "0 0 24 24",
 					fill: "none",
 					stroke: "currentColor",
@@ -2061,9 +2330,9 @@ ta = [
 					"aria-hidden": "true"
 				}, [...n[2] ||= [a("path", { d: "m6 9 6 6 6-6" }, null, -1)]], 2))]),
 				key: "0"
-			}, C(F.value, (e) => ({
+			}, w(P.value, (e) => ({
 				name: e,
-				fn: P((n) => [w(t.$slots, e, h(u(n || {})))])
+				fn: I((n) => [T(t.$slots, e, g(u(n || {})))])
 			}))]), 1040, [
 				"for",
 				"control-id",
@@ -2074,8 +2343,53 @@ ta = [
 		};
 	}
 }),
+// src/separator/Separator.vue
+is = ["aria-orientation"], as = {
+	__name: "Separator",
+	props: {
+		vertical: Boolean,
+		inset: [Boolean, String],
+		spaced: [Boolean, String],
+		color: String,
+		size: String,
+		dark: {
+			type: Boolean,
+			default: null
+		}
+	},
+	setup(e) {
+		let t = e, n = {
+			xs: "2px",
+			sm: "4px",
+			md: "8px",
+			lg: "16px",
+			xl: "24px"
+		}, r = {
+			true: "inset",
+			item: "item-inset",
+			"item-thumbnail": "item-thumbnail-inset"
+		}, a = V(() => t.vertical ? "vertical" : "horizontal"), o = V(() => t.color === "primary" ? "sk:bg-primary" : t.color ? `bg-${t.color}` : t.dark ? "sk:bg-white/10" : "sk:bg-border"), s = V(() => {
+			let e = {};
+			if (t.size !== void 0 && (e[t.vertical ? "width" : "height"] = t.size), t.spaced) {
+				let r = t.spaced === !0 ? n.md : n[t.spaced] ?? t.spaced;
+				for (let n of t.vertical ? ["Left", "Right"] : ["Top", "Bottom"]) e[`margin${n}`] = r;
+			}
+			return e;
+		});
+		return (t, n) => (x(), i("hr", {
+			"data-slot": "separator",
+			class: h([
+				`q-separator q-separator--${a.value}`,
+				e.inset && `q-separator--${a.value}-${r[e.inset]}`,
+				o.value
+			]),
+			style: _(s.value),
+			"aria-orientation": a.value
+		}, null, 14, is));
+	}
+},
 // src/sheet/Sheet.vue
-ua = ["data-swiping"], da = "input, textarea, select, canvas, [contenteditable], [role=slider], [data-no-swipe]", eo = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
+os = ["data-swiping"], ss = "input, textarea, select, canvas, [contenteditable], [role=slider], [data-no-swipe]", cs = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
 	__name: "Sheet",
 	props: {
 		side: {
@@ -2098,14 +2412,14 @@ ua = ["data-swiping"], da = "input, textarea, select, canvas, [contenteditable],
 		}
 	},
 	setup(e) {
-		let t = e, n = A(), r = l().proxy.$q, o = S(null), s = S(null), c = B(() => {
+		let t = e, n = j(), r = l().proxy.$q, o = C(null), s = C(null), c = V(() => {
 			let { class: e, style: t, ...r } = n;
 			return r;
-		}), u = B(() => [n.class].flat(1e400).some((e) => /(^|\s)hidden(\s|$)/.test(e))), d = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "fade" : void 0, p = () => document.documentElement.classList.remove("nicegui-dialog-open"), h = () => document.documentElement.classList.add("nicegui-dialog-open");
-		y(p);
-		let _ = B(() => !t.persistent && !t.noSwipe), v = B(() => ["top", "bottom"].includes(t.side)), x = B(() => v.value ? t.side === "bottom" ? 1 : -1 : t.side === "right" == (r.lang.rtl === !0) ? -1 : 1), C = S(0), E = S(!1), D = null, O = (e) => v.value ? e.clientY : e.clientX, j = () => v.value ? s.value.offsetHeight : s.value.offsetWidth, ee = B(() => C.value && s.value ? Math.min(1, C.value / j()) : 0), M = B(() => {
-			if (!C.value) return;
-			let e = `${C.value * x.value}px`;
+		}), u = V(() => [n.class].flat(1e400).some((e) => /(^|\s)hidden(\s|$)/.test(e))), d = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "fade" : void 0, f = () => document.documentElement.classList.remove("nicegui-dialog-open"), m = () => document.documentElement.classList.add("nicegui-dialog-open");
+		b(f);
+		let g = V(() => !t.persistent && !t.noSwipe), v = V(() => ["top", "bottom"].includes(t.side)), y = V(() => v.value ? t.side === "bottom" ? 1 : -1 : t.side === "right" == (r.lang.rtl === !0) ? -1 : 1), S = C(0), w = C(!1), D = null, O = (e) => v.value ? e.clientY : e.clientX, k = () => v.value ? s.value.offsetHeight : s.value.offsetWidth, ee = V(() => S.value && s.value ? Math.min(1, S.value / k()) : 0), M = V(() => {
+			if (!S.value) return;
+			let e = `${S.value * y.value}px`;
 			return { transform: v.value ? `translateY(${e})` : `translateX(${e})` };
 		});
 		function N(e, t) {
@@ -2118,50 +2432,50 @@ ua = ["data-swiping"], da = "input, textarea, select, canvas, [contenteditable],
 				speed: 0
 			};
 		}
-		function te(e, t) {
-			E.value = !0;
+		function P(e, t) {
+			w.value = !0;
 			let n = O(e);
-			t > D.time && (D.speed = (n - D.last) * x.value / (t - D.time)), D.last = n, D.time = t, C.value = Math.max(0, (n - D.start) * x.value);
+			t > D.time && (D.speed = (n - D.last) * y.value / (t - D.time)), D.last = n, D.time = t, S.value = Math.max(0, (n - D.start) * y.value);
 		}
 		function F(e) {
-			E.value && (C.value > j() * .35 || C.value > 10 && D.speed > .5) ? o.value.hide(e) : C.value = 0, L();
+			w.value && (S.value > k() * .35 || S.value > 10 && D.speed > .5) ? o.value.hide(e) : S.value = 0, L();
 		}
 		function L() {
-			D = null, E.value = !1;
-		}
-		function ne(e) {
-			e.button === 0 && (e.currentTarget.setPointerCapture(e.pointerId), N(e, e.timeStamp));
+			D = null, w.value = !1;
 		}
 		function R(e) {
-			D && te(e, e.timeStamp);
+			e.button === 0 && (e.currentTarget.setPointerCapture(e.pointerId), N(e, e.timeStamp));
 		}
-		function z(e) {
-			if (!_.value || e.touches.length !== 1 || e.target.closest(da)) return L();
+		function te(e) {
+			D && P(e, e.timeStamp);
+		}
+		function B(e) {
+			if (!g.value || e.touches.length !== 1 || e.target.closest(ss)) return L();
 			N(e.touches[0], e.timeStamp);
 		}
-		function V(e) {
+		function ne(e) {
 			if (!D) return;
 			let t = e.touches[0];
-			if (!E.value) {
+			if (!w.value) {
 				let n = t.clientX - D.x, r = t.clientY - D.y;
 				if (Math.max(Math.abs(n), Math.abs(r)) < 8) return;
-				let i = v.value ? Math.abs(r) > Math.abs(n) : Math.abs(n) > Math.abs(r), a = (v.value ? r : n) * x.value > 0;
+				let i = v.value ? Math.abs(r) > Math.abs(n) : Math.abs(n) > Math.abs(r), a = (v.value ? r : n) * y.value > 0;
 				if (!e.cancelable || !i || !a || function(e) {
 					for (; e && e !== s.value; e = e.parentElement) {
 						let { overflowX: t, overflowY: n } = getComputedStyle(e);
 						if (!/auto|scroll/.test(v.value ? n : t)) continue;
 						let r = Math.abs(v.value ? e.scrollTop : e.scrollLeft), i = v.value ? e.scrollHeight - e.clientHeight : e.scrollWidth - e.clientWidth;
-						if (x.value > 0 ? r > 0 : r < i - 1) return !0;
+						if (y.value > 0 ? r > 0 : r < i - 1) return !0;
 					}
 					return !1;
 				}(e.target)) return L();
 				D.start = O(t);
 			}
-			e.preventDefault(), te(t, e.timeStamp);
+			e.preventDefault(), P(t, e.timeStamp);
 		}
 		return (t, r) => {
-			let l = T("q-dialog");
-			return b(), Y(l, f({
+			let l = E("q-dialog");
+			return x(), U(l, p({
 				ref_key: "qRef",
 				ref: o
 			}, c.value, {
@@ -2173,34 +2487,34 @@ ua = ["data-swiping"], da = "input, textarea, select, canvas, [contenteditable],
 				"transition-hide": e.transitionHide ?? d(),
 				"transition-duration": e.transitionDuration,
 				style: { "--sheet-progress": ee.value },
-				onBeforeShow: r[5] ||= (e) => C.value = 0,
-				onShow: h,
-				onHide: p
+				onBeforeShow: r[5] ||= (e) => S.value = 0,
+				onShow: m,
+				onHide: f
 			}), {
-				default: P(() => [a("div", {
+				default: I(() => [a("div", {
 					ref_key: "frame",
 					ref: s,
 					"data-slot": "sheet-frame",
-					"data-swiping": E.value ? "" : void 0,
-					style: g(M.value),
-					onTouchstart: z,
-					onTouchmove: V,
-					onTouchend: r[3] ||= (e) => k(D) && F(e),
-					onTouchcancel: r[4] ||= (e) => k(D) && F(e)
+					"data-swiping": w.value ? "" : void 0,
+					style: _(M.value),
+					onTouchstart: B,
+					onTouchmove: ne,
+					onTouchend: r[3] ||= (e) => A(D) && F(e),
+					onTouchcancel: r[4] ||= (e) => A(D) && F(e)
 				}, [a("div", {
 					"data-slot": "sheet-content",
-					class: m(k(n).class),
-					style: g(k(n).style)
-				}, [w(t.$slots, "default")], 6), e.side === "bottom" && _.value ? (b(), i("div", {
+					class: h(A(n).class),
+					style: _(A(n).style)
+				}, [T(t.$slots, "default")], 6), e.side === "bottom" && g.value ? (x(), i("div", {
 					key: 0,
 					"data-slot": "sheet-handle",
 					"aria-hidden": "true",
-					onTouchstart: r[0] ||= I(() => {}, ["stop"]),
-					onPointerdown: ne,
-					onPointermove: R,
-					onPointerup: r[1] ||= (e) => k(D) && F(e),
-					onPointercancel: r[2] ||= (e) => k(D) && F(e)
-				}, null, 32)) : X("", !0)], 44, ua)]),
+					onTouchstart: r[0] ||= z(() => {}, ["stop"]),
+					onPointerdown: R,
+					onPointermove: te,
+					onPointerup: r[1] ||= (e) => A(D) && F(e),
+					onPointercancel: r[2] ||= (e) => A(D) && F(e)
+				}, null, 32)) : G("", !0)], 44, os)]),
 				_: 3
 			}, 16, [
 				"class",
@@ -2214,8 +2528,108 @@ ua = ["data-swiping"], da = "input, textarea, select, canvas, [contenteditable],
 		};
 	}
 }),
+// src/skeleton/Skeleton.vue
+ls = {
+	__name: "Skeleton",
+	props: {
+		tag: {
+			type: String,
+			default: "div"
+		},
+		type: {
+			type: String,
+			default: "rect"
+		},
+		animation: {
+			type: String,
+			default: "pulse"
+		},
+		animationSpeed: {
+			type: [String, Number],
+			default: 1500
+		},
+		square: Boolean,
+		bordered: Boolean,
+		dark: {
+			type: Boolean,
+			default: null
+		},
+		size: String,
+		width: String,
+		height: String
+	},
+	setup(e) {
+		let t = e, n = V(() => ({
+			"--skeleton-speed": `${t.animationSpeed}ms`,
+			width: t.size ?? t.width,
+			height: t.size ?? t.height
+		}));
+		return (t, r) => (x(), U(D(e.tag), {
+			"data-slot": "skeleton",
+			"data-type": e.type,
+			"data-animation": e.animation,
+			"data-square": e.square ? "" : void 0,
+			"data-bordered": e.bordered ? "" : void 0,
+			"data-dark": e.dark ? "" : void 0,
+			"data-sized": e.size || e.height ? "" : void 0,
+			style: _(n.value)
+		}, {
+			default: I(() => [T(t.$slots, "default")]),
+			_: 3
+		}, 8, [
+			"data-type",
+			"data-animation",
+			"data-square",
+			"data-bordered",
+			"data-dark",
+			"data-sized",
+			"style"
+		]));
+	}
+},
+// src/spinner/Spinner.vue
+us = [
+	"width",
+	"height",
+	"stroke-width"
+], ds = {
+	__name: "Spinner",
+	props: {
+		size: {
+			type: [String, Number],
+			default: "1em"
+		},
+		color: String,
+		thickness: {
+			type: [Number, String],
+			default: 5
+		}
+	},
+	setup(e) {
+		let t = e, n = {
+			xs: "18px",
+			sm: "24px",
+			md: "32px",
+			lg: "38px",
+			xl: "46px"
+		}, r = V(() => n[t.size] ?? t.size);
+		return (t, n) => (x(), i("svg", {
+			"data-slot": "spinner",
+			role: "status",
+			"aria-label": "Loading",
+			width: r.value,
+			height: r.value,
+			viewBox: "0 0 24 24",
+			fill: "none",
+			stroke: "currentColor",
+			"stroke-width": e.thickness * .4,
+			"stroke-linecap": "round",
+			class: h(["sk:shrink-0 sk:animate-spin sk:align-middle sk:motion-reduce:[animation-duration:3s]", e.color && (e.color === "primary" ? "sk:text-primary" : `text-${e.color}`)])
+		}, [...n[0] ||= [a("path", { d: "M21 12a9 9 0 1 1-6.219-8.56" }, null, -1)]], 10, us));
+	}
+},
 // src/switch/Switch.vue
-to = ["id"], no = [
+ec = ["id"], tc = [
 	"aria-label",
 	"aria-checked",
 	"aria-disabled",
@@ -2226,11 +2640,11 @@ to = ["id"], no = [
 	"data-state",
 	"data-disabled",
 	"tabindex"
-], ro = ["name", "value"], io = { class: "sk:text-sm sk:font-medium sk:empty:hidden" }, ao = {
+], nc = ["name", "value"], rc = { class: "sk:text-sm sk:font-medium sk:empty:hidden" }, ic = {
 	key: 1,
 	class: "sk:-ml-1 sk:text-sm sk:leading-none sk:text-destructive",
 	"aria-hidden": "true"
-}, oo = ["id"], so = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
+}, ac = ["id"], oc = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
 	__name: "Switch",
 	props: {
 		modelValue: { default: null },
@@ -2271,29 +2685,29 @@ to = ["id"], no = [
 	},
 	emits: ["update:modelValue", "update:model-value"],
 	setup(e, { expose: t, emit: n }) {
-		let r = e, o = n, c = A(), l = B(() => {
+		let r = e, o = n, c = j(), l = V(() => {
 			let { id: e, class: t, style: n, ...r } = c;
 			return r;
-		}), u = j(), d = S(null), p = B(() => Array.isArray(r.modelValue) ? r.modelValue.indexOf(r.val) : -1), h = B(() => r.val !== void 0 && Array.isArray(r.modelValue)), _ = B(() => h.value ? p.value > -1 : r.modelValue === r.trueValue), v = B(() => h.value ? p.value === -1 : r.modelValue === r.falseValue), y = B(() => _.value ? "checked" : v.value ? "unchecked" : "indeterminate"), x = B(() => ({
+		}), u = M(), d = C(null), f = V(() => Array.isArray(r.modelValue) ? r.modelValue.indexOf(r.val) : -1), m = V(() => r.val !== void 0 && Array.isArray(r.modelValue)), g = V(() => m.value ? f.value > -1 : r.modelValue === r.trueValue), v = V(() => m.value ? f.value === -1 : r.modelValue === r.falseValue), y = V(() => g.value ? "checked" : v.value ? "unchecked" : "indeterminate"), b = V(() => ({
 			checked: r.checkedIcon,
 			unchecked: r.uncheckedIcon,
 			indeterminate: r.indeterminateIcon
-		})[y.value] || r.icon), C = {
+		})[y.value] || r.icon), S = {
 			xs: "30px",
 			sm: "35px",
 			md: "40px",
 			lg: "50px",
 			xl: "60px"
-		}, E = B(() => `calc(${C[r.size] ?? (r.size || C.md)} * 0.4)`), O = B(() => r.color && r.color !== "primary" ? r.color : null), ee = B(() => _.value ? O.value ? `bg-${O.value}` : "sk:bg-primary" : "sk:bg-input sk:dark:bg-input/80"), M = B(() => _.value ? O.value ? `sk:bg-white text-${O.value}` : "sk:bg-background sk:text-primary sk:dark:bg-primary-foreground" : r.keepColor && O.value ? `bg-${O.value} text-white` : r.keepColor && r.color ? "sk:bg-primary sk:text-primary-foreground" : "sk:bg-background sk:text-muted-foreground sk:dark:bg-foreground sk:dark:text-background"), N = B(() => ({
+		}, w = V(() => `calc(${S[r.size] ?? (r.size || S.md)} * 0.4)`), D = V(() => r.color && r.color !== "primary" ? r.color : null), k = V(() => g.value ? D.value ? `bg-${D.value}` : "sk:bg-primary" : "sk:bg-input sk:dark:bg-input/80"), ee = V(() => g.value ? D.value ? `sk:bg-white text-${D.value}` : "sk:bg-background sk:text-primary sk:dark:bg-primary-foreground" : r.keepColor && D.value ? `bg-${D.value} text-white` : r.keepColor && r.color ? "sk:bg-primary sk:text-primary-foreground" : "sk:bg-background sk:text-muted-foreground sk:dark:bg-foreground sk:dark:text-background"), N = V(() => ({
 			checked: "sk:translate-x-[calc(100%-2px)] sk:rtl:translate-x-[calc(2px-100%)]",
 			unchecked: "sk:translate-x-0",
 			indeterminate: "sk:translate-x-[calc(50%-1px)] sk:rtl:translate-x-[calc(1px-50%)]"
 		})[y.value]);
 		function P(e) {
 			r.disable || o("update:modelValue", function() {
-				if (h.value) return _.value ? r.modelValue.filter((e, t) => t !== p.value) : [...r.modelValue, r.val];
+				if (m.value) return g.value ? r.modelValue.filter((e, t) => t !== f.value) : [...r.modelValue, r.val];
 				let e = r.toggleOrder === "ft";
-				if (_.value) {
+				if (g.value) {
 					if (!e || !r.toggleIndeterminate) return r.falseValue;
 				} else if (v.value) {
 					if (e || !r.toggleIndeterminate) return r.trueValue;
@@ -2306,26 +2720,26 @@ to = ["id"], no = [
 			focus: () => d.value?.focus(),
 			blur: () => d.value?.blur()
 		}), (t, n) => {
-			let r = T("q-icon");
-			return b(), i("div", {
-				id: k(c).id,
+			let r = E("q-icon");
+			return x(), i("div", {
+				id: A(c).id,
 				"data-slot": "switch-field",
-				class: m(["sk:inline-flex sk:flex-col sk:items-start sk:gap-1.5 sk:align-middle", k(c).class]),
-				style: g(k(c).style)
-			}, [a("div", f({
+				class: h(["sk:inline-flex sk:flex-col sk:items-start sk:gap-1.5 sk:align-middle", A(c).class]),
+				style: _(A(c).style)
+			}, [a("div", p({
 				ref_key: "control",
 				ref: d,
 				"data-slot": "switch",
 				role: "switch",
 				"aria-label": e.label || void 0,
-				"aria-checked": _.value,
+				"aria-checked": g.value,
 				"aria-disabled": e.disable || void 0,
 				"aria-required": e.required || void 0,
 				"aria-invalid": e.error || void 0,
-				"aria-describedby": e.error && e.errorMessage ? k(u) : void 0,
-				onClick: I(P, ["stop", "prevent"]),
-				onKeydown: n[0] ||= F(I(() => {}, ["stop", "prevent"]), ["enter", "space"]),
-				onKeyup: F(I(P, ["stop", "prevent"]), ["enter", "space"])
+				"aria-describedby": e.error && e.errorMessage ? A(u) : void 0,
+				onClick: z(P, ["stop", "prevent"]),
+				onKeydown: n[0] ||= R(z(() => {}, ["stop", "prevent"]), ["enter", "space"]),
+				onKeyup: R(z(P, ["stop", "prevent"]), ["enter", "space"])
 			}, l.value, {
 				"data-state": y.value,
 				"data-disabled": e.disable ? "" : void 0,
@@ -2339,58 +2753,58 @@ to = ["id"], no = [
 				a("span", {
 					"data-slot": "switch-track",
 					"aria-hidden": "true",
-					style: g({ fontSize: E.value }),
-					class: m([
+					style: _({ fontSize: w.value }),
+					class: h([
 						"sk:box-border sk:inline-flex sk:h-[1.15em] sk:w-[2em] sk:shrink-0 sk:items-center sk:rounded-full sk:border",
 						"sk:transition-all sk:group-focus-visible/switch:border-ring",
 						"sk:group-focus-visible/switch:ring-3 sk:group-focus-visible/switch:ring-ring/50",
-						e.error && !_.value ? "sk:border-destructive" : "sk:border-transparent",
-						ee.value
+						e.error && !g.value ? "sk:border-destructive" : "sk:border-transparent",
+						k.value
 					])
 				}, [a("span", {
 					"data-slot": "switch-thumb",
-					class: m([
+					class: h([
 						"sk:pointer-events-none sk:flex sk:size-[1em] sk:items-center sk:justify-center sk:rounded-full",
 						"sk:transition-transform",
-						M.value,
+						ee.value,
 						N.value
 					])
-				}, [x.value ? (b(), Y(r, {
+				}, [b.value ? (x(), U(r, {
 					key: 0,
-					name: x.value,
+					name: b.value,
 					size: "0.75em",
-					color: _.value ? e.iconColor : void 0
-				}, null, 8, ["name", "color"])) : X("", !0)], 2)], 6),
-				e.name && _.value && !e.disable ? (b(), i("input", {
+					color: g.value ? e.iconColor : void 0
+				}, null, 8, ["name", "color"])) : G("", !0)], 2)], 6),
+				e.name && g.value && !e.disable ? (x(), i("input", {
 					key: 0,
 					type: "hidden",
 					name: e.name,
-					value: h.value ? e.val : e.trueValue
-				}, null, 8, ro)) : X("", !0),
-				a("span", io, [s(D(e.label), 1), w(t.$slots, "default")]),
-				e.required ? (b(), i("span", ao, "*")) : X("", !0)
-			], 16, no), e.error && e.errorMessage ? (b(), i("span", {
+					value: m.value ? e.val : e.trueValue
+				}, null, 8, nc)) : G("", !0),
+				a("span", rc, [s(O(e.label), 1), T(t.$slots, "default")]),
+				e.required ? (x(), i("span", ic, "*")) : G("", !0)
+			], 16, tc), e.error && e.errorMessage ? (x(), i("span", {
 				key: 0,
-				id: k(u),
+				id: A(u),
 				role: "alert",
 				class: "sk:text-sm sk:text-destructive"
-			}, D(e.errorMessage), 9, oo)) : X("", !0)], 14, to);
+			}, O(e.errorMessage), 9, ac)) : G("", !0)], 14, ec);
 		};
 	}
 }),
 // src/slider/Slider.vue
-co = [
+sc = [
 	"role",
 	"data-disabled",
 	"data-orientation"
-], lo = [
+], cc = [
 	"tabindex",
 	"aria-label",
 	"aria-valuemin",
 	"aria-valuemax",
 	"aria-valuenow",
 	"aria-valuetext"
-], uo = ["onKeydown"], es = ["name", "value"], ts = 2, ns = 4, rs = "var(--slider-thumb) / 2", is = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
+], lc = ["onKeydown"], uc = ["name", "value"], dc = 2, el = 4, tl = "var(--slider-thumb) / 2", nl = /*@__PURE__*/ Object.assign({ inheritAttrs: !1 }, {
 	__name: "Slider",
 	props: {
 		range: Boolean,
@@ -2465,80 +2879,80 @@ co = [
 		"pan"
 	],
 	setup(e, { expose: t, emit: n }) {
-		let r = e, o = n, s = A(), c = (e) => Object.fromEntries(Object.entries(s).filter(([t]) => (!r.range && ![
+		let r = e, o = n, s = j(), c = (e) => Object.fromEntries(Object.entries(s).filter(([t]) => (!r.range && ![
 			"id",
 			"class",
 			"style"
-		].includes(t) && !/^on[A-Z]/.test(t)) === e)), u = l().appContext.config.globalProperties.$q.lang, d = (e, t, n) => Math.max(t, Math.min(n, e)), h = (e, t) => e == null || e === "" || !Number.isFinite(Number(e)) ? t : Number(e);
-		function v(e) {
+		].includes(t) && !/^on[A-Z]/.test(t)) === e)), u = l().appContext.config.globalProperties.$q.lang, d = (e, t, n) => Math.max(t, Math.min(n, e)), f = (e, t) => e == null || e === "" || !Number.isFinite(Number(e)) ? t : Number(e);
+		function g(e) {
 			let [t, n] = String(e).split("e");
 			return d((t.split(".")[1] || "").length - (Number(n) || 0), 0, 100);
 		}
-		let y = B(() => h(r.min, 0)), x = B(() => h(r.max, 100)), w = B(() => h(r.step, 1)), T = B(() => Math.max(y.value, h(r.innerMin, y.value))), E = B(() => Math.min(x.value, h(r.innerMax, x.value))), O = B(() => !r.disable && !r.readonly && T.value < E.value), j = B(() => r.range && (r.dragRange || r.dragOnlyRange)), ee = B(() => O.value ? r.tabindex || 0 : -1), M = B(() => r.vertical ? r.reverse : r.reverse !== (u.rtl === !0)), P = B(() => (r.vertical ? ["top", "bottom"] : ["left", "right"])[Number(M.value)]), te = B(() => (r.vertical ? ["bottom", "top"] : ["right", "left"])[Number(M.value)]);
-		function F(e) {
-			return w.value === 0 ? e : Number.parseFloat(e.toFixed(Math.max(v(w.value), v(T.value))));
+		let y = V(() => f(r.min, 0)), b = V(() => f(r.max, 100)), S = V(() => f(r.step, 1)), T = V(() => Math.max(y.value, f(r.innerMin, y.value))), E = V(() => Math.min(b.value, f(r.innerMax, b.value))), D = V(() => !r.disable && !r.readonly && T.value < E.value), k = V(() => r.range && (r.dragRange || r.dragOnlyRange)), ee = V(() => D.value ? r.tabindex || 0 : -1), M = V(() => r.vertical ? r.reverse : r.reverse !== (u.rtl === !0)), N = V(() => (r.vertical ? ["top", "bottom"] : ["left", "right"])[Number(M.value)]), P = V(() => (r.vertical ? ["bottom", "top"] : ["right", "left"])[Number(M.value)]);
+		function I(e) {
+			return S.value === 0 ? e : Number.parseFloat(e.toFixed(Math.max(g(S.value), g(T.value))));
 		}
 		function L(e) {
-			return x.value === y.value ? 0 : (e - y.value) / (x.value - y.value);
+			return b.value === y.value ? 0 : (e - y.value) / (b.value - y.value);
 		}
 		function R(e) {
-			let t = y.value + e * (x.value - y.value);
-			return w.value > 0 && (t = T.value + Math.round((t - T.value) / w.value) * w.value), d(F(t), T.value, E.value);
+			let t = y.value + e * (b.value - y.value);
+			return S.value > 0 && (t = T.value + Math.round((t - T.value) / S.value) * S.value), d(I(t), T.value, E.value);
 		}
-		let z = B(() => {
-			let e = E.value - T.value, t = d(h(r.minRange, 0), 0, e);
+		let B = V(() => {
+			let e = E.value - T.value, t = d(f(r.minRange, 0), 0, e);
 			return {
 				min: t,
-				max: d(h(r.maxRange, e), t, e)
+				max: d(f(r.maxRange, e), t, e)
 			};
 		});
-		function V(e, t) {
-			return r.range ? e === 0 ? [Math.max(T.value, t - z.value.max), t - z.value.min] : [t + z.value.min, Math.min(E.value, t + z.value.max)] : [T.value, E.value];
+		function ne(e, t) {
+			return r.range ? e === 0 ? [Math.max(T.value, t - B.value.max), t - B.value.min] : [t + B.value.min, Math.min(E.value, t + B.value.max)] : [T.value, E.value];
 		}
-		let H = B(() => (r.range ? [r.modelValue?.min, r.modelValue?.max] : [r.modelValue]).map((e) => h(e, null))), U = B(() => H.value.includes(null)), W = (e) => e.join("|"), re = B(() => H.value.map(String).join("|"));
-		function G([e, t]) {
+		let H = V(() => (r.range ? [r.modelValue?.min, r.modelValue?.max] : [r.modelValue]).map((e) => f(e, null))), U = V(() => H.value.includes(null)), W = (e) => e.join("|"), re = V(() => H.value.map(String).join("|"));
+		function ie([e, t]) {
 			let n = d(e ?? T.value, T.value, E.value);
 			if (!r.range) return [n];
 			let i = d(t ?? E.value, T.value, E.value);
-			return (r.minRange !== void 0 || r.maxRange !== void 0) && (i = d(i, n + z.value.min, n + z.value.max)) > E.value && (i = E.value, n = i - z.value.min), [n, i];
+			return (r.minRange !== void 0 || r.maxRange !== void 0) && (i = d(i, n + B.value.min, n + B.value.max)) > E.value && (i = E.value, n = i - B.value.min), [n, i];
 		}
-		let K = S(G(H.value)), q = re.value, J = [], ie = null;
-		function ae() {
-			clearTimeout(ie), J = [], q = re.value, K.value = G(H.value);
-		}
+		let K = C(ie(H.value)), q = re.value, J = [], ae = null;
 		function oe() {
+			clearTimeout(ae), J = [], q = re.value, K.value = ie(H.value);
+		}
+		function se() {
 			return Q !== null || Y !== null;
 		}
-		N(re, (e) => {
-			clearTimeout(ie);
+		F(re, (e) => {
+			clearTimeout(ae);
 			let t = J.indexOf(e);
-			J = t < 0 ? [] : J.slice(t + 1), J.length === 0 ? oe() || ae() : ie = setTimeout(() => {
-				J = [], oe() || ae();
+			J = t < 0 ? [] : J.slice(t + 1), J.length === 0 ? se() || oe() : ae = setTimeout(() => {
+				J = [], se() || oe();
 			}, 2e3);
-		}), N([
+		}), F([
 			T,
 			E,
-			z
+			B
 		], () => {
-			K.value = G(J.length || oe() ? K.value : H.value);
-		}), _(() => clearTimeout(ie));
-		let se = () => r.range ? {
+			K.value = ie(J.length || se() ? K.value : H.value);
+		}), v(() => clearTimeout(ae));
+		let ce = () => r.range ? {
 			min: K.value[0],
 			max: K.value[1]
 		} : K.value[0], Y = null;
-		function ce() {
+		function le() {
 			Y ??= q;
 		}
-		function le() {
-			let e = W(K.value);
-			e !== q && (q = e, J.push(e), o("update:modelValue", se()));
-		}
 		function ue() {
-			if (Y === null || Q) return;
-			let e = se(), t = Y !== W(K.value);
-			Y = null, J.length === 0 && ae(), t && o("change", e);
+			let e = W(K.value);
+			e !== q && (q = e, J.push(e), o("update:modelValue", ce()));
 		}
-		let de = S(null), et = S([]), tt = S(null), nt = S(null), Z = S(null), Q = null, $ = null, rt = B(() => nt.value ?? K.value.map(L));
+		function X() {
+			if (Y === null || Q) return;
+			let e = ce(), t = Y !== W(K.value);
+			Y = null, J.length === 0 && oe(), t && o("change", e);
+		}
+		let de = C(null), et = C([]), tt = C(null), nt = C(null), Z = C(null), Q = null, $ = null, rt = V(() => nt.value ?? K.value.map(L));
 		function it(e) {
 			let t = de.value.getBoundingClientRect(), n = et.value[0].getBoundingClientRect(), [i, a] = r.vertical ? [e.clientY - t.top - n.height / 2, t.height - n.height] : [e.clientX - t.left - n.width / 2, t.width - n.width], o = a > 0 ? d(i / a, 0, 1) : 0, s = [L(T.value), L(E.value)];
 			return {
@@ -2548,13 +2962,13 @@ co = [
 		}
 		function at({ ratio: e, sensitivity: t }) {
 			if (!r.range) return 0;
-			if (r.dragOnlyRange) return ts;
+			if (r.dragOnlyRange) return dc;
 			let [n, i] = K.value.map(L);
-			return e < n + t ? 0 : e >= i - t ? 1 : r.dragRange ? ts : +(i - e < e - n);
+			return e < n + t ? 0 : e >= i - t ? 1 : r.dragRange ? dc : +(i - e < e - n);
 		}
 		function ot(e) {
 			let t = it(e);
-			ce(), Q = {
+			le(), Q = {
 				pointerId: e.pointerId,
 				index: at(t),
 				ratio: t.ratio,
@@ -2563,35 +2977,35 @@ co = [
 		}
 		function st(e) {
 			let { ratio: t } = it(e), n = Q.index, i;
-			if (n === ts) {
-				let e = Q.values[1] - Q.values[0], n = R(t) - R(Q.ratio), r = F(d(Q.values[0] + n, T.value, E.value - e));
-				K.value = [r, F(r + e)];
+			if (n === dc) {
+				let e = Q.values[1] - Q.values[0], n = R(t) - R(Q.ratio), r = I(d(Q.values[0] + n, T.value, E.value - e));
+				K.value = [r, I(r + e)];
 				let [a, o] = Q.values.map(L), s = d(t - Q.ratio, L(T.value) - a, L(E.value) - o);
 				i = [a + s, o + s];
 			} else {
 				let e = Q.values[1 - n];
-				r.range && z.value.min === 0 && (n === 0 && t > L(e) ? n = 1 : n === 1 && t < L(e) && (n = 0));
-				let a = V(n, e), o = d(R(t), ...a), s = d(t, ...a.map(L));
+				r.range && B.value.min === 0 && (n === 0 && t > L(e) ? n = 1 : n === 1 && t < L(e) && (n = 0));
+				let a = ne(n, e), o = d(R(t), ...a), s = d(t, ...a.map(L));
 				K.value = r.range ? n === 0 ? [o, e] : [e, o] : [o], i = K.value.map((e, t) => t === n ? s : L(e));
 			}
-			nt.value = r.snap && w.value > 0 ? K.value.map(L) : i, Z.value !== n && (Z.value = n, (n === ts ? tt.value : et.value[n])?.focus({ preventScroll: !0 })), le();
+			nt.value = r.snap && S.value > 0 ? K.value.map(L) : i, Z.value !== n && (Z.value = n, (n === dc ? tt.value : et.value[n])?.focus({ preventScroll: !0 })), ue();
 		}
 		function ct() {
-			$ = null, Q && (Q = null, nt.value = null, Z.value = null, ue(), o("pan", "end"));
+			$ = null, Q && (Q = null, nt.value = null, Z.value = null, X(), o("pan", "end"));
 		}
 		function lt(e) {
-			O.value && !Q && e.isPrimary && e.button === 0 && (e.pointerType === "mouse" ? (ot(e), st(e)) : $ = e);
+			D.value && !Q && e.isPrimary && e.button === 0 && (e.pointerType === "mouse" ? (ot(e), st(e)) : $ = e);
 		}
 		function ut(e) {
 			if ($?.pointerId === e.pointerId) {
 				let t = r.vertical ? e.clientY - $.clientY : e.clientX - $.clientX;
-				if (Math.abs(t) < ns) return;
+				if (Math.abs(t) < el) return;
 				ot($), $ = null;
 			}
-			Q?.pointerId === e.pointerId && (O.value ? st(e) : ct());
+			Q?.pointerId === e.pointerId && (D.value ? st(e) : ct());
 		}
 		function dt(e) {
-			$?.pointerId === e.pointerId && ot($), Q?.pointerId === e.pointerId && (O.value && st(e), ct());
+			$?.pointerId === e.pointerId && ot($), Q?.pointerId === e.pointerId && (D.value && st(e), ct());
 		}
 		let en = {
 			ArrowLeft: -1,
@@ -2604,46 +3018,46 @@ co = [
 			End: 1e400
 		};
 		function tn(e, t) {
-			if (!(e.key in en) || !O.value || Q || e.altKey || e.ctrlKey || e.metaKey) return;
-			e.preventDefault(), e.stopPropagation(), ce();
+			if (!(e.key in en) || !D.value || Q || e.altKey || e.ctrlKey || e.metaKey) return;
+			e.preventDefault(), e.stopPropagation(), le();
 			let n = en[e.key];
 			Number.isFinite(n) && M.value !== r.vertical && (n = -n);
-			let i = n * (w.value || 1), a = (e, t, n) => d(Number.isFinite(i) ? F(e + i) : i, t, n), [o, s] = K.value;
-			if (t === ts) {
+			let i = n * (S.value || 1), a = (e, t, n) => d(Number.isFinite(i) ? I(e + i) : i, t, n), [o, s] = K.value;
+			if (t === dc) {
 				let e = a(o, T.value, E.value - (s - o));
-				K.value = [e, F(e + s - o)];
+				K.value = [e, I(e + s - o)];
 			} else {
-				let e = a(K.value[t], ...V(t, K.value[1 - t]));
+				let e = a(K.value[t], ...ne(t, K.value[1 - t]));
 				K.value = K.value.map((n, r) => r === t ? e : n);
 			}
-			le();
+			ue();
 		}
 		function nn(e) {
-			e.key in en && ue();
+			e.key in en && X();
 		}
-		let rn = (e) => `${e} * (100% - var(--slider-thumb)) + ${rs}`;
+		let rn = (e) => `${e} * (100% - var(--slider-thumb)) + ${tl}`;
 		function an(e, t) {
 			let n = e <= 0 ? "0px" : rn(e), i = t >= 1 ? "100%" : rn(t);
 			return {
-				[P.value]: `calc(${n})`,
+				[N.value]: `calc(${n})`,
 				[r.vertical ? "height" : "width"]: `calc(${i} - (${n}))`
 			};
 		}
-		let on = B(() => r.innerTrackColor !== "transparent" && (r.innerTrackColor || T.value > y.value || E.value < x.value)), sn = B(() => an(L(T.value), L(E.value))), cn = B(() => r.range ? an(...rt.value) : an(L(T.value), rt.value[0])), ln = B(() => {
+		let on = V(() => r.innerTrackColor !== "transparent" && (r.innerTrackColor || T.value > y.value || E.value < b.value)), sn = V(() => an(L(T.value), L(E.value))), cn = V(() => r.range ? an(...rt.value) : an(L(T.value), rt.value[0])), ln = V(() => {
 			let e = r.selectionColor || r.color;
 			return e && e !== "primary" ? `sk:bg-current text-${e}` : "sk:bg-primary";
-		}), un = B(() => {
-			let e = h(r.markers === !0 ? null : r.markers, 0) || w.value || 1, [t, n] = [L(T.value), L(E.value)], i = `calc(${e / (E.value - T.value || 1)} * (100% - 2px))`, [a, o] = r.vertical ? [`100% ${i}`, "100% 2px"] : [`${i} 100%`, "2px 100%"];
+		}), un = V(() => {
+			let e = f(r.markers === !0 ? null : r.markers, 0) || S.value || 1, [t, n] = [L(T.value), L(E.value)], i = `calc(${e / (E.value - T.value || 1)} * (100% - 2px))`, [a, o] = r.vertical ? [`100% ${i}`, "100% 2px"] : [`${i} 100%`, "2px 100%"];
 			return {
-				[P.value]: `calc(${rn(t)} - 1px)`,
+				[N.value]: `calc(${rn(t)} - 1px)`,
 				[r.vertical ? "height" : "width"]: `calc(${n - t} * (100% - var(--slider-thumb)) + 2px)`,
-				backgroundImage: `linear-gradient(to ${te.value}, currentColor 2px, transparent 2px), linear-gradient(currentColor, currentColor)`,
-				backgroundPosition: `${P.value}, ${te.value}`,
+				backgroundImage: `linear-gradient(to ${P.value}, currentColor 2px, transparent 2px), linear-gradient(currentColor, currentColor)`,
+				backgroundPosition: `${N.value}, ${P.value}`,
 				backgroundRepeat: "repeat, no-repeat",
 				backgroundSize: `${a}, ${o}`
 			};
-		}), dn = B(() => r.vertical ? `sk:inset-y-0 sk:flex sk:items-center ${r.switchLabelSide ? "sk:end-full sk:me-2" : "sk:start-full sk:ms-2"}` : `sk:inset-x-0 sk:flex sk:justify-center ${r.switchLabelSide ? "sk:top-full sk:mt-1.5" : "sk:bottom-full sk:mb-1.5"}`), er = B(() => K.value.map((e, t) => {
-			let n = r.range ? ["left", "right"][t] : "", i = (e) => r[n + e] ?? r[e[0].toLowerCase() + e.slice(1)], a = i("ThumbColor") || r.color, o = i("LabelColor") || a, c = i("LabelTextColor"), l = r.range ? r[`${n}LabelValue`] : r.labelValue, d = V(t, K.value[1 - t]), f = o && o !== "primary";
+		}), dn = V(() => r.vertical ? `sk:inset-y-0 sk:flex sk:items-center ${r.switchLabelSide ? "sk:end-full sk:me-2" : "sk:start-full sk:ms-2"}` : `sk:inset-x-0 sk:flex sk:justify-center ${r.switchLabelSide ? "sk:top-full sk:mt-1.5" : "sk:bottom-full sk:mb-1.5"}`), er = V(() => K.value.map((e, t) => {
+			let n = r.range ? ["left", "right"][t] : "", i = (e) => r[n + e] ?? r[e[0].toLowerCase() + e.slice(1)], a = i("ThumbColor") || r.color, o = i("LabelColor") || a, c = i("LabelTextColor"), l = r.range ? r[`${n}LabelValue`] : r.labelValue, d = ne(t, K.value[1 - t]), f = o && o !== "primary";
 			return {
 				label: l ?? e,
 				thumbClass: a && a !== "primary" ? `sk:border-current text-${a}` : "sk:border-ring",
@@ -2659,14 +3073,14 @@ co = [
 					...tr.value
 				}
 			};
-		})), tr = B(() => ({
+		})), tr = V(() => ({
 			"aria-orientation": r.vertical ? "vertical" : "horizontal",
 			"aria-disabled": r.disable || void 0,
 			"aria-readonly": r.readonly || void 0
 		}));
 		return t({ focus: function() {
-			p(() => (et.value[0]?.tabIndex >= 0 ? et.value[0] : tt.value)?.focus());
-		} }), (t, n) => (b(), i("div", f({
+			m(() => (et.value[0]?.tabIndex >= 0 ? et.value[0] : tt.value)?.focus());
+		} }), (t, n) => (x(), i("div", p({
 			"data-slot": "slider",
 			role: e.range ? "group" : void 0,
 			"data-disabled": e.disable ? "" : void 0,
@@ -2678,69 +3092,69 @@ co = [
 				e.disable && "sk:opacity-50"
 			]
 		}, c(!1), {
-			onMousedown: n[2] ||= I(() => {}, ["stop"]),
-			onTouchstartPassive: n[3] ||= I(() => {}, ["stop"])
+			onMousedown: n[2] ||= z(() => {}, ["stop"]),
+			onTouchstartPassive: n[3] ||= z(() => {}, ["stop"])
 		}), [a("div", {
 			ref_key: "control",
 			ref: de,
 			"data-slot": "slider-control",
-			class: m([
+			class: h([
 				"sk:group/slider sk:relative sk:flex sk:size-full sk:items-center sk:justify-center",
 				e.vertical ? "sk:touch-pan-x" : "sk:touch-pan-y",
-				e.disable ? "sk:cursor-not-allowed" : O.value ? Z.value === null ? "sk:cursor-grab" : "sk:cursor-grabbing" : "sk:cursor-default"
+				e.disable ? "sk:cursor-not-allowed" : D.value ? Z.value === null ? "sk:cursor-grab" : "sk:cursor-grabbing" : "sk:cursor-default"
 			]),
-			style: g({ "--slider-thumb": e.thumbSize || "0.75rem" }),
-			onMousedown: n[1] ||= I(() => {}, ["prevent"]),
+			style: _({ "--slider-thumb": e.thumbSize || "0.75rem" }),
+			onMousedown: n[1] ||= z(() => {}, ["prevent"]),
 			onPointerdown: lt,
 			onPointermove: ut,
 			onPointerup: dt,
 			onPointercancel: ct,
-			onLostpointercapture: I(ct, ["self"])
+			onLostpointercapture: z(ct, ["self"])
 		}, [
 			a("div", {
 				"data-slot": "slider-track",
-				class: m([
+				class: h([
 					"sk:relative sk:shrink-0 sk:overflow-hidden sk:rounded-full",
 					e.vertical ? "sk:h-full sk:w-1" : "sk:h-1 sk:w-full",
 					e.trackColor ? `bg-${e.trackColor}` : "sk:bg-muted"
 				]),
-				style: g({ [e.vertical ? "width" : "height"]: e.trackSize })
+				style: _({ [e.vertical ? "width" : "height"]: e.trackSize })
 			}, [
-				on.value ? (b(), i("div", {
+				on.value ? (x(), i("div", {
 					key: 0,
 					"data-slot": "slider-inner-track",
-					class: m([
+					class: h([
 						"sk:absolute",
 						e.vertical ? "sk:w-full" : "sk:h-full",
 						e.innerTrackColor ? `bg-${e.innerTrackColor}` : "sk:bg-muted-foreground/25"
 					]),
-					style: g(sn.value)
-				}, null, 6)) : X("", !0),
-				e.selectionColor !== "transparent" && (!U.value || nt.value) ? (b(), i("div", {
+					style: _(sn.value)
+				}, null, 6)) : G("", !0),
+				e.selectionColor !== "transparent" && (!U.value || nt.value) ? (x(), i("div", {
 					key: 1,
 					"data-slot": "slider-range",
-					class: m([
+					class: h([
 						"sk:absolute",
 						e.vertical ? "sk:w-full" : "sk:h-full",
 						ln.value
 					]),
-					style: g(cn.value)
-				}, null, 6)) : X("", !0),
-				e.markers === !1 ? X("", !0) : (b(), i("div", {
+					style: _(cn.value)
+				}, null, 6)) : G("", !0),
+				e.markers === !1 ? G("", !0) : (x(), i("div", {
 					key: 2,
 					"data-slot": "slider-markers",
-					class: m(["sk:absolute sk:text-muted-foreground/60", e.vertical ? "sk:w-full" : "sk:h-full"]),
-					style: g(un.value)
+					class: h(["sk:absolute sk:text-muted-foreground/60", e.vertical ? "sk:w-full" : "sk:h-full"]),
+					style: _(un.value)
 				}, null, 6))
 			], 6),
-			j.value ? (b(), i("div", f({
+			k.value ? (x(), i("div", p({
 				key: 0,
 				ref_key: "rangeHandle",
 				ref: tt,
 				"data-slot": "slider-range-handle",
 				role: "slider",
 				tabindex: ee.value,
-				"aria-label": k(u).label.range,
+				"aria-label": A(u).label.range,
 				"aria-valuemin": T.value,
 				"aria-valuemax": E.value,
 				"aria-valuenow": K.value[0],
@@ -2748,11 +3162,11 @@ co = [
 			}, tr.value, {
 				class: ["sk:absolute sk:rounded-full sk:outline-none sk:ring-ring/50 sk:focus-visible:ring-3", e.vertical ? "sk:w-1" : "sk:h-1"],
 				style: cn.value,
-				onKeydown: n[0] ||= (e) => tn(e, ts),
+				onKeydown: n[0] ||= (e) => tn(e, dc),
 				onKeyup: nn,
-				onBlur: ue
-			}), null, 16, lo)) : X("", !0),
-			(b(!0), i(ne, null, C(er.value, (t, n) => (b(), i("div", f({
+				onBlur: X
+			}), null, 16, cc)) : G("", !0),
+			(x(!0), i(te, null, w(er.value, (t, n) => (x(), i("div", p({
 				key: n,
 				ref_for: !0,
 				ref_key: "thumbs",
@@ -2766,64 +3180,64 @@ co = [
 					"sk:group/thumb sk:absolute sk:box-border sk:size-(--slider-thumb) sk:rounded-full sk:border sk:border-solid",
 					"sk:bg-white sk:ring-ring/50 sk:outline-none sk:transition-[box-shadow,opacity]",
 					"sk:focus-visible:ring-3 sk:after:absolute sk:after:-inset-2",
-					O.value && "sk:hover:ring-3",
-					(Z.value === n || Z.value === ts) && "sk:ring-3",
+					D.value && "sk:hover:ring-3",
+					(Z.value === n || Z.value === dc) && "sk:ring-3",
 					Z.value === n && "sk:z-1",
 					U.value && !nt.value && "sk:not-focus-visible:not-group-hover/slider:opacity-0",
 					t.thumbClass
 				],
-				style: { [P.value]: `calc(${rt.value[n]} * (100% - var(--slider-thumb)))` },
+				style: { [N.value]: `calc(${rt.value[n]} * (100% - var(--slider-thumb)))` },
 				onKeydown: (e) => tn(e, n),
 				onKeyup: nn,
-				onBlur: ue
-			}), [e.label || e.labelAlways ? (b(), i("div", {
+				onBlur: X
+			}), [e.label || e.labelAlways ? (x(), i("div", {
 				key: 0,
 				"data-slot": "slider-label",
-				class: m([
+				class: h([
 					"sk:pointer-events-none sk:absolute sk:transition-opacity",
 					dn.value,
-					!e.labelAlways && Z.value !== n && Z.value !== ts && "sk:not-group-hover/slider:not-group-focus-visible/thumb:opacity-0"
+					!e.labelAlways && Z.value !== n && Z.value !== dc && "sk:not-group-hover/slider:not-group-focus-visible/thumb:opacity-0"
 				]),
 				"aria-hidden": "true"
 			}, [a("span", {
-				class: m(["sk:rounded-md sk:px-1.5 sk:py-0.5 sk:text-xs sk:whitespace-nowrap", t.labelClass]),
-				style: g(function(e) {
+				class: h(["sk:rounded-md sk:px-1.5 sk:py-0.5 sk:text-xs sk:whitespace-nowrap", t.labelClass]),
+				style: _(function(e) {
 					if (r.vertical) return;
 					let t = M.value ? 1 - e : e;
 					return { transform: `translateX(calc(${t - .5} * var(--slider-thumb) + ${50 - 100 * t}%))` };
 				}(rt.value[n]))
-			}, D(t.label), 7)], 2)) : X("", !0)], 16, uo))), 128)),
-			e.name && !e.disable ? (b(), i("input", {
+			}, O(t.label), 7)], 2)) : G("", !0)], 16, lc))), 128)),
+			e.name && !e.disable ? (x(), i("input", {
 				key: 1,
 				type: "hidden",
 				name: e.name,
 				value: W(H.value)
-			}, null, 8, es)) : X("", !0)
-		], 38)], 16, co));
+			}, null, 8, uc)) : G("", !0)
+		], 38)], 16, sc));
 	}
 }),
 // src/slider/index.mjs
-as = [
+rl = [
 	"markerLabels",
 	"trackImg",
 	"innerTrackImg",
 	"selectionImg",
 	"thumbPath"
-], os = ["marker-label", "marker-label-group"], ss = (e) => e != null && e !== !1, cs = (e) => e.replace(/-(\w)/g, (e, t) => t.toUpperCase());
-function ls(e, t) {
+], il = ["marker-label", "marker-label-group"], al = (e) => e != null && e !== !1, ol = (e) => e.replace(/-(\w)/g, (e, t) => t.toUpperCase());
+function sl(e, t) {
 	return {
 		inheritAttrs: !1,
 		setup(n, { attrs: r, slots: i }) {
-			return () => Object.entries(r).some(([e, t]) => as.includes(cs(e)) && ss(t)) || os.some((e) => e in i) ? d(T(e), r, i) : d(is, {
+			return () => Object.entries(r).some(([e, t]) => rl.includes(ol(e)) && al(t)) || il.some((e) => e in i) ? d(E(e), r, i) : d(nl, {
 				...r,
 				range: t
 			});
 		}
 	};
 }
-var us = ls("q-slider", !1), ds = ls("q-range", !0),
+var cl = sl("q-slider", !1), ll = sl("q-range", !0),
 // src/tabs/Tab.vue
-ec = {
+ul = {
 	__name: "Tab",
 	props: { ripple: {
 		type: [Boolean, Object],
@@ -2831,19 +3245,19 @@ ec = {
 	} },
 	setup(e) {
 		return (t, n) => {
-			let r = T("q-tab");
-			return b(), Y(r, {
+			let r = E("q-tab");
+			return x(), U(r, {
 				"data-slot": "tab",
 				ripple: e.ripple
 			}, {
-				default: P(() => [w(t.$slots, "default")]),
+				default: I(() => [T(t.$slots, "default")]),
 				_: 3
 			}, 8, ["ripple"]);
 		};
 	}
 },
 // src/tabs/Tabs.vue
-tc = {
+dl = {
 	__name: "Tabs",
 	props: {
 		variant: String,
@@ -2868,10 +3282,10 @@ tc = {
 		}
 	},
 	setup(e) {
-		let t = e, n = B(() => t.switchIndicator || t.narrowIndicator || t.indicatorColor && t.indicatorColor !== "transparent"), r = B(() => t.variant || (n.value ? "line" : "default"));
+		let t = e, n = V(() => t.switchIndicator || t.narrowIndicator || t.indicatorColor && t.indicatorColor !== "transparent"), r = V(() => t.variant || (n.value ? "line" : "default"));
 		return (t, n) => {
-			let i = T("q-tabs");
-			return b(), Y(i, {
+			let i = E("q-tabs");
+			return x(), U(i, {
 				"data-slot": "tabs",
 				"data-variant": r.value,
 				align: e.align,
@@ -2882,7 +3296,7 @@ tc = {
 				"no-caps": e.noCaps,
 				"outside-arrows": e.outsideArrows
 			}, {
-				default: P(() => [w(t.$slots, "default")]),
+				default: I(() => [T(t.$slots, "default")]),
 				_: 3
 			}, 8, [
 				"data-variant",
@@ -2898,11 +3312,11 @@ tc = {
 	}
 },
 // src/toggle/Toggle.vue
-nc = [
+eu = [
 	"data-variant",
 	"aria-disabled",
 	"aria-readonly"
-], rc = [
+], tu = [
 	"aria-checked",
 	"data-state",
 	"disabled",
@@ -2910,7 +3324,7 @@ nc = [
 	"onFocus",
 	"onClick",
 	"onKeydown"
-], ic = ["name", "value"], ac = "sk:bg-muted sk:text-foreground", oc = "sk:not-disabled:hover:bg-muted sk:not-disabled:hover:text-foreground", sc = {
+], nu = ["name", "value"], ru = "sk:bg-muted sk:text-foreground", iu = "sk:not-disabled:hover:bg-muted sk:not-disabled:hover:text-foreground", au = {
 	__name: "Toggle",
 	props: {
 		modelValue: { default: null },
@@ -2957,7 +3371,7 @@ nc = [
 		"click"
 	],
 	setup(e, { emit: t }) {
-		let n = e, r = t, a = S(null), o = S(-1), s = B(() => n.variant ? n.variant === "default" ? "default" : "outline" : n.flat ? "default" : "outline"), c = B(() => s.value === "outline"), l = /* @__PURE__ */ "value.label.icon.iconRight.slot.attrs.disable.color.textColor.toggleColor.toggleTextColor.size.padding.align.stack.noWrap.noCaps.ripple.stretch.dense.rounded.square.flat.outline.push.glossy.unelevated.href.to.loading".split("."), u = (e) => e.replace(/-(\w)/g, (e, t) => t.toUpperCase()), d = B(() => n.options.map((e) => {
+		let n = e, r = t, a = C(null), o = C(-1), s = V(() => n.variant ? n.variant === "default" ? "default" : "outline" : n.flat ? "default" : "outline"), c = V(() => s.value === "outline"), l = /* @__PURE__ */ "value.label.icon.iconRight.slot.attrs.disable.color.textColor.toggleColor.toggleTextColor.size.padding.align.stack.noWrap.noCaps.ripple.stretch.dense.rounded.square.flat.outline.push.glossy.unelevated.href.to.loading".split("."), u = (e) => e.replace(/-(\w)/g, (e, t) => t.toUpperCase()), d = V(() => n.options.map((e) => {
 			var t;
 			let r = Object.fromEntries(Object.entries(e).map(([e, t]) => [u(e), t])), i = (e) => r[e] ?? n[e], a = r.value === n.modelValue, o = v(i("size"));
 			return {
@@ -2979,28 +3393,28 @@ nc = [
 					c.value ? o.joined : o.separate,
 					y[i("align")] ?? "sk:justify-center",
 					i("stack") && "sk:flex-col",
-					a ? p(i("toggleColor"), i("toggleTextColor"), ac) : p(i("color"), i("textColor"), oc)
+					a ? f(i("toggleColor"), i("toggleTextColor"), ru) : f(i("color"), i("textColor"), iu)
 				],
 				style: {
 					fontSize: o.fontSize,
 					...(t = i("padding")) ? {
-						padding: t.split(/\s+/).map((e) => x[e] ?? e).join(" "),
+						padding: t.split(/\s+/).map((e) => b[e] ?? e).join(" "),
 						minWidth: "0",
 						minHeight: "0"
 					} : {}
 				}
 			};
 		}));
-		function p(e, t, r) {
+		function f(e, t, r) {
 			if (!e) return t ? `${r} text-${t}` : r;
 			if (n.flat || n.outline) {
 				let n = t || e;
-				return [r === ac ? "sk:bg-muted" : "sk:not-disabled:hover:bg-muted", n === "primary" ? "sk:text-primary" : `text-${n}`];
+				return [r === ru ? "sk:bg-muted" : "sk:not-disabled:hover:bg-muted", n === "primary" ? "sk:text-primary" : `text-${n}`];
 			}
 			let i = t ? `text-${t}` : e === "primary" ? "sk:text-primary-foreground" : "text-white";
 			return `sk:not-disabled:hover:brightness-90 ${e === "primary" ? "sk:bg-primary" : `bg-${e}`} ${i}`;
 		}
-		let h = {
+		let m = {
 			xs: {
 				joined: "sk:min-h-[calc(1.5rem-1px)] sk:min-w-6",
 				separate: "sk:min-h-6 sk:min-w-6",
@@ -3032,12 +3446,12 @@ nc = [
 		};
 		function v(e = "md") {
 			let t = g[e] ?? e;
-			if (!(t in h)) return {
+			if (!(t in m)) return {
 				joined: "sk:px-[1em] sk:py-[0.4em]",
 				separate: "sk:px-[1em] sk:py-[0.4em]",
 				fontSize: e
 			};
-			let { joined: r, separate: i, text: a } = h[n.dense ? _[t] : t];
+			let { joined: r, separate: i, text: a } = m[n.dense ? _[t] : t];
 			return {
 				joined: `${r} ${a} sk:py-0.5`,
 				separate: `${i} ${a} sk:py-0.5`
@@ -3049,14 +3463,14 @@ nc = [
 			between: "sk:justify-between",
 			around: "sk:justify-around",
 			evenly: "sk:justify-evenly"
-		}, x = {
+		}, b = {
 			none: "0",
 			xs: "4px",
 			sm: "8px",
 			md: "16px",
 			lg: "24px",
 			xl: "32px"
-		}, E = B(() => n.square || n.stretch ? "sk:rounded-none" : n.rounded ? "sk:rounded-[1.75rem]" : "sk:rounded-lg"), O = B(() => {
+		}, S = V(() => n.square || n.stretch ? "sk:rounded-none" : n.rounded ? "sk:rounded-[1.75rem]" : "sk:rounded-lg"), D = V(() => {
 			if (d.value[o.value] && !d.value[o.value].disable) return o.value;
 			let e = d.value.findIndex((e) => e.checked && !e.disable);
 			return e > -1 ? e : d.value.findIndex((e) => !e.disable);
@@ -3065,8 +3479,8 @@ nc = [
 			a.value.contains(e.relatedTarget) || (o.value = -1);
 		}
 		return (t, l) => {
-			let u = T("q-icon");
-			return b(), i("div", {
+			let u = E("q-icon");
+			return x(), i("div", {
 				ref_key: "root",
 				ref: a,
 				"data-slot": "toggle-group",
@@ -3074,12 +3488,12 @@ nc = [
 				role: "radiogroup",
 				"aria-disabled": e.disable || void 0,
 				"aria-readonly": e.readonly || void 0,
-				class: m([
+				class: h([
 					"sk:max-w-full sk:align-middle",
 					e.spread ? "sk:flex sk:w-full" : "sk:inline-flex sk:w-fit",
 					e.vertical ? "sk:flex-col" : "sk:flex-wrap",
 					e.stretch && "sk:self-stretch",
-					E.value,
+					S.value,
 					c.value ? [
 						"sk:border sk:border-input sk:transition-[border-color,box-shadow]",
 						"sk:has-focus-visible:border-ring sk:has-focus-visible:ring-3 sk:has-focus-visible:ring-ring/50",
@@ -3088,7 +3502,7 @@ nc = [
 				]),
 				onFocusout: k
 			}, [
-				(b(!0), i(ne, null, C(d.value, (s, l) => (b(), i("button", f({
+				(x(!0), i(te, null, w(d.value, (s, l) => (x(), i("button", p({
 					key: l,
 					type: "button"
 				}, { ref_for: !0 }, s.attributes, {
@@ -3097,13 +3511,13 @@ nc = [
 					"aria-checked": s.checked,
 					"data-state": s.checked ? "on" : "off",
 					disabled: s.disable,
-					tabindex: l === O.value ? 0 : -1,
+					tabindex: l === D.value ? 0 : -1,
 					class: [
 						"sk:relative sk:inline-flex sk:items-center sk:gap-1 sk:font-medium",
 						"sk:cursor-pointer sk:transition-colors sk:select-none",
 						"sk:disabled:cursor-not-allowed! sk:disabled:opacity-50!",
 						e.spread && !e.vertical && "sk:flex-[1_1_0%]",
-						c.value ? ["sk:-ms-px sk:-mt-px sk:max-w-[calc(100%+1px)] sk:border-s sk:border-t sk:border-input", "sk:focus-visible:outline-2 sk:focus-visible:-outline-offset-2 sk:focus-visible:outline-ring"] : [E.value, "sk:max-w-full sk:outline-none sk:focus-visible:ring-3 sk:focus-visible:ring-ring/50"],
+						c.value ? ["sk:-ms-px sk:-mt-px sk:max-w-[calc(100%+1px)] sk:border-s sk:border-t sk:border-input", "sk:focus-visible:outline-2 sk:focus-visible:-outline-offset-2 sk:focus-visible:outline-ring"] : [S.value, "sk:max-w-full sk:outline-none sk:focus-visible:ring-3 sk:focus-visible:ring-ring/50"],
 						s.classes
 					],
 					style: s.style,
@@ -3126,40 +3540,40 @@ nc = [
 						e.preventDefault(), e.stopPropagation(), a.value.querySelectorAll(":scope > [data-slot=\"toggle-group-item\"]")[o]?.focus();
 					}(e, l)
 				}), [
-					s.icon ? (b(), Y(u, {
+					s.icon ? (x(), U(u, {
 						key: 0,
 						name: s.icon,
 						class: "sk:text-[1.15em]",
 						"aria-hidden": "true"
-					}, null, 8, ["name"])) : X("", !0),
-					s.hasLabel ? (b(), i("span", {
+					}, null, 8, ["name"])) : G("", !0),
+					s.hasLabel ? (x(), i("span", {
 						key: 1,
-						class: m(s.noWrap ? "sk:min-w-0 sk:truncate" : "sk:min-w-0")
-					}, D(s.label), 3)) : X("", !0),
-					s.slot ? w(t.$slots, s.slot, {}, void 0, void 0, 2) : X("", !0),
-					s.iconRight ? (b(), Y(u, {
+						class: h(s.noWrap ? "sk:min-w-0 sk:truncate" : "sk:min-w-0")
+					}, O(s.label), 3)) : G("", !0),
+					s.slot ? T(t.$slots, s.slot, {}, void 0, void 0, 2) : G("", !0),
+					s.iconRight ? (x(), U(u, {
 						key: 3,
 						name: s.iconRight,
 						class: "sk:text-[1.15em]",
 						"aria-hidden": "true"
-					}, null, 8, ["name"])) : X("", !0)
-				], 16, rc))), 128)),
-				e.name && !e.disable && d.value.some((e) => e.checked) ? (b(), i("input", {
+					}, null, 8, ["name"])) : G("", !0)
+				], 16, tu))), 128)),
+				e.name && !e.disable && d.value.some((e) => e.checked) ? (x(), i("input", {
 					key: 0,
 					type: "hidden",
 					name: e.name,
 					value: e.modelValue
-				}, null, 8, ic)) : X("", !0),
-				w(t.$slots, "default")
-			], 42, nc);
+				}, null, 8, nu)) : G("", !0),
+				T(t.$slots, "default")
+			], 42, eu);
 		};
 	}
 },
 // src/tooltip/Tooltip.vue
-cc = 10, lc = {
+ou = 10, su = {
 	__name: "Tooltip",
 	setup(e, { expose: t }) {
-		let n = S(null), r = S(null), i = null, o = null;
+		let n = C(null), r = C(null), i = null, o = null;
 		function s() {
 			(function() {
 				let e = r.value, t = e.parentElement;
@@ -3176,7 +3590,7 @@ cc = 10, lc = {
 						"bottom",
 						"offsetHeight",
 						"clientTop"
-					], l = (n[o] - n[r]) / t[s] || 1, u = Math.min(cc * l, (n[o] - n[r]) / 2), d = (i[r] + i[o]) / 2, f = Math.min(Math.max(d, n[r] + u), n[o] - u);
+					], l = (n[o] - n[r]) / t[s] || 1, u = Math.min(ou * l, (n[o] - n[r]) / 2), d = (i[r] + i[o]) / 2, f = Math.min(Math.max(d, n[r] + u), n[o] - u);
 					(f < i[r] || f > i[o]) && (a = null), e.style.setProperty("--arrow-position", `${(f - n[r]) / l - t[c]}px`);
 				}
 				e.dataset.side = a ?? "none";
@@ -3190,11 +3604,11 @@ cc = 10, lc = {
 			hide: (e) => n.value?.hide(e),
 			toggle: (e) => n.value?.toggle(e),
 			updatePosition: () => n.value?.updatePosition()
-		}), N(r, (e) => {
+		}), F(r, (e) => {
 			c(), e && s();
-		}), _(c), (e, t) => {
-			let i = T("q-tooltip");
-			return b(), Y(i, {
+		}), v(c), (e, t) => {
+			let i = E("q-tooltip");
+			return x(), U(i, {
 				ref_key: "tooltip",
 				ref: n,
 				"data-slot": "tooltip",
@@ -3204,18 +3618,18 @@ cc = 10, lc = {
 				"transition-duration": 150,
 				class: "sk:rounded-md sk:bg-foreground sk:px-3 sk:py-1.5 sk:text-xs sk:text-balance sk:text-background"
 			}, {
-				default: P(() => [a("span", {
+				default: I(() => [a("span", {
 					ref_key: "arrow",
 					ref: r,
 					"data-slot": "tooltip-arrow",
 					"data-side": "none",
 					"aria-hidden": "true"
-				}, null, 512), w(e.$slots, "default")]),
+				}, null, 512), T(e.$slots, "default")]),
 				_: 3
 			}, 512);
 		};
 	}
 };
-export { e as Badge, J as Button, r as Card, ce as CardActions, le as CardSection, rt as Checkbox, it as Dialog, n as DropdownButton, tr as Input, ir as Menu, ur as Number, ti as Pagination, ii as Progress, ea as Radio, ds as Range, la as Select, eo as Sheet, us as Slider, so as Switch, ec as Tab, tc as Tabs, sc as Toggle, lc as Tooltip };
+export { e as Avatar, t as Badge, n as Breadcrumb, r as BreadcrumbItem, X as Button, Q as Card, $ as CardActions, rt as CardSection, ln as Checkbox, dt as CircularProgress, un as Dialog, Z as DropdownButton, oi as Input, li as Menu, ra as Number, oa as Pagination, la as Progress, ao as Radio, ll as Range, rs as Select, as as Separator, cs as Sheet, ls as Skeleton, cl as Slider, ds as Spinner, oc as Switch, ul as Tab, dl as Tabs, au as Toggle, su as Tooltip };
 
 //# sourceMappingURL=index.js.map

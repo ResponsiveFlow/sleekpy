@@ -391,8 +391,65 @@ def page() -> None:
             ui.pagination(1, 100, direction_links=True).props('input')
             ui.pagination(1, 5).props('active-color=primary')
 
-        with section('Drawer', 'Un pannello laterale ha bisogno di una pagina intera.'):
+        with section('Header, drawer e footer', 'Un pannello laterale ha bisogno di una pagina intera.'):
             ui.button('Apri la pagina di esempio', variant='outline', on_click=lambda: ui.navigate.to('/drawer'))
+
+        with section('Breadcrumb', 'Il percorso fino alla pagina attuale. I separatori si aggiungono da soli.'):
+            with ui.column():
+                with ui.breadcrumb():
+                    ui.breadcrumb_item('Home', '/', icon='home')
+                    with ui.breadcrumb_item(icon='more_horiz'):
+                        with ui.menu():
+                            ui.menu_item('Documentazione', lambda: ui.notify('Documentazione'))
+                            ui.menu_item('Temi', lambda: ui.notify('Temi'))
+                    ui.breadcrumb_item('Componenti', on_click=lambda: ui.notify('Componenti'))
+                    ui.breadcrumb_item('Breadcrumb')
+                with ui.breadcrumb(separator='/'):
+                    ui.breadcrumb_item('Progetti', '/')
+                    ui.breadcrumb_item('Impostazioni')
+
+        with section('Avatar', 'Icona, iniziali o immagine; grigio se non indichi un colore.'):
+            ui.avatar('person', size='sm')
+            ui.avatar('person')
+            ui.avatar('person', size='lg')
+            ui.avatar('favorite', color='primary')
+            ui.avatar('eco', color='green', text_color='white', rounded=True)
+            with ui.avatar():
+                ui.label('MR')
+            with ui.row().classes('gap-0 -space-x-2'):
+                for seed in [11, 22, 33]:
+                    with ui.avatar().classes('ring-2 ring-white dark:ring-black'):
+                        ui.image(f'https://picsum.photos/id/{seed}/80')
+
+        with section('Separator'):
+            with ui.column().classes('w-80 gap-3'):
+                ui.label('Profilo')
+                ui.separator()
+                with ui.row().classes('h-5 items-center gap-3'):
+                    ui.label('Home')
+                    ui.separator().props('vertical')
+                    ui.label('Temi')
+                    ui.separator().props('vertical')
+                    ui.label('Impostazioni')
+
+        with section('Skeleton', 'Segnaposto mentre i dati si caricano.'):
+            with ui.row(align_items='center'):
+                ui.skeleton('QAvatar')
+                with ui.column().classes('gap-1'):
+                    ui.skeleton('text').classes('w-48')
+                    ui.skeleton('text').classes('w-32')
+            ui.skeleton('QInput').classes('w-48')
+            ui.skeleton('QBtn', animation='wave')
+
+        with section('Spinner e progresso circolare'):
+            ui.spinner()
+            ui.spinner(size='lg')
+            ui.spinner('dots', size='lg')
+            ui.spinner(size='lg', color='green')
+            progress = ui.slider(min=0, max=1, step=0.01, value=0.4).classes('w-40')
+            ui.circular_progress(size='64px').bind_value_from(progress, 'value')
+            ui.circular_progress(0.7, size='64px', color='green')
+            ui.circular_progress(show_value=False, size='32px').props('indeterminate')
 
         with section('Sheet', 'Un pannello temporaneo che galleggia sopra la pagina.'):
             for side, label in [('right', 'Destra'), ('left', 'Sinistra'), ('top', 'Alto'), ('bottom', 'Basso')]:
@@ -418,7 +475,7 @@ def page() -> None:
 
 @ui.page('/drawer')
 def drawer_page() -> None:
-    ui.page_title('Drawer in stile shadcn')
+    ui.page_title('Header, drawer e footer in stile shadcn')
     dark = ui.dark_mode(False)
     with ui.left_drawer() as drawer:
         with ui.list().classes('w-full'):
@@ -433,11 +490,17 @@ def drawer_page() -> None:
             with ui.expansion('Archivio', icon='folder').classes('w-full'):
                 ui.item('Fatture', on_click=lambda: ui.notify('Fatture'))
                 ui.item('Contratti', on_click=lambda: ui.notify('Contratti'))
-    with ui.row().classes('items-center'):
+    with ui.header().classes('items-center'):
         ui.button(icon='menu', variant='ghost', on_click=drawer.toggle).props('aria-label=Menu')
-        ui.label('Contenuto della pagina')
+        with ui.breadcrumb():
+            ui.breadcrumb_item('Demo', '/')
+            ui.breadcrumb_item('Drawer')
+        ui.space()
         ui.button('Tema', variant='outline', on_click=dark.toggle)
-        ui.button('Torna alla demo', variant='outline', on_click=lambda: ui.navigate.to('/'))
+        ui.avatar('person')
+    with ui.footer().classes('items-center'):
+        ui.label('Footer').classes('text-sm opacity-60')
+    ui.label('Contenuto della pagina')
     ui.label('Restringi la finestra: il pannello si apre sopra la pagina.').classes('text-sm opacity-60')
 
 

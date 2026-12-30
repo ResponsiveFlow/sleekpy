@@ -63,10 +63,11 @@ def page_layout_demo():
 @doc.demo('Colored header and footer', '''
     Add a background class and a text color to color a header or footer.
     `bg-primary text-white` uses the primary color, which you can change with [`ui.colors`](colors).
-    A background from `.style()` needs a text color, too.
+
+    On a custom background the text is white by default, except on light Tailwind colors like `bg-white` or `bg-blue-100`.
+    Set the text color explicitly to be sure.
 
     Buttons with the prop `flat` and tabs with the variant "line" take over this text color.
-    Avoid `color=white` on buttons in a header without a custom background, it would be invisible.
 ''')
 def colored_header_demo():
     @ui.page('/colored_header')

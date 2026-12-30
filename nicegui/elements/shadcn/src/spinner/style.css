@@ -1,0 +1,6 @@
+/* the other types are Quasar's, but have the primary color of the theme, too */
+@layer base {
+  .q-spinner.text-primary {
+    color: var(--primary) !important; /* like the rule of Quasar */
+  }
+}

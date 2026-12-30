@@ -22,6 +22,7 @@
 @import "./progress/style.css";
 @import "./sheet/style.css";
 @import "./skeleton/style.css";
+@import "./spinner/style.css";
 @import "./table/style.css";
 @import "./tabs/style.css";
 @import "./time/style.css";

@@ -227,8 +227,8 @@ ui.table(...).props('flat bordered')
 ### Component Style: shadcn and Quasar
 
 These elements have a shadcn style:
-`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.textarea`, `ui.number`, `ui.select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.sheet`, `ui.menu`, `ui.context_menu`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.badge`, `ui.toggle`, `ui.linear_progress`, `ui.notify`, `ui.notification`, `ui.date`, `ui.date_input`, `ui.time`, `ui.time_input`, `ui.expansion`, `ui.pagination`, `ui.left_drawer`, `ui.right_drawer`.
-Dialogs, menus, tabs, tooltips, tables, notifications, date and time pickers, expansions and drawers use Quasar for positioning and behavior, but not for their look. All other elements are still Quasar components with Material Design. Both can be combined freely.
+`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.textarea`, `ui.number`, `ui.select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.sheet`, `ui.menu`, `ui.context_menu`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.badge`, `ui.toggle`, `ui.linear_progress`, `ui.notify`, `ui.notification`, `ui.date`, `ui.date_input`, `ui.time`, `ui.time_input`, `ui.expansion`, `ui.pagination`, `ui.breadcrumb`, `ui.separator`, `ui.avatar`, `ui.skeleton`, `ui.spinner` (default type), `ui.circular_progress`, `ui.header`, `ui.footer`, `ui.left_drawer`, `ui.right_drawer`.
+Dialogs, menus, tabs, tooltips, tables, notifications, date and time pickers, expansions, headers, footers and drawers use Quasar for positioning and behavior, but not for their look. All other elements are still Quasar components with Material Design. Both can be combined freely.
 
 The Python API is the one of NiceGUI plus these optional parameters:
 
@@ -351,6 +351,7 @@ with ui.left_drawer():
 
 with ui.footer():
     ui.label('Footer')
+# both have the background and text color of the page; colored: .classes('bg-primary text-white')
 
 ui.page_sticky('bottom-right', x_offset=20, y_offset=20)  # floating content
 
@@ -430,13 +431,15 @@ ui.image('/path/to/image.png')          # or URL or base64; a string naming an e
 ui.audio('/path/to/audio.mp3')
 ui.video('/path/to/video.mp4')
 ui.icon('thumb_up', size='2rem', color='green')   # Material Design icons
-ui.avatar('JD', color='blue')           # initials or image
+ui.avatar('person')                     # icon or 'img:...'; gray by default, color='primary' for the theme color
+with ui.avatar(size='lg'):              # initials (ui.label) or a photo (ui.image)
+    ui.label('JD')
 ui.badge('3', color='red')              # .props('floating') for a corner badge
 ui.chip('Tag', icon='label', color='primary')
 ui.separator()
 ui.space()                              # flexible spacer (flex: 1)
 ui.spinner(size='lg', color='primary')
-ui.skeleton(type='rect', height='2rem')
+ui.skeleton(type='rect', height='2rem') # types like 'QBtn' or 'QInput' have the size of the element
 ui.circular_progress(value=0.4, min=0, max=1, size='xl', color='primary')
 ui.linear_progress(value=0.4, show_value=True)
 ui.link('Click here', target='https://example.com')
@@ -1093,7 +1096,7 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 | `ui.audio(source)`                         | Audio player                                         |
 | `ui.video(source)`                         | Video player                                         |
 | `ui.icon(name)`                            | Material Design icon                                 |
-| `ui.avatar(text_or_icon)`                  | Avatar (initials or icon)                            |
+| `ui.avatar(icon)`                          | Avatar (icon, or initials/photo as content)          |
 | `ui.badge(text)`                           | Small badge label                                    |
 | `ui.chip(text)`                            | Chip / tag                                           |
 | `ui.link(text, target)`                    | Hyperlink                                            |
@@ -1143,6 +1146,7 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 | `ui.expansion(label)`                                               | Collapsible section                                                          |
 | `ui.scroll_area()`                                                  | Scrollable container                                                         |
 | `ui.splitter()`                                                     | Resizable split panes                                                        |
+| `ui.breadcrumb()`, `ui.breadcrumb_item(text, target)`               | Path to the current page; the item without target is the current page        |
 | `ui.separator()`                                                    | Horizontal divider                                                           |
 | `ui.space()`                                                        | Flexible spacer                                                              |
 | `ui.header()`                                                       | Page header                                                                  |

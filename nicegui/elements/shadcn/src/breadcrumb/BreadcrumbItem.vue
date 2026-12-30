@@ -40,7 +40,7 @@ function control() {
     v-bind="split(false)"
     :class="['sk:inline-flex sk:items-center sk:gap-1.5', control().is === 'span' && 'sk:text-foreground']"
   >
-    <span data-slot="breadcrumb-separator" aria-hidden="true">
+    <span data-slot="breadcrumb-separator" aria-hidden="true" class="sk:text-muted-foreground">
       <q-icon v-if="isIcon" :name="separator" class="sk:text-[14px] sk:rtl:-scale-x-100" />
       <template v-else>{{ separator }}</template>
     </span>

@@ -21,4 +21,4 @@ def test_other_spinner_types_are_quasar(screen: Screen):
         ui.spinner('dots')
 
     screen.open('/')
-    assert screen.find_by_class('q-spinner')
+    screen.find_by_class('q-spinner')
