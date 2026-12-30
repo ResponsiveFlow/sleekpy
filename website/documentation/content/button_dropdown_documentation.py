@@ -24,4 +24,17 @@ def custom_dropdown_button() -> None:
             ui.switch().props('color=negative')
 
 
+@doc.demo('Variants and sizes', '''
+    The parameters `variant` and `size` work like those of [`ui.button`](button#variants).
+''')
+def variants() -> None:
+    with ui.row(align_items='center'):
+        with ui.dropdown_button('Outline', variant='outline', auto_close=True):
+            ui.item('Rename', on_click=lambda: ui.notify('Rename'))
+            ui.item('Duplicate', on_click=lambda: ui.notify('Duplicate'))
+        with ui.dropdown_button('Split', variant='secondary', size='sm', split=True,
+                                on_click=lambda: ui.notify('Saved')):
+            ui.item('Save as ...', on_click=lambda: ui.notify('Save as ...'))
+
+
 doc.reference(ui.dropdown_button)

@@ -31,7 +31,7 @@ def _():
             There is also experimental support for plugging in
             [other Vue UI frameworks](/documentation/section_styling_appearance#using_other_vue_ui_frameworks)
             like Element Plus or Vuetify, though this requires hands-on work
-            since all native NiceGUI elements expect Quasar.
+            since many native NiceGUI elements expect Quasar.
         ''')
         ui.mermaid('''
             graph TD
@@ -39,21 +39,29 @@ def _():
         ''').classes(d.MERMAID_CLASSES)
 
 
-@doc.part('Component Library')
+@doc.part('Component Libraries')
 def _():
     with ui.grid().classes('grid-cols-[2fr_1fr] max-xl:grid-cols-1 w-full gap-8 items-start'):
         ui.markdown('''
+            ##### shadcn-vue
+
+            The most common controls — like [buttons](/documentation/button), [inputs](/documentation/input)
+            and [selects](/documentation/select) — are Vue components based on
+            [shadcn-vue](https://www.shadcn-vue.com/), a clean and neutral design built with Tailwind CSS.
+            They understand most props of their Quasar counterparts, so existing code keeps working.
+            See [shadcn Style](/documentation/shadcn_style) for the list of components, variants and themes.
+
             ##### Quasar
 
             [Quasar](https://quasar.dev/) provides 70+ production-ready, Material Design UI components —
-            from [buttons](/documentation/button) and [inputs](/documentation/input)
+            from [cards](/documentation/card) and [tabs](/documentation/tabs)
             to [dialogs](/documentation/dialog) and [tables](/documentation/table).
             NiceGUI wraps these as Python elements, giving you a polished interface out of the box.
 
             Each NiceGUI element exposes the most commonly used options as `__init__` parameters.
             Names mostly match their Quasar counterparts, though NiceGUI occasionally renames
-            for clarity (e.g. `ui.switch` wraps `q-toggle`).
-            The full set of Quasar props is always available via
+            for clarity (e.g. `ui.switch` corresponds to `q-toggle`).
+            Further props are available via
             [`.props()`](/documentation/section_styling_appearance#styling).
 
             Explore the rich set of [icons](/documentation/icon), [layouts](/documentation/page_layout),
@@ -63,15 +71,15 @@ def _():
             so NiceGUI can provide high-level Python elements without reinventing every widget from scratch.
         ''')
         ui.markdown('''
-            | NiceGUI       | Quasar       | Example `.props()`           |
-            | ------------- | ------------ | ---------------------------- |
-            | `ui.button`   | `q-btn`      | `'flat color=red icon=star'` |
-            | `ui.slider`   | `q-slider`   | `'label-always snap'`        |
-            | `ui.checkbox` | `q-checkbox` | `'keep-color'`               |
-            | `ui.switch`   | `q-toggle`   | `'icon=alarm'`               |
-            | `ui.card`     | `q-card`     | `'bordered flat'`            |
-            | `ui.badge`    | `q-badge`    | `'floating color=negative'`  |
-            | `ui.tabs`     | `q-tabs`     | `'dense inline-label'`       |
+            | NiceGUI       | Based on   | Props like   | Example `.props()`          |
+            | ------------- | ---------- | ------------ | --------------------------- |
+            | `ui.button`   | shadcn-vue | `q-btn`      | `'loading'`                 |
+            | `ui.slider`   | shadcn-vue | `q-slider`   | `'label-always snap'`       |
+            | `ui.checkbox` | shadcn-vue | `q-checkbox` | `'left-label'`              |
+            | `ui.switch`   | shadcn-vue | `q-toggle`   | `'icon=alarm'`              |
+            | `ui.card`     | Quasar     | `q-card`     | `'bordered flat'`           |
+            | `ui.badge`    | Quasar     | `q-badge`    | `'floating color=negative'` |
+            | `ui.tabs`     | Quasar     | `q-tabs`     | `'dense inline-label'`      |
         ''')
 
 
@@ -203,7 +211,7 @@ doc.text('How It All Fits Together', '''
 
     - **Python** defines your UI using NiceGUI elements
     - **Vue** renders each element reactively in the browser
-    - **Quasar** provides the Material Design component library
+    - **shadcn-vue** is the basis of the most common controls, and **Quasar** provides all other components
     - **Socket.IO** keeps Python and the browser in sync via the outbox
     - **FastAPI** serves pages and REST endpoints on **Uvicorn**
     - **Tailwind CSS** / **UnoCSS** / **Quasar CSS** handle styling

@@ -23,4 +23,15 @@ def user_interaction():
         ui.button('set value', on_click=lambda: c2.set_value(not c2.value))
 
 
+@doc.demo('Required', '''
+    Set `required=True` if the checkbox must be checked, e.g. to accept some terms.
+    The error message appears when the user leaves the element without checking it,
+    or when you call `validate()`, which returns whether the element is valid.
+    Pass a string to replace the default error message.
+''')
+def required():
+    terms = ui.checkbox('I accept the terms', required='Please accept the terms')
+    ui.button('Continue', on_click=lambda: terms.validate() and ui.notify('Welcome!'))
+
+
 doc.reference(ui.checkbox)

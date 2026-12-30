@@ -146,7 +146,7 @@ tiles = [
         Learn about security best practices, common vulnerabilities, and how to write secure NiceGUI applications.
     '''),
     (section_foundations, '''
-        Why Vue, Quasar, FastAPI, and Tailwind CSS — and how they fit together.
+        Why Vue, shadcn-vue, Quasar, FastAPI, and Tailwind CSS — and how they fit together.
     '''),
 ]
 
@@ -308,7 +308,7 @@ def map_of_nicegui():
                 [`ui.add_head_html`](/documentation/section_pages_routing#add_html_to_the_page): add HTML to the body and head of the page
             - [`ui.add_css`](/documentation/add_style#add_css_style_definitions_to_the_page): add CSS to the page
             - [`ui.clipboard`](/documentation/clipboard): interact with the browser's clipboard
-            - [`ui.colors`](/documentation/colors): define the main color theme for a page
+            - [`ui.colors`](/documentation/colors): define the main color theme for a page (see [shadcn Style](/documentation/shadcn_style) for all theme variables)
             - `ui.context`: get the current UI context including the `client` and `request` objects
             - [`ui.dark_mode`](/documentation/dark_mode): get and set the dark mode on a page
             - [`ui.download`](/documentation/download): download a file to the client

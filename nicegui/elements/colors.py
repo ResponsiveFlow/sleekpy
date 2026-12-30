@@ -23,6 +23,9 @@ class Colors(Element, component='colors.js'):
 
         Note: This takes precedence over the global color configuration set via ``app.colors()``.
 
+        The primary color is also used by the shadcn-style elements like ``ui.button``.
+        As long as it is not set, they are black in light mode and white in dark mode.
+
         :param primary: Primary color (default: "#5898d4")
         :param secondary: Secondary color (default: "#26a69a")
         :param accent: Accent color (default: "#9c27b0")

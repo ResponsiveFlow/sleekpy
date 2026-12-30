@@ -21,6 +21,58 @@ def icons() -> None:
                 .classes('rounded-full size-16 ml-4')
 
 
+@doc.demo('Variants', '''
+    The `variant` parameter defines the look of a button.
+    Use "default" for the main action and the quieter variants for everything else.
+    "destructive" is meant for actions like deleting data.
+
+    Quasar's props are translated, so existing code keeps working:
+    "flat" looks like "ghost" and "outline" looks like the variant of the same name.
+''')
+def variants() -> None:
+    with ui.row():
+        ui.button('Default')
+        ui.button('Secondary', variant='secondary')
+        ui.button('Outline', variant='outline')
+        ui.button('Ghost', variant='ghost')
+        ui.button('Destructive', variant='destructive')
+        ui.button('Link', variant='link')
+
+
+@doc.demo('Sizes', '''
+    The `size` parameter accepts "xs", "sm", "default" and "lg".
+    Use "icon-xs", "icon-sm", "icon" and "icon-lg" for square buttons which contain nothing but an icon.
+    Give such buttons an `aria-label`, because screen readers can't derive a name from the icon.
+''')
+def sizes() -> None:
+    with ui.row(align_items='center'):
+        ui.button('xs', size='xs')
+        ui.button('sm', size='sm')
+        ui.button('default')
+        ui.button('lg', size='lg')
+    with ui.row(align_items='center'):
+        for size in ['icon-xs', 'icon-sm', 'icon', 'icon-lg']:
+            ui.button(icon='add', variant='outline', size=size) \
+                .props('aria-label=Add')
+
+
+@doc.demo('Colors', '''
+    The `color` parameter takes precedence over the colors of the variant.
+    It accepts Quasar, Tailwind and CSS colors.
+
+    Use a Quasar color like "green-8" or a [custom color](colors#custom_colors) in combination with "outline" and "ghost":
+    It colors the text and the border, while Tailwind and CSS colors always fill the background.
+
+    To change the color of all buttons at once, set the primary color as described in
+    [shadcn Style](shadcn_style#theme_colors).
+''')
+def colors() -> None:
+    with ui.row():
+        ui.button('Filled', color='green-8')
+        ui.button('Outline', color='green-8', variant='outline')
+        ui.button('Ghost', color='green-8', variant='ghost')
+
+
 @doc.demo('Await button click', '''
     Sometimes it is convenient to wait for a button click before continuing the execution.
 ''')
@@ -88,8 +140,7 @@ def toggle_button() -> None:
 
 
 @doc.demo('Floating Action Button', '''
-    As described in the [Quasar documentation](https://quasar.dev/vue-components/floating-action-button),
-    a Floating Action Button (FAB) is simply a "page-sticky" with a button inside.
+    A Floating Action Button (FAB) is simply a [`ui.page_sticky`](page_layout) with a button inside.
     With the "fab" prop, the button will be rounded and gets a shadow.
     Color can be freely chosen, but most often it is an accent color.
 ''')

@@ -155,6 +155,29 @@ def page() -> None:
             plan = ui.radio(['Base', 'Pro'], required='Scegli un piano')
             ui.button('Verifica', on_click=plan.validate, variant='outline')
 
+        with section('Radio group').classes('gap-12 items-start'):
+            with ui.column().classes('gap-3'):
+                ui.label('Un solo ui.radio, 3 opzioni').classes('text-sm font-medium')
+                size = ui.radio(['Piccola', 'Media', 'Grande'], value='Media')
+                ui.label().classes('text-sm opacity-60').bind_text_from(size, 'value', lambda v: f'Scelta: {v}')
+            with ui.column().classes('gap-3'):
+                ui.label('In riga').classes('text-sm font-medium')
+                ui.radio(['S', 'M', 'L', 'XL'], value='M').props('inline')
+            with ui.column().classes('gap-3'):
+                ui.label('Con contenuto personalizzato').classes('text-sm font-medium')
+                shipping = {
+                    'standard': ('local_shipping', 'Standard', '3-5 giorni, gratis'),
+                    'express': ('bolt', 'Espressa', 'Domani, 9 €'),
+                    'pickup': ('storefront', 'Ritiro in negozio', 'Pronto in 2 ore'),
+                }
+                delivery = ui.radio(list(shipping), value='standard')
+                for i, (icon, title, description) in enumerate(shipping.values()):
+                    with delivery.add_slot(f'label-{i}'), ui.row(wrap=False, align_items='center').classes('gap-3'):
+                        ui.icon(icon, size='sm')
+                        with ui.column().classes('gap-0'):
+                            ui.label(title)
+                            ui.label(description).classes('text-sm font-normal opacity-60')
+
         with section('Slider').classes('gap-10 items-start'):
             with ui.column().classes('w-80 gap-6 items-stretch'):
                 volume = ui.slider(min=0, max=100, value=40).props('label aria-label=Volume')

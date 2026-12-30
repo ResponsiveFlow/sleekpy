@@ -12,7 +12,7 @@ The single most important rule: **everything is Python**. Reach for `ui.*` befor
 ## Architecture
 
 - **Backend-first**: All UI logic lives in Python. The framework handles web details automatically.
-- **Stack**: Python/FastAPI backend → WebSocket (socket.io) → Vue 3 / Quasar frontend
+- **Stack**: Python/FastAPI backend → WebSocket (socket.io) → Vue 3 frontend with shadcn-style controls and Quasar for everything else (see [Component Style](#component-style-shadcn-and-quasar))
 - **Single worker**: One uvicorn worker with full async support; no multiprocessing needed. `workers > 1` and `WEB_CONCURRENCY > 1` raise a `ValueError`.
 - **Outbox**: UI updates are accumulated and sent in batches to the client over the persistent WebSocket.
 - **Element lifecycle**: Python `Element` objects mirror Vue components on the client. Creating an element registers it immediately; calling `.update()` pushes changes.
@@ -174,6 +174,8 @@ async def index():
 | Change background color | `ui.add_head_html('<style>body{background:blue}</style>')` | `ui.query('body').classes('bg-blue')`                 |
 | Hide an element         | `element.run_method('hide')`                               | `element.visible = False`                             |
 | Style a button          | `ui.button(...).style('background-color: green')`          | `ui.button(..., color='green')`                       |
+| Quiet/secondary button  | `ui.button(...).classes('bg-transparent text-black')`      | `ui.button(..., variant='outline')`                   |
+| Mandatory form field    | `validation={'Required': lambda v: bool(v)}`               | `ui.input('Name', required=True)`                     |
 | Center content          | raw flexbox CSS                                            | `with ui.row().classes('justify-center'):`            |
 | React to input          | JS event listener                                          | `ui.input(on_change=handler)`                         |
 | Repeat an action        | `asyncio.create_task(loop())`                              | `ui.timer(interval, callback)`                        |
@@ -213,13 +215,52 @@ ui.label('Hi').style('font-size: 2rem; color: #333')
 
 ### `.props(add, *, remove)`
 
-**Quasar component props** as space-separated `key` or `key=value` pairs.
+**Component props** as space-separated `key` or `key=value` pairs, named as in the Quasar documentation.
 Boolean props are `True` if no value is given.
 
 ```python
-ui.button('Send').props('unelevated rounded color=positive')
-ui.input('Name').props('outlined dense clearable')
+ui.button('Send').props('rounded color=positive')
+ui.input('Name').props('dense clearable')
 ui.table(...).props('flat bordered')
+```
+
+### Component Style: shadcn and Quasar
+
+These controls are rendered by Vue components based on shadcn-vue, not by Quasar:
+`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.textarea`, `ui.number`, `ui.select`, `ui.slider`, `ui.range`.
+All other elements are still Quasar components with Material Design. Both can be combined freely.
+
+The Python API is the one of NiceGUI plus these optional parameters:
+
+| Parameter  | Elements                                                               | Values                                                                                |
+| ---------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `variant`  | `button`, `dropdown_button`                                            | `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`                     |
+| `size`     | `button`, `dropdown_button`                                            | `xs`, `sm`, `default`, `lg`; icon only: `icon-xs`, `icon-sm`, `icon`, `icon-lg`       |
+| `required` | `input`, `textarea`, `number`, `select`, `checkbox`, `switch`, `radio` | `True` (default message in the language of the page) or the error message as a string |
+
+```python
+ui.button('Save')                                     # main action
+ui.button('Cancel', variant='outline')                # quiet action
+ui.button('Delete', variant='destructive')
+ui.button(icon='close', variant='ghost', size='icon').props('aria-label=Close')
+```
+
+- Don't select or style Quasar's internal classes (`.q-btn`, `.q-field__control`, …) of these controls: they don't exist there. Use `variant`, `color`, `.classes()` or theme variables. Tailwind classes override these controls without `!important`.
+- Most Quasar props still work (`flat`, `outline`, `round`, `dense`, `loading`, `clearable`, `use-chips`, `label-always`, …). Prefer `variant` and `size` over `flat`, `outline`, `dense` in new code.
+- With `variant='outline'` or `'ghost'`, pass a Quasar color name or a registered custom color: Tailwind and CSS colors always fill the background.
+- Quasar's design props for fields (`outlined`, `filled`, `standout`, `borderless`) are unnecessary.
+- `ui.number` has stepper buttons; `.props('hide-controls')` hides them.
+- With some features a control is rendered by Quasar automatically and looks different: `ui.select` with `with_input` or `new_value_mode`; `ui.input`, `ui.textarea` and `ui.number` with the props `mask`, `rules` or `debounce`; `ui.slider` and `ui.range` with `marker-labels`. Avoid them if a uniform look matters more than the feature.
+
+**Theme:** the default is black and white. `ui.colors(primary='#7c3aed')` (per page) or `app.colors(primary=...)` (app-wide) sets the primary color of all elements.
+For more, override the shadcn CSS variables (`--primary`, `--primary-foreground`, `--secondary`, `--accent`, `--muted`, `--destructive`, `--border`, `--ring`, `--radius`, …).
+Dark mode uses the selector `.body--dark`, not `.dark`:
+
+```python
+ui.add_css('''
+    :root { --radius: 1rem; --primary: oklch(0.6 0.12 185); }
+    .body--dark { --primary: oklch(0.75 0.12 185); }
+''', shared=True)
 ```
 
 ### `ui.query(selector)`
@@ -248,7 +289,7 @@ These classes are `!important`, so no `!important` inline styles are needed to o
 ```python
 app.colors(brand='#187C61', warn_soft='#FDE68A')  # underscores become dashes: warn-soft
 ui.button('Save', color='brand')
-ui.button('Details').props('flat text-color=brand')
+ui.button('Details', color='brand', variant='ghost')
 ui.label('Hint').classes('bg-warn-soft')
 ```
 
@@ -323,7 +364,7 @@ ui.textarea('Notes', rows=5)
 ui.number('Age', min=0, max=120, step=1)
 ui.number('Price', format='%.2f', precision=2)  # format only changes the display (since 4.2); precision rounds the value
 ui.select(['a', 'b', 'c'], value='a', on_change=handler)
-ui.select({'Option A': 1, 'Option B': 2}, value=1)  # dict: label→value
+ui.select({1: 'Option A', 2: 'Option B'}, value=1)  # dict: value→label
 ui.checkbox('Agree', value=False, on_change=handler)
 ui.switch('Dark mode', value=False)
 ui.radio(['Yes', 'No', 'Maybe'], value='Yes')
@@ -340,6 +381,8 @@ ui.time_input('Time')
 ui.upload(on_upload=handler, multiple=True,
           auto_upload=True, max_file_size=10_000_000, max_files=5, max_total_size=50_000_000)
 ui.input_chips('Tags')                  # chip-based multi-value input
+ui.input('Email', required=True)        # also on textarea, number, select, checkbox, switch and radio
+ui.checkbox('I accept the terms', required='Please accept the terms')  # custom error message
 ```
 
 ---
@@ -1100,7 +1143,7 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 | `ui.teleport(to)`                                                   | Render child in different DOM location                                       |
 | `ui.list()` + `ui.item()` + `ui.item_section()` + `ui.item_label()` | Quasar QList / QItem                                                         |
 | `ui.button_group()`                                                 | Group of related buttons (Quasar QBtnGroup)                                  |
-| `ui.dropdown_button(text)`                                          | Split/dropdown button with menu                                              |
+| `ui.dropdown_button(text)`                                          | Split/dropdown button with menu, `variant` and `size` like `ui.button`       |
 | `ui.slide_item(text)`                                               | Swipeable list item (mobile pattern)                                         |
 | `ui.element(tag)`                                                   | Generic escape hatch for arbitrary HTML tags                                 |
 | `ui.keep_alive()`                                                   | Vue `<keep-alive>` wrapper — preserves child state across visibility changes |
@@ -1207,7 +1250,7 @@ with table.add_slot('header'):
 
 # Drawer toggle slot
 with ui.header():
-    with ui.button(icon='menu').props('flat'):
+    with ui.button(icon='menu', variant='ghost', size='icon'):
         pass  # default
     ui.label('My App')
 
@@ -1256,7 +1299,7 @@ def name_list():
     for name in names:
         with ui.row().classes('items-center'):
             ui.label(name)
-            ui.button(icon='delete', on_click=lambda n=name: remove(n)).props('flat dense')
+            ui.button(icon='delete', variant='ghost', size='icon-sm', on_click=lambda n=name: remove(n))
 
 def remove(name):
     names.remove(name)
@@ -1269,7 +1312,12 @@ ui.button('Add', on_click=lambda: (names.append('New'), name_list.refresh()))
 ### Reactive form with validation
 
 ```python
-ui.input('Email', validation={'Must contain @': lambda v: '@' in v})
+fields = [
+    ui.input('Email', required=True, validation={'Must contain @': lambda v: '@' in v}),
+    ui.checkbox('I accept the terms', required=True),
+]
+# errors appear on blur and on validate(); the list makes sure that every field is validated
+ui.button('Submit', on_click=lambda: all([f.validate() for f in fields]) and ui.notify('Saved'))
 ui.number('Age', min=0, max=150, validation={'Too young': lambda v: v >= 18})
 ui.input('Name', validation={'Name taken': is_available})  # async checks in the dict are awaited (since 4.1)
 ```
@@ -1330,9 +1378,9 @@ await ui.clipboard.write('https://example.com')
 
 # BAD: raw HTML for a styled download link
 ui.html('<a href="/download" style="color: white; background: green; padding: 8px">Download</a>')
-# GOOD: ui.button with tag=a renders as an <a> element with full Quasar styling
+# GOOD: ui.button with tag=a renders as an <a> element with full button styling
 ui.button('Download', icon='download') \
-    .props('href=/download tag=a unelevated color=primary')
+    .props('href=/download tag=a')
 
 # BAD: blocking I/O in async handler
 async def on_click():
@@ -1363,7 +1411,7 @@ ui.query('body').classes('bg-grey-2')
 
 # BAD: passing Quasar-specific values to .style()
 ui.button().style('background-color: var(--q-primary)')
-# GOOD: let NiceGUI handle Quasar theme
+# GOOD: let NiceGUI handle the theme
 ui.button(color='primary')
 
 # BAD: configuring host/port via NICEGUI_* environment variables — they are internal to NiceGUI,

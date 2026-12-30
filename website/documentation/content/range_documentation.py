@@ -35,4 +35,13 @@ def range_limits():
     r = ui.range(min=0, max=100, value={'min': 30, 'max': 70}).props('label-always')
 
 
+@doc.demo('Drag the entire range', '''
+    With the `drag-range` prop the user can also move both ends at once by dragging the bar between them.
+    The props `min-range` and `max-range` limit the distance between both ends.
+''')
+def drag_range():
+    ui.range(min=0, max=24, value={'min': 9, 'max': 17}) \
+        .props('label-always drag-range min-range=2 max-range=10').classes('mt-4')
+
+
 doc.reference(ui.range)

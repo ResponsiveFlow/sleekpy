@@ -24,4 +24,15 @@ def arbitrary_content():
     ui.label().bind_text_from(radio, 'value')
 
 
+@doc.demo('Required', '''
+    Set `required=True` if one of the options must be selected.
+    The error message appears when the user leaves the element without selecting an option,
+    or when you call `validate()`, which returns whether the element is valid.
+    Pass a string to replace the default error message.
+''')
+def required():
+    size = ui.radio(['S', 'M', 'L'], required='Please choose a size').props('inline')
+    ui.button('Order', on_click=lambda: size.validate() and ui.notify(size.value))
+
+
 doc.reference(ui.radio)

@@ -23,4 +23,27 @@ def user_interaction():
         ui.button('set value', on_click=lambda: s2.set_value(not s2.value))
 
 
+@doc.demo('Icons and color', '''
+    The `icon` prop puts an icon on the thumb.
+    Use `checked-icon` and `unchecked-icon` to distinguish both states.
+    The `color` prop changes the color of the active switch.
+''')
+def icons_and_color():
+    ui.switch('Alarm', value=True).props('icon=alarm')
+    ui.switch('Sound', value=True) \
+        .props('checked-icon=volume_up unchecked-icon=volume_off')
+    ui.switch('Eco mode', value=True).props('color=green')
+
+
+@doc.demo('Required', '''
+    Set `required=True` if the switch must be on.
+    The error message appears when the user leaves the element without turning it on,
+    or when you call `validate()`, which returns whether the element is valid.
+    Pass a string to replace the default error message.
+''')
+def required():
+    switch = ui.switch('Safety cover closed', required='Close the cover first')
+    ui.button('Start', on_click=lambda: switch.validate() and ui.notify('Started'))
+
+
 doc.reference(ui.switch)

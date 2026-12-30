@@ -9,15 +9,19 @@ from . import (
     doc,
     element_filter_documentation,
     query_documentation,
+    shadcn_style_documentation,
 )
 
 doc.title('Styling & Appearance')
 
+doc.intro(shadcn_style_documentation)
+
 
 @doc.demo('Styling', '''
-    NiceGUI uses the [Quasar Framework](https://quasar.dev/) and hence has its full design power.
-    Each NiceGUI element provides a `props` method whose content is passed [to the Quasar component](https://justpy.io/quasar_tutorial/introduction/#props-of-quasar-components).
-    Have a look at [the Quasar documentation](https://quasar.dev/vue-components/button#design) for all styling props.
+    The most common controls have a [shadcn style](shadcn_style), and all others use the [Quasar Framework](https://quasar.dev/).
+    Each NiceGUI element provides a `props` method whose content is passed to the underlying component.
+    Have a look at [the Quasar documentation](https://quasar.dev/vue-components) for the available props.
+    The components with shadcn style support most of them, too.
     Props with a leading `:` can contain JavaScript expressions that are evaluated on the client.
     You can also apply [Tailwind CSS](https://tailwindcss.com/) utility classes with the `classes` method.
 
@@ -27,14 +31,14 @@ doc.title('Styling & Appearance')
 ''')
 def design_demo():
     ui.radio(['x', 'y', 'z'], value='x').props('inline color=green')
-    ui.button(icon='touch_app').props('outline round').classes('shadow-lg')
+    ui.button(icon='touch_app', variant='outline').props('round').classes('shadow-lg')
     ui.label('Stylish!').style('color: #6E93D6; font-size: 200%; font-weight: 300')
 
 
 doc.text('Try styling NiceGUI elements!', '''
     Try out how
     [Tailwind CSS classes](https://tailwindcss.com/),
-    [Quasar props](https://justpy.io/quasar_tutorial/introduction/#props-of-quasar-components),
+    [Quasar props](https://quasar.dev/vue-components),
     and CSS styles affect NiceGUI elements.
 ''')
 
@@ -117,8 +121,11 @@ doc.text('', '''
     At NiceGUI, we deviate from Quasar's design by moving Quasar's `!important` styles to a less powerful CSS layer.
     While still important enough to ensure Quasar works as expected, you can now overrule Quasar for more customization.
 
-    Try out class `!bg-red-500` on a `ui.button` to see important Tailwind classes overruling Quasar.
+    Try out class `!bg-red-500` on a `ui.badge` to see important Tailwind classes overruling Quasar.
     Similarly, you can set the style `background-color:red !important` to achieve the same effect.
+
+    The components with [shadcn style](shadcn_style) do not use `!important` for their colors,
+    so class `bg-red-500` or style `background-color:red` is sufficient for a `ui.button`.
 ''')
 
 
@@ -134,7 +141,9 @@ doc.text('', '''
     because Quasar defines most of its CSS with `!important`,
     which would otherwise take precedence.
 
-    In the example below, we override a button's background color using the "utilities" layer.
+    In the example below, we override a badge's background color using the "utilities" layer.
+    The components with [shadcn style](shadcn_style) live in the "components" layer,
+    so classes in the "utilities" layer override them even without `!important`.
 
     *Updated in NiceGUI 3.0.0: CSS layers have been introduced.*
 ''')
@@ -146,7 +155,7 @@ def css_layers():
             }
         }
     ''')
-    ui.button('Red Button').classes('red-background')
+    ui.badge('Red Badge').classes('red-background')
 
 
 @doc.demo('Tailwind CSS Layers', '''
@@ -280,7 +289,7 @@ def other_vue_ui_frameworks_demo():
     with ui.element('el-button').on('click', lambda: ui.notify('Hi!')):
         ui.html('Element Plus button', sanitize=False)
 
-    ui.button('Quasar button', on_click=lambda: ui.notify('Ho!'))
+    ui.button('NiceGUI button', on_click=lambda: ui.notify('Ho!'))
 
     # END OF DEMO
     ui.add_css('''

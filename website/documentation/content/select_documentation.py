@@ -12,6 +12,8 @@ def main_demo() -> None:
 @doc.demo('Search-as-you-type', '''
     You can activate `with_input` to get a text input with autocompletion.
     The options will be filtered as you type.
+
+    Note that a select with text input is still rendered by Quasar and looks different from the others.
 ''')
 def search_as_you_type():
     continents = [
@@ -48,6 +50,26 @@ def update_selection():
     with ui.row():
         ui.button('4, 5, 6', on_click=lambda: select.set_options([4, 5, 6], value=4))
         ui.button('1, 2, 3', on_click=lambda: select.set_options([1, 2, 3], value=1))
+
+
+@doc.demo('Placeholder and clear button', '''
+    The `placeholder` prop is shown while nothing is selected.
+    Set `clearable=True` to add a button which removes the selection.
+''')
+def placeholder_and_clear():
+    ui.select(['Apple', 'Banana', 'Cherry'], label='Fruit', clearable=True) \
+        .classes('w-48').props('placeholder="Choose a fruit"')
+
+
+@doc.demo('Required', '''
+    Set `required=True` if an option must be selected, or pass an error message.
+    With `multiple=True` at least one option is required.
+    See [`ui.input`](input#required) for more details.
+''')
+def required():
+    country = ui.select(['Italy', 'Germany', 'France'], label='Country',
+                        required='Please choose a country').classes('w-48')
+    ui.button('Next', on_click=lambda: country.validate() and ui.notify(country.value))
 
 
 doc.reference(ui.select)

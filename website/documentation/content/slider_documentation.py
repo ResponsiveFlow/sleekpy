@@ -48,4 +48,21 @@ def disable_slider():
     ui.button('Enable slider', on_click=slider.enable)
 
 
+@doc.demo('Labels, markers and orientation', '''
+    The slider supports the [props of Quasar's QSlider](https://quasar.dev/vue-components/slider), for example:
+
+    - `label` shows the value while the slider is used, `label-always` shows it all the time,
+    - `markers` draws a mark at every step,
+    - `color` changes the color,
+    - `vertical` and `reverse` change the orientation.
+
+    The slider has no visible name, so set an `aria-label` for screen readers.
+''')
+def labels_and_markers():
+    ui.slider(min=0, max=10, value=4) \
+        .props('label-always aria-label=Volume').classes('mt-4')
+    ui.slider(min=0, max=10, step=2, value=6).props('markers snap color=green')
+    ui.slider(min=0, max=10, value=3).props('vertical reverse').classes('h-32')
+
+
 doc.reference(ui.slider)

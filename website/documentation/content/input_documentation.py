@@ -21,7 +21,7 @@ def autocomplete_demo():
 
 
 @doc.demo('Clearable', '''
-    The `clearable` prop from [Quasar](https://quasar.dev/) adds a button to the input that clears the text.
+    The `clearable` prop adds a button to the input that clears the text.
 ''')
 def clearable():
     i = ui.input(value='some text').props('clearable')
@@ -29,17 +29,41 @@ def clearable():
 
 
 @doc.demo('Styling', '''
-    Quasar has a lot of [props to change the appearance](https://quasar.dev/vue-components/input).
+    The input supports most [props of Quasar's QInput](https://quasar.dev/vue-components/input), e.g. `rounded` and `dense`.
     It is even possible to style the underlying input with `input-style` and `input-class` props
     and use the provided slots to add custom elements.
 ''')
 def styling():
-    ui.input(placeholder='start typing').props('rounded outlined dense')
+    ui.input(placeholder='start typing').props('rounded dense')
     ui.input('styling', value='some text') \
         .props('input-style="color: blue" input-class="font-mono"')
     with ui.input(value='custom clear button').classes('w-64') as i:
-        ui.button(color='orange-8', on_click=lambda: i.set_value(''), icon='delete') \
-            .props('flat dense').bind_visibility_from(i, 'value')
+        ui.button(icon='delete', on_click=lambda: i.set_value(''),
+                  variant='ghost', size='icon-xs') \
+            .props('aria-label=Clear').bind_visibility_from(i, 'value')
+
+
+@doc.demo('Required', '''
+    Set `required=True` if the input must not be empty.
+    The label is marked with an asterisk.
+    The error message appears when the user leaves the element without entering a value,
+    or when you call `validate()`, which returns whether the element is valid.
+    Pass a string to replace the default error message.
+
+    The `required` parameter can be combined with `validation`:
+    The other rules are checked as soon as there is a value.
+    The default message follows the `language` of the page.
+''')
+def required():
+    name = ui.input('Name', required=True)
+    email = ui.input('Email', required='We need your email address',
+                     validation={'Not an email address': lambda v: '@' in v})
+
+    def submit():
+        if all([name.validate(), email.validate()]):
+            ui.notify(f'Hello {name.value}!')
+
+    ui.button('Submit', on_click=submit)
 
 
 @doc.demo('Input validation', '''
@@ -80,6 +104,8 @@ def validation():
     - disabling automatic validation with `without_auto_validation()`
       and calling the `validate` method manually whenever appropriate, e.g., on blur or on form submission,
     - or using a combination of both approaches.
+
+    Note that an input with the `debounce` prop is still rendered by Quasar and looks different from the others.
 ''')
 def lazy_validation():
     ui.input('name (debounce)', validation={'Too short': lambda v: len(v) > 5}) \
@@ -98,6 +124,8 @@ def lazy_validation():
 
     Note the use of `:` prefix to denote a JavaScript expression string,
     and treating `props` as a dictionary to simplify string-escaping.
+
+    Also note that an input with the `rules` prop is still rendered by Quasar and looks different from the others.
 ''')
 def client_side_validation():
     name = ui.input('name (client-side)').props('lazy-rules')
