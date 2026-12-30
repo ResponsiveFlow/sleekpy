@@ -264,8 +264,10 @@ def map_of_nicegui():
             - [`ui.marker`](/documentation/marker)
             - [`ui.matplotlib`](/documentation/matplotlib)
             - [`ui.menu`](/documentation/menu), `ui.menu_item`
+            - [`ui.menubar`](/documentation/menubar), `ui.menubar_menu`
             - [`ui.mermaid`](/documentation/mermaid)
             - [`ui.native_select`](/documentation/native_select)
+            - [`ui.navigation_menu`](/documentation/navigation_menu), `ui.navigation_menu_item`, `ui.navigation_menu_link`
             - [`ui.notification`](/documentation/notification)
             - [`ui.number`](/documentation/number)
             - [`ui.pagination`](/documentation/pagination)

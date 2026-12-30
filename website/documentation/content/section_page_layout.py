@@ -15,6 +15,8 @@ from . import (
     keep_alive_documentation,
     list_documentation,
     menu_documentation,
+    menubar_documentation,
+    navigation_menu_documentation,
     notification_documentation,
     notify_documentation,
     pagination_documentation,
@@ -112,6 +114,8 @@ doc.intro(pagination_documentation)
 doc.intro(breadcrumb_documentation)
 doc.intro(menu_documentation)
 doc.intro(context_menu_documentation)
+doc.intro(menubar_documentation)
+doc.intro(navigation_menu_documentation)
 doc.intro(popup_documentation)
 doc.intro(tooltip_documentation)
 doc.intro(hover_card_documentation)

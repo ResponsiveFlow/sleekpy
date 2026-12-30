@@ -81,8 +81,13 @@ _LAZY_IMPORTS = {
     'marker': ('.elements.marker', 'Marker'),
     'menu': ('.elements.menu', 'Menu'),
     'menu_item': ('.elements.menu', 'MenuItem'),
+    'menubar': ('.elements.menubar', 'Menubar'),
+    'menubar_menu': ('.elements.menubar', 'MenubarMenu'),
     'mermaid': ('.elements.mermaid', 'Mermaid'),
     'native_select': ('.elements.native_select', 'NativeSelect'),
+    'navigation_menu': ('.elements.navigation_menu', 'NavigationMenu'),
+    'navigation_menu_item': ('.elements.navigation_menu', 'NavigationMenuItem'),
+    'navigation_menu_link': ('.elements.navigation_menu', 'NavigationMenuLink'),
     'notification': ('.elements.notification', 'Notification'),
     'number': ('.elements.number', 'Number'),
     'page_scroller': ('.elements.page_scroller', 'PageScroller'),
@@ -243,9 +248,14 @@ __all__ = [
     'matplotlib',
     'menu',
     'menu_item',
+    'menubar',
+    'menubar_menu',
     'mermaid',
     'native_select',
     'navigate',
+    'navigation_menu',
+    'navigation_menu_item',
+    'navigation_menu_link',
     'notification',
     'notify',
     'number',
@@ -391,8 +401,13 @@ if TYPE_CHECKING:
     from .elements.marker import Marker as marker
     from .elements.menu import Menu as menu
     from .elements.menu import MenuItem as menu_item
+    from .elements.menubar import Menubar as menubar
+    from .elements.menubar import MenubarMenu as menubar_menu
     from .elements.mermaid import Mermaid as mermaid
     from .elements.native_select import NativeSelect as native_select
+    from .elements.navigation_menu import NavigationMenu as navigation_menu
+    from .elements.navigation_menu import NavigationMenuItem as navigation_menu_item
+    from .elements.navigation_menu import NavigationMenuLink as navigation_menu_link
     from .elements.notification import Notification as notification
     from .elements.number import Number as number
     from .elements.page_scroller import PageScroller as page_scroller
