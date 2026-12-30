@@ -9,6 +9,28 @@ def main_demo() -> None:
     result = ui.label()
 
 
+@doc.demo('Ranges and multiple dates', '''
+    Use the "range" prop to select a range of dates, and the "multiple" prop to select several dates.
+    A range is a dictionary with "from" and "to" keys.
+    Both props can be combined.
+''')
+def range_and_multiple_demo():
+    with ui.row():
+        ui.date({'from': '2023-01-10', 'to': '2023-01-18'}).props('range')
+        ui.date(['2023-01-03', '2023-01-12', '2023-01-27']).props('multiple')
+
+
+@doc.demo('Header', '''
+    The calendar has no header by default.
+    It appears if you set the "title", "subtitle", "today-btn" or "landscape" prop.
+    Use `:minimal="false"` to show the selected date without any of them.
+''')
+def header_demo():
+    with ui.row():
+        ui.date(value='2023-01-01').props(':minimal="false"')
+        ui.date(value='2023-01-01').props('title="Holidays" today-btn')
+
+
 @doc.demo('Input element with date picker', '''
     **Note:** Since version 3.3.0 you can use the [`ui.date_input`](date_input) element instead of following this demo.
 

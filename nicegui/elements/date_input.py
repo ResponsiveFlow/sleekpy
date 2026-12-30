@@ -1,4 +1,4 @@
-from ..defaults import DEFAULT_PROP, DEFAULT_PROPS, resolve_defaults
+from ..defaults import DEFAULT_PROP, resolve_defaults
 from ..events import GenericEventArguments, Handler, ValueChangeEventArguments
 from .button import Button as button
 from .date import Date as date
@@ -8,7 +8,8 @@ from .mixins.label_element import LabelElement
 from .mixins.value_element import ValueElement
 
 
-class DateInput(LabelElement, ValueElement[str], DisableableElement):
+class DateInput(LabelElement, ValueElement[str], DisableableElement, component='input.js'):
+    VALUE_PROP: str = 'value'
     LOOPBACK = False
 
     @resolve_defaults
@@ -16,12 +17,12 @@ class DateInput(LabelElement, ValueElement[str], DisableableElement):
                  label: str | None = DEFAULT_PROP | None, *,
                  range_input: bool = False,
                  placeholder: str | None = DEFAULT_PROP | None,
-                 value: str = DEFAULT_PROPS['model-value'] | '',
+                 value: str = DEFAULT_PROP | '',
                  on_change: Handler[ValueChangeEventArguments[str]] | None = None,
                  ) -> None:
         """Date Input
 
-        This element extends Quasar's `QInput <https://quasar.dev/vue-components/input>`_ component with a date picker.
+        This element is a text input like ``ui.input`` with a button which opens a ``ui.date`` picker.
 
         *Added in version 3.3.0*
 
@@ -31,15 +32,18 @@ class DateInput(LabelElement, ValueElement[str], DisableableElement):
         :param value: the current date value
         :param on_change: callback to execute when the value changes
         """
-        super().__init__(tag='q-input', label=label, value=value, on_value_change=on_change)
+        super().__init__(label=label, value=value, on_value_change=on_change)
         self._props['for'] = self.html_id
         self._props.set_optional('placeholder', placeholder)
 
         with self.add_slot('append'):
-            with button(icon='edit_calendar', color=None).props('flat round') as self.button:
-                with menu() as self.menu:
+            with button(icon='edit_calendar', color=None) as self.button:
+                self.button.props('flat dense size=sm aria-label="Open date picker"')
+                self.button.classes('nicegui-date-input-button')
+                with menu().props('anchor="bottom right" self="top right"') as self.menu:
                     self.picker = date().props('range' if range_input else '')
 
+        self.button.bind_enabled_from(self, 'enabled')
         self.picker.bind_value(self,
                                forward=self._picker_to_input_value,
                                backward=self._input_to_picker_value if range_input else None)
@@ -56,6 +60,11 @@ class DateInput(LabelElement, ValueElement[str], DisableableElement):
             return {'from': from_date, 'to': to_date}
         else:
             return value
+
+    def _handle_value_change(self, value: str) -> None:
+        super()._handle_value_change(value)
+        if self._send_update_on_value_change:
+            self.run_method('updateValue')
 
     def _event_args_to_value(self, e: GenericEventArguments) -> str:
         return e.args or ''

@@ -9,6 +9,7 @@ def test_date_input(screen: Screen):
     @ui.page('/')
     def page():
         date_input = ui.date_input('Date')
+        date_input.picker.props(':minimal="false"')  # the header shows the selected date
         ui.label().bind_text_from(date_input, 'value', lambda value: f'date: {value}')
 
     screen.open('/')

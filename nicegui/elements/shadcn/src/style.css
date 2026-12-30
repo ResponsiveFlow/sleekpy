@@ -9,6 +9,7 @@
 @import "tailwindcss/utilities.css" layer(utilities) prefix(sk) source("./");
 @import "./badge/style.css";
 @import "./card/style.css";
+@import "./date/style.css";
 @import "./dialog/style.css";
 @import "./menu/style.css";
 @import "./notify/style.css";

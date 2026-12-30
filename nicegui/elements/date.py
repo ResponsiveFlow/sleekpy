@@ -6,7 +6,7 @@ from .mixins.disableable_element import DisableableElement
 from .mixins.value_element import ValueElement
 
 
-class Date(ValueElement[Any], DisableableElement):
+class Date(ValueElement[Any], DisableableElement, component='date.js'):
 
     @resolve_defaults
     def __init__(self,
@@ -18,8 +18,12 @@ class Date(ValueElement[Any], DisableableElement):
                  on_change: Handler[ValueChangeEventArguments[Any]] | None = None) -> None:
         """Date Picker
 
-        This element is based on Quasar's `QDate <https://quasar.dev/vue-components/date>`_ component.
+        This element is based on Quasar's `QDate <https://quasar.dev/vue-components/date>`_ component
+        with the look of the `shadcn/ui calendar <https://ui.shadcn.com/docs/components/calendar>`_.
         The date is a string in the format defined by the ``mask`` parameter.
+
+        The header with the selected date is hidden unless the props "title", "subtitle", "today-btn" or "landscape"
+        are used. Use ``.props(':minimal="false"')`` to show it anyway.
 
         You can also use the ``range`` or ``multiple`` props to select a range of dates or multiple dates::
 
@@ -31,5 +35,5 @@ class Date(ValueElement[Any], DisableableElement):
         :param mask: the format of the date string (default: 'YYYY-MM-DD')
         :param on_change: callback to execute when changing the date
         """
-        super().__init__(tag='q-date', value=value, on_value_change=on_change)
+        super().__init__(value=value, on_value_change=on_change)
         self._props['mask'] = mask

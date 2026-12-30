@@ -9,10 +9,20 @@ def main_demo() -> None:
     ui.label().bind_text_from(date, 'value', lambda v: f'date: {v}')
 
 
+@doc.demo('Button, menu and picker', '''
+    The field is a `ui.input` with a button at its end.
+    The `button`, `menu` and `picker` attributes let you change its parts.
+''')
+def date_input_parts_demo():
+    date = ui.date_input('Date', value='2025-05-31')
+    date.button.props('icon=today')
+    date.picker.props('today-btn')
+
+
 @doc.demo('Date Range Input', '''
     This demo shows how to use the date input with a range selection.
 
-    To respect the input which expects a string, the value is a string formatted as 'start_date - end_date'.
+    To respect the input which expects a string, the value is a string formatted as `start_date - end_date`.
 ''')
 def date_range_input_demo():
     date = ui.date_input('Range', value='2025-05-01 - 2025-05-31', range_input=True)

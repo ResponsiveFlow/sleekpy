@@ -1,0 +1,362 @@
+/*
+ * The look of the "nova" calendar of shadcn (MIT, see LICENSE-shadcn-vue) for Quasar's QDate (see date.js).
+ * These are no utilities, because the elements are created by Quasar. The cells are 28px wide, like in shadcn.
+ */
+@layer theme {
+  /* date pickers with the prop "dark" or "dark=false" bring their own colors, independent of the page */
+  [data-slot="calendar"][data-theme="light"] {
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --foreground: oklch(0.145 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --border: oklch(0.922 0 0);
+  }
+  [data-slot="calendar"][data-theme="dark"] {
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --border: oklch(1 0 0 / 10%);
+  }
+  /* a primary color set with ui.colors is an inline style of the body and used in both modes */
+  body:not([style*="--primary:"]) [data-slot="calendar"][data-theme="light"] {
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+  }
+  body:not([style*="--primary:"]) [data-slot="calendar"][data-theme="dark"] {
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+  }
+}
+
+@layer base {
+  /* the frame */
+  [data-slot="calendar"].q-date {
+    width: 13.25rem;
+    min-width: 13.25rem;
+    border-color: var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+    &:is(.q-date--flat, .q-date--bordered) {
+      box-shadow: none;
+    }
+    &.q-date--square {
+      border-radius: 0;
+    }
+    &.disabled {
+      opacity: 0.5 !important;
+    }
+    &.q-date--landscape {
+      width: auto;
+      min-width: 0;
+      > .q-date__main {
+        width: 13.25rem;
+      }
+    }
+  }
+  /* tight cards hide the outer borders of their content, Quasar's own rules only remove the borders */
+  .nicegui-card-tight > [data-slot="calendar"].q-date {
+    border-radius: 0;
+    box-shadow: none;
+    &:first-child {
+      border-start-start-radius: inherit;
+      border-start-end-radius: inherit;
+    }
+    &:last-child {
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
+    }
+  }
+
+  /* the header, hidden by default (see date.js) */
+  [data-slot="calendar"] > .q-date__header {
+    height: auto;
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem;
+    background: transparent;
+    color: inherit;
+    &[class*="bg-"] {
+      color: #fff; /* Quasar's text color on a given color, the prop "text-color" still wins */
+    }
+    .q-date__header-link {
+      opacity: 0.6;
+      &:is(.q-date__header-link--active, :hover, :focus-visible) {
+        opacity: 1;
+      }
+    }
+    .q-date__header-title {
+      align-items: center;
+      height: auto;
+      gap: 0.25rem;
+    }
+    .q-date__header-title-label {
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 1.75rem;
+    }
+    .q-date__header-subtitle {
+      font-size: 0.875rem;
+      letter-spacing: normal;
+      line-height: 1.25rem;
+    }
+    .q-date__header-today {
+      margin: 0;
+      width: 1.75rem;
+      min-width: 1.75rem;
+      height: 1.75rem;
+      min-height: 1.75rem;
+      font-size: 0.625rem;
+    }
+  }
+  [data-slot="calendar"].q-date--landscape-standard > .q-date__header {
+    width: 8rem;
+    min-width: 8rem;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--border);
+  }
+  [data-slot="calendar"].q-date--portrait-standard .q-date__content {
+    height: auto;
+  }
+
+  /* calendar, months and years have the same height */
+  [data-slot="calendar"] .q-date__view {
+    min-height: 18rem;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+  [data-slot="calendar"] .q-date__actions {
+    padding: 0 0.5rem 0.5rem;
+    &:empty {
+      display: none;
+    }
+  }
+
+  /* all buttons are ghost buttons */
+  [data-slot="calendar"] :is(.q-date__header, .q-date__view) .q-btn {
+    min-width: 0;
+    min-height: 1.75rem;
+    border-radius: calc(var(--radius) - 2px);
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: 1.25rem;
+    text-transform: none;
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s;
+    &::before {
+      box-shadow: none;
+    }
+    > :is(.q-focus-helper, .q-ripple) {
+      display: none;
+    }
+    &:not([class*="bg-"], .disabled):hover {
+      background: var(--accent);
+      color: var(--accent-foreground);
+    }
+    &:focus-visible {
+      z-index: 1;
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+    }
+    &.disabled {
+      opacity: 0.5 !important;
+    }
+  }
+
+  /* the caption: month and year between the arrows for the months, the years are chosen by clicking on the year */
+  [data-slot="calendar"] .q-date__navigation {
+    justify-content: center;
+    height: 1.75rem;
+    margin-bottom: 0.5rem;
+    > :first-child {
+      margin-inline-end: auto;
+    }
+    > :nth-child(2),
+    > :nth-child(5) {
+      flex: 0 0 auto !important;
+    }
+    > :nth-child(5) {
+      order: 1;
+    }
+    > :nth-child(3) {
+      order: 2;
+      margin-inline-start: auto;
+    }
+    > :nth-child(4),
+    > :nth-child(6) {
+      display: none;
+    }
+    > .relative-position .q-btn {
+      padding-inline: 0.25rem;
+      font-weight: 500;
+      &:focus-visible {
+        box-shadow: inset 0 0 0 2px var(--ring);
+      }
+    }
+  }
+  [data-slot="calendar"] .q-date__arrow {
+    justify-content: center;
+    width: 1.75rem;
+    min-width: 1.75rem;
+    .q-btn {
+      width: 1.75rem;
+      height: 1.75rem;
+      .q-icon {
+        font-size: 1.125rem;
+      }
+    }
+  }
+  /* read-only pickers keep their caption */
+  [data-slot="calendar"].q-date--readonly .q-date__navigation {
+    display: flex;
+    .q-date__arrow {
+      visibility: hidden;
+    }
+  }
+
+  /* weekdays and days */
+  [data-slot="calendar"] .q-date__calendar-weekdays {
+    height: 1.25rem;
+    > div {
+      color: var(--muted-foreground);
+      font-size: 0.8rem;
+      opacity: 1;
+      > div {
+        width: 100%;
+        height: auto;
+        line-height: 1.25rem;
+      }
+    }
+  }
+  [data-slot="calendar"] .q-date__calendar-days-container {
+    height: 13.5rem;
+    min-height: 13.5rem;
+  }
+  [data-slot="calendar"] .q-date__calendar-item {
+    isolation: isolate;
+    padding: 0;
+    > div {
+      width: 100%;
+      height: 1.75rem;
+      line-height: 1.75rem;
+    }
+    > .q-btn {
+      width: 100%;
+      height: 1.75rem;
+    }
+    &::after {
+      border: 0;
+    }
+  }
+  [data-slot="calendar"] .q-date__calendar-item--out {
+    color: var(--muted-foreground);
+    opacity: 0.5;
+  }
+
+  /* today */
+  [data-slot="calendar"] .q-date__view .q-btn.q-date__today {
+    box-shadow: none;
+    &:not([class*="bg-"]) {
+      background: var(--muted);
+    }
+    &:focus-visible {
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+    }
+  }
+
+  /* ranges: a muted bar with the primary color (or the given one) at its ends */
+  [data-slot="calendar"] :is(.q-date__range, .q-date__range-from, .q-date__range-to)::before {
+    top: 0.25rem;
+    bottom: 0.25rem;
+    opacity: 0.2;
+  }
+  [data-slot="calendar"] :is(.q-date__range, .q-date__range-from, .q-date__range-to).text-primary::before {
+    background: var(--muted);
+    opacity: 1;
+  }
+  /* rounded at the start and end of each week */
+  [data-slot="calendar"] .q-date__range:nth-child(7n-6)::before {
+    border-start-start-radius: calc(var(--radius) - 2px);
+    border-end-start-radius: calc(var(--radius) - 2px);
+  }
+  [data-slot="calendar"] .q-date__range:nth-child(7n)::before {
+    border-start-end-radius: calc(var(--radius) - 2px);
+    border-end-end-radius: calc(var(--radius) - 2px);
+  }
+  [data-slot="calendar"] .q-date__view .q-date__range > .q-btn {
+    color: var(--foreground) !important;
+  }
+
+  /* the preview while a range is being selected */
+  [data-slot="calendar"]
+    :is(.q-date__edit-range, .q-date__edit-range-from, .q-date__edit-range-to, .q-date__edit-range-from-to)::after {
+    z-index: -1;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    border-radius: 0;
+    background: var(--muted);
+  }
+  [data-slot="calendar"] .q-date__edit-range-from::after {
+    left: 50%;
+  }
+  [data-slot="calendar"] .q-date__edit-range-to::after {
+    right: 50%;
+  }
+  [data-slot="calendar"] .q-date__edit-range-from-to::after {
+    content: none;
+  }
+  [data-slot="calendar"] .q-date__view .q-date__edit-range > .q-btn {
+    color: var(--foreground) !important;
+  }
+  [data-slot="calendar"]
+    .q-date__view
+    :is(.q-date__edit-range-from, .q-date__edit-range-to, .q-date__edit-range-from-to)
+    > .q-btn {
+    box-shadow: inset 0 0 0 1px currentColor;
+    &.text-primary {
+      background: var(--primary) !important;
+      color: var(--primary-foreground) !important;
+      box-shadow: none;
+    }
+  }
+
+  /* Quasar's primary color is replaced by the one of the theme; its classes use !important, too */
+  [data-slot="calendar"] :is(.q-date__header.bg-primary, .q-date__view .bg-primary:not(.q-date__event)) {
+    background: var(--primary) !important;
+    &.text-white {
+      color: var(--primary-foreground) !important;
+    }
+  }
+
+  /* events */
+  [data-slot="calendar"] .q-date__event {
+    bottom: 0.125rem;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    background-color: var(--primary);
+    &.bg-primary {
+      background: var(--primary) !important;
+    }
+  }
+  [data-slot="calendar"] .q-btn[class*="bg-"] > * > .q-date__event:not([class*="bg-"]) {
+    background-color: currentColor;
+  }
+
+  /* months and years */
+  [data-slot="calendar"] :is(.q-date__months-item, .q-date__years-item) .q-btn {
+    padding-inline: 0.5rem;
+  }
+  [data-slot="calendar"] .q-date__years-content {
+    padding: 0;
+  }
+}

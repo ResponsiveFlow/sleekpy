@@ -5,7 +5,7 @@ from nicegui.testing import Screen
 def test_date(screen: Screen):
     @ui.page('/')
     def page():
-        ui.date(value='2023-01-01')
+        ui.date(value='2023-01-01').props(':minimal="false"')
 
     screen.open('/')
     screen.should_contain('Sun, Jan 1')
@@ -17,7 +17,7 @@ def test_date(screen: Screen):
 def test_date_with_range(screen: Screen):
     @ui.page('/')
     def page():
-        ui.date().props('range default-year-month=2023/01')
+        ui.date().props(':minimal="false" range default-year-month=2023/01')
 
     screen.open('/')
     screen.click('16')
@@ -32,7 +32,7 @@ def test_date_with_range(screen: Screen):
 def test_date_with_multi_selection(screen: Screen):
     @ui.page('/')
     def page():
-        ui.date().props('multiple default-year-month=2023/01')
+        ui.date().props(':minimal="false" multiple default-year-month=2023/01')
 
     screen.open('/')
     screen.click('16')
@@ -47,7 +47,7 @@ def test_date_with_multi_selection(screen: Screen):
 def test_date_with_range_and_multi_selection(screen: Screen):
     @ui.page('/')
     def page():
-        ui.date().props('range multiple default-year-month=2023/01')
+        ui.date().props(':minimal="false" range multiple default-year-month=2023/01')
 
     screen.open('/')
     screen.click('16')
