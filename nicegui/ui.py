@@ -52,6 +52,7 @@ _LAZY_IMPORTS = {
     'grid': ('.elements.grid', 'Grid'),
     'header': ('.elements.header', 'Header'),
     'highchart': ('.elements.highchart', 'highchart'),
+    'hover_card': ('.elements.hover_card', 'HoverCard'),
     'html': ('.elements.html', 'Html'),
     'icon': ('.elements.icon', 'Icon'),
     'image': ('.elements.image', 'Image'),
@@ -205,6 +206,7 @@ __all__ = [
     'grid',
     'header',
     'highchart',
+    'hover_card',
     'html',
     'icon',
     'image',
@@ -350,6 +352,7 @@ if TYPE_CHECKING:
     from .elements.grid import Grid as grid
     from .elements.header import Header as header
     from .elements.highchart import highchart
+    from .elements.hover_card import HoverCard as hover_card
     from .elements.html import Html as html
     from .elements.icon import Icon as icon
     from .elements.image import Image as image

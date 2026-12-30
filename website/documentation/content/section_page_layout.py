@@ -11,6 +11,7 @@ from . import (
     expansion_documentation,
     fullscreen_documentation,
     grid_documentation,
+    hover_card_documentation,
     keep_alive_documentation,
     list_documentation,
     menu_documentation,
@@ -112,6 +113,7 @@ doc.intro(menu_documentation)
 doc.intro(context_menu_documentation)
 doc.intro(popup_documentation)
 doc.intro(tooltip_documentation)
+doc.intro(hover_card_documentation)
 doc.intro(notify_documentation)
 doc.intro(notification_documentation)
 doc.intro(dialog_documentation)

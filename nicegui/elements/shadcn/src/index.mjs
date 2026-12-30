@@ -12,6 +12,7 @@ export { default as CardSection } from "./card/CardSection.vue";
 export { default as CircularProgress } from "./circular-progress/CircularProgress.vue";
 export { default as Checkbox } from "./checkbox/Checkbox.vue";
 export { default as Dialog } from "./dialog/Dialog.vue";
+export { default as HoverCard } from "./hover-card/HoverCard.vue";
 export { default as Input } from "./input/Input.vue";
 export { default as InputOtp } from "./input-otp/InputOtp.vue";
 export { default as Menu } from "./menu/Menu.vue";

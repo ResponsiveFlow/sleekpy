@@ -238,6 +238,8 @@ def map_of_nicegui():
             - [`ui.fab`](/documentation/fab), `ui.fab_action`
             - [`ui.grid`](/documentation/grid)
             - [`ui.highchart`](/documentation/highchart)
+            - [`ui.hover_card`](/documentation/hover_card)
+            - [`ui.hover_card`](/documentation/hover_card)
             - [`ui.html`](/documentation/html)
             - [`ui.icon`](/documentation/icon)
             - [`ui.image`](/documentation/image)
