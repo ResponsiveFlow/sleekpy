@@ -1,5 +1,6 @@
 import "./style.css";
 
+export { default as Avatar } from "./avatar/Avatar.vue";
 export { default as Badge } from "./badge/Badge.vue";
 export { default as Button } from "./button/Button.vue";
 export { default as DropdownButton } from "./button/DropdownButton.vue";
