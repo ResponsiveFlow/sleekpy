@@ -4,7 +4,7 @@ from .mixins.bounded_value_element import BoundedValueElement
 from .mixins.disableable_element import DisableableElement
 
 
-class Pagination(BoundedValueElement[int | None, int], DisableableElement):
+class Pagination(BoundedValueElement[int | None, int], DisableableElement, component='pagination.js'):
 
     @resolve_defaults
     def __init__(self,
@@ -14,7 +14,9 @@ class Pagination(BoundedValueElement[int | None, int], DisableableElement):
                  on_change: Handler[ValueChangeEventArguments[int | None]] | None = None) -> None:
         """Pagination
 
-        A pagination element wrapping Quasar's `QPagination <https://quasar.dev/vue-components/pagination>`_ component.
+        A pagination element based on `shadcn's Pagination <https://ui.shadcn.com/docs/components/pagination>`_
+        with the interface of Quasar's `QPagination <https://quasar.dev/vue-components/pagination>`_ component.
+        With many pages, use ``.props('max-pages=7')`` to show only the pages around the current one.
 
         *Updated in version 4.2.0: The value is kept inside the bounds.
         A page outside ``min`` and ``max`` is clamped to the nearest bound,
@@ -28,7 +30,7 @@ class Pagination(BoundedValueElement[int | None, int], DisableableElement):
         """
         if value is ...:
             value = min
-        super().__init__(tag='q-pagination', min=min, max=max, value=value, on_value_change=on_change)
+        super().__init__(min=min, max=max, value=value, on_value_change=on_change)
         self._props['direction-links'] = direction_links
 
     @property
