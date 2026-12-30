@@ -14,6 +14,15 @@ from . import doc
     - The `top_corner` and `bottom_corner` arguments indicate whether a drawer should expand to the top or bottom of the page.
     - See <https://quasar.dev/layout/header-and-footer> and <https://quasar.dev/layout/drawer> for more information about possible props.
 
+    Drawers look like the [sidebar of shadcn/ui](https://ui.shadcn.com/docs/components/sidebar).
+    A drawer which covers the page, on a narrow screen or with the prop `overlay`, looks like a sheet.
+    The background is only dimmed on a narrow screen.
+    Headers and footers still look like Quasar.
+
+    A thin line separates a drawer from the page.
+    A custom background covers this line.
+    Use `bordered=True` to keep it visible.
+
     With [`ui.page_sticky`](page_layout#reference_for_ui_page_sticky) you can place an element "sticky" on the screen.
 
     - The `position`, `x_offset` and `y_offset` arguments control the position of the sticky element.
@@ -47,6 +56,33 @@ def page_layout_demo():
     # @ui.page('/')
     def page():
         ui.link('show page with fancy layout', page_layout)
+    page()  # HIDE
+
+
+@doc.demo('Navigation in a drawer', '''
+    Items in a drawer look like the menu buttons of a sidebar.
+    Use the prop `active` to highlight the current page.
+''')
+def drawer_navigation_demo():
+    @ui.page('/drawer_navigation')
+    def drawer_navigation():
+        with ui.header().classes('items-center'):
+            ui.button(on_click=lambda: drawer.toggle(), icon='menu').props('flat color=white')
+            ui.label('My App')
+        with ui.left_drawer() as drawer, ui.list().classes('w-full'):
+            for title, icon in [('Dashboard', 'home'), ('Orders', 'list'), ('Settings', 'settings')]:
+                with ui.item(on_click=lambda title=title: ui.notify(title)) as item:
+                    with ui.item_section().props('avatar'):
+                        ui.icon(icon)
+                    with ui.item_section():
+                        ui.item_label(title)
+                if title == 'Dashboard':
+                    item.props('active')
+        ui.label('CONTENT')
+
+    # @ui.page('/')
+    def page():
+        ui.link('show page with navigation drawer', drawer_navigation)
     page()  # HIDE
 
 

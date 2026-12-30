@@ -22,6 +22,8 @@ class Drawer(ValueElement[bool | None], default_classes='nicegui-drawer'):
         """Drawer
 
         This element is based on Quasar's `QDrawer <https://quasar.dev/layout/drawer>`_ component.
+        It looks like the sidebar of `shadcn/ui <https://ui.shadcn.com/docs/components/sidebar>`_,
+        and like its sheet if it covers the page.
 
         Like other layout elements, a drawer can not be nested inside other elements.
 
@@ -34,7 +36,7 @@ class Drawer(ValueElement[bool | None], default_classes='nicegui-drawer'):
         :param side: side of the page where the drawer should be placed (``left`` or ``right``)
         :param value: whether the drawer is already opened (default: ``None``, i.e. if layout width is above threshold)
         :param fixed: whether the drawer is fixed or scrolls with the content (default: ``True``)
-        :param bordered: whether the drawer should have a border (default: ``False``)
+        :param bordered: whether the border stays visible on a custom background (default: ``False``)
         :param elevated: whether the drawer should have a shadow (default: ``False``)
         :param top_corner: whether the drawer expands into the top corner (default: ``False``)
         :param bottom_corner: whether the drawer expands into the bottom corner (default: ``False``)
@@ -98,6 +100,8 @@ class LeftDrawer(Drawer):
         """Left drawer
 
         This element is based on Quasar's `QDrawer <https://quasar.dev/layout/drawer>`_ component.
+        It looks like the sidebar of `shadcn/ui <https://ui.shadcn.com/docs/components/sidebar>`_,
+        and like its sheet if it covers the page.
 
         Like other layout elements, the left drawer can not be nested inside other elements.
 
@@ -109,7 +113,7 @@ class LeftDrawer(Drawer):
 
         :param value: whether the drawer is already opened (default: ``None``, i.e. if layout width is above threshold)
         :param fixed: whether the drawer is fixed or scrolls with the content (default: ``True``)
-        :param bordered: whether the drawer should have a border (default: ``False``)
+        :param bordered: whether the border stays visible on a custom background (default: ``False``)
         :param elevated: whether the drawer should have a shadow (default: ``False``)
         :param top_corner: whether the drawer expands into the top corner (default: ``False``)
         :param bottom_corner: whether the drawer expands into the bottom corner (default: ``False``)
@@ -136,6 +140,8 @@ class RightDrawer(Drawer):
         """Right drawer
 
         This element is based on Quasar's `QDrawer <https://quasar.dev/layout/drawer>`_ component.
+        It looks like the sidebar of `shadcn/ui <https://ui.shadcn.com/docs/components/sidebar>`_,
+        and like its sheet if it covers the page.
 
         Like other layout elements, the right drawer can not be nested inside other elements.
 
@@ -147,7 +153,7 @@ class RightDrawer(Drawer):
 
         :param value: whether the drawer is already opened (default: ``None``, i.e. if layout width is above threshold)
         :param fixed: whether the drawer is fixed or scrolls with the content (default: ``True``)
-        :param bordered: whether the drawer should have a border (default: ``False``)
+        :param bordered: whether the border stays visible on a custom background (default: ``False``)
         :param elevated: whether the drawer should have a shadow (default: ``False``)
         :param top_corner: whether the drawer expands into the top corner (default: ``False``)
         :param bottom_corner: whether the drawer expands into the bottom corner (default: ``False``)

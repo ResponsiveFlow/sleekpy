@@ -1,0 +1,158 @@
+/*
+ * The look of the "nova" sidebar and sheet of shadcn (MIT, see LICENSE-shadcn-vue) for Quasar's QDrawer.
+ * These are no utilities, because the elements are created by Quasar.
+ * QDrawer passes user classes and styles to its content, which lies on top of the drawer, so they always win.
+ */
+@layer theme {
+  :root {
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+  }
+  body.body--dark {
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+  }
+
+  /* drawers with the prop "dark" or "dark=false" bring their own colors, independent of the page */
+  body:not(.body--dark) .q-drawer--dark {
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+  }
+  body.body--dark .q-drawer:not(.q-drawer--dark) {
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+  }
+  /* a primary color set with ui.colors is an inline style of the body and used in both modes */
+  body:not(.body--dark):not([style*="--primary:"]) .q-drawer--dark {
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+  }
+  body.body--dark:not([style*="--primary:"]) .q-drawer:not(.q-drawer--dark) {
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+  }
+}
+
+@layer base {
+  /*
+   * The hairline at the inner edge is painted on the surface of the drawer, so that a user background covers it.
+   * The prop "bordered" draws a real border instead, which is always visible.
+   */
+  .q-drawer {
+    --drawer-hairline: inset -1px 0 0 var(--sidebar-border);
+    border-color: var(--sidebar-border);
+    background: var(--sidebar);
+    color: var(--sidebar-foreground);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    box-shadow: var(--drawer-hairline);
+  }
+  .q-drawer--right {
+    --drawer-hairline: inset 1px 0 0 var(--sidebar-border);
+  }
+  [dir="rtl"] .q-drawer--left {
+    --drawer-hairline: inset 1px 0 0 var(--sidebar-border);
+  }
+  [dir="rtl"] .q-drawer--right {
+    --drawer-hairline: inset -1px 0 0 var(--sidebar-border);
+  }
+  .q-drawer--bordered {
+    --drawer-hairline: 0 0 transparent;
+  }
+
+  /* drawers which cover the page look like a sheet; a closed one must not cast its shadow into the page */
+  .q-drawer--on-top:not(.q-drawer--mini) {
+    background: var(--popover);
+    color: var(--popover-foreground);
+    &:not(.q-layout--prevent-focus) {
+      box-shadow:
+        var(--drawer-hairline),
+        0 10px 15px -3px rgb(0 0 0 / 0.1),
+        0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+  }
+  .q-drawer-container > .q-drawer__backdrop {
+    background-color: rgb(0 0 0 / 10%) !important; /* Quasar sets an inline style */
+    backdrop-filter: blur(4px);
+    animation: shadcn-drawer-backdrop 0.15s ease-out;
+  }
+
+  /* navigation: ui.item and ui.menu_item look like the menu buttons of the sidebar */
+  .q-drawer .q-item {
+    border-radius: calc(var(--radius) - 2px);
+    &.q-item--clickable:is(:hover, :focus-visible) {
+      background: var(--sidebar-accent);
+      color: var(--sidebar-accent-foreground);
+    }
+    &.q-item--clickable:focus-visible {
+      box-shadow: 0 0 0 2px var(--sidebar-ring);
+    }
+    &.q-item--active {
+      background: var(--sidebar-accent);
+      color: var(--sidebar-accent-foreground);
+      font-weight: 500;
+    }
+    > .q-focus-helper {
+      display: none;
+    }
+  }
+  /* Quasar arranges the items of a mini drawer on its own */
+  .q-drawer:not(.q-drawer--mini) .q-item {
+    min-height: 2rem;
+    padding: 0.375rem 0.5rem;
+    &.q-item--dense {
+      min-height: 1.75rem;
+      padding-block: 0.125rem;
+    }
+    > .q-item__section--avatar {
+      min-width: 0;
+      padding-inline-end: 0.5rem;
+    }
+  }
+}
+
+@keyframes shadcn-drawer-backdrop {
+  from {
+    opacity: 0;
+  }
+}
