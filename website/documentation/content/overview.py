@@ -220,6 +220,7 @@ def map_of_nicegui():
             - [`ui.button_group`](/documentation/button_group)
             - [`ui.card`](/documentation/card), `ui.card_actions`, `ui.card_section`
             - [`ui.carousel`](/documentation/carousel), `ui.carousel_slide`
+            - [`ui.chart`](/documentation/chart)
             - [`ui.chat_message`](/documentation/chat_message)
             - [`ui.checkbox`](/documentation/checkbox)
             - [`ui.chip`](/documentation/chip)

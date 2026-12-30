@@ -4,6 +4,7 @@ from . import (
     aggrid_documentation,
     altair_documentation,
     anywidget_documentation,
+    chart_documentation,
     circular_progress_documentation,
     code_documentation,
     doc,
@@ -31,6 +32,7 @@ doc.intro(table_documentation)
 doc.intro(aggrid_documentation)
 if optional_features.has('highcharts'):
     doc.intro(highchart_documentation)
+doc.intro(chart_documentation)
 doc.intro(echart_documentation)
 doc.intro(uplot_documentation)
 if optional_features.has('matplotlib'):

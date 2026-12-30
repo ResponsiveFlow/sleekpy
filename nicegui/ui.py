@@ -27,6 +27,7 @@ _LAZY_IMPORTS = {
     'card_section': ('.elements.card', 'CardSection'),
     'carousel': ('.elements.carousel', 'Carousel'),
     'carousel_slide': ('.elements.carousel_slide', 'CarouselSlide'),
+    'chart': ('.elements.chart', 'Chart'),
     'chat_message': ('.elements.chat_message', 'ChatMessage'),
     'checkbox': ('.elements.checkbox', 'Checkbox'),
     'chip': ('.elements.chip', 'Chip'),
@@ -187,6 +188,7 @@ __all__ = [
     'card_section',
     'carousel',
     'carousel_slide',
+    'chart',
     'chat_message',
     'checkbox',
     'chip',
@@ -347,6 +349,7 @@ if TYPE_CHECKING:
     from .elements.card import CardSection as card_section
     from .elements.carousel import Carousel as carousel
     from .elements.carousel_slide import CarouselSlide as carousel_slide
+    from .elements.chart import Chart as chart
     from .elements.chat_message import ChatMessage as chat_message
     from .elements.checkbox import Checkbox as checkbox
     from .elements.chip import Chip as chip
