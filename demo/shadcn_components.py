@@ -155,6 +155,18 @@ def page() -> None:
             plan = ui.radio(['Base', 'Pro'], required='Scegli un piano')
             ui.button('Verifica', on_click=plan.validate, variant='outline')
 
+        with section('Slider').classes('gap-10 items-start'):
+            with ui.column().classes('w-80 gap-6 items-stretch'):
+                volume = ui.slider(min=0, max=100, value=40).props('label aria-label=Volume')
+                ui.label().bind_text_from(volume, 'value', lambda v: f'Volume: {v}').classes('text-sm opacity-60')
+                ui.slider(min=0, max=100, step=10, value=50).props('markers snap label aria-label="A scatti"')
+                ui.slider(min=0, max=100, value=60).props('color=positive aria-label=Colorato')
+                ui.slider(min=0, max=100, value=30).props('aria-label=Disabilitato').disable()
+                price = ui.range(min=0, max=500, value={'min': 100, 'max': 350}).props('label drag-range')
+                ui.label().classes('text-sm opacity-60') \
+                    .bind_text_from(price, 'value', lambda v: f'Prezzo: da {v["min"]} a {v["max"]} €')
+            ui.slider(min=0, max=100, value=70).props('vertical reverse label-always aria-label=Verticale')
+
         with section('Dropdown button'):
             with ui.dropdown_button('Azioni', auto_close=True):
                 ui.item('Modifica', on_click=lambda: ui.notify('Modifica'))
@@ -171,7 +183,6 @@ def page() -> None:
         with section('Accanto a Quasar', 'Questi componenti non sono ancora rifatti.'):
             with ui.card():
                 ui.date_input('Data')
-                ui.slider(min=0, max=100, value=40)
                 with ui.row():
                     ui.button('Annulla', variant='outline')
                     ui.button('Invia')
