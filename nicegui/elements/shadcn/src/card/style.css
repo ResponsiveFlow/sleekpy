@@ -1,9 +1,13 @@
 @layer theme {
-  :root {
+  :root,
+  .theme-light,
+  body.body--dark .theme-inverted {
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
   }
-  body.body--dark {
+  body.body--dark,
+  .theme-dark,
+  body:not(.body--dark) .theme-inverted {
     --card: oklch(0.205 0 0);
     --card-foreground: oklch(0.985 0 0);
   }

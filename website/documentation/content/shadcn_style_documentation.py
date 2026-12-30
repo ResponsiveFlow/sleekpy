@@ -118,6 +118,23 @@ doc.text('Dark mode', '''
 ''')
 
 
+@doc.demo('Areas with another theme', '''
+    The classes `theme-light` and `theme-dark` give an element and its content a fixed theme.
+    The class `theme-inverted` always shows the opposite of the page.
+
+    Menus, dialogs and other popups are placed outside of the element and follow the page.
+    The same holds for components which are still drawn by Quasar.
+    If you change color variables with your own CSS, set them for these classes, too.
+''')
+def theme_areas() -> None:
+    with ui.row():
+        for theme in ['theme-light', 'theme-dark', 'theme-inverted']:
+            with ui.column().classes(f'{theme} p-4 rounded-xl'):
+                ui.label(theme)
+                ui.input('Name')
+                ui.button('Save')
+
+
 @doc.demo('Required fields', '''
     [`ui.input`](input#required), [`ui.textarea`](textarea#required), [`ui.number`](number#required),
     [`ui.select`](select#required), [`ui.checkbox`](checkbox#required), [`ui.switch`](switch#required)

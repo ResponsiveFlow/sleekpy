@@ -9,8 +9,10 @@
     border-radius: calc(var(--radius) - 2px);
     background: var(--muted);
   }
-  body.body--dark [data-slot="skeleton"] {
-    --skeleton-highlight: rgb(255 255 255 / 8%);
+  [data-slot="skeleton"] {
+    @variant dark {
+      --skeleton-highlight: rgb(255 255 255 / 8%);
+    }
   }
   [data-slot="skeleton"][data-dark] {
     --skeleton-highlight: rgb(255 255 255 / 8%);

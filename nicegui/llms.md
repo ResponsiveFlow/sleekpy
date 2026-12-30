@@ -269,6 +269,11 @@ ui.add_css('''
 ''', shared=True)
 ```
 
+To give only an area another theme, add one of the classes `theme-light`, `theme-dark` or `theme-inverted`
+(always the opposite of the page), e.g. `ui.card().classes('theme-inverted')`.
+Popups like menus and dialogs, and components still drawn by Quasar, follow the page.
+Variables overridden with `:root` or `.body--dark` don't reach these areas, so override them for the class, too.
+
 ### `ui.query(selector)`
 
 Style arbitrary DOM elements (e.g. the page body):

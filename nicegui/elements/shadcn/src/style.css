@@ -37,12 +37,22 @@
 @import "./toggle/style.css";
 @import "./tooltip/style.css";
 
-@custom-variant dark (&:where(body.body--dark, body.body--dark *));
+/* the page in dark mode except for areas with another theme, and areas with the dark theme (keep in sync with index.html) */
+@custom-variant dark (&:where(
+  body.body--dark,
+  body.body--dark :not(:is(.theme-light, .theme-inverted), :is(.theme-light, .theme-inverted) *),
+  :is(.theme-dark, body:not(.body--dark) .theme-inverted),
+  :is(.theme-dark, body:not(.body--dark) .theme-inverted) *
+));
 
 /* design tokens with the same names as in shadcn (the components follow its style "nova"), so that existing shadcn themes can be pasted */
 @layer theme {
   :root {
     --radius: 0.625rem;
+  }
+  :root,
+  .theme-light,
+  body.body--dark .theme-inverted {
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --primary: oklch(0.205 0 0);
@@ -60,7 +70,9 @@
     --input: oklch(0.922 0 0);
     --ring: oklch(0.708 0 0);
   }
-  body.body--dark {
+  body.body--dark,
+  .theme-dark,
+  body:not(.body--dark) .theme-inverted {
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
     --primary: oklch(0.922 0 0);
@@ -77,6 +89,11 @@
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
     --ring: oklch(0.556 0 0);
+  }
+  /* a primary color set with ui.colors is an inline style of the body and used in all themes */
+  body[style*="--primary:"] :is(.theme-light, .theme-dark, .theme-inverted) {
+    --primary: inherit;
+    --primary-foreground: inherit;
   }
 }
 
@@ -102,6 +119,22 @@
 }
 
 @layer base {
+  /* areas with their own theme, independent of the page */
+  .theme-light,
+  .theme-dark,
+  .theme-inverted {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  .theme-light,
+  body.body--dark .theme-inverted {
+    color-scheme: light;
+  }
+  .theme-dark,
+  body:not(.body--dark) .theme-inverted {
+    color-scheme: dark;
+  }
+
   /* the part of Tailwind's preflight needed here, because ui.run(tailwind=False) serves no preflight at all */
   [data-slot="button"] {
     box-sizing: border-box;

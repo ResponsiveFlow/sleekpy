@@ -77,19 +77,19 @@
     color: var(--foreground);
     box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   }
-  body.body--dark [data-slot="tab"].q-tab--active {
-    border-color: var(--input);
-    background: color-mix(in oklab, var(--input) 30%, transparent);
+  [data-slot="tab"].q-tab--active {
+    @variant dark {
+      border-color: var(--input);
+      background: color-mix(in oklab, var(--input) 30%, transparent);
+    }
   }
-  [data-variant="line"] [data-slot="tab"].q-tab--active,
-  body.body--dark [data-variant="line"] [data-slot="tab"].q-tab--active {
+  [data-variant="line"] [data-slot="tab"].q-tab--active {
     border-color: transparent;
     background: transparent;
     color: inherit;
     box-shadow: none;
   }
-  [data-slot="tab"][data-slot]:focus-visible,
-  body.body--dark [data-variant] [data-slot="tab"][data-slot]:focus-visible {
+  [data-slot="tab"][data-slot]:focus-visible {
     border-color: var(--ring);
     box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
   }

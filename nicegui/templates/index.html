@@ -61,7 +61,12 @@
     <!-- prevent Prettier from removing this line -->
     {% if tailwind %}
     <style type="text/tailwindcss">
-      @custom-variant dark (&:where(body.body--dark, body.body--dark *));
+      @custom-variant dark (&:where(
+        body.body--dark,
+        body.body--dark :not(:is(.theme-light, .theme-inverted), :is(.theme-light, .theme-inverted) *),
+        :is(.theme-dark, body:not(.body--dark) .theme-inverted),
+        :is(.theme-dark, body:not(.body--dark) .theme-inverted) *
+      ));
     </style>
     {% endif %}
     <!-- prevent Prettier from removing this line -->

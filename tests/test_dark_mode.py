@@ -47,3 +47,27 @@ def test_dark_mode(screen: Screen, unocss: Literal['mini', 'wind3', 'wind4'] | N
     screen.click('Toggle')
     screen.wait_for_js('document.body.classList.contains("body--dark")', True)
     assert_dark(True)
+
+
+@pytest.mark.parametrize('dark', [False, True])
+def test_theme_of_an_area(screen: Screen, dark: bool):
+    buttons: dict[str, ui.button] = {}
+
+    @ui.page('/', dark=dark)
+    def page():
+        for theme in ['light', 'dark', 'inverted']:
+            with ui.column().classes(f'theme-{theme}'):
+                ui.label(theme).classes('bg-[rgb(255,255,255)] dark:bg-[rgb(0,0,0)]')
+                buttons[theme] = ui.button(f'{theme} button')
+
+    def assert_dark(theme: str, value: bool) -> None:
+        assert screen.find(theme).value_of_css_property('background-color') == \
+            ('rgba(0, 0, 0, 1)' if value else 'rgba(255, 255, 255, 1)')
+        color = screen.find_element(buttons[theme]).value_of_css_property('background-color')
+        assert ('0.922' in color or '92.2' in color) == value  # the button is light on a dark area
+
+    screen.open('/')
+    screen.should_contain('inverted button')
+    assert_dark('light', False)
+    assert_dark('dark', True)
+    assert_dark('inverted', not dark)
