@@ -1,0 +1,7 @@
+@layer base {
+  /* a button next to a field with a label above lines up with the box of the field, not with the label */
+  .sleekpy-row:has(> [data-slot="field"] > [data-slot="label"])
+    > :is([data-slot="button"], [data-slot="button-group"], .q-btn-group) {
+    margin-top: calc(0.875rem + 0.5rem); /* the height of the label and the gap below it */
+  }
+}

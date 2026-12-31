@@ -434,3 +434,17 @@ def test_required(screen: Screen, kind: type[ui.input], tag: str):
     screen.should_not_contain('Please accept')
     screen.click('Submit')
     screen.should_contain('valid: [True, True]')
+
+
+@pytest.mark.parametrize('align_items', [None, 'center', 'end'])
+def test_button_in_line_with_labelled_input(screen: Screen, align_items: Literal['center', 'end'] | None):
+    @ui.page('/')
+    def page():
+        with ui.row(align_items=align_items):
+            ui.input('Name')
+            ui.button('Send')
+
+    screen.open('/')
+    field = screen.find_by_css('[data-slot="input-group"]').rect
+    button = screen.find_by_css('[data-slot="button"]').rect
+    assert button['y'] + button['height'] / 2 == pytest.approx(field['y'] + field['height'] / 2, abs=1)
