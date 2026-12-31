@@ -11,8 +11,8 @@ from uuid import uuid4
 import httpx2
 
 from sleekpy import Client, ElementFilter, ui
-from sleekpy.sleekpy import _on_handshake
 from sleekpy.outbox import ClientId, Message, MessageType, Payload
+from sleekpy.sleekpy import _on_handshake
 from sleekpy.slot import get_task_id
 
 from .user_download import UserDownload

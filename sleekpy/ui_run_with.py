@@ -11,11 +11,11 @@ from fastapi.middleware.gzip import GZipMiddleware
 from starlette.types import ASGIApp
 
 from . import core, helpers, storage
-from .sleekpy import _lifespan
 from .language import Language
 from .logging import log
 from .middlewares import RedirectWithPrefixMiddleware, SetCacheControlMiddleware
 from .server import Server
+from .sleekpy import _lifespan
 
 
 def run_with(

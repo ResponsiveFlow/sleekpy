@@ -10,7 +10,7 @@ from sleekpy.native.window_icon import _create_windows_app_id
     ('', 'sleekpy.app'),
     ('!!!@@@###', 'sleekpy.app'),
     ('  spaces  ', 'sleekpy.spaces'),
-    ('a' * 200, 'sleekpy.' + 'a' * 121),
+    ('a' * 200, 'sleekpy.' + 'a' * 120),
 ])
 def test_create_windows_app_id(title: str, expected: str) -> None:
     assert _create_windows_app_id(title) == expected

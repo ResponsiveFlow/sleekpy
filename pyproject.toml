@@ -109,6 +109,7 @@ override-dependencies = ["nicegui ; sys_platform == 'never'"]
 
 [project.urls]
 Homepage = "https://sleekpy.com"
+Documentation = "https://sleekpy.com/docs"
 
 [project.scripts]
 sleekpy-pack = "sleekpy.scripts.pack:main"

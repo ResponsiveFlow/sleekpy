@@ -17,8 +17,8 @@ except ImportError:
 
 
 __all__ = [
-    'SleekPyJSONResponse',
     'NiceGUIJSONResponse',
+    'SleekPyJSONResponse',
     'dumps',
     'loads',
     'register_type',

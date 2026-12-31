@@ -1296,7 +1296,7 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 | `ui.on_exception(handler)`              | Per-page exception handler (`app.on_exception` is global) |
 | `ui.status_code(code)`                  | Set HTTP response status                                  |
 | `ui.context.client` / `ui.context.slot` | Access current client / slot from utility code            |
-| `ui.run_with(fastapi_app, ...)`         | Mount SleekPy inside an existing FastAPI app               |
+| `ui.run_with(fastapi_app, ...)`         | Mount SleekPy inside an existing FastAPI app              |
 
 ---
 

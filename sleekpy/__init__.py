@@ -5,8 +5,8 @@ from .client import Client
 from .context import context
 from .element_filter import ElementFilter
 from .event import Event
-from .sleekpy import app
 from .page_arguments import PageArguments
+from .sleekpy import app
 from .version import __version__
 
 __all__ = [

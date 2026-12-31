@@ -11,19 +11,17 @@ ui.button('Hello', on_click=lambda: ui.notify('Hi!'))
 ui.run()
 ```
 
-> [!NOTE]
-> SleekPy is an early alpha version. It is not on PyPI yet, and the website [sleekpy.com](https://sleekpy.com) is not online yet.
+SleekPy is an early alpha version, so some details can still change.
 
-## Try it
+## Install
 
-You need Python 3.11 or newer. In a copy of this repository:
+You need Python 3.11 or newer.
 
 ```bash
-pip install -e .
-python homepage/main.py
+pip install sleekpy
 ```
 
-Open http://localhost:8090/components to see the components.
+Then [get started](https://sleekpy.com/docs/get-started) or look at the [components](https://sleekpy.com/components).
 
 ## What is in it
 
@@ -47,18 +45,19 @@ Environment variables like `NICEGUI_STORAGE_PATH`, an existing storage folder `.
 
 "On Air" is not available.
 
-The guides are part of the website: start it as described above and open http://localhost:8090/docs. For topics they don't cover, the [documentation of NiceGUI](https://nicegui.io/documentation) applies to everything except the look.
+The [guides](https://sleekpy.com/docs) cover the most important topics. For other topics, the [documentation of NiceGUI](https://nicegui.io/documentation) applies, except for the look.
 
 Components which are not redrawn yet are still rendered by [Quasar](https://quasar.dev).
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). `homepage/main.py` is the website.
+In a copy of the repository, install SleekPy with `pip install -e .` and start the website with `python homepage/main.py`.
+It opens at http://localhost:8090. See [CONTRIBUTING.md](https://github.com/ResponsiveFlow/sleekpy/blob/main/CONTRIBUTING.md) for more.
 
 ## License and credits
 
-SleekPy is released under the [MIT license](LICENSE).
+SleekPy is released under the [MIT license](https://github.com/ResponsiveFlow/sleekpy/blob/main/LICENSE).
 It is based on [NiceGUI](https://github.com/zauberzeug/nicegui), © 2021 Zauberzeug GmbH, which is also available under the MIT license. The commits of its developers are part of the history of this repository.
 The design follows [shadcn/ui](https://ui.shadcn.com), and some components are based on [shadcn-vue](https://www.shadcn-vue.com).
-All other dependencies are listed in [DEPENDENCIES.md](DEPENDENCIES.md).
+All other dependencies are listed in [DEPENDENCIES.md](https://github.com/ResponsiveFlow/sleekpy/blob/main/DEPENDENCIES.md).
 SleekPy is an independent project and not affiliated with any of them.
