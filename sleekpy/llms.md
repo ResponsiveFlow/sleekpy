@@ -1132,7 +1132,7 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 | `ui.icon(name)`                            | Lucide (`lucide:name`) or Material icon              |
 | `ui.avatar(icon)`                          | Avatar (icon, or initials/photo as content)          |
 | `ui.badge(text)`                           | Small badge label                                    |
-| `ui.banner(text, variant, icon, closable)` | Announcement across the page                         |
+| `ui.banner(text, position, remember)`      | Announcement at an edge, may be `closable`           |
 | `ui.chip(text)`                            | Chip / tag                                           |
 | `ui.link(text, target)`                    | Hyperlink                                            |
 | `ui.chat_message(text, name)`              | Chat bubble                                          |

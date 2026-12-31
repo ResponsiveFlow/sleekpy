@@ -20,11 +20,24 @@ def variants() -> None:
 
 @doc.demo('Closing', '''
     With `closable=True`, a button hides the banner.
-    Use `on_close` to remember the choice, e.g. in `app.storage.user`.
+    By default the banner is back when the page is loaded again.
+    Set `remember` to a number of days to keep it away for longer, or to "session" until the browser tab is closed.
+    The browser remembers the text, so a banner with other news is shown nevertheless.
 ''')
 def closing() -> None:
-    ui.banner('We use this space for news.', variant='secondary', closable=True,
+    ui.banner('We use this space for news.', variant='secondary', closable=True, remember=7,
               on_close=lambda: ui.toast('Closed'))
+
+
+@doc.demo('Position', '''
+    With `position='top'` or `position='bottom'`, the banner is the first or last thing on the page.
+    Add `sticky=True` to keep it in view while the page scrolls.
+    With `position='left'` or `position='right'`, it is vertical and always stays in view.
+    A banner in view keeps clear of the header, the footer and the drawers, and the page makes room for it.
+''')
+def position() -> None:
+    # ui.banner('This stays at the bottom of the window.', position='bottom', sticky=True)
+    ui.banner('This stays at the bottom of the window.')  # HIDE
 
 
 doc.reference(ui.banner)
