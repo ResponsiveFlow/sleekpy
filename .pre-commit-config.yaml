@@ -36,7 +36,6 @@ repos:
             sleekpy/static/dompurify\..*|
             sleekpy/static/unocss/.*|
             sleekpy/translations\.py|
-            website/static/fuse\.js\@.*|
           )$
   - repo: https://github.com/executablebooks/mdformat
     rev: 1.0.0

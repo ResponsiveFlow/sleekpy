@@ -1,6 +1,6 @@
 // For format details, see https://aka.ms/devcontainer.json.
 {
-  "name": "nicegui-dev",
+  "name": "sleekpy-dev",
   "build": {
     "context": "..",
     "dockerfile": "Dockerfile"
@@ -37,7 +37,7 @@
   "remoteUser": "vscode",
   "mounts": [
     {
-      "source": "nicegui-gh-config",
+      "source": "sleekpy-gh-config",
       "target": "/home/vscode/.config/gh",
       "type": "volume"
     }

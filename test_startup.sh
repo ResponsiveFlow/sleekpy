@@ -26,7 +26,7 @@ run() {
     local ready=0
     # Poll for the whole timeout window so slow-starting servers are still detected; exit early once ready or dead.
     for ((i = 0; i < timeout_seconds * 5; i++)); do
-        if grep -qE "NiceGUI ready to go|Uvicorn running on http://127.0.0.1:8000" "$output_file"; then
+        if grep -qE "SleekPy ready to go|Uvicorn running on http://127.0.0.1:8000" "$output_file"; then
             ready=1
             break
         fi
@@ -56,7 +56,7 @@ run() {
     if [[ -n $request_output ]]; then
         output="$output"$'\n'"$request_output"
     fi
-    echo "$output" | grep -qE "NiceGUI ready to go|Uvicorn running on http://127.0.0.1:8000" || exitcode=1
+    echo "$output" | grep -qE "SleekPy ready to go|Uvicorn running on http://127.0.0.1:8000" || exitcode=1
     echo "$output" | grep -qE "Traceback|Error" && exitcode=1
     if [[ $exitcode -ne 0 ]]; then
         echo "Wrong exit code $exitcode. Output was:"
@@ -85,7 +85,7 @@ check() {
     done
 }
 
-check main.py || exit 1
+check homepage/main.py || exit 1
 for path in examples/*
 do
     # Skip examples/generate_pdf

@@ -90,18 +90,3 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.extract-version.outputs.version }}
         run: gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "v$VERSION" $([[ "$VERSION" =~ (a|b|rc) ]] && echo --prerelease)
-
-  docker:
-    needs: [extract-version, pypi]
-    permissions:
-      contents: read
-    uses: $/.github/workflows/_docker.yml
-    with:
-      version: ${{ needs.extract-version.outputs.version }}
-
-  verify:
-    needs: [extract-version, docker]
-    permissions: {}
-    uses: $/.github/workflows/_verify.yml
-    with:
-      version: ${{ needs.extract-version.outputs.version }}

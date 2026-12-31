@@ -53,7 +53,7 @@ def test_card_and_action_clicks(screen: Screen):
 def test_local_image(screen: Screen):
     @ui.page('/')
     def page():
-        ui.attachment('logo.png', image=Path('website/static/logo_square.png'))
+        ui.attachment('logo.png', image=Path(__file__).parent / 'logo_square.png')
 
     screen.open('/')
     image = screen.find_by_tag('img')

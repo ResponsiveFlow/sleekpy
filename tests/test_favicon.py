@@ -8,7 +8,7 @@ from sleekpy import favicon, ui
 from sleekpy.testing import Screen
 
 DEFAULT_FAVICON_PATH = Path(__file__).parent.parent / 'sleekpy' / 'static' / 'favicon.ico'
-LOGO_FAVICON_PATH = Path(__file__).parent.parent / 'website' / 'static' / 'logo_square.png'
+LOGO_FAVICON_PATH = Path(__file__).parent / 'logo_square.png'
 
 
 def get_favicon_url(screen: Screen) -> str:
