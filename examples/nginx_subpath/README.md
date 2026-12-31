@@ -1,11 +1,11 @@
 # NGINX Subpath
 
-Serve NiceGUI on a subpath behind a reverse proxy.
+Serve SleekPy on a subpath behind a reverse proxy.
 
 ![Screenshot](screenshot.webp)
 
 Here we use Nginx.
-For a Traefik example have a look at https://github.com/zauberzeug/nicegui/blob/main/docker-compose.yml.
+For a Traefik example have a look at [docker-compose.yml](../../docker-compose.yml).
 
 ## Try Out
 
@@ -15,4 +15,4 @@ Just run
 docker compose up
 ```
 
-Then you can access http://localhost/nicegui.
+Then you can access http://localhost/sleekpy.

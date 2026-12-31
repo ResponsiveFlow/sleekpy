@@ -65,7 +65,7 @@ class NiceGuiNode(Node):
 
 
 def main() -> None:
-    # NOTE: This function is defined as the ROS entry point in setup.py, but it's empty to enable NiceGUI auto-reloading
+    # NOTE: This function is defined as the ROS entry point in setup.py, but it's empty to enable SleekPy auto-reloading
     pass
 
 

@@ -1,5 +1,5 @@
 # Pytests
 
-Test a NiceGUI app with pytest.
+Test a SleekPy app with pytest.
 
 ![Screenshot](screenshot.webp)

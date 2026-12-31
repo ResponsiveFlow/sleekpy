@@ -4,20 +4,20 @@ from fastapi import FastAPI
 
 from sleekpy import app, ui
 
-# This example deliberately creates a separate FastAPI app and runs NiceGUI on top of it using `ui.run_with`.
-# Please note that the `app` object from NiceGUI is also a FastAPI app.
+# This example deliberately creates a separate FastAPI app and runs SleekPy on top of it using `ui.run_with`.
+# Please note that the `app` object from SleekPy is also a FastAPI app.
 # Often it is easier to stick to `ui.run` and use the `@app.get` etc. decorators to add normal FastAPI endpoints.
 fastapi_app = FastAPI()
 
 
 @fastapi_app.get('/')
 def get_root():
-    return {'message': 'Hello, FastAPI! Browse to /gui to see the NiceGUI app.'}
+    return {'message': 'Hello, FastAPI! Browse to /gui to see the SleekPy app.'}
 
 
 @ui.page('/')
 def show():
-    ui.label('Hello, NiceGUI!')
+    ui.label('Hello, SleekPy!')
 
     # dark mode will be persistent for each user across tabs and server restarts
     ui.dark_mode().bind_value(app.storage.user, 'dark_mode')

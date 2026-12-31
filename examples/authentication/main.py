@@ -3,7 +3,7 @@
 
 Please see the `OAuth2 example at FastAPI <https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/>`_  or
 use the great `Authlib package <https://docs.authlib.org/en/v0.13/client/starlette.html#using-fastapi>`_ to implement a real authentication system.
-Here we just demonstrate the NiceGUI integration.
+Here we just demonstrate the SleekPy integration.
 """
 from fastapi import Request
 from fastapi.responses import RedirectResponse
@@ -20,7 +20,7 @@ unrestricted_page_routes = {'/favicon.ico', '/login'}
 
 @app.add_middleware
 class AuthMiddleware(BaseHTTPMiddleware):
-    """This middleware restricts access to all NiceGUI pages.
+    """This middleware restricts access to all SleekPy pages.
 
     It redirects the user to the login page if they are not authenticated.
     """

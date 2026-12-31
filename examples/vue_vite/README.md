@@ -1,10 +1,10 @@
 # Custom SFC Vue Component using Vite
 
-Build Single-File Component (SFC) Vue components with Vite in NiceGUI.
+Build Single-File Component (SFC) Vue components with Vite in SleekPy.
 
 ![Screenshot](screenshot.webp)
 
-Using Vite rather than NiceGUI's vbuild based build step currently supports more features of the SFC spec.
+Using Vite rather than SleekPy's vbuild based build step currently supports more features of the SFC spec.
 It might be useful to see also:
 
 1. `custom_vue_component`: an example of a custom Vue component without a build step
@@ -36,7 +36,7 @@ Then run Vite's watch process in one terminal:
 npm run watch
 ```
 
-And the NiceGUI server in another terminal:
+And the SleekPy server in another terminal:
 
 ```bash
 python main.py

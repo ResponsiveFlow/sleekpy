@@ -1,6 +1,6 @@
 # FastAPI
 
-Illustrate the integration of NiceGUI with an existing FastAPI application.
+Illustrate the integration of SleekPy with an existing FastAPI application.
 
 ![Screenshot](screenshot.webp)
 

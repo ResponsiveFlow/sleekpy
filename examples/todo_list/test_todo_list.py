@@ -8,7 +8,7 @@ async def test_checking_items(user: User) -> None:
     await user.should_see('Completed: 1')
     await user.should_see('Remaining: 3')
 
-    user.find('checkbox-new-nicegui-release').click()
+    user.find('checkbox-new-sleekpy-release').click()
     await user.should_see('Completed: 2')
     await user.should_see('Remaining: 2')
 

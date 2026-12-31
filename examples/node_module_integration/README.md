@@ -1,6 +1,6 @@
 # Node Module Integration
 
-Use multiple third-party NPM modules as dependencies in a NiceGUI app.
+Use multiple third-party NPM modules as dependencies in a SleekPy app.
 
 ![Screenshot](screenshot.webp)
 
@@ -11,7 +11,7 @@ Using NPM, we can easily install both packages and bundle them into a single fil
 The package.json file defines the is-odd dependency and some dev dependencies for bundling the node module,
 the rollup.config.mjs file configures the bundling process,
 the src/index.mjs file is the entry point for the node module,
-and number_checker.js as well as number_checker.py define a new UI element to be used in the NiceGUI app main.py.
+and number_checker.js as well as number_checker.py define a new UI element to be used in the SleekPy app main.py.
 
 1. First, install all third-party node modules (assuming you have NPM installed):
 

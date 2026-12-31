@@ -11,7 +11,7 @@ class local_file_picker(ui.dialog):
                  upper_limit: str | None = ..., multiple: bool = False, show_hidden_files: bool = False) -> None:
         """Local File Picker
 
-        This is a simple file picker that allows you to select a file from the local filesystem where NiceGUI is running.
+        This is a simple file picker that allows you to select a file from the local filesystem where SleekPy is running.
 
         :param directory: The directory to start in.
         :param upper_limit: The directory to stop at (None: no limit, default: same as the starting directory).

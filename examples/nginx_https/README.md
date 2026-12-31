@@ -1,10 +1,10 @@
 # NGINX HTTPS
 
-Serve NiceGUI with HTTPS encryption behind NGINX.
+Serve SleekPy with HTTPS encryption behind NGINX.
 
 ![Screenshot](screenshot.webp)
 
-For running the app under a subpath, have a look at https://github.com/zauberzeug/nicegui/blob/main/examples/nginx_subpath.
+For running the app under a subpath, have a look at [nginx_subpath](../nginx_subpath).
 
 ## Try Out
 
@@ -40,13 +40,13 @@ For running the app under a subpath, have a look at https://github.com/zauberzeu
 - For production, you will need your own domain and a proper SSL certificate issued by a recognized Certificate Authority (CA).
   You can consider the free CA [Let's Encrypt](https://letsencrypt.org/) provided by the Internet Security Research Group, and use their [Certbot](https://certbot.eff.org/instructions) tool to generate the certificates for your own domain.
 
-- If you already have an NGINX server running and want to add your NiceGUI app,
+- If you already have an NGINX server running and want to add your SleekPy app,
   you can reuse a stripped-down version of the nginx.conf file,
-  [nginx_site.conf](https://github.com/zauberzeug/nicegui/blob/main/examples/nginx_https/nginx_site.conf).
+  [nginx_site.conf](nginx_site.conf).
 
 ```bash
-sudo cp nginx_site.conf /etc/nginx/sites-available/my_nicegui_app.conf
-sudo nano /etc/nginx/sites-available/my_nicegui_app.conf # customize your domain, certificates, port number, etc.
-sudo ln -s /etc/nginx/sites-available/my_nicegui_app.conf /etc/nginx/sites-enabled
+sudo cp nginx_site.conf /etc/nginx/sites-available/my_sleekpy_app.conf
+sudo nano /etc/nginx/sites-available/my_sleekpy_app.conf # customize your domain, certificates, port number, etc.
+sudo ln -s /etc/nginx/sites-available/my_sleekpy_app.conf /etc/nginx/sites-enabled
 sudo systemctl reload nginx
 ```

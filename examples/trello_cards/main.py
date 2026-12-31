@@ -22,7 +22,7 @@ with ui.row():
     with dnd.column('Doing', on_drop=handle_drop):
         dnd.card(ToDo('Improve Documentation'))
     with dnd.column('Done', on_drop=handle_drop):
-        dnd.card(ToDo('Invent NiceGUI'))
+        dnd.card(ToDo('Invent SleekPy'))
         dnd.card(ToDo('Test in own Projects'))
         dnd.card(ToDo('Publish as Open Source'))
         dnd.card(ToDo('Release Native-Mode'))

@@ -3,8 +3,8 @@
 <package format="3">
   <name>gui</name>
   <version>1.0.0</version>
-  <description>This is an example of NiceGUI in a ROS2 node that uses a joystick to send geometry_msgs/Twist messages.</description>
-  <maintainer email="nicegui@zauberzeug.com">Zauberzeug GmbH</maintainer>
+  <description>This is an example of SleekPy in a ROS2 node that uses a joystick to send geometry_msgs/Twist messages.</description>
+  <maintainer email="todo@example.com">TODO</maintainer>
   <license>MIT License</license>
 
   <depend>rclpy</depend>

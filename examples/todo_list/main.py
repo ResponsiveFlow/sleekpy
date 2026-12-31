@@ -46,7 +46,7 @@ def root():
 
     todos = ToDoList('My Weekend', on_change=todo_ui.refresh)
     todos.add('Order pizza', done=True)
-    todos.add('New NiceGUI Release')
+    todos.add('New SleekPy Release')
     todos.add('Clean the house')
     todos.add('Call mom')
 

@@ -64,5 +64,5 @@ class CustomSubPages(ui.sub_pages):
             ui.button('Login', on_click=try_login)
 
 
-# Function-like access following NiceGUI convention where classes are callable to feel like functions
+# Function-like access following SleekPy convention where classes are callable to feel like functions
 custom_sub_pages = CustomSubPages

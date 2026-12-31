@@ -35,7 +35,7 @@ def root():
                 'Please provide your OPENAI key in the Python script first!'
             text = ui.input(placeholder=placeholder).props('rounded outlined input-class=mx-3') \
                 .classes('w-full self-center').on('keydown.enter', send)
-        ui.markdown('simple chat app built with [NiceGUI](https://nicegui.io)') \
+        ui.markdown('simple chat app built with [SleekPy](https://sleekpy.com)') \
             .classes('text-xs self-end mr-8 m-[-1em] text-primary') \
             .classes('[&_a]:text-inherit [&_a]:no-underline [&_a]:font-medium')
 

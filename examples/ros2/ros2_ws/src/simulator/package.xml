@@ -4,7 +4,7 @@
   <name>simulator</name>
   <version>1.0.0</version>
   <description>A very simple simulator which receives geometry_msgs/Twist messages and publishes geometry_msgs/Pose messages on the "pose" topic.</description>
-  <maintainer email="nicegui@zauberzeug.com">Zauberzeug GmbH</maintainer>
+  <maintainer email="todo@example.com">TODO</maintainer>
   <license>MIT License</license>
 
   <depend>rclpy</depend>

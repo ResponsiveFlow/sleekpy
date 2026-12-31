@@ -4,17 +4,17 @@ Build a simple ZeroMQ PUSH/PULL server and client.
 
 ![Screenshot](screenshot.webp)
 
-This example is a basic ZeroMQ implementation with NiceGUI.
-It shows how to stream data from a ZeroMQ socket to a NiceGUI plot.
+This example is a basic ZeroMQ implementation with SleekPy.
+It shows how to stream data from a ZeroMQ socket to a SleekPy plot.
 
 In order to do this, the zmq Python library is used to create a publisher and a subscriber.
-The main interesting aspect is that the zmq.asyncio library is used to create a subscriber that can be used in an asyncio loop, which is necessary to run the NiceGUI server.
+The main interesting aspect is that the zmq.asyncio library is used to create a subscriber that can be used in an asyncio loop, which is necessary to run the SleekPy server.
 
 ## Running the example
 
-There are two components to this example: the publisher and the NiceGUI server.
+There are two components to this example: the publisher and the SleekPy server.
 
-In addition to the normal NiceGUI dependencies, the zmq library must be installed (see requirements.txt).
+In addition to the normal SleekPy dependencies, the zmq library must be installed (see requirements.txt).
 
 ### Running the publisher
 
@@ -25,9 +25,9 @@ To run the publisher in the background, simply execute the following command:
 python zmq-server.py &
 ```
 
-### Running the NiceGUI server
+### Running the SleekPy server
 
-The NiceGUI server is a Python script that creates a plot and updates it with data from the ZeroMQ socket.
+The SleekPy server is a Python script that creates a plot and updates it with data from the ZeroMQ socket.
 To run it, execute the following command:
 
 ```bash
