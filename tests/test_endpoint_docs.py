@@ -31,23 +31,23 @@ def test_endpoint_documentation(screen: Screen, endpoint_documentation: str):
         expected_paths = {'/', '/sub/'}
     elif endpoint_documentation == 'internal':
         expected_paths = {
-            f'/_nicegui/{__version__}/libraries/{{key}}',
-            f'/_nicegui/{__version__}/components/{{key}}',
-            f'/_nicegui/{__version__}/resources/{{key}}/{{path}}',
-            f'/_nicegui/{__version__}/dynamic_resources/{{name}}',
-            f'/_nicegui/{__version__}/esm/{{key}}/{{path}}',
-            '/_nicegui/client/{client_id}/upload/{element_id}',
+            f'/_sleekpy/{__version__}/libraries/{{key}}',
+            f'/_sleekpy/{__version__}/components/{{key}}',
+            f'/_sleekpy/{__version__}/resources/{{key}}/{{path}}',
+            f'/_sleekpy/{__version__}/dynamic_resources/{{name}}',
+            f'/_sleekpy/{__version__}/esm/{{key}}/{{path}}',
+            '/_sleekpy/client/{client_id}/upload/{element_id}',
         }
     elif endpoint_documentation == 'all':
         expected_paths = {
             '/',
             '/sub/',
-            f'/_nicegui/{__version__}/libraries/{{key}}',
-            f'/_nicegui/{__version__}/components/{{key}}',
-            f'/_nicegui/{__version__}/resources/{{key}}/{{path}}',
-            f'/_nicegui/{__version__}/dynamic_resources/{{name}}',
-            f'/_nicegui/{__version__}/esm/{{key}}/{{path}}',
-            '/_nicegui/client/{client_id}/upload/{element_id}',
+            f'/_sleekpy/{__version__}/libraries/{{key}}',
+            f'/_sleekpy/{__version__}/components/{{key}}',
+            f'/_sleekpy/{__version__}/resources/{{key}}/{{path}}',
+            f'/_sleekpy/{__version__}/dynamic_resources/{{name}}',
+            f'/_sleekpy/{__version__}/esm/{{key}}/{{path}}',
+            '/_sleekpy/client/{client_id}/upload/{element_id}',
         }
     else:
         raise ValueError(f'Unknown endpoint documentation setting: {endpoint_documentation}')

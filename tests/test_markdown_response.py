@@ -290,7 +290,7 @@ async def _assert_markdown(user: User, build: Callable, expected: str) -> None:
     def _():
         build()
     response = await user.http_client.get('/', headers={'Accept': 'text/markdown'})
-    assert response.headers.get('X-NiceGUI-Content') == 'page'
+    assert response.headers.get('X-SleekPy-Content') == 'page'
     assert response.status_code == 200
     assert 'text/markdown' in response.headers['content-type']
     assert response.text.strip() == f'# SleekPy\n\n{expected}'.strip()

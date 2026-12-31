@@ -77,7 +77,7 @@ core.app.storage.general.initialize_sync()
 core.sio = sio = socketio.AsyncServer(async_mode='asgi', cors_allowed_origins='*',
                                       serializer=_Packet, json=json)  # custom orjson wrapper
 sio_app = SocketIoApp(socketio_server=sio, socketio_path='/socket.io')
-app.mount('/_nicegui_ws/', sio_app)
+app.mount('/_sleekpy_ws/', sio_app)
 
 
 mimetypes.add_type('text/javascript', '.js')
@@ -88,10 +88,10 @@ static_files = CacheControlledStaticFiles(
     directory=(Path(__file__).parent / 'static').resolve(),
     follow_symlink=True,
 )
-app.mount(f'/_nicegui/{__version__}/static', static_files, name='static')
+app.mount(f'/_sleekpy/{__version__}/static', static_files, name='static')
 
 
-@app.get(f'/_nicegui/{__version__}' + '/libraries/{key:path}')
+@app.get(f'/_sleekpy/{__version__}' + '/libraries/{key:path}')
 def _get_library(key: str) -> FileResponse:
     is_map = key.endswith('.map')
     dict_key = key[:-4] if is_map else key
@@ -104,7 +104,7 @@ def _get_library(key: str) -> FileResponse:
     raise HTTPException(status_code=404, detail=f'library "{key}" not found')
 
 
-@app.get(f'/_nicegui/{__version__}' + '/components/{key:path}')
+@app.get(f'/_sleekpy/{__version__}' + '/components/{key:path}')
 def _get_component(key: str) -> Response:
     if key in js_components and js_components[key].path.is_file():
         return FileResponse(js_components[key].path, media_type='text/javascript')
@@ -113,7 +113,7 @@ def _get_component(key: str) -> Response:
     raise HTTPException(status_code=404, detail=f'component "{key}" not found')
 
 
-@app.get(f'/_nicegui/{__version__}' + '/resources/{key}/{path:path}')
+@app.get(f'/_sleekpy/{__version__}' + '/resources/{key}/{path:path}')
 def _get_resource(key: str, path: str) -> FileResponse:
     if key in resources:
         filepath = resources[key].path / path
@@ -125,14 +125,14 @@ def _get_resource(key: str, path: str) -> FileResponse:
     raise HTTPException(status_code=404, detail=f'resource "{key}" not found')
 
 
-@app.get(f'/_nicegui/{__version__}' + '/dynamic_resources/{name}')
+@app.get(f'/_sleekpy/{__version__}' + '/dynamic_resources/{name}')
 def _get_dynamic_resource(name: str) -> Response:
     if name in dynamic_resources:
         return dynamic_resources[name].function()
     raise HTTPException(status_code=404, detail=f'dynamic resource "{name}" not found')
 
 
-@app.get(f'/_nicegui/{__version__}' + '/esm/{key}/{path:path}')
+@app.get(f'/_sleekpy/{__version__}' + '/esm/{key}/{path:path}')
 def _get_esm(key: str, path: str) -> FileResponse:
     if key in esm_modules:
         filepath = esm_modules[key].path / path

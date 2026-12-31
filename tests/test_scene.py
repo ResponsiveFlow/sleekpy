@@ -547,7 +547,7 @@ def test_initialized_raises_without_webgl(screen: Screen):
         screen.open('/')
         screen.should_contain('Scene: Could not create WebGL renderer.')
         screen.should_contain('SceneView: Could not create WebGL renderer.')
-        for name in ('nicegui-scene', 'nicegui-scene-view'):
+        for name in ('sleekpy-scene', 'sleekpy-scene-view'):
             assert screen.find_by_class(name).text == 'Could not create WebGL renderer.', 'the fallback is visible'
     finally:
         screen.selenium.execute_cdp_cmd('Page.removeScriptToEvaluateOnNewDocument', script)

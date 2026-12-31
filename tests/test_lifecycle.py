@@ -108,7 +108,7 @@ async def test_disconnect_without_client_id_in_connect_query(screen: Screen):
     httpx2.get(screen.url, timeout=5)
     client_id = next(reversed(Client.instances))
     sio = socketio.AsyncClient()
-    await sio.connect(screen.url, socketio_path='/_nicegui_ws/socket.io')  # no query parameters at all
+    await sio.connect(screen.url, socketio_path='/_sleekpy_ws/socket.io')  # no query parameters at all
     await sio.call('handshake', {'client_id': client_id, 'tab_id': 'tab', 'document_id': 'document'})
     await sio.disconnect()
 

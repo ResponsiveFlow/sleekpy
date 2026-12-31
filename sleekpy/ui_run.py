@@ -79,7 +79,7 @@ def run(root: Callable | None = None, *,
         session_middleware_kwargs: dict[str, Any] | None = None,
         show_welcome_message: bool = True,
         markdown: bool = False,
-        legacy_names: bool = True,
+        legacy_names: bool = False,
         **kwargs: Any,
         ) -> None:
     r"""ui.run
@@ -124,7 +124,7 @@ def run(root: Callable | None = None, *,
     :param markdown: whether to serve a Markdown representation when a client sends ``Accept: text/markdown``
         (experimental, default: ``False``, can be overwritten per page)
     :param legacy_names: whether the browser also gets the names of NiceGUI, like the CSS class "nicegui-content" and URLs with "/_nicegui"
-        (default: ``True``, use ``False`` if the app does not rely on them)
+        (default: ``False``, use ``True`` for apps which come from NiceGUI and rely on them)
     :param \*\*kwargs: additional keyword arguments are passed to ``uvicorn.run``
     """
     if core.script_mode:
@@ -191,7 +191,7 @@ def run(root: Callable | None = None, *,
         route = context.original_route
         if not isinstance(route, Route) or context.path is None:
             continue
-        if context.path.startswith('/_nicegui'):
+        if context.path.startswith('/_sleekpy'):
             route.include_in_schema = endpoint_documentation in {'internal', 'all'}
         if context.path == '/' or context.path in Client.page_routes.values():
             route.include_in_schema = endpoint_documentation in {'page', 'all'}

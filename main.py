@@ -188,4 +188,4 @@ def _status():
 
 # do not reload on fly.io (see https://github.com/zauberzeug/nicegui/discussions/1720#discussioncomment-7288741)
 ui.run(uvicorn_reload_includes='*.py, *.css, *.html', reload=not on_fly, reconnect_timeout=10.0, markdown=True,
-       language=i18n.LANGUAGES['en'].code)
+       language=i18n.LANGUAGES['en'].code, legacy_names=True)

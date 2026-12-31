@@ -11,6 +11,8 @@ from sleekpy.testing import Screen
 
 
 def test_app_made_for_nicegui(screen: Screen):
+    screen.ui_run_kwargs['legacy_names'] = True
+
     class AuthMiddleware(BaseHTTPMiddleware):
         async def dispatch(self, request, call_next):
             if request.url.path == '/' or request.url.path.startswith('/_nicegui'):
@@ -71,3 +73,14 @@ def test_names_in_the_browser(screen: Screen, legacy_names: bool):
     assert 'sleekpy-content' in dom
     matches = re.findall('.{30}nicegui.{30}', visible, re.IGNORECASE)
     assert bool(matches) is legacy_names, matches[:5]
+
+
+def test_warning_about_old_names(screen: Screen):
+    @ui.page('/')
+    def page():
+        ui.query('.nicegui-content').classes('bg-red-500')
+        ui.label('Hello')
+
+    screen.open('/')
+    screen.should_contain('Hello')
+    screen.assert_py_logger('WARNING', re.compile('pass `legacy_names=True` to `ui.run`'))

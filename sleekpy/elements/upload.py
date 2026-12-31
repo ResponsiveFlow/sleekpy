@@ -58,7 +58,7 @@ class Upload(LabelElement, DisableableElement, component='upload.js'):
         super().__init__(label=label)
         self._props.set_bool('multiple', multiple)
         self._props.set_bool('auto-upload', auto_upload)
-        self._props['url'] = f'/_nicegui/client/{self.client.id}/upload/{self.id}'
+        self._props['url'] = f'/_sleekpy/client/{self.client.id}/upload/{self.id}'
 
         self._props.set_optional('max-file-size', max_file_size)
         self._props.set_optional('max-total-size', max_total_size)
@@ -114,7 +114,7 @@ class Upload(LabelElement, DisableableElement, component='upload.js'):
         return self
 
 
-@app.post('/_nicegui/client/{client_id}/upload/{element_id}',
+@app.post('/_sleekpy/client/{client_id}/upload/{element_id}',
           include_in_schema=core.app.config.endpoint_documentation in {'internal', 'all'})
 async def _upload_route(client_id: str, element_id: int, request: Request) -> dict[str, str]:
     client = Client.instances.get(client_id)

@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, ClassVar
 
 from . import core
 from .helpers import hash_file_path
-from .names import LEGACY_INTERNAL_PATH, public_path, to_current
+from .names import INTERNAL_PATH, public_path, to_current
 from .vbuild import VBuild
 from .version import __version__
 
@@ -231,7 +231,7 @@ def generate_resources(prefix: str, elements: Iterable[Element]) -> tuple[list[s
                                                                           list[str],
                                                                           list[str]]:
     """Generate the resources required by the elements to be sent to the client."""
-    base = f'{prefix}{public_path(LEGACY_INTERNAL_PATH)}/{__version__}'
+    base = f'{prefix}{public_path(INTERNAL_PATH)}/{__version__}'
     done_components: set[str] = set()
     vue_scripts: list[str] = []
     vue_html: list[str] = []

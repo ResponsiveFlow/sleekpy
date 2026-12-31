@@ -37,6 +37,6 @@ async def test_forwarded_prefix_is_reflected_in_safe_form(user: User, sent: byte
         ui.label('Hello')
 
     response = await user.http_client.get('/', headers={b'X-Forwarded-Prefix': sent})
-    assert f'"{expected}/_nicegui/' in response.text
+    assert f'"{expected}/_sleekpy/' in response.text
     if (raw := sent.decode('latin-1')) != expected:
         assert raw not in response.text, 'a non-passthrough prefix must never appear raw in any sink'

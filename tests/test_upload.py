@@ -262,6 +262,6 @@ async def test_invalid_upload_target(user: User, target: str):
     client_id = 'missing' if target == 'missing_client' else client.id
     element_id = {'missing_element': '-1', 'wrong_type': label.id, 'malformed': 'invalid'}.get(target, str(upload.id))
     files = {'file': ('test.txt', b'test')}
-    response = await user.http_client.post(f'/_nicegui/client/{client_id}/upload/{element_id}', files=files)
+    response = await user.http_client.post(f'/_sleekpy/client/{client_id}/upload/{element_id}', files=files)
     assert response.status_code == (422 if target == 'malformed' else 404)
     assert not results

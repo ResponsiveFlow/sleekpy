@@ -35,7 +35,7 @@ class Object3D:
             import_name = f'{cls.__module__}.{qualname}'.replace('.', '__')
             library = register_library(path, import_name=import_name, max_time=path.stat().st_mtime)
             # Importing by URL rather than by importmap entry keeps classes registered after page render working.
-            cls._component_url = f'/_nicegui/{__version__}/libraries/{library.key}'
+            cls._component_url = f'/_sleekpy/{__version__}/libraries/{library.key}'
         else:
             # Fallback to parent's component to ease inheriting from Object3D classes
             for base_cls in cls.__mro__[1:]:

@@ -166,7 +166,7 @@ def test_404_for_non_existing_static_file(screen: Screen):
     with httpx2.Client() as http_client:
         r = http_client.get(f'http://localhost:{Screen.PORT}/static/does_not_exist.jpg')
         assert r.status_code == 404
-        assert 'static/_nicegui' not in r.text, 'should use root_path, see https://github.com/zauberzeug/nicegui/issues/2570'
+        assert 'static/_sleekpy' not in r.text, 'should use root_path, see https://github.com/zauberzeug/nicegui/issues/2570'
 
 
 def test_adding_single_static_file(screen: Screen):
@@ -252,7 +252,7 @@ def test_auto_serving_file_from_image_source(screen: Screen):
 
     screen.open('/')
     img = screen.find_by_tag('img')
-    assert '/_nicegui/auto/static/' in (img.get_attribute('src') or '')
+    assert '/_sleekpy/auto/static/' in (img.get_attribute('src') or '')
     screen.wait_for(lambda: screen.selenium.execute_script('''
     return arguments[0].complete &&
         typeof arguments[0].naturalWidth != "undefined" &&
@@ -269,7 +269,7 @@ def test_auto_serving_file_from_video_source(screen: Screen):
     video = screen.find_by_tag('video')
     src = video.get_attribute('src')
     assert src is not None
-    assert '/_nicegui/auto/media/' in src
+    assert '/_sleekpy/auto/media/' in src
     assert_video_file_streaming(src)
 
 
@@ -280,15 +280,15 @@ def test_mimetypes_of_static_files(screen: Screen):
 
     screen.open('/')
 
-    response = httpx2.get(f'http://localhost:{Screen.PORT}/_nicegui/{__version__}/static/vue.esm-browser.js', timeout=5)
+    response = httpx2.get(f'http://localhost:{Screen.PORT}/_sleekpy/{__version__}/static/vue.esm-browser.js', timeout=5)
     assert response.status_code == 200
     assert response.headers['Content-Type'].startswith('text/javascript')
 
-    response = httpx2.get(f'http://localhost:{Screen.PORT}/_nicegui/{__version__}/static/dompurify.mjs', timeout=5)
+    response = httpx2.get(f'http://localhost:{Screen.PORT}/_sleekpy/{__version__}/static/dompurify.mjs', timeout=5)
     assert response.status_code == 200
     assert response.headers['Content-Type'].startswith('text/javascript')
 
-    response = httpx2.get(f'http://localhost:{Screen.PORT}/_nicegui/{__version__}/static/sleekpy.css', timeout=5)
+    response = httpx2.get(f'http://localhost:{Screen.PORT}/_sleekpy/{__version__}/static/sleekpy.css', timeout=5)
     assert response.status_code == 200
     assert response.headers['Content-Type'].startswith('text/css')
 
@@ -303,12 +303,12 @@ def test_cache_control_header_of_static_files(screen: Screen):
     screen.open('/')
 
     # resources are served with cache-control headers from `ui.run`
-    response1 = httpx2.get(f'http://localhost:{Screen.PORT}/_nicegui/{__version__}/static/sleekpy.css', timeout=5)
+    response1 = httpx2.get(f'http://localhost:{Screen.PORT}/_sleekpy/{__version__}/static/sleekpy.css', timeout=5)
     assert 'immutable' in response1.headers.get('Cache-Control', '')
 
     # dynamic resources are _not_ served with cache-control headers from `ui.run`
     response2 = httpx2.get(
-        f'http://localhost:{Screen.PORT}/_nicegui/{__version__}/dynamic_resources/codehilite.css', timeout=5)
+        f'http://localhost:{Screen.PORT}/_sleekpy/{__version__}/dynamic_resources/codehilite.css', timeout=5)
     assert 'immutable' not in response2.headers.get('Cache-Control', '')
 
     # static resources are _not_ served with cache-control headers from `ui.run`

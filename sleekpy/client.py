@@ -23,7 +23,7 @@ from .elements import shadcn
 from .favicon import get_favicon_url
 from .javascript_request import JavaScriptRequest
 from .logging import log
-from .names import LEGACY_INTERNAL_PATH, public_path
+from .names import INTERNAL_PATH, public_path, warn_about_legacy_names
 from .observables import ObservableDict
 from .outbox import Outbox
 from .sub_pages_router import SubPagesRouter
@@ -215,6 +215,7 @@ class Client:
         elements = json.dumps({
             id: element._to_dict() for id, element in self.elements.items()  # pylint: disable=protected-access
         })
+        warn_about_legacy_names(elements, self.head_html, self.body_html)
         socket_io_js_query_params = {
             **core.app.config.socket_io_js_query_params,
             'client_id': self.id,
@@ -235,7 +236,7 @@ class Client:
             context={
                 'request': request,
                 'version': __version__,
-                'internal_path': public_path(LEGACY_INTERNAL_PATH),
+                'internal_path': public_path(INTERNAL_PATH),
                 'legacy_names': core.app.config.legacy_names,
                 # JSON escapes for the characters that would break the template literal; str.replace beats str.translate
                 'elements': elements.replace('<', '\\u003c').replace('`', '\\u0060').replace('$', '\\u0024'),

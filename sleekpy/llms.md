@@ -5,7 +5,7 @@ The single most important rule: **everything is Python**. Reach for `ui.*` befor
 
 **Where this file lives:** it ships with the `sleekpy` package as `sleekpy/llms.md`, so the copy bundled with the user's installed version matches the API they actually have.
 
-**SleekPy and NiceGUI:** SleekPy is a fork of [NiceGUI](https://nicegui.io) with the same API and the look of shadcn/ui. Code for NiceGUI runs after changing `from nicegui import ui` to `from sleekpy import ui`. New code uses the names of SleekPy: CSS classes like `sleekpy-content`, the variables `--sleekpy-default-padding` and `--sleekpy-default-gap`, `SLEEKPY_STORAGE_PATH`, `SLEEKPY_REDIS_URL` and `SLEEKPY_REDIS_KEY_PREFIX`, and the logger `sleekpy`. The old ones (`nicegui-content`, `NICEGUI_STORAGE_PATH`, an existing folder `.nicegui`, …) still work. In apps which do not rely on them, pass `legacy_names=False` to `ui.run` or `ui.run_with`, so that the browser does not get them either; internal URLs then start with `/_sleekpy` instead of `/_nicegui`, which matters for auth middleware that lets them pass.
+**SleekPy and NiceGUI:** SleekPy is a fork of [NiceGUI](https://nicegui.io) with the same API and the look of shadcn/ui. Code for NiceGUI runs after changing `from nicegui import ui` to `from sleekpy import ui` and passing `legacy_names=True` to `ui.run`. New code uses the names of SleekPy: CSS classes like `sleekpy-content`, the variables `--sleekpy-default-padding` and `--sleekpy-default-gap`, `SLEEKPY_STORAGE_PATH`, `SLEEKPY_REDIS_URL` and `SLEEKPY_REDIS_KEY_PREFIX`, and the logger `sleekpy`. Internal URLs start with `/_sleekpy`, so auth middleware has to let them pass. Old environment variables, an existing folder `.nicegui` and the logger `nicegui` still work. Old names in styles, JavaScript and middleware (`nicegui-content`, `/_nicegui`) need `legacy_names=True` in `ui.run` or `ui.run_with`; use it for migrated apps only.
 
 **Fetching docs:** The documentation of SleekPy is not online yet. For everything except the look, the pages on <https://nicegui.io/documentation> apply, e.g. `https://nicegui.io/documentation/label`. They return Markdown when requested with Accept: text/markdown.
 
@@ -1024,7 +1024,7 @@ ui.run(
     endpoint_documentation='none',   # default: 'none'; which routes those docs list ('internal'/'page'/'all')
     markdown=False,                  # default: False; experimental: serve your own pages as Markdown to agents
                                      # (Accept: text/markdown, or recognized agent UAs); override per page via @ui.page(markdown=...)
-    legacy_names=False,              # default: True; False hides the names of NiceGUI from the browser
+    legacy_names=False,              # default: False; True for apps from NiceGUI which rely on names like "nicegui-content"
     # Native desktop window (pywebview) — flagship offline mode:
     native=False,                    # default: False; True opens a native window instead of a browser
     window_size=(1024, 768),         # default: None; implies native=True

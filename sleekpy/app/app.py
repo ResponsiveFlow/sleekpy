@@ -287,7 +287,7 @@ class App(FastAPI):
         if strict and not file.is_file():
             raise FileNotFoundError(f'File not found: {file}')
         token = secrets.token_urlsafe(32) if single_use else helpers.hash_file_path(file)
-        path = f'/_nicegui/auto/static/{token}/{file.name}' if url_path is None else url_path
+        path = f'/_sleekpy/auto/static/{token}/{file.name}' if url_path is None else url_path
         consume = self._single_use_guard(path) if single_use else None
         cache_control = 'no-store' if single_use else f'public, max-age={max_cache_age}'
 
@@ -345,7 +345,7 @@ class App(FastAPI):
         if strict and not file.is_file():
             raise FileNotFoundError(f'File not found: {file}')
         token = secrets.token_urlsafe(32) if single_use else helpers.hash_file_path(file)
-        path = f'/_nicegui/auto/media/{token}/{file.name}' if url_path is None else url_path
+        path = f'/_sleekpy/auto/media/{token}/{file.name}' if url_path is None else url_path
         consume = self._single_use_guard(path) if single_use else None
 
         @self.get(path, include_in_schema=not single_use)  # never list a single-use URL in the OpenAPI schema

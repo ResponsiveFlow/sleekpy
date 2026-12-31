@@ -406,7 +406,7 @@ def test_dark_mode(screen: Screen):
 def test_version_matches_js(screen: Screen):
     @ui.page('/')
     async def page():
-        ui.label(await ui.run_javascript('return (await import("nicegui-aggrid")).AllCommunityModule.version'))
+        ui.label(await ui.run_javascript('return (await import("sleekpy-aggrid")).AllCommunityModule.version'))
 
     screen.open('/')
     screen.should_contain(ui.aggrid.VERSION)

@@ -1,4 +1,4 @@
-import { THREE } from "nicegui-scene";
+import { THREE } from "sleekpy-scene";
 
 window.__tracer_load_count = (window.__tracer_load_count || 0) + 1;
 

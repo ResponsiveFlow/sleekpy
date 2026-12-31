@@ -58,8 +58,8 @@ def nicegui_reset_globals():
     """Reset the global state of the SleekPy package."""
     for route in list(app.routes):
         if isinstance(route, Route) and (
-            not route.path.startswith('/_nicegui/')
-            or route.path.startswith('/_nicegui/auto/')
+            not route.path.startswith('/_sleekpy/')
+            or route.path.startswith('/_sleekpy/auto/')
         ):
             app.remove_route(route.path)
         if hasattr(route, 'original_router'):  # a router that FastAPI keeps as a single lazy route

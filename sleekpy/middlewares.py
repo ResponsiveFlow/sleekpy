@@ -24,14 +24,14 @@ class SetCacheControlMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         response = await call_next(request)
         path = internal_path(request.url.path)
-        if path.startswith(f'/_nicegui/{__version__}/') \
-                and not path.startswith(f'/_nicegui/{__version__}/dynamic_resources/'):
+        if path.startswith(f'/_sleekpy/{__version__}/') \
+                and not path.startswith(f'/_sleekpy/{__version__}/dynamic_resources/'):
             response.headers['Cache-Control'] = core.app.config.cache_control_directives
         return response
 
 
 class InternalPathMiddleware:
-    """Serve the internal routes also below "/_sleekpy".
+    """Serve the internal routes also below "/_nicegui", which apps made for NiceGUI may use.
 
     It has to be the innermost middleware, so that the others see the path which was requested by the browser.
     """

@@ -184,7 +184,7 @@ class Element(Visibility):
         """
         path_ = Path(path)
         resource = register_resource(path_, max_time=path_.stat().st_mtime)
-        self._props['resource-path'] = f'/_nicegui/{__version__}/resources/{resource.key}'
+        self._props['resource-path'] = f'/_sleekpy/{__version__}/resources/{resource.key}'
 
     def add_dynamic_resource(self, name: str, function: Callable) -> None:
         """Add a dynamic resource to the element which returns the result of a function.
@@ -193,7 +193,7 @@ class Element(Visibility):
         :param function: function that returns the resource response
         """
         register_dynamic_resource(name, function)
-        self._props['dynamic-resource-path'] = f'/_nicegui/{__version__}/dynamic_resources'
+        self._props['dynamic-resource-path'] = f'/_sleekpy/{__version__}/dynamic_resources'
 
     def add_slot(self, name: str, template: str | None = None) -> Slot:
         """Add a slot to the element.
@@ -275,7 +275,7 @@ class Element(Visibility):
         if self._style:
             dict_['style'] = self._style
         if self._props:
-            dict_['props'] = self._props if core.app.config.legacy_names else {
+            dict_['props'] = self._props if not core.app.config.legacy_names else {
                 key: public_path(value) if isinstance(value, str) else value for key, value in self._props.items()
             }
         if slots := self._collect_slot_dict():

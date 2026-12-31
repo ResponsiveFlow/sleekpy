@@ -40,7 +40,7 @@ def run_with(
     session_middleware_kwargs: dict[str, Any] | None = None,
     show_welcome_message: bool = True,
     markdown: bool = False,
-    legacy_names: bool = True,
+    legacy_names: bool = False,
 ) -> None:
     """Run SleekPy with FastAPI.
 
@@ -68,7 +68,7 @@ def run_with(
     :param markdown: whether to serve a Markdown representation when a client sends ``Accept: text/markdown``
         (experimental, default: ``False``, can be overwritten per page)
     :param legacy_names: whether the browser also gets the names of NiceGUI, like the CSS class "nicegui-content" and URLs with "/_nicegui"
-        (default: ``True``, use ``False`` if the app does not rely on them)
+        (default: ``False``, use ``True`` for apps which come from NiceGUI and rely on them)
     """
     if app is core.app:
         raise ValueError(

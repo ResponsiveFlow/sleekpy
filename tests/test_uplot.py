@@ -5,11 +5,11 @@ from selenium.webdriver.common.action_chains import ActionChains
 from sleekpy import ui
 from sleekpy.testing import Screen
 
-CANVAS_SIZE = "(canvas => [canvas.width, canvas.height])(document.querySelector('.nicegui-uplot canvas'))"
-CHART = "getElement(document.querySelector('.nicegui-uplot')).chart"
+CANVAS_SIZE = "(canvas => [canvas.width, canvas.height])(document.querySelector('.sleekpy-uplot canvas'))"
+CHART = "getElement(document.querySelector('.sleekpy-uplot')).chart"
 CHART_FITS = '''(() => {
-    const host = document.querySelector('.nicegui-uplot').getBoundingClientRect();
-    const chart = document.querySelector('.nicegui-uplot .uplot').getBoundingClientRect();
+    const host = document.querySelector('.sleekpy-uplot').getBoundingClientRect();
+    const chart = document.querySelector('.sleekpy-uplot .uplot').getBoundingClientRect();
     return chart.right <= host.right + 1 && chart.bottom <= host.bottom + 1;
 })()'''
 
@@ -170,7 +170,7 @@ def test_redraw_when_keeping_scales(screen: Screen):
         ui.button('Update', on_click=lambda: setattr(plot, 'data', [[0, 1, 2], [2, 1, 0]]))
 
     def canvas_image() -> str:
-        return screen.selenium.execute_script('return document.querySelector(".nicegui-uplot canvas").toDataURL();')
+        return screen.selenium.execute_script('return document.querySelector(".sleekpy-uplot canvas").toDataURL();')
 
     screen.open('/')
     screen.wait_for_js(f'{CHART}.data[0].length', 3)
@@ -234,7 +234,7 @@ def test_legend_mounted_externally(screen: Screen):
     screen.open('/')
     # the legend table is moved out of the uPlot root into the external target
     screen.wait_for_js("document.querySelector('.legend-target table') !== null", True)
-    assert screen.selenium.execute_script("return document.querySelector('.nicegui-uplot .uplot table') === null")
+    assert screen.selenium.execute_script("return document.querySelector('.sleekpy-uplot .uplot table') === null")
     # with the legend gone (and no title), there is no chrome to reserve, so the canvas fills the whole card
     screen.wait_for_js(CANVAS_SIZE, [568, 168])
 
@@ -249,7 +249,7 @@ def test_dark_mode(screen: Screen):
 
     def mostly_light() -> bool:
         return screen.selenium.execute_script('''
-            const canvas = document.querySelector('.nicegui-uplot canvas');
+            const canvas = document.querySelector('.sleekpy-uplot canvas');
             if (!canvas) return false;
             const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
             let white = 0, black = 0;
