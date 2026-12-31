@@ -5,16 +5,13 @@ const QUASAR_PROPS = [
   "behavior",
   "display-value-html",
   "emit-value",
-  "hide-selected",
   "map-options",
   "max-values",
-  "new-value-mode",
   "option-disable",
   "option-label",
   "option-value",
   "options-html",
   "rules",
-  "use-input",
 ];
 const QUASAR_SLOTS = [
   "after-options",
@@ -33,7 +30,7 @@ export default {
     <component
       :is="needsQuasar ? 'q-select' : 'shadcn-select'"
       ref="qRef"
-      :options="filteredOptions"
+      :options="needsQuasar ? filteredOptions : options"
       :[quasarLabelProp]="$attrs.label + ' *'"
       @filter="filterFn"
       @popup-show="addClass"

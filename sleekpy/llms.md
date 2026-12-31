@@ -258,7 +258,7 @@ ui.button(icon='close', variant='ghost', size='icon').props('aria-label=Close')
 - When changing the background of a `ui.tooltip`, set the text color, too: `.classes('bg-green text-white')`.
 - Quasar's design props for fields (`outlined`, `filled`, `standout`, `borderless`) are unnecessary.
 - `ui.number` has stepper buttons; `.props('hide-controls')` hides them.
-- With some features a control is rendered by Quasar automatically and looks different: `ui.select` with `with_input` or `new_value_mode`; `ui.input`, `ui.textarea` and `ui.number` with the props `mask`, `rules` or `debounce`; `ui.slider` and `ui.range` with `marker-labels`. Avoid them if a uniform look matters more than the feature.
+- With some features a control is rendered by Quasar automatically and looks different: `ui.select` with slots for the options; `ui.input`, `ui.textarea` and `ui.number` with the props `mask`, `rules` or `debounce`; `ui.slider` and `ui.range` with `marker-labels`. Avoid them if a uniform look matters more than the feature.
 
 **Theme:** the default is black and white. `ui.colors(primary='#7c3aed')` (per page) or `app.colors(primary=...)` (app-wide) sets the primary color of all elements.
 For more, override the shadcn CSS variables (`--primary`, `--primary-foreground`, `--secondary`, `--accent`, `--muted`, `--destructive`, `--border`, `--ring`, `--radius`, …).

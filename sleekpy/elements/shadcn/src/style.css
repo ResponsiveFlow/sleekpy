@@ -151,6 +151,7 @@
     border: 0 solid var(--border);
   }
   [data-slot="input"],
+  input[data-slot="select-trigger"],
   [data-slot="input-clear"] {
     appearance: none;
     margin: 0;
@@ -161,7 +162,8 @@
     color: inherit;
     font: inherit;
   }
-  [data-slot="input"]:disabled {
+  [data-slot="input"]:disabled,
+  input[data-slot="select-trigger"]:disabled {
     opacity: 1 !important; /* the whole field is dimmed, but Quasar dims [disabled] with !important */
   }
   [data-slot="input"]::-webkit-search-cancel-button {

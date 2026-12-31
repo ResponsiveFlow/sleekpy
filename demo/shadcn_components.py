@@ -129,7 +129,7 @@ def page() -> None:
             ui.select(fruits, label='Segnaposto').props('placeholder="Scegli un frutto"')
             ui.select([f'Opzione {i}' for i in range(1, 51)], label='Lista lunga')
             ui.select(fruits, label='Disabilitata', value='pera').disable()
-            ui.select(fruits, label='Con ricerca (Quasar)', with_input=True)
+            ui.select(fruits, label='Con ricerca', with_input=True)
 
         with section('Textarea'), ui.grid(columns=2).classes('w-full gap-6 items-start'):
             ui.textarea('Messaggio', placeholder='Scrivi qui...').props('rows=3 counter maxlength=100')

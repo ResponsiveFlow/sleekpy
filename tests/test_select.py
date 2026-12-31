@@ -43,6 +43,39 @@ def test_select_with_input(screen: Screen):
     screen.should_not_contain('ABC', duration=0.5)
 
 
+def test_select_with_input_using_keyboard(screen: Screen):
+    @ui.page('/')
+    def page():
+        select = ui.select(['Austria', 'Italy', 'Spain'], value='Spain', with_input=True)
+        ui.label().bind_text_from(select, 'value', lambda v: f'value = {v}')
+
+    screen.open('/')
+    field = screen.find_by_tag('input')
+    field.click()
+    field.send_keys('it' + Keys.ENTER)  # replaces the text of the selection and selects the first match
+    screen.should_contain('value = Italy')
+    assert field.get_attribute('value') == 'Italy'
+
+    field.send_keys('xyz' + Keys.TAB)  # nothing matches, so the selection remains
+    screen.wait(0.5)
+    screen.should_contain('value = Italy')
+    assert field.get_attribute('value') == 'Italy'
+
+
+def test_adding_part_of_an_option_as_new_value(screen: Screen):
+    @ui.page('/')
+    def page():
+        select = ui.select(['Austria', 'Italy'], new_value_mode='add-unique')
+        ui.label().bind_text_from(select, 'value', lambda v: f'value = {v}')
+
+    screen.open('/')
+    screen.find_by_tag('input').send_keys('Aus')
+    screen.should_contain('Austria')
+    screen.find_by_tag('input').send_keys(Keys.ENTER)
+    screen.should_contain('value = Aus')
+    screen.should_not_contain('value = Austria')
+
+
 def test_replace_select(screen: Screen):
     @ui.page('/')
     def page():

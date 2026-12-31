@@ -184,7 +184,7 @@ doc.text('What still uses Quasar', '''
     | `ui.date_input`         | the props `mask`, `rules` and `debounce`                                                          |
     | `ui.time_input`         | the props `mask`, `rules` and `debounce`                                                          |
     | `ui.number`             | the props `mask`, `rules`, `debounce` and `autogrow`                                              |
-    | `ui.select`             | `with_input`, `new_value_mode`, slots for the options, and props like `behavior` and `max-values` |
+    | `ui.select`             | slots for the options, and props like `behavior` and `max-values`                                 |
     | `ui.radio`              | the props `type=checkbox` and `type=toggle`                                                       |
     | `ui.pagination`         | a custom slot `ellipsis`                                                                          |
     | `ui.spinner`            | all types except "default"                                                                        |

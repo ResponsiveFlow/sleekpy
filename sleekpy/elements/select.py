@@ -29,8 +29,9 @@ class Select(LabelElement, ValidationElement[Any], ChoiceElement, DisableableEle
                  ) -> None:
         """Dropdown Selection
 
-        This element is based on the `shadcn-vue select <https://www.shadcn-vue.com/docs/components/select>`_.
-        With ``with_input``, ``new_value_mode`` or slots for customizing the options it is still rendered
+        This element is based on the `shadcn-vue select <https://www.shadcn-vue.com/docs/components/select>`_
+        and, with an input field, on the `combobox <https://www.shadcn-vue.com/docs/components/combobox>`_.
+        With slots for customizing the options it is still rendered
         by Quasar's `QSelect <https://quasar.dev/vue-components/select>`_ component.
 
         The options can be specified as a list of values, or as a dictionary mapping values to labels.

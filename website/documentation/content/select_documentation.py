@@ -12,8 +12,7 @@ def main_demo() -> None:
 @doc.demo('Search-as-you-type', '''
     You can activate `with_input` to get a text input with autocompletion.
     The options will be filtered as you type.
-
-    Note that a select with text input is still rendered by Quasar and looks different from the others.
+    Press Enter to select the highlighted one.
 ''')
 def search_as_you_type():
     continents = [
