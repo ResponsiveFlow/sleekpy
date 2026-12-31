@@ -47,7 +47,7 @@ Environment variables like `NICEGUI_STORAGE_PATH`, an existing storage folder `.
 
 "On Air" is not available.
 
-The documentation of SleekPy is not written yet. For everything except the look, the [documentation of NiceGUI](https://nicegui.io/documentation) applies.
+The guides are part of the website: start it as described above and open http://localhost:8090/docs. For topics they don't cover, the [documentation of NiceGUI](https://nicegui.io/documentation) applies to everything except the look.
 
 Components which are not redrawn yet are still rendered by [Quasar](https://quasar.dev).
 
