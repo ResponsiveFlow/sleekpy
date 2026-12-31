@@ -31,16 +31,24 @@ const atPageEdge = computed(() => !!props.position && !fixed.value);
 
 // Quasar places a fixed banner between the header, footer and drawers of the layout
 const QPageSticky = resolveComponent("q-page-sticky");
+// a banner at the side fits between those at the top and bottom, so that none covers the button of another
+const SIDE_STYLE = {
+  marginTop: "var(--sleekpy-banner-top, 0px)",
+  marginBottom: "var(--sleekpy-banner-bottom, 0px)",
+  height: "calc(100% - var(--sleekpy-banner-top, 0px) - var(--sleekpy-banner-bottom, 0px))",
+};
 const InPlace = (_, { slots }) => slots.default();
 
 // the page makes room for the banner, also when it wraps or is hidden
 const bar = useTemplateRef("bar");
 let page = null;
 let padding = null;
+let variable = null;
 let observer = null;
 function release() {
   observer?.disconnect();
   page?.style.removeProperty(padding);
+  page?.style.removeProperty(variable);
   observer = page = null;
 }
 function reserve() {
@@ -48,10 +56,12 @@ function reserve() {
   page = props.position ? bar.value.closest(".q-page") : null;
   if (!page) return;
   padding = `padding-${props.position}`;
+  variable = `--sleekpy-banner-${props.position}`;
   if (atPageEdge.value) page.style.position = "relative";
   observer = new ResizeObserver(() => {
     const size = vertical.value ? bar.value.offsetWidth : bar.value.offsetHeight;
     page.style.setProperty(padding, `${size}px`);
+    if (fixed.value) page.style.setProperty(variable, `${size}px`);
   });
   observer.observe(bar.value);
 }
@@ -104,11 +114,12 @@ onUpdated(() => {
       ref="bar"
       v-bind="$attrs"
       data-slot="banner"
+      :style="vertical && SIDE_STYLE"
       :data-variant="variant in VARIANTS ? variant : 'default'"
       :class="[
         atPageEdge ? ['sk:absolute sk:inset-x-0', position === 'top' ? 'sk:top-0' : 'sk:bottom-0'] : 'sk:relative',
         'sk:box-border sk:flex sk:items-center sk:justify-center sk:py-2 sk:text-sm',
-        vertical ? 'sk:h-full sk:min-w-10 sk:[writing-mode:vertical-rl]' : 'sk:min-h-10 sk:w-full',
+        vertical ? 'sk:min-w-10 sk:[writing-mode:vertical-rl]' : 'sk:min-h-10 sk:w-full',
         // the text stays centered next to the button
         closable ? 'sk:px-12' : 'sk:px-4', // along the text, i.e. above and below it if it is vertical
         VARIANTS[variant] ?? VARIANTS.default,

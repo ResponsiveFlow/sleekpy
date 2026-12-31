@@ -1,6 +1,7 @@
 from typing import Literal
 
 import pytest
+from selenium.webdriver.common.by import By
 
 from sleekpy import ui
 from sleekpy.testing import Screen
@@ -105,3 +106,17 @@ def test_remembering_that_the_banner_was_closed(screen: Screen, remember: Litera
         screen.wait(4)
         screen.open('/')
         screen.should_contain('Version 2 is out.')
+
+
+def test_banners_at_all_edges_can_be_closed(screen: Screen):
+    @ui.page('/')
+    def page():
+        for position in ('left', 'right', 'top', 'bottom'):
+            ui.banner(f'At the {position}', position=position, sticky=True, closable=True)
+
+    screen.open('/')
+    screen.wait(0.5)
+    for position in ('left', 'right', 'top', 'bottom'):  # a click fails if another banner covers the button
+        screen.find(f'At the {position}').find_element(
+            By.XPATH, './ancestor::*[@data-slot="banner"]//button[@aria-label="Close"]').click()
+        screen.should_not_contain(f'At the {position}')

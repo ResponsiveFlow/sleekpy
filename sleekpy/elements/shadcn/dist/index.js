@@ -269,53 +269,58 @@ se = ["data-variant"], ce = {
 			bottom: "sk:border-t",
 			left: "sk:border-r",
 			right: "sk:border-l"
-		}, d = Q(() => n.position === "left" || n.position === "right"), f = Q(() => d.value || !!n.position && n.sticky), p = Q(() => !!n.position && !f.value), m = A("q-page-sticky"), g = (e, { slots: t }) => t.default(), v = V("bar"), y = null, S = null, T = null;
-		function E() {
-			T?.disconnect(), y?.style.removeProperty(S), T = y = null;
+		}, d = Q(() => n.position === "left" || n.position === "right"), f = Q(() => d.value || !!n.position && n.sticky), p = Q(() => !!n.position && !f.value), m = A("q-page-sticky"), g = {
+			marginTop: "var(--sleekpy-banner-top, 0px)",
+			marginBottom: "var(--sleekpy-banner-bottom, 0px)",
+			height: "calc(100% - var(--sleekpy-banner-top, 0px) - var(--sleekpy-banner-bottom, 0px))"
+		}, v = (e, { slots: t }) => t.default(), y = V("bar"), S = null, T = null, E = null, O = null;
+		function M() {
+			O?.disconnect(), S?.style.removeProperty(T), S?.style.removeProperty(E), O = S = null;
 		}
-		function O() {
-			E(), (y = n.position ? v.value.closest(".q-page") : null) && (S = `padding-${n.position}`, p.value && (y.style.position = "relative"), T = new ResizeObserver(() => {
-				let e = d.value ? v.value.offsetWidth : v.value.offsetHeight;
-				y.style.setProperty(S, `${e}px`);
-			}), T.observe(v.value));
+		function N() {
+			M(), (S = n.position ? y.value.closest(".q-page") : null) && (T = `padding-${n.position}`, E = `--sleekpy-banner-${n.position}`, p.value && (S.style.position = "relative"), O = new ResizeObserver(() => {
+				let e = d.value ? y.value.offsetWidth : y.value.offsetHeight;
+				S.style.setProperty(T, `${e}px`), f.value && S.style.setProperty(E, `${e}px`);
+			}), O.observe(y.value));
 		}
-		W(() => [n.position, n.sticky], O, { flush: "post" }), b(E);
-		let M = D(!1), N = () => `sleekpy-banner:${n.text || v.value.textContent.trim()}`, F = () => n.remember === "session" ? sessionStorage : localStorage;
-		function I() {
+		W(() => [n.position, n.sticky], N, { flush: "post" }), b(M);
+		let F = D(!1), I = () => `sleekpy-banner:${n.text || y.value.textContent.trim()}`, R = () => n.remember === "session" ? sessionStorage : localStorage;
+		function z() {
 			if (n.remember) try {
-				F().setItem(N(), Date.now());
+				R().setItem(I(), Date.now());
 			} catch {}
 			r("close");
 		}
 		return x(() => {
-			M.value = function() {
+			F.value = function() {
 				if (!n.remember) return !1;
 				try {
-					let e = Number(F().getItem(N()));
+					let e = Number(R().getItem(I()));
 					return e > 0 && (n.remember === "session" || Date.now() - e < n.remember * 864e5);
 				} catch {
 					return !1;
 				}
-			}(), M.value && r("remembered"), O();
+			}(), F.value && r("remembered"), N();
 		}), C(() => {
-			v.value.classList.contains("hidden") && (M.value = !1);
+			y.value.classList.contains("hidden") && (F.value = !1);
 		}), (t, n) => {
 			let r = A("q-icon");
-			return w(), i(j(f.value ? L(m) : g), {
+			return w(), i(j(f.value ? L(m) : v), {
 				position: e.position,
 				expand: f.value,
 				class: _(f.value && "sk:z-10")
 			}, {
 				default: G(() => [K(s("div", h({
 					ref_key: "bar",
-					ref: v
+					ref: y
 				}, t.$attrs, {
 					"data-slot": "banner",
+					style: d.value && g,
 					"data-variant": e.variant in c ? e.variant : "default",
 					class: [
 						p.value ? ["sk:absolute sk:inset-x-0", e.position === "top" ? "sk:top-0" : "sk:bottom-0"] : "sk:relative",
 						"sk:box-border sk:flex sk:items-center sk:justify-center sk:py-2 sk:text-sm",
-						d.value ? "sk:h-full sk:min-w-10 sk:[writing-mode:vertical-rl]" : "sk:min-h-10 sk:w-full",
+						d.value ? "sk:min-w-10 sk:[writing-mode:vertical-rl]" : "sk:min-h-10 sk:w-full",
 						e.closable ? "sk:px-12" : "sk:px-4",
 						c[e.variant] ?? c.default,
 						e.variant === "outline" && (l[e.position] ?? "sk:border-b")
@@ -336,7 +341,7 @@ se = ["data-variant"], ce = {
 					"aria-label": "Close",
 					"data-slot": "banner-close",
 					class: _([d.value ? "sk:top-2 sk:right-1.5" : "sk:top-1.5 sk:right-2", "sk:absolute sk:m-0 sk:flex sk:size-7 sk:cursor-pointer sk:items-center sk:justify-center sk:rounded-md sk:border-0 sk:bg-transparent sk:p-0 sk:text-inherit sk:opacity-70 sk:outline-none sk:hover:opacity-100 sk:focus-visible:opacity-100 sk:focus-visible:ring-3 sk:focus-visible:ring-ring/50"]),
-					onClick: I
+					onClick: z
 				}, [...n[0] ||= [s("svg", {
 					class: "sk:size-4",
 					viewBox: "0 0 24 24",
@@ -346,7 +351,7 @@ se = ["data-variant"], ce = {
 					"stroke-linecap": "round",
 					"stroke-linejoin": "round",
 					"aria-hidden": "true"
-				}, [s("path", { d: "M18 6 6 18" }), s("path", { d: "m6 6 12 12" })], -1)]], 2)) : a("", !0)], 16, se), [[U, !M.value]])]),
+				}, [s("path", { d: "M18 6 6 18" }), s("path", { d: "m6 6 12 12" })], -1)]], 2)) : a("", !0)], 16, se), [[U, !F.value]])]),
 				_: 3
 			}, 8, [
 				"position",
