@@ -23,6 +23,7 @@ from .elements import shadcn
 from .favicon import get_favicon_url
 from .javascript_request import JavaScriptRequest
 from .logging import log
+from .names import LEGACY_INTERNAL_PATH, public_path
 from .observables import ObservableDict
 from .outbox import Outbox
 from .sub_pages_router import SubPagesRouter
@@ -113,7 +114,6 @@ class Client:
         self._connected = asyncio.Event()
         self._deleted_event = asyncio.Event()
         self.environ: dict[str, Any] | None = None
-        self.on_air = False
         self._num_connections: defaultdict[str, int] = defaultdict(int)
         self._delete_tasks: dict[str, asyncio.Task] = {}
         self._deleted = False
@@ -127,12 +127,12 @@ class Client:
         self.outbox = Outbox(self)
 
         if self._request is not None:
-            self._request.scope['nicegui_page_path'] = self.page.path
+            self._request.scope['sleekpy_page_path'] = self.page.path
 
-        with Element('q-layout', _client=self).props('view="hhh lpr fff"').classes('nicegui-layout') as self.layout:
+        with Element('q-layout', _client=self).props('view="hhh lpr fff"').classes('sleekpy-layout') as self.layout:
             with Element('q-page-container') as self.page_container:
                 with Element('q-page'):
-                    self.content = Element('div').classes('nicegui-content')
+                    self.content = Element('div').classes('sleekpy-content')
 
         self.title: str | None = None
         self.status_code: int = 200
@@ -161,8 +161,8 @@ class Client:
     def ip(self) -> str:
         """The IP address of the client.
 
-        *Updated in version 2.0.0: The IP address is available even before the client connects.*
-        *Updated in version 3.0.0: The IP address is always defined (never ``None``).*
+        The IP address is available even before the client connects.
+        The IP address is always defined (never ``None``).
         """
         return self.request.client.host if self.request.client is not None else ''
 
@@ -206,7 +206,7 @@ class Client:
             return Response(
                 content='\n\n'.join(parts),
                 status_code=status_code,
-                headers={'Cache-Control': 'no-store', 'X-NiceGUI-Content': 'page'},
+                headers=_get_headers(),
                 media_type='text/markdown; charset=utf-8',
                 background=BackgroundTask(self.delete),
             )
@@ -235,6 +235,8 @@ class Client:
             context={
                 'request': request,
                 'version': __version__,
+                'internal_path': public_path(LEGACY_INTERNAL_PATH),
+                'legacy_names': core.app.config.legacy_names,
                 # JSON escapes for the characters that would break the template literal; str.replace beats str.translate
                 'elements': elements.replace('<', '\\u003c').replace('`', '\\u0060').replace('$', '\\u0024'),
                 'head_html': self.head_html,
@@ -263,7 +265,7 @@ class Client:
                 'socket_io_js_transports': core.app.config.socket_io_js_transports,
             },
             status_code=status_code,
-            headers={'Cache-Control': 'no-store', 'X-NiceGUI-Content': 'page'},
+            headers=_get_headers(),
         )
 
     def resolve_title(self) -> str:
@@ -299,11 +301,11 @@ class Client:
         Otherwise, the JavaScript code is executed without waiting for a response.
 
         Obviously the JavaScript code is only executed after the client is connected.
-        Internally, ``await client.connected()`` is called before the JavaScript code is executed (*since version 3.0.0*).
+        Internally, ``await client.connected()`` is called before the JavaScript code is executed.
         This might delay the execution of the JavaScript code and is not covered by the ``timeout`` parameter.
 
-        *Updated in version 3.17.0: Awaiting the response resolves with ``None`` when the client has been deleted,
-        e.g. because the browser tab was closed.*
+        Awaiting the response resolves with ``None`` when the client has been deleted,
+        e.g. because the browser tab was closed.
 
         :param code: JavaScript code to run
         :param timeout: timeout in seconds (default: 1.0)
@@ -355,7 +357,7 @@ class Client:
 
         The callback can be synchronous or asynchronous and has an optional parameter of ``sleekpy.Client``.
 
-        *Updated in version 3.0.0: The handler is also called when a client reconnects.*
+        The handler is also called when a client reconnects.
         """
         self.disconnect_handlers.append(helpers.normalize_lifecycle_handler(handler, 'client.on_disconnect()'))
 
@@ -363,8 +365,6 @@ class Client:
         """Add a callback to be invoked when the client is deleted.
 
         The callback can be synchronous or asynchronous and has an optional parameter of ``sleekpy.Client``.
-
-        *Added in version 3.0.0*
         """
         self.delete_handlers.append(helpers.normalize_lifecycle_handler(handler, 'client.on_delete()'))
 
@@ -397,7 +397,7 @@ class Client:
                                document_id: str, next_message_id: int | str | None) -> None:
         """Register the socket, create the tab storage and invoke connect handlers.
 
-        Both transports (local Socket.IO and On Air) call this after ``accept_handshake`` succeeded.
+        This is called after ``accept_handshake`` succeeded.
         (For internal use only.)
         """
         self.tab_id = tab_id
@@ -579,6 +579,13 @@ class Client:
 def _is_prefetch(request: Request) -> bool:
     purpose = (request.headers.get('Sec-Purpose') or request.headers.get('Purpose') or '').lower()
     return 'prefetch' in purpose and 'prerender' not in purpose
+
+
+def _get_headers() -> dict[str, str]:
+    headers = {'Cache-Control': 'no-store', 'X-SleekPy-Content': 'page'}
+    if core.app.config.legacy_names:
+        headers['X-NiceGUI-Content'] = 'page'
+    return headers
 
 
 def _did_user_request_markdown(request: Request) -> bool:

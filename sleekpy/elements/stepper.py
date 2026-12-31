@@ -6,7 +6,7 @@ from .mixins.value_element import ValueElement
 from .step import Step
 
 
-class Stepper(ValueElement[str | Step | None], default_classes='nicegui-stepper'):
+class Stepper(ValueElement[str | Step | None], default_classes='sleekpy-stepper'):
 
     @resolve_defaults
     def __init__(self, *,

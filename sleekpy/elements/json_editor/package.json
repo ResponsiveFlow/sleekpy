@@ -1,7 +1,7 @@
 {
-  "name": "nicegui-json-editor-bundle",
+  "name": "sleekpy-json-editor-bundle",
   "version": "1.0.0",
-  "description": "JSON Editor bundling for NiceGUI",
+  "description": "JSON Editor bundling for SleekPy",
   "private": true,
   "type": "module",
   "scripts": {

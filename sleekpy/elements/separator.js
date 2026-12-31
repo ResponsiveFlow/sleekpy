@@ -1,1 +1,1 @@
-export { Separator as default } from "nicegui-shadcn";
+export { Separator as default } from "sleekpy-shadcn";

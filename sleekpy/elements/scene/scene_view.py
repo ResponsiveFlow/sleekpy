@@ -14,7 +14,7 @@ from ..mixins.cancelable_wait_element import CancelableWaitElement
 from .scene import Scene, SceneCamera
 
 
-class SceneView(CancelableWaitElement, component='scene_view.js', default_classes='nicegui-scene-view'):
+class SceneView(CancelableWaitElement, component='scene_view.js', default_classes='sleekpy-scene-view'):
     # NOTE: The ESM is already registered in scene.py.
 
     @resolve_defaults
@@ -41,8 +41,8 @@ class SceneView(CancelableWaitElement, component='scene_view.js', default_classe
         :param height: height of the canvas
         :param camera: camera definition, either an instance of ``ui.scene.perspective_camera`` (default) or ``ui.scene.orthographic_camera``
         :param on_click: callback to execute when a 3D object is clicked
-        :param fps: target frame rate for the scene view in frames per second (default: 20, *added in version 3.2.0*)
-        :param show_stats: whether to show performance stats (default: ``False``, *added in version 3.2.0*)
+        :param fps: target frame rate for the scene view in frames per second (default: 20)
+        :param show_stats: whether to show performance stats (default: ``False``)
         """
         super().__init__()
         self._props['width'] = width
@@ -84,12 +84,12 @@ class SceneView(CancelableWaitElement, component='scene_view.js', default_classe
     async def initialized(self) -> None:
         """Wait until the scene is initialized.
 
-        *Updated in version 3.17.0: Awaiting scene view initialization cancels the awaiting task
-        when the scene view is deleted, e.g. because the client disconnected.*
+        Awaiting scene view initialization cancels the awaiting task
+        when the scene view is deleted, e.g. because the client disconnected.
 
-        *Updated in version 3.19.0: Raises a ``RuntimeError`` if the browser could not create a WebGL renderer.*
+        Raises a ``RuntimeError`` if the browser could not create a WebGL renderer.
 
-        *Updated in version 4.1.0: Raises a ``RuntimeError`` if the scene is deleted before the scene view is initialized.*
+        Raises a ``RuntimeError`` if the scene is deleted before the scene view is initialized.
         """
         if not self._scene.is_deleted:
             await self._wait_for(self._settled_event)

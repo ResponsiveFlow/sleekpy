@@ -1,1 +1,1 @@
-export { BreadcrumbItem as default } from "nicegui-shadcn";
+export { BreadcrumbItem as default } from "sleekpy-shadcn";

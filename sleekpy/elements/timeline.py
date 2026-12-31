@@ -28,7 +28,7 @@ class Timeline(Element):
         self._props.set_optional('color', color)
 
 
-class TimelineEntry(IconElement, default_classes='nicegui-timeline-entry'):
+class TimelineEntry(IconElement, default_classes='sleekpy-timeline-entry'):
 
     @resolve_defaults
     def __init__(self,

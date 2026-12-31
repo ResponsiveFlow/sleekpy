@@ -14,8 +14,6 @@ class Navigate:
     """Navigation functions
 
     These functions allow you to navigate within the browser history and to external URLs.
-
-    *Added in version 2.0.0*
     """
 
     def __init__(self) -> None:
@@ -85,8 +83,6 @@ class History:
 
         See JavaScript's `pushState <https://developer.mozilla.org/en-US/docs/Web/API/History/pushState>`_ for more information.
 
-        *Added in version 2.13.0*
-
         :param url: relative or absolute URL
         """
         run_javascript(f'history.pushState({{}}, "", {json.dumps(url)});')
@@ -95,8 +91,6 @@ class History:
         """Replace the current URL in the browser history.
 
         See JavaScript's `replaceState <https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState>`_ for more information.
-
-        *Added in version 2.13.0*
 
         :param url: relative or absolute URL
         """

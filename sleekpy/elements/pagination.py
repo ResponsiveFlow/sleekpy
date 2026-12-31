@@ -18,9 +18,9 @@ class Pagination(BoundedValueElement[int | None, int], DisableableElement, compo
         with the interface of Quasar's `QPagination <https://quasar.dev/vue-components/pagination>`_ component.
         With many pages, use ``.props('max-pages=7')`` to show only the pages around the current one.
 
-        *Updated in version 4.2.0: The value is kept inside the bounds.
+        The value is kept inside the bounds.
         A page outside ``min`` and ``max`` is clamped to the nearest bound,
-        whether it comes from the constructor, an assignment, a binding or a change of the bounds.*
+        whether it comes from the constructor, an assignment, a binding or a change of the bounds.
 
         :param min: minimum page number
         :param max: maximum page number

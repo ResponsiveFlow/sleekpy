@@ -1,7 +1,7 @@
 {
-  "name": "nicegui-leaflet-bundle",
+  "name": "sleekpy-leaflet-bundle",
   "version": "1.0.0",
-  "description": "Leaflet bundling for NiceGUI",
+  "description": "Leaflet bundling for SleekPy",
   "private": true,
   "type": "module",
   "scripts": {

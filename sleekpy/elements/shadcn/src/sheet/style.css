@@ -41,12 +41,12 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--nicegui-default-gap);
+    gap: var(--sleekpy-default-gap);
     box-sizing: border-box;
     width: 100%;
     max-width: 100%;
     border-radius: calc(var(--radius) + 4px);
-    padding: var(--nicegui-default-padding);
+    padding: var(--sleekpy-default-padding);
     overflow: auto;
     overscroll-behavior: contain;
     background: var(--popover);
@@ -61,7 +61,7 @@
       width: 24rem;
     }
     &:has(+ [data-slot="sheet-handle"]) {
-      padding-top: calc(var(--nicegui-default-padding) + 0.5rem);
+      padding-top: calc(var(--sleekpy-default-padding) + 0.5rem);
     }
   }
 

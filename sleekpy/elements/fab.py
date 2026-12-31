@@ -24,8 +24,6 @@ class Fab(ValueElement[bool], LabelElement, IconElement, BackgroundColorElement,
         A floating action button that can be used to trigger an action.
         This element is based on Quasar's `QFab <https://quasar.dev/vue-components/floating-action-button#qfab-api>`_ component.
 
-        *Added in version 2.22.0*
-
         :param icon: icon to be displayed on the FAB
         :param value: whether the FAB is already opened (default: ``False``)
         :param label: optional label for the FAB
@@ -65,8 +63,6 @@ class FabAction(LabelElement, IconElement, BackgroundColorElement, DisableableEl
 
         An action that can be added to a floating action button (FAB).
         This element is based on Quasar's `QFabAction <https://quasar.dev/vue-components/floating-action-button#qfabaction-api>`_ component.
-
-        *Added in version 2.22.0*
 
         :param icon: icon to be displayed on the action button
         :param label: optional label for the action button

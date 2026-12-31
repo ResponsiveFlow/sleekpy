@@ -10,7 +10,7 @@ import {
   THREE,
   TWEEN,
   Stats,
-} from "nicegui-scene";
+} from "sleekpy-scene";
 
 async function get_object(objects, object_id) {
   const object = objects.get(object_id);

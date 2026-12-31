@@ -77,8 +77,6 @@ class DecorationElement(Element):
         an inverted or negative offset, an empty mark range) is rejected with a ``ValueError`` on assignment;
         one that slips in through an in-place change is skipped with a warning when it is sent.
         Whether it fits the document is decided in the browser, which warns and skips just that spec.
-
-        *Added in version 3.17.0*
         """
         return self._props['decorations']
 

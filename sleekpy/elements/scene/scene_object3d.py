@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Literal, Self
 from ... import binding
 from ...awaitable_response import AwaitableResponse
 from ...dependencies import register_library
+from ...names import public_path
 from ...version import __version__
 
 if TYPE_CHECKING:
@@ -91,7 +92,9 @@ class Object3D:
         self.scene.stack.pop()
 
     def _create(self) -> None:
-        self.scene.run_method('create', self._component_url, self.id, self.parent.id, self.wireframe, *self.args)
+        assert self._component_url is not None
+        self.scene.run_method('create', public_path(self._component_url),
+                              self.id, self.parent.id, self.wireframe, *self.args)
 
     def _name(self) -> None:
         self.scene.run_method('name', self.id, self.name)
@@ -185,7 +188,7 @@ class Object3D:
         :param r_z: rotation around the z axis in radians
         :param order: Euler rotation order: lowercase like ``'xyz'`` for rotations about the fixed world axes,
             uppercase like ``'XYZ'`` for rotations about the rotating object axes as in Three.js
-            (default: ``'xyz'``, *added in version 3.19.0*)
+            (default: ``'xyz'``)
         """
         sx, cx = math.sin(r_x), math.cos(r_x)
         sy, cy = math.sin(r_y), math.cos(r_y)
@@ -224,7 +227,7 @@ class Object3D:
         :param r_z: rotation around the z axis in radians
         :param order: Euler rotation order: lowercase like ``'xyz'`` for rotations about the fixed world axes,
             uppercase like ``'XYZ'`` for rotations about the rotating object axes as in Three.js
-            (default: ``'xyz'``, *added in version 3.19.0*)
+            (default: ``'xyz'``)
         """
         return self.rotate_R(self.rotation_matrix_from_euler(r_x, r_y, r_z, order))
 
@@ -283,8 +286,6 @@ class Object3D:
 
         But note that scaling is not preserved.
         If either the parent or the object itself is scaled, the object shape and position can change.
-
-        *Added in version 2.7.0*
         """
         self.detach()
         self.parent = parent
@@ -308,8 +309,6 @@ class Object3D:
 
         But note that scaling is not preserved.
         If either the parent or the object itself is scaled, the object shape and position can change.
-
-        *Added in version 2.7.0*
         """
         self._move_out_of_parent(self.parent)
         self.parent = self.scene.stack[0]
@@ -328,7 +327,6 @@ class Object3D:
     def children(self) -> list[Object3D]:
         """List of children of the object.
 
-        *Added in version 2.4.0*
         """
         return [object for object in self.scene.objects.values() if object.parent == self]
 
@@ -336,7 +334,6 @@ class Object3D:
     def ancestors(self) -> list[Object3D]:
         """List of ancestors of the object, from the direct parent up to the root.
 
-        *Added in version 3.16.0*
         """
         ancestors: list[Object3D] = []
         parent = self.parent
@@ -364,8 +361,6 @@ class Object3D:
         Once the scene is initialized, the client dispatches the call only after the object has been created.
         When awaiting a result right after creating an object with a slow-loading component
         (e.g. a large glTF model), you may need to increase the ``timeout``.
-
-        *Added in version 3.16.0*
 
         :param name: name of the method
         :param \*args: arguments to pass to the method

@@ -4,7 +4,7 @@ from ..element import Element
 from .label import Label
 
 
-class Log(Element, component='log.js', default_classes='nicegui-log'):
+class Log(Element, component='log.js', default_classes='sleekpy-log'):
 
     def __init__(self, max_lines: int | None = None) -> None:
         """Log View
@@ -23,9 +23,9 @@ class Log(Element, component='log.js', default_classes='nicegui-log'):
         """Add a new line to the log.
 
         :param line: the line to add (can contain line breaks)
-        :param classes: classes to apply to the line (*added in version 2.18.0*)
-        :param style: style to apply to the line (*added in version 2.18.0*)
-        :param props: props to apply to the line (*added in version 2.18.0*)
+        :param classes: classes to apply to the line
+        :param style: style to apply to the line
+        :param props: props to apply to the line
         """
         for text in str(line).splitlines():
             with self:

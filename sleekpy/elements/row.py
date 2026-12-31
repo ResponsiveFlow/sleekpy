@@ -3,7 +3,7 @@ from typing import Literal
 from .mixins.sortable_element import SortableElement
 
 
-class Row(SortableElement, default_classes='nicegui-row'):
+class Row(SortableElement, default_classes='sleekpy-row'):
 
     def __init__(self, *,
                  wrap: bool = True,

@@ -14,7 +14,7 @@ from ...events import (
 )
 
 
-class Xterm(Element, component='xterm.js', esm={'nicegui-xterm': 'dist'}):
+class Xterm(Element, component='xterm.js', esm={'sleekpy-xterm': 'dist'}):
 
     @resolve_defaults
     def __init__(self,
@@ -28,14 +28,12 @@ class Xterm(Element, component='xterm.js', esm={'nicegui-xterm': 'dist'}):
         This element is a wrapper around `xterm.js <https://github.com/xtermjs/xterm.js>`_ to emulate a terminal.
         Note: This element provides only a front-end component without an underlying shell.
 
-        *Added in version 3.1.0*
-
         :param options: A dictionary of options to configure the terminal, see the
                         `xterm.js documentation <https://xtermjs.org/docs/api/terminal/classes/terminal/#constructor>`_.
-        :param on_bell: Optional callback to be invoked when the terminal's bell is triggered (*added in version 3.10.0*).
-        :param on_data: Optional callback to be invoked when the user types or pastes into the terminal (*added in version 3.10.0*).
+        :param on_bell: Optional callback to be invoked when the terminal's bell is triggered.
+        :param on_data: Optional callback to be invoked when the user types or pastes into the terminal.
                         In a typical setup, this should be passed on to the backing pty.
-        :param on_resize: Optional callback to be invoked when the terminal is resized (*added in version 3.10.0*).
+        :param on_resize: Optional callback to be invoked when the terminal is resized.
         """
         super().__init__()
         self.add_resource(Path(__file__).parent / 'dist')
@@ -85,7 +83,6 @@ class Xterm(Element, component='xterm.js', esm={'nicegui-xterm': 'dist'}):
     def on_resize(self, callback: Handler[XtermResizeEventArguments]) -> Self:
         """Add a callback to be invoked when the terminal is resized.
 
-        *Added in version 3.10.0*
         """
         def handle_resize(e: GenericEventArguments) -> None:
             args = XtermResizeEventArguments(sender=self, client=self.client, cols=e.args['cols'], rows=e.args['rows'])

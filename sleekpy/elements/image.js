@@ -24,7 +24,7 @@ export default {
   },
   methods: {
     compute_src() {
-      const suffix = this.t ? (this.src.includes("?") ? "&" : "?") + "_nicegui_t=" + this.t : "";
+      const suffix = this.t ? (this.src.includes("?") ? "&" : "?") + "_sleekpy_t=" + this.t : "";
       this.computed_src = (this.src.startsWith("/") ? window.path_prefix : "") + this.src + suffix;
     },
   },

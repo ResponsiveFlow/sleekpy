@@ -108,7 +108,7 @@ async def cpu_bound(callback: Callable[P, R], *args: P.args, **kwargs: P.kwargs)
     ("spawn" by default, "fork", "forkserver", or ``None`` to inherit the platform default) before the app starts up.
 
     Raises ``asyncio.CancelledError`` when the call is cancelled or the app has shut down
-    (*updated in version 4.0.0*: before it returned ``None`` in these cases and while the app was shutting down).
+    (before it returned ``None`` in these cases and while the app was shutting down).
     """
     global process_pool  # pylint: disable=global-statement # noqa: PLW0603
 
@@ -134,7 +134,7 @@ async def io_bound(callback: Callable[P, R], *args: P.args, **kwargs: P.kwargs) 
     """Run an I/O-bound function in a separate thread.
 
     Raises ``asyncio.CancelledError`` when the call is cancelled or the app has shut down
-    (*updated in version 4.0.0*: before it returned ``None`` in these cases and while the app was shutting down).
+    (before it returned ``None`` in these cases and while the app was shutting down).
     """
     return await _run(thread_pool, callback, *args, **kwargs)
 

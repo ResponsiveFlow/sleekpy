@@ -25,6 +25,7 @@ from .dependencies import (
 )
 from .elements.mixins.visibility import Visibility
 from .event_listener import EventListener
+from .names import public_path, with_legacy
 from .props import Props
 from .slot import Slot
 from .style import Style
@@ -270,11 +271,13 @@ class Element(Visibility):
         if self._text is not None:
             dict_['text'] = self._text
         if self._classes:
-            dict_['class'] = self._classes
+            dict_['class'] = with_legacy(self._classes)
         if self._style:
             dict_['style'] = self._style
         if self._props:
-            dict_['props'] = self._props
+            dict_['props'] = self._props if core.app.config.legacy_names else {
+                key: public_path(value) if isinstance(value, str) else value for key, value in self._props.items()
+            }
         if slots := self._collect_slot_dict():
             dict_['slots'] = slots
         if children := self.default_slot.children:
@@ -306,7 +309,7 @@ class Element(Visibility):
 
         :param add: whitespace-delimited string of classes
         :param remove: whitespace-delimited string of classes to remove from the element
-        :param toggle: whitespace-delimited string of classes to toggle (*added in version 2.7.0*)
+        :param toggle: whitespace-delimited string of classes to toggle
         :param replace: whitespace-delimited string of classes to use instead of existing ones
         """
         cls._default_classes = Classes.update_list(cls._default_classes, add, remove, toggle, replace)
@@ -409,7 +412,7 @@ class Element(Visibility):
         Note that the arguments ``throttle``, ``leading_events``, and ``trailing_events`` are only relevant
         when emitting events to the server.
 
-        *Updated in version 2.18.0: Both handlers can be specified at the same time.*
+        Both handlers can be specified at the same time.
 
         :param type: name of the event (e.g. "click", "mousedown", or "update:model-value")
         :param handler: callback that is called upon occurrence of the event
@@ -648,6 +651,6 @@ class Element(Visibility):
     def html_id(self) -> str:
         """The ID of the element in the HTML DOM.
 
-        *Added in version 2.16.0*, *updated in version 4.0.0*: ``ng-<id>`` instead of ``c<id>``
+       , ``ng-<id>`` instead of ``c<id>``
         """
         return f'ng-{self.id}'

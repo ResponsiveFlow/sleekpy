@@ -1,4 +1,4 @@
-import { apply_material, THREE, STLLoader } from "nicegui-scene";
+import { apply_material, THREE, STLLoader } from "sleekpy-scene";
 
 const stl_loader = new STLLoader();
 

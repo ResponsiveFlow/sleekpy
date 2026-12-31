@@ -28,7 +28,7 @@ def pytest_configure(config: pytest.Config) -> None:
     global DOWNLOAD_DIR  # pylint: disable=global-statement # noqa: PLW0603
     Screen.PORT = helpers.find_free_port()
     Screen.SCREENSHOT_DIR = (Path('screenshots') / str(os.getpid())).resolve()
-    DOWNLOAD_DIR = Path(tempfile.mkdtemp(prefix='nicegui-test-download-'))
+    DOWNLOAD_DIR = Path(tempfile.mkdtemp(prefix='sleekpy-test-download-'))
     atexit.register(shutil.rmtree, DOWNLOAD_DIR, ignore_errors=True)  # safety net for aborted session
 
 
@@ -112,9 +112,11 @@ def screen(nicegui_reset_globals,  # noqa: F811, pylint: disable=unused-argument
     """Create a new SeleniumScreen fixture."""
     assert DOWNLOAD_DIR is not None, 'pytest_configure must run before this fixture'
     _reset_browser_state(nicegui_driver)
-    for name in ('NICEGUI_HOST', 'NICEGUI_PORT', 'NICEGUI_PROTOCOL'):
-        os.environ.pop(name, None)  # inherited from the shell or a parent SleekPy app; would trigger a warning
-    os.environ['NICEGUI_SCREEN_TEST_PORT'] = str(Screen.PORT)
+    for name in ('HOST', 'PORT', 'PROTOCOL'):
+        os.environ.pop(f'SLEEKPY_{name}', None)
+        # inherited from the shell or a parent SleekPy app; would trigger a warning
+        os.environ.pop(f'NICEGUI_{name}', None)
+    os.environ['SLEEKPY_SCREEN_TEST_PORT'] = str(Screen.PORT)
     DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
     screen_ = Screen(nicegui_driver, caplog, request)
     try:
@@ -133,7 +135,7 @@ def screen(nicegui_reset_globals,  # noqa: F811, pylint: disable=unused-argument
                         not any(allowed_error in js_error['message'] for allowed_error in screen_.allowed_js_errors):
                     pytest.fail(f'JavaScript console error:\n{js_error}', pytrace=False)
     finally:
-        os.environ.pop('NICEGUI_SCREEN_TEST_PORT', None)
+        os.environ.pop('SLEEKPY_SCREEN_TEST_PORT', None)
         screen_.stop_server()
         shutil.rmtree(DOWNLOAD_DIR, ignore_errors=True)
 

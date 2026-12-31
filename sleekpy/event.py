@@ -56,8 +56,6 @@ class Event(Generic[P]):
 
         Handlers can be synchronous or asynchronous.
         They can also take arguments if the event contains arguments.
-
-        *Added in version 3.0.0*
         """
         self.callbacks: list[Callback[P]] = []
         self.instances.add(self)
@@ -74,7 +72,7 @@ class Event(Generic[P]):
 
         :param callback: the callback which will be called when the event is fired
         :param expect_args: whether to forward the event's arguments to the callback
-            (default: ``None`` meaning auto-detected from the callback's signature, *added in version 3.13.0*)
+            (default: ``None`` meaning auto-detected from the callback's signature)
         :param unsubscribe_on_delete: whether to unsubscribe the callback when the current client is deleted
             (default: ``None`` meaning the callback is automatically unsubscribed if subscribed from within a UI context)
         """

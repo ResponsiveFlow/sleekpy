@@ -21,12 +21,10 @@ class Rating(BoundedValueElement[float | None, int], DisableableElement):
 
         This element is based on Quasar's `QRating <https://quasar.dev/vue-components/rating>`_ component.
 
-        *Added in version 2.12.0*
-
-        *Updated in version 4.2.0: The value is kept between 0 and ``max``.
+        The value is kept between 0 and ``max``.
         A value outside the bounds is clamped,
         whether it comes from the constructor, an assignment, a binding or a change of ``max``,
-        which is available as a property.*
+        which is available as a property.
 
         :param value: initial value (default: ``None``)
         :param max: maximum rating, number of icons (default: 5)

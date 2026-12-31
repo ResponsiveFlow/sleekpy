@@ -1,5 +1,5 @@
 // Based on the button of shadcn-vue (MIT, see LICENSE-shadcn-vue) in the style "nova".
-// Differences: fixed heights are minimum heights so that buttons can contain arbitrary NiceGUI elements,
+// Differences: fixed heights are minimum heights so that buttons can contain arbitrary SleekPy elements,
 // and disabled buttons keep pointer events so that tooltips still work.
 
 export const BASE =

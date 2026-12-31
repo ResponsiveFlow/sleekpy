@@ -148,8 +148,6 @@ class Outbox:
         data['_id'] = self.next_message_id
 
         await core.sio.emit(message_type, data, room=client_id)
-        if core.air is not None and core.air.is_air_target(client_id):
-            await core.air.emit(message_type, data, room=client_id)
 
         client = self.client
         self.message_history.append((self.next_message_id, time.time(), message))

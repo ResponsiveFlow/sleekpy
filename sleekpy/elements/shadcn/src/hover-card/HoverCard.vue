@@ -27,7 +27,7 @@ const POSITIONS = {
   right: (align) => ({ anchor: `${VERTICAL[align]} right`, self: `${VERTICAL[align]} left`, offset: [4, 0] }),
 };
 
-// without loopback, NiceGUI sets the value to the list of the event arguments
+// without loopback, SleekPy sets the value to the list of the event arguments
 const isOpen = computed(() => [props.modelValue].flat()[0] === true);
 
 const { proxy } = getCurrentInstance();

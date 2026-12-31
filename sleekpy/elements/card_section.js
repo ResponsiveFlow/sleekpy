@@ -1,1 +1,1 @@
-export { CardSection as default } from "nicegui-shadcn";
+export { CardSection as default } from "sleekpy-shadcn";

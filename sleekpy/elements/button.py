@@ -77,8 +77,8 @@ class Button(IconElement, TextElement, DisableableElement, BackgroundColorElemen
     async def clicked(self) -> None:
         """Wait until the button is clicked.
 
-        *Updated in version 3.17.0: Awaiting the button click cancels the awaiting task
-        when the button is deleted, e.g. because the client disconnected.*
+        Awaiting the button click cancels the awaiting task
+        when the button is deleted, e.g. because the client disconnected.
         """
         if not self._clicked_waiters_registered:
             def wake_clicked_waiters() -> None:

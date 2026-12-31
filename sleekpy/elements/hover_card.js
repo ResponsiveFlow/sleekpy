@@ -1,1 +1,1 @@
-export { HoverCard as default } from "nicegui-shadcn";
+export { HoverCard as default } from "sleekpy-shadcn";

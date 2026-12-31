@@ -14,7 +14,7 @@ _MUTED = 'var(--muted-foreground)'
 _GRID = 'var(--border)'
 
 
-class Chart(EChart, component='chart.js', default_classes='nicegui-chart'):
+class Chart(EChart, component='chart.js', default_classes='sleekpy-chart'):
 
     def __init__(self,
                  data: list[dict] | dict[str, list],

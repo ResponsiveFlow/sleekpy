@@ -21,9 +21,9 @@ class Range(BoundedValueElement[dict[str, float] | None, float], DisableableElem
         This element is based on the `shadcn-vue slider <https://www.shadcn-vue.com/docs/components/slider>`_
         and supports the props of Quasar's `QRange <https://quasar.dev/vue-components/range>`_.
 
-        *Updated in version 4.2.0: The value is kept inside the bounds.
+        The value is kept inside the bounds.
         Endpoints outside ``min`` and ``max`` are clamped to the nearest bound,
-        whether they come from the constructor, an assignment, a binding or a change of the bounds.*
+        whether they come from the constructor, an assignment, a binding or a change of the bounds.
 
         :param min: lower bound of the range
         :param max: upper bound of the range

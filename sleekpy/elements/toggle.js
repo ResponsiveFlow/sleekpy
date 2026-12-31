@@ -1,4 +1,4 @@
-import { Toggle } from "nicegui-shadcn";
+import { Toggle } from "sleekpy-shadcn";
 
 export default {
   components: { "shadcn-toggle": Toggle },

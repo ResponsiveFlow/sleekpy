@@ -51,13 +51,13 @@ class Table(FilterElement, component='table.js'):
         To display complex data structures, convert them to strings first (e.g., using ``str()`` or custom formatting).
 
         :param rows: list of row objects
-        :param columns: list of column objects (defaults to the columns of the first row *since version 2.0.0*)
-        :param column_defaults: optional default column properties, *added in version 2.0.0*
+        :param columns: list of column objects (defaults to the columns of the first row)
+        :param column_defaults: optional default column properties
         :param row_key: name of the column containing unique data identifying the row (default: "id")
         :param title: title of the table
         :param selection: selection type ("single" or "multiple"; default: ``None``)
         :param pagination: a dictionary correlating to a pagination object or number of rows per page (``None`` hides the pagination unless ``pagination_controls`` is ``True``, 0 means "infinite"; default: ``None``).
-        :param pagination_controls: whether to show the pagination controls (default: ``None`` which shows them if ``pagination`` is provided, *added in version 4.0.0*)
+        :param pagination_controls: whether to show the pagination controls (default: ``None`` which shows them if ``pagination`` is provided)
         :param on_select: callback which is invoked when the selection changes
         :param on_pagination_change: callback which is invoked when the pagination changes
         """
@@ -184,9 +184,6 @@ class Table(FilterElement, component='table.js'):
         To use a different conversion, convert the DataFrame manually before passing it to this method.
         See `issue 1698 <https://github.com/zauberzeug/nicegui/issues/1698>`_ for more information.
 
-        *Added in version 2.0.0*
-
-        *Since version 3.12.0:*
         Any DataFrame index other than an unnamed ``RangeIndex`` is auto-included as column(s).
         Pass ``df.reset_index(drop=True)`` to drop the index instead.
 
@@ -197,9 +194,9 @@ class Table(FilterElement, component='table.js'):
         :param title: title of the table
         :param selection: selection type ("single" or "multiple"; default: ``None``)
         :param pagination: a dictionary correlating to a pagination object or number of rows per page (``None`` hides the pagination unless ``pagination_controls`` is ``True``, 0 means "infinite"; default: ``None``).
-        :param pagination_controls: whether to show the pagination controls (default: ``None`` which shows them if ``pagination`` is provided, *added in version 4.0.0*)
+        :param pagination_controls: whether to show the pagination controls (default: ``None`` which shows them if ``pagination`` is provided)
         :param on_select: callback which is invoked when the selection changes
-        :param on_pagination_change: callback which is invoked when the pagination changes (*added in version 4.0.0*)
+        :param on_pagination_change: callback which is invoked when the pagination changes
         :return: table element
         """
         rows, columns_from_df = cls._pandas_df_to_rows_and_columns(df)
@@ -238,8 +235,6 @@ class Table(FilterElement, component='table.js'):
         they will be converted to strings.
         To use a different conversion, convert the DataFrame manually before passing it to this method.
 
-        *Added in version 2.7.0*
-
         :param df: Polars DataFrame
         :param columns: list of column objects (defaults to the columns of the dataframe)
         :param column_defaults: optional default column properties
@@ -247,9 +242,9 @@ class Table(FilterElement, component='table.js'):
         :param title: title of the table
         :param selection: selection type ("single" or "multiple"; default: ``None``)
         :param pagination: a dictionary correlating to a pagination object or number of rows per page (``None`` hides the pagination unless ``pagination_controls`` is ``True``, 0 means "infinite"; default: ``None``).
-        :param pagination_controls: whether to show the pagination controls (default: ``None`` which shows them if ``pagination`` is provided, *added in version 4.0.0*)
+        :param pagination_controls: whether to show the pagination controls (default: ``None`` which shows them if ``pagination`` is provided)
         :param on_select: callback which is invoked when the selection changes
-        :param on_pagination_change: callback which is invoked when the pagination changes (*added in version 4.0.0*)
+        :param on_pagination_change: callback which is invoked when the pagination changes
         :return: table element
         """
         rows, columns_from_df = cls._polars_df_to_rows_and_columns(df)
@@ -393,7 +388,6 @@ class Table(FilterElement, component='table.js'):
     def selection(self) -> Literal[None, 'single', 'multiple']:
         """Selection type.
 
-        *Added in version 2.11.0*
         """
         return None if self._props['selection'] == 'none' else self._props['selection']
 
@@ -404,7 +398,6 @@ class Table(FilterElement, component='table.js'):
     def set_selection(self, value: Literal[None, 'single', 'multiple']) -> Self:
         """Set the selection type.
 
-        *Added in version 2.11.0*
         """
         self.selection = value
         return self
@@ -500,14 +493,14 @@ class Table(FilterElement, component='table.js'):
             """
             super().__init__('q-tr')
 
-    class header(Element, default_classes='nicegui-table-header'):
+    class header(Element, default_classes='sleekpy-table-header'):
 
         def __init__(self, column_name: str | None = None) -> None:
             """Header Element
 
             This element is based on Quasar's `QTh <https://quasar.dev/vue-components/table#qth-api>`_ component.
 
-            :param column_name: corresponding column to access alignment and other properties (*added in version 3.5.0*)
+            :param column_name: corresponding column to access alignment and other properties
             """
             super().__init__('q-th')
             if column_name is not None:
@@ -521,7 +514,7 @@ class Table(FilterElement, component='table.js'):
 
             This element is based on Quasar's `QTd <https://quasar.dev/vue-components/table#qtd-api>`_ component.
 
-            :param column_name: corresponding column to access alignment and other properties (*added in version 3.5.0*)
+            :param column_name: corresponding column to access alignment and other properties
             """
             super().__init__('q-td')
             if column_name is not None:

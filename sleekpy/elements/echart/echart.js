@@ -1,4 +1,4 @@
-import { echarts, loadEchartsGL } from "nicegui-echart";
+import { echarts, loadEchartsGL } from "sleekpy-echart";
 import { convertDynamicProperties } from "../../static/utils/dynamic_properties.js";
 
 // Options whose content comes from data: lists of items and dictionaries keyed by data names.

@@ -74,15 +74,15 @@
   }
   [data-slot="card"] > [data-slot="card-footer"]:last-child {
     align-self: stretch;
-    padding: var(--nicegui-default-padding) 0 0;
+    padding: var(--sleekpy-default-padding) 0 0;
   }
   [data-slot="card"] > [data-slot="card-footer"]:last-child:not([class*="bg-"]) {
     border: 0 solid;
     border-image: linear-gradient(var(--border) 1px, color-mix(in oklab, var(--muted) 50%, transparent) 1px) 0 fill /
       0 / 0 4rem 4rem;
   }
-  [data-slot="card"]:is(.nicegui-card-tight, .p-0) > [data-slot="card-footer"]:last-child {
-    padding: var(--nicegui-default-padding);
+  [data-slot="card"]:is(.sleekpy-card-tight, .p-0) > [data-slot="card-footer"]:last-child {
+    padding: var(--sleekpy-default-padding);
   }
 }
 
@@ -93,17 +93,17 @@
   }
 
   /* tight cards hide the outer borders and shadows of nested cards, like Quasar does for its own elements */
-  .nicegui-card-tight > [data-slot="card"] {
+  .sleekpy-card-tight > [data-slot="card"] {
     border-inline-width: 0;
     border-radius: 0;
     box-shadow: none;
   }
-  .nicegui-card-tight > [data-slot="card"]:first-child {
+  .sleekpy-card-tight > [data-slot="card"]:first-child {
     border-top-width: 0;
     border-top-left-radius: inherit;
     border-top-right-radius: inherit;
   }
-  .nicegui-card-tight > [data-slot="card"]:last-child {
+  .sleekpy-card-tight > [data-slot="card"]:last-child {
     border-bottom-width: 0;
     border-bottom-left-radius: inherit;
     border-bottom-right-radius: inherit;

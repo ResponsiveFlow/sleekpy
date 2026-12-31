@@ -11,10 +11,8 @@ def add_css(content: str | Path, *, shared: bool = False) -> None:
 
     This function can be used to add CSS style definitions to the head of the HTML page.
 
-    *Added in version 2.0.0*
-
     :param content: CSS content (string or file path)
-    :param shared: whether to add the code to all pages (default: ``False``, *added in version 2.14.0*)
+    :param shared: whether to add the code to all pages (default: ``False``)
     """
     if helpers.is_file(content):
         content = Path(content).read_text(encoding='utf-8')

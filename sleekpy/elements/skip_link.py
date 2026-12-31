@@ -5,7 +5,7 @@ from ..element import Element
 from .mixins.text_element import TextElement
 
 
-class SkipLink(TextElement, default_classes='nicegui-skip-link'):
+class SkipLink(TextElement, default_classes='sleekpy-skip-link'):
 
     def __init__(self, text: str = 'Skip to main content', *, target: Element) -> None:
         """Skip link
@@ -28,8 +28,6 @@ class SkipLink(TextElement, default_classes='nicegui-skip-link'):
         The target is resolved by its ID captured at creation time,
         so ``target`` should be a stable container rather than transient content that is recreated
         (e.g. by a refreshable or a sub-page route change), otherwise the link silently does nothing.
-
-        *Added in version 3.13.0*
 
         :param text: the link label (default: "Skip to main content")
         :param target: the element to move focus to when the link is activated

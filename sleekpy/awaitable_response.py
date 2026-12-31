@@ -18,9 +18,9 @@ class AwaitableResponse:
         in addition to the global exception handlers.
 
         :param fire_and_forget: The callable to run if the response is not awaited (it may return an awaitable),
-            or ``None`` if there is nothing to do in that case (*added in version 4.1.0*)
+            or ``None`` if there is nothing to do in that case
         :param wait_for_result: The callable to run if the response is awaited.
-        :param name: The name of the background task running ``fire_and_forget`` (default: "fire", *added in version 3.18.0*)
+        :param name: The name of the background task running ``fire_and_forget`` (default: "fire")
         """
         self.fire_and_forget = fire_and_forget
         self.wait_for_result = wait_for_result

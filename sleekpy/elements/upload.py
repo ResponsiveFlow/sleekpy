@@ -7,7 +7,7 @@ from .. import core
 from ..client import Client
 from ..defaults import DEFAULT_PROP, resolve_defaults
 from ..events import Handler, MultiUploadEventArguments, UiEventArguments, UploadEventArguments, handle_event
-from ..nicegui import app
+from ..sleekpy import app
 from .mixins.disableable_element import DisableableElement
 from .mixins.label_element import LabelElement
 from .upload_files import create_file_upload
@@ -48,7 +48,7 @@ class Upload(LabelElement, DisableableElement, component='upload.js'):
         :param max_file_size: maximum file size in bytes (default: ``None``, no limit)
         :param max_total_size: maximum total size of all files in bytes (default: ``None``, no limit)
         :param max_files: maximum number of files (default: ``None``, no limit)
-        :param on_begin_upload: callback to execute when upload begins (*added in version 2.14.0*)
+        :param on_begin_upload: callback to execute when upload begins
         :param on_upload: callback to execute for each uploaded file
         :param on_multi_upload: callback to execute after multiple files have been uploaded
         :param on_rejected: callback to execute when one or more files have been rejected during file selection
@@ -79,7 +79,7 @@ class Upload(LabelElement, DisableableElement, component='upload.js'):
         This method is primarily intended for internal use and for simulating file uploads in tests.
         """
         assert all(isinstance(f, Upload.FileUpload) for f in files), \
-            'since NiceGUI 3.0, uploads must be a list of FileUpload instances'
+            'uploads must be a list of FileUpload instances'
         for file in files:
             for upload_handler in self._upload_handlers:
                 handle_event(upload_handler, UploadEventArguments(sender=self, client=self.client, file=file))

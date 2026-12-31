@@ -49,7 +49,7 @@ export default {
         this.callbacks[event]?.forEach((cb) => cb(value));
       },
       send: function (content, callbacks, buffers) {
-        console.warn("anywidget.send() is not yet implemented in NiceGUI", content);
+        console.warn("anywidget.send() is not yet implemented in SleekPy", content);
       },
     };
 

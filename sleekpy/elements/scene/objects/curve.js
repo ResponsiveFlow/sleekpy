@@ -1,4 +1,4 @@
-import { THREE } from "nicegui-scene";
+import { THREE } from "sleekpy-scene";
 
 export default class Curve {
   create_mesh(start, control1, control2, end, num_points) {

@@ -4,7 +4,7 @@ from ..element import Element
 from .mixins.sortable_element import SortableElement
 
 
-class Card(SortableElement, component='card.js', default_classes='nicegui-card'):
+class Card(SortableElement, component='card.js', default_classes='sleekpy-card'):
 
     def __init__(self, *,
                  align_items: Literal['start', 'end', 'center', 'baseline', 'stretch'] | None = None,
@@ -20,7 +20,7 @@ class Card(SortableElement, component='card.js', default_classes='nicegui-card')
         this element has a padding by default and shows outer borders and shadows of nested elements.
         If you want the behavior of QCard, use the ``tight`` method.
 
-        *Updated in version 2.0.0: Don't hide outer borders and shadows of nested elements anymore.*
+        Don't hide outer borders and shadows of nested elements anymore.
 
         :param align_items: alignment of the items in the card ("start", "end", "center", "baseline", or "stretch"; default: ``None``)
         """
@@ -30,7 +30,7 @@ class Card(SortableElement, component='card.js', default_classes='nicegui-card')
 
     def tight(self) -> Self:
         """Remove padding and gaps between nested elements."""
-        return self.classes('nicegui-card-tight')
+        return self.classes('sleekpy-card-tight')
 
 
 class CardSection(Element, component='card_section.js'):

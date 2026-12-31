@@ -1,1 +1,1 @@
-export { Badge as default } from "nicegui-shadcn";
+export { Badge as default } from "sleekpy-shadcn";

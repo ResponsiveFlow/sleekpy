@@ -1,7 +1,7 @@
 {
-  "name": "nicegui-echart-bundle",
+  "name": "sleekpy-echart-bundle",
   "version": "1.0.0",
-  "description": "ECharts bundling for NiceGUI",
+  "description": "ECharts bundling for SleekPy",
   "private": true,
   "type": "module",
   "scripts": {

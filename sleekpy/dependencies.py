@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, ClassVar
 
 from . import core
 from .helpers import hash_file_path
+from .names import LEGACY_INTERNAL_PATH, public_path, to_current
 from .vbuild import VBuild
 from .version import __version__
 
@@ -34,7 +35,7 @@ class Component:
     @property
     def tag(self) -> str:
         """The tag of the component."""
-        return f'nicegui-{self.name}'
+        return f'sleekpy-{self.name}'
 
 
 @dataclass(kw_only=True, slots=True)
@@ -172,7 +173,7 @@ def setup_esm_package(package_file: str, package_name: str, esm_name: str, expor
     Each ESM element package can use this in its ``__init__.py``:
 
         from ...dependencies import setup_esm_package
-        __getattr__, __dir__ = setup_esm_package(__file__, __name__, 'nicegui-aggrid', {'AgGrid': '.aggrid'})
+        __getattr__, __dir__ = setup_esm_package(__file__, __name__, 'sleekpy-aggrid', {'AgGrid': '.aggrid'})
         __all__ = ['AgGrid']
     """
     dist = Path(package_file).parent / 'dist'
@@ -200,7 +201,7 @@ def setup_esm_package(package_file: str, package_name: str, esm_name: str, expor
 
 def register_importmap_override(import_name: str, url: str) -> None:
     """Register an importmap override."""
-    importmap_overrides[import_name] = url
+    importmap_overrides[to_current(import_name)] = url
 
 
 @functools.cache
@@ -209,9 +210,9 @@ def compute_key(path: Path, *, max_time: float | None) -> str:
 
     If the path is relative to the SleekPy base directory, the key is computed from the relative path.
     """
-    NICEGUI_BASE = Path(__file__).parent
+    BASE = Path(__file__).parent
     try:
-        rel_path = path.relative_to(NICEGUI_BASE)
+        rel_path = path.relative_to(BASE)
     except ValueError:
         rel_path = path
     if path.is_file():
@@ -230,33 +231,39 @@ def generate_resources(prefix: str, elements: Iterable[Element]) -> tuple[list[s
                                                                           list[str],
                                                                           list[str]]:
     """Generate the resources required by the elements to be sent to the client."""
+    base = f'{prefix}{public_path(LEGACY_INTERNAL_PATH)}/{__version__}'
     done_components: set[str] = set()
     vue_scripts: list[str] = []
     vue_html: list[str] = []
     vue_styles: list[str] = []
     imports: dict[str, str] = {
-        'vue': f'{prefix}/_nicegui/{__version__}/static/vue.esm-browser{".prod" if core.app.config.prod_js else ""}.js',
-        'dompurify': f'{prefix}/_nicegui/{__version__}/static/dompurify.mjs',
+        'vue': f'{base}/static/vue.esm-browser{".prod" if core.app.config.prod_js else ""}.js',
+        'dompurify': f'{base}/static/dompurify.mjs',
     }
     js_imports: list[str] = []
     js_imports_urls: list[str] = [imports['vue']]
 
     # build the importmap structure for libraries
     for key, library in libraries.items():
-        imports[library.name] = f'{prefix}/_nicegui/{__version__}/libraries/{key}'
+        imports[library.name] = f'{base}/libraries/{key}'
 
     # build the importmap structure for ESM modules
     for key, esm_module in esm_modules.items():
-        imports[esm_module.name] = f'{prefix}/_nicegui/{__version__}/esm/{key}/index.js'
-        imports[f'{esm_module.name}/'] = f'{prefix}/_nicegui/{__version__}/esm/{key}/'
+        imports[esm_module.name] = f'{base}/esm/{key}/index.js'
+        imports[f'{esm_module.name}/'] = f'{base}/esm/{key}/'
 
     # update the importmap with the overrides
     imports.update(importmap_overrides)
 
+    # let components made for NiceGUI import the modules by their old names
+    if core.app.config.legacy_names:
+        imports.update({'nicegui-' + name[len('sleekpy-'):]: url for name,
+                       url in imports.items() if name.startswith('sleekpy-')})
+
     # build the none-optimized component (i.e. the Vue component)
     for vue_component in vue_components.values():
         vue_html.append(vue_component.html)
-        url = f'{prefix}/_nicegui/{__version__}/components/{vue_component.key}'
+        url = f'{base}/components/{vue_component.key}'
         js_imports.append(f'import {{ default as {vue_component.name} }} from "{url}";')
         js_imports.append(f"{vue_component.name}.template = '#tpl-{vue_component.name}';")
         js_imports.append(f'app.component("{vue_component.tag}", {vue_component.name});')
@@ -267,7 +274,7 @@ def generate_resources(prefix: str, elements: Iterable[Element]) -> tuple[list[s
     for element in elements:
         js_component = element.component
         if isinstance(js_component, JsComponent) and js_component.key not in done_components:
-            url = f'{prefix}/_nicegui/{__version__}/components/{js_component.key}'
+            url = f'{base}/components/{js_component.key}'
             js_imports.append(f'import {{ default as {js_component.name} }} from "{url}";')
             js_imports.append(f'app.component("{js_component.tag}", {js_component.name});')
             js_imports_urls.append(url)

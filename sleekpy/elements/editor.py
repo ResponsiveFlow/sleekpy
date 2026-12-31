@@ -6,7 +6,7 @@ from .mixins.disableable_element import DisableableElement
 from .mixins.value_element import ValueElement
 
 
-class Editor(ValueElement[str], DisableableElement, component='editor.js', default_classes='nicegui-editor'):
+class Editor(ValueElement[str], DisableableElement, component='editor.js', default_classes='sleekpy-editor'):
     VALUE_PROP: str = 'value'
     LOOPBACK = False
 
@@ -28,7 +28,7 @@ class Editor(ValueElement[str], DisableableElement, component='editor.js', defau
         :param on_change: callback to be invoked when the value changes
         :param sanitize: whether to sanitize the HTML code via DOMPurify before displaying it in the browser;
             markup which DOMPurify removes, like an ``<iframe>``, also disappears from the value once the user edits the content
-            (default: ``True``, use ``False`` only with trusted content, *added in version 3.19.0*)
+            (default: ``True``, use ``False`` only with trusted content)
         """
         super().__init__(value=value, on_value_change=on_change)
         self._props.set_optional('placeholder', placeholder)

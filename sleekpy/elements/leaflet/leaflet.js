@@ -1,4 +1,4 @@
-import { leaflet as L } from "nicegui-leaflet";
+import { leaflet as L } from "sleekpy-leaflet";
 import { loadResource } from "../../static/utils/resources.js";
 import { cleanObject } from "../../static/utils/json.js";
 

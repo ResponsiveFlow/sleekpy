@@ -1,7 +1,7 @@
 from ..element import Element
 
 
-class Separator(Element, component='separator.js', default_classes='nicegui-separator'):
+class Separator(Element, component='separator.js', default_classes='sleekpy-separator'):
 
     def __init__(self) -> None:
         """Separator

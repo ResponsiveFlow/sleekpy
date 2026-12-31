@@ -18,20 +18,21 @@ def pytest_addoption(parser: pytest.Parser) -> None:
 
 
 def pytest_configure(config: pytest.Config) -> None:
-    """Set up a session-unique storage path and register the "nicegui_main_file" marker."""
+    """Set up a session-unique storage path and register the marker for the main file."""
     global _configured  # pylint: disable=global-statement # noqa: PLW0603
     if _configured:
         return
     _configured = True
-    Storage.path = Path(tempfile.mkdtemp(prefix='nicegui-test-storage-')).resolve()
+    Storage.path = Path(tempfile.mkdtemp(prefix='sleekpy-test-storage-')).resolve()
     atexit.register(shutil.rmtree, Storage.path, ignore_errors=True)
     app.storage = Storage()  # rebuild app.storage so its FilePersistentDict picks up the new path
-    config.addinivalue_line('markers', 'nicegui_main_file: specify the main file for the test')
+    config.addinivalue_line('markers', 'sleekpy_main_file: specify the main file for the test')
+    config.addinivalue_line('markers', 'nicegui_main_file: old name of sleekpy_main_file')
 
 
 def get_path_to_main_file(request: pytest.FixtureRequest) -> Path | None:
     """Get the path to the main file from the test marker or global config."""
-    marker = request.node.get_closest_marker('nicegui_main_file')
+    marker = request.node.get_closest_marker('sleekpy_main_file') or request.node.get_closest_marker('nicegui_main_file')
     main_file = marker.args[0] if marker else request.config.getini('main_file')
     if not main_file:
         return None

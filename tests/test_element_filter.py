@@ -26,7 +26,7 @@ async def test_find_all(user: User) -> None:
         assert len(elements) == 8
         assert elements[0].tag == 'q-page-container'
         assert elements[1].tag == 'q-page'
-        assert elements[2].classes == ['nicegui-content']
+        assert elements[2].classes == ['sleekpy-content']
         assert elements[3].text == 'button A'  # type: ignore[attr-defined]
         assert elements[4].text == 'label A'  # type: ignore[attr-defined]
         assert elements[5].__class__ == ui.row

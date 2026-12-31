@@ -1,1 +1,1 @@
-export { Bubble as default } from "nicegui-shadcn";
+export { Bubble as default } from "sleekpy-shadcn";

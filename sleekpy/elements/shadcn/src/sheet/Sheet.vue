@@ -29,8 +29,8 @@ const isHidden = computed(() => [attrs.class].flat(Infinity).some((name) => /(^|
 const defaultTransition = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "fade" : undefined);
 
 // prevent the page from scrolling when the sheet is closed, like in Dialog.vue
-const removeClass = () => document.documentElement.classList.remove("nicegui-dialog-open");
-const onShow = () => document.documentElement.classList.add("nicegui-dialog-open");
+const removeClass = () => document.documentElement.classList.remove("sleekpy-dialog-open");
+const onShow = () => document.documentElement.classList.add("sleekpy-dialog-open");
 onUnmounted(removeClass);
 
 // swiping towards the edge closes the sheet

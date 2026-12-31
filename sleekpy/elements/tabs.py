@@ -34,7 +34,7 @@ class Tab(LabelElement, IconElement, DisableableElement, component='tab.js'):
         self.tabs = tabs
 
 
-class TabPanel(DisableableElement, default_classes='nicegui-tab-panel'):
+class TabPanel(DisableableElement, default_classes='sleekpy-tab-panel'):
 
     def __init__(self, name: Tab | str) -> None:
         """Tab Panel
@@ -63,7 +63,7 @@ class Tabs(ValueElement[str | Tab | TabPanel | None], component='tabs.js'):
         It contains individual tabs.
 
         :param value: ``ui.tab``, ``ui.tab_panel``, or name of the tab to be initially selected
-        :param on_change: callback to be executed when the selected tab changes (*since version 3.6.0*: event ``value`` is the tab name)
+        :param on_change: callback to be executed when the selected tab changes (event ``value`` is the tab name)
         :param variant: "default" or "line" (default: ``None``, i.e. "default" unless props like "indicator-color" are set)
         """
         super().__init__(value=value, on_value_change=on_change)
@@ -76,7 +76,7 @@ class Tabs(ValueElement[str | Tab | TabPanel | None], component='tabs.js'):
         return self._value_to_model_value(value)
 
 
-class TabPanels(ValueElement[str | Tab | TabPanel | None], default_classes='nicegui-tab-panels'):
+class TabPanels(ValueElement[str | Tab | TabPanel | None], default_classes='sleekpy-tab-panels'):
 
     @resolve_defaults
     def __init__(self,
@@ -97,7 +97,7 @@ class TabPanels(ValueElement[str | Tab | TabPanel | None], default_classes='nice
 
         :param tabs: an optional ``ui.tabs`` element that controls this element
         :param value: ``ui.tab``, ``ui.tab_panel``, or name of the tab panel to be initially visible
-        :param on_change: callback to be executed when the visible tab panel changes (*since version 3.6.0*: event ``value`` is the tab name)
+        :param on_change: callback to be executed when the visible tab panel changes (event ``value`` is the tab name)
         :param animated: whether the tab panels should be animated (default: ``True``)
         :param keep_alive: whether to use Vue's keep-alive component on the content (default: ``True``)
         """

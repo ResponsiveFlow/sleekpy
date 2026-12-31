@@ -526,27 +526,3 @@ doc.text('', '''
     We welcome contributions for MCP servers, AI agent skills, and enhanced RAG implementations —
     see the [contributing guide](https://github.com/zauberzeug/nicegui/blob/main/CONTRIBUTING.md).
 ''')
-
-doc.text('NiceGUI On Air', '''
-    By using `ui.run(on_air=True)` you can share your local app with others over the internet 🧞.
-
-    When accessing the on-air URL, all libraries (like Vue, Quasar, ...) are loaded from our CDN.
-    Thereby only the raw content and events need to be transmitted by your local app.
-    This makes it blazing fast even if your app only has a poor internet connection (e.g. a mobile robot in the field).
-
-    By setting `on_air=True` you will get a random URL which is valid for 1 hour.
-    If you sign up at <https://on-air.nicegui.io>, you can set up an organization and device name to get a fixed URL:
-    `https://on-air.nicegui.io/<my-org>/<my_device_name>`.
-    The device is then identified by a unique, private token which you can use instead of a boolean flag: `ui.run(on_air='<your token>')`.
-    If you [sponsor us](https://github.com/sponsors/zauberzeug),
-    we will enable multi-device management and provide built-in passphrase protection for each device.
-
-    Currently On Air is available as a tech preview and can be used free of charge.
-    We will gradually improve stability and extend the service with usage statistics, remote terminal access and more.
-    Please let us know your feedback on [GitHub](https://github.com/zauberzeug/nicegui/discussions),
-    [Reddit](https://www.reddit.com/r/nicegui/), or [Discord](https://discord.gg/TEpFeAaF4f).
-
-    **Data Privacy:**
-    We take your privacy very seriously.
-    NiceGUI On Air does not log or store any content of the relayed data.
-''')

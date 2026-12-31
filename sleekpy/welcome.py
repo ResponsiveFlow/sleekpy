@@ -15,9 +15,9 @@ def _get_all_ips() -> list[str]:
 
 async def collect_urls() -> None:
     """Print a welcome message with URLs to access the SleekPy app."""
-    host = os.environ.get('NICEGUI_HOST')
-    port = os.environ.get('NICEGUI_PORT')
-    protocol = os.environ.get('NICEGUI_PROTOCOL')
+    host = os.environ.get('SLEEKPY_HOST')
+    port = os.environ.get('SLEEKPY_PORT')
+    protocol = os.environ.get('SLEEKPY_PROTOCOL')
     if not host or not port or not protocol:
         return
     ips = set(await run.io_bound(_get_all_ips) if host == '0.0.0.0' else [])

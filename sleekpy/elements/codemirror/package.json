@@ -1,7 +1,7 @@
 {
-  "name": "nicegui-codemirror-bundle",
+  "name": "sleekpy-codemirror-bundle",
   "version": "1.0.0",
-  "description": "CodeMirror bundling for NiceGUI",
+  "description": "CodeMirror bundling for SleekPy",
   "private": true,
   "type": "module",
   "scripts": {

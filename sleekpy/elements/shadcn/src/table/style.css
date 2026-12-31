@@ -51,7 +51,7 @@
     }
   }
   /* tight cards hide the outer borders of their content, Quasar's own rules only remove the borders */
-  .nicegui-card-tight > [data-slot="table"].q-table__card {
+  .sleekpy-card-tight > [data-slot="table"].q-table__card {
     border-radius: 0;
     box-shadow: none;
     &:first-child {

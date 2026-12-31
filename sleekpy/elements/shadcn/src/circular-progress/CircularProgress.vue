@@ -117,7 +117,7 @@ const colorClass = (color) => color && (color === "primary" ? "sk:text-primary" 
       class="sk:absolute sk:inset-0 sk:flex sk:items-center sk:justify-center sk:text-[0.25em] sk:tabular-nums"
       :style="{ fontSize }"
     >
-      <!-- NiceGUI always passes the slot, and it stays empty with "show_value=False" -->
+      <!-- SleekPy always passes the slot, and it stays empty with "show_value=False" -->
       <slot v-if="$slots.default" />
       <div v-else>{{ clamped }}</div>
     </div>

@@ -17,10 +17,10 @@ function defaultTransition() {
 
 // prevent the page from scrolling when the dialog is closed (#5031)
 function addClass() {
-  document.documentElement.classList.add("nicegui-dialog-open");
+  document.documentElement.classList.add("sleekpy-dialog-open");
 }
 function removeClass() {
-  document.documentElement.classList.remove("nicegui-dialog-open");
+  document.documentElement.classList.remove("sleekpy-dialog-open");
 }
 onUnmounted(removeClass);
 </script>

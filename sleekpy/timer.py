@@ -29,7 +29,7 @@ class Timer:
         :param callback: synchronous or asynchronous function to execute when interval elapses
         :param active: whether the callback should be executed or not (can be changed during runtime)
         :param once: whether the callback is only executed once after a delay specified by ``interval`` (default: ``False``)
-        :param immediate: whether the callback should be executed immediately (default: ``True``, ignored if ``once`` is ``True``, *added in version 2.9.0*)
+        :param immediate: whether the callback should be executed immediately (default: ``True``, ignored if ``once`` is ``True``)
         """
         super().__init__()
         self.interval = interval
@@ -63,7 +63,7 @@ class Timer:
     def cancel(self, *, with_current_invocation: bool = False) -> None:
         """Cancel the timer.
 
-        :param with_current_invocation: whether to cancel the currently invoked task of the callback (*added in version 2.23.0*)
+        :param with_current_invocation: whether to cancel the currently invoked task of the callback
         """
         self._is_canceled = True
         if with_current_invocation and self._current_invocation is not None:

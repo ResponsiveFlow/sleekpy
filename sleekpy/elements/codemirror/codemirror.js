@@ -1,4 +1,4 @@
-import * as CM from "nicegui-codemirror";
+import * as CM from "sleekpy-codemirror";
 
 // Caller-supplied text is either sanitized HTML (via the setHTML polyfill) or plain text.
 function setContent(dom, text, asHtml) {
@@ -249,7 +249,7 @@ export default {
     },
     setEditorValueFromProps() {
       this.setEditorValue(this.value);
-      // Vue runs the prop watchers before nicegui.js calls this update method, so anchors, tooltips
+      // Vue runs the prop watchers before sleekpy.js calls this update method, so anchors, tooltips
       // and decorations sent together with a new value would otherwise be applied to the old document.
       if (this._anchorsPending) {
         this._anchorsPending = false;
@@ -592,7 +592,7 @@ export default {
             // requestMeasure defers the read into CM's own measure cycle, where it is already batched.
             if (u.geometryChanged && self.hasListener("geometry-change")) {
               u.view.requestMeasure({
-                key: "nicegui-codemirror-geometry",
+                key: "sleekpy-codemirror-geometry",
                 read: (view) => ({
                   width: view.dom.clientWidth,
                   height: view.dom.clientHeight,
@@ -620,7 +620,7 @@ export default {
           _measureViewport(view) {
             if (!self.hasListener("viewport-change")) return;
             view.requestMeasure({
-              key: "nicegui-codemirror-viewport",
+              key: "sleekpy-codemirror-viewport",
               read: (view) => {
                 const scroller = view.scrollDOM;
                 if (!scroller.clientHeight) return null; // a hidden editor shows no lines

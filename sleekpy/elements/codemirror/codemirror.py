@@ -28,8 +28,8 @@ from .signals import SignalElement
 class CodeMirror(KeyBindingElement, DecorationElement, LineAnchorElement, SignalElement,
                  ValueElement[str], DisableableElement,
                  component='codemirror.js',
-                 esm={'nicegui-codemirror': 'dist'},
-                 default_classes='nicegui-codemirror'):
+                 esm={'sleekpy-codemirror': 'dist'},
+                 default_classes='sleekpy-codemirror'):
     VALUE_PROP = 'value'
     LOOPBACK = None
 
@@ -68,47 +68,42 @@ class CodeMirror(KeyBindingElement, DecorationElement, LineAnchorElement, Signal
 
         At runtime, the methods ``supported_languages`` and ``supported_themes`` can be used to get supported languages and themes.
 
-        *Since version 3.13.0:*
         Per-line tooltips can be attached via the ``line_tooltips`` dict.
 
-        *Since version 3.14.0:*
         The ``keymap`` maps keystrokes (CodeMirror key strings) to Python callbacks.
         Pass a bare callable for the default config (prevents the browser default, no per-OS override).
         Wrap with ``KeyBinding`` for per-key overrides such as ``prevent_default=False`` or platform-specific shortcuts (``mac=``, ``linux=``, ``win=``).
         Use ``map_key`` to add keybindings at runtime and ``unmap_key`` to drop them.
         Keybindings do not fire while the editor is disabled.
 
-        *Since version 3.16.0:*
         Line anchors that track document positions through edits can be attached via the ``line_anchors`` dict
         (assign to declare, read back for the current positions).
 
-        *Since version 3.17.0:*
         Decorations style, hide or annotate parts of the document without changing it.
         Assign a list of specs to ``decorations`` or mutate ``decorations`` in place.
 
-        *Since version 3.18.0:*
         Editor signals report the focus, visible line range and geometry,
         and ``reveal_line`` scrolls a given line into view.
 
         :param value: initial value of the editor (default: "")
         :param on_change: callback to be executed when the value changes (default: ``None``)
-        :param keymap: mapping of CodeMirror key strings (e.g. "Mod-s", "F5") to handlers, optionally wrapped with ``KeyBinding`` (default: ``None``, *added in version 3.14.0*)
-        :param on_selection_change: callback when the selection changes (throttled to 50 ms) (*added in version 4.1.0*)
-        :param on_focus_change: callback when the editor gains or loses focus (*added in version 3.18.0*)
-        :param on_viewport_change: callback when the visible line range changes (throttled to 100 ms) (*added in version 3.18.0*)
-        :param on_geometry_change: callback when the editor or content size changes (throttled to 100 ms) (*added in version 3.18.0*)
+        :param keymap: mapping of CodeMirror key strings (e.g. "Mod-s", "F5") to handlers, optionally wrapped with ``KeyBinding`` (default: ``None``)
+        :param on_selection_change: callback when the selection changes (throttled to 50 ms)
+        :param on_focus_change: callback when the editor gains or loses focus
+        :param on_viewport_change: callback when the visible line range changes (throttled to 100 ms)
+        :param on_geometry_change: callback when the editor or content size changes (throttled to 100 ms)
         :param language: initial language of the editor (case-insensitive, default: ``None``)
         :param theme: initial theme of the editor (default: "basicLight")
         :param indent: string to use for indentation (any string consisting entirely of the same whitespace character, default: "    ")
         :param line_wrapping: whether to wrap lines (default: ``False``)
         :param highlight_whitespace: whether to highlight whitespace (default: ``False``)
         :param decorations: initial list of decoration specs applied to the editor;
-            spec offsets (``from``/``to``/``position``) are Python ``str`` indices (default: ``None``, *added in version 3.17.0*)
-        :param decoration_html: render the ``text`` field of replace/widget decorations as sanitized HTML rather than plain text (default: ``False``, *added in version 3.17.0*)
-        :param line_anchors: initial ``{anchor_id: 1-indexed line}`` mapping of anchors tracking document positions through edits (default: ``None``, *added in version 3.16.0*)
-        :param on_anchor_change: callback to be executed when tracked anchor positions change (default: ``None``, *added in version 3.16.0*)
-        :param line_tooltips: initial mapping of 1-indexed line numbers to tooltip content (default: ``None``, *added in version 3.13.0*)
-        :param line_tooltip_html: render tooltip content as sanitized HTML rather than plain text (default: ``False``, *added in version 3.13.0*)
+            spec offsets (``from``/``to``/``position``) are Python ``str`` indices (default: ``None``)
+        :param decoration_html: render the ``text`` field of replace/widget decorations as sanitized HTML rather than plain text (default: ``False``)
+        :param line_anchors: initial ``{anchor_id: 1-indexed line}`` mapping of anchors tracking document positions through edits (default: ``None``)
+        :param on_anchor_change: callback to be executed when tracked anchor positions change (default: ``None``)
+        :param line_tooltips: initial mapping of 1-indexed line numbers to tooltip content (default: ``None``)
+        :param line_tooltip_html: render tooltip content as sanitized HTML rather than plain text (default: ``False``)
         """
         super().__init__(value=value, on_value_change=self._update_codepoints, keymap=keymap,
                          decorations=decorations, decoration_html=decoration_html,
@@ -136,8 +131,6 @@ class CodeMirror(KeyBindingElement, DecorationElement, LineAnchorElement, Signal
         A line number outside the document logs a warning and is ignored.
 
         :param line_number: 1-indexed line number to scroll into view
-
-        *Added in version 3.18.0*
         """
         self.run_method('revealLine', line_number)
 
@@ -183,7 +176,6 @@ class CodeMirror(KeyBindingElement, DecorationElement, LineAnchorElement, Signal
     def line_wrapping(self) -> bool:
         """Whether line wrapping is enabled
 
-        *Added in version 3.2.0*
         """
         return self._props['line-wrapping']
 
@@ -194,7 +186,6 @@ class CodeMirror(KeyBindingElement, DecorationElement, LineAnchorElement, Signal
     def set_line_wrapping(self, value: bool) -> Self:
         """Set whether line wrapping is enabled.
 
-        *Added in version 3.2.0*
         """
         self._props['line-wrapping'] = value
         return self
@@ -203,7 +194,6 @@ class CodeMirror(KeyBindingElement, DecorationElement, LineAnchorElement, Signal
     def line_tooltips(self) -> dict[int, str]:
         """Mapping of 1-indexed line numbers to tooltip content.
 
-        *Added in version 3.13.0*
         """
         return self._props['line-tooltips']
 

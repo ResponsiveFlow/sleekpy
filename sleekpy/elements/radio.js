@@ -1,4 +1,4 @@
-import { Radio } from "nicegui-shadcn";
+import { Radio } from "sleekpy-shadcn";
 
 export default {
   components: { "shadcn-radio": Radio },

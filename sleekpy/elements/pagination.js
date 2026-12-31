@@ -1,4 +1,4 @@
-import { Pagination } from "nicegui-shadcn";
+import { Pagination } from "sleekpy-shadcn";
 
 export default {
   components: { "shadcn-pagination": Pagination },

@@ -14,7 +14,7 @@ from ..logging import log
 from ..page_arguments import PageArguments, RouteMatch, builder_annotations
 
 
-class SubPages(Element, component='sub_pages.js', default_classes='nicegui-sub-pages'):
+class SubPages(Element, component='sub_pages.js', default_classes='sleekpy-sub-pages'):
 
     def __init__(self,
                  routes: dict[str, Callable] | None = None,
@@ -30,8 +30,6 @@ class SubPages(Element, component='sub_pages.js', default_classes='nicegui-sub-p
         Path parameters like "/user/{id}" are extracted and passed to the builder function.
         Only single-segment "{name}" parameters are supported (not Starlette-style converters like "{name:path}");
         for wildcard routing use ``show_404=False`` and read ``PageArguments.remaining_path``.
-
-        *Added in version 2.22.0*
 
         :param routes: dictionary mapping path patterns to page builder functions
         :param root_path: path prefix to strip from incoming paths; paths outside it are not handled
@@ -73,7 +71,6 @@ class SubPages(Element, component='sub_pages.js', default_classes='nicegui-sub-p
     def refresh(self) -> None:
         """Rebuild this sub pages element.
 
-        *Added in version 3.1.0*
         """
         self._reset_match()
         self._show()

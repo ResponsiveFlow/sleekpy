@@ -13,12 +13,12 @@ from fastapi.exception_handlers import http_exception_handler
 from fastapi.responses import FileResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from . import air, core, favicon, helpers, json, run, welcome
+from . import core, favicon, helpers, json, run, welcome
 from .app import App
 from .client import Client
 from .dependencies import dynamic_resources, esm_modules, js_components, libraries, resources, vue_components
 from .error import error_content
-from .json import NiceGUIJSONResponse
+from .json import SleekPyJSONResponse
 from .logging import log
 from .page import page
 from .page_arguments import PageArguments, builder_annotations
@@ -72,7 +72,7 @@ class _Packet(socketio.packet.Packet):
         return socketio.packet.Packet.data_is_binary(data, *args, **kwargs)
 
 
-core.app = app = App(default_response_class=NiceGUIJSONResponse, lifespan=_lifespan)
+core.app = app = App(default_response_class=SleekPyJSONResponse, lifespan=_lifespan)
 core.app.storage.general.initialize_sync()
 core.sio = sio = socketio.AsyncServer(async_mode='asgi', cors_allowed_origins='*',
                                       serializer=_Packet, json=json)  # custom orjson wrapper
@@ -173,14 +173,12 @@ async def _startup() -> None:
     core.loop = asyncio.get_running_loop()
     run.setup()
     app.start()
-    air.connect()
 
 
 async def _shutdown() -> None:
     """Handle the shutdown event."""
     if app.native.main_window:
         app.native.main_window.signal_server_shutdown()
-    air.disconnect()
     try:
         await app.stop()
     finally:
@@ -189,7 +187,7 @@ async def _shutdown() -> None:
 
 @app.exception_handler(404)
 async def _exception_handler_404(request: Request, exception: Exception) -> Response:
-    if (endpoint := request.scope.get('endpoint')) is not None and endpoint is not app and not request.scope.get('nicegui_page_path') and isinstance(exception, StarletteHTTPException):
+    if (endpoint := request.scope.get('endpoint')) is not None and endpoint is not app and not request.scope.get('sleekpy_page_path') and isinstance(exception, StarletteHTTPException):
         # non-page endpoints raising 404 should get JSON, not our HTML error page
         # match Starlette's HTTPException (the base class) so e.g. auth dependencies that raise it directly are covered
         # when mounted via ui.run_with(), the parent's Mount sets endpoint=app even if no inner route matched — exclude that case
@@ -213,7 +211,7 @@ async def _exception_handler_404(request: Request, exception: Exception) -> Resp
 
 @app.exception_handler(Exception)
 async def _exception_handler_500(request: Request, exception: Exception) -> Response:
-    if not request.scope.get('nicegui_page_path'):
+    if not request.scope.get('sleekpy_page_path'):
         raise exception  # Simply return "Internal Server Error", just like FastAPI would do
     log.exception(exception)
     with Client(page(''), request=request) as client:

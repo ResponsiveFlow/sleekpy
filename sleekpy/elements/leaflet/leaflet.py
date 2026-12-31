@@ -11,7 +11,7 @@ from ..mixins.cancelable_wait_element import CancelableWaitElement
 from .leaflet_layer import Layer
 
 
-class Leaflet(CancelableWaitElement, component='leaflet.js', esm={'nicegui-leaflet': 'dist'}, default_classes='nicegui-leaflet'):
+class Leaflet(CancelableWaitElement, component='leaflet.js', esm={'sleekpy-leaflet': 'dist'}, default_classes='sleekpy-leaflet'):
     # pylint: disable=import-outside-toplevel
     from .leaflet_layers import GenericLayer as generic_layer
     from .leaflet_layers import ImageOverlay as image_overlay
@@ -41,8 +41,8 @@ class Leaflet(CancelableWaitElement, component='leaflet.js', esm={'nicegui-leafl
         :param zoom: initial zoom level of the map (default: 13)
         :param options: additional options passed to the Leaflet map (default: ``None``)
         :param draw_control: whether to show the draw toolbar (default: False)
-        :param hide_drawn_items: whether to hide drawn items on the map (default: False, *added in version 2.0.0*)
-        :param additional_resources: additional resources like CSS or JS files to load (default: None, *added in version 2.11.0*)
+        :param hide_drawn_items: whether to hide drawn items on the map (default: False)
+        :param additional_resources: additional resources like CSS or JS files to load (default: None)
         """
         super().__init__()
         self.add_resource(Path(__file__).parent / 'dist')
@@ -99,8 +99,8 @@ class Leaflet(CancelableWaitElement, component='leaflet.js', esm={'nicegui-leafl
     async def initialized(self) -> None:
         """Wait until the map is initialized.
 
-        *Updated in version 3.17.0: Awaiting map initialization cancels the awaiting task
-        when the map is deleted, e.g. because the client disconnected.*
+        Awaiting map initialization cancels the awaiting task
+        when the map is deleted, e.g. because the client disconnected.
         """
         await self._wait_for(self._initialized_event)
 

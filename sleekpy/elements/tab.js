@@ -1,1 +1,1 @@
-export { Tab as default } from "nicegui-shadcn";
+export { Tab as default } from "sleekpy-shadcn";

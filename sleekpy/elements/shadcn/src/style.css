@@ -1,6 +1,6 @@
 /*
  * This file is compiled to dist/style.css and imported into the "components" cascade layer (see templates/index.html).
- * So it wins over Quasar and NiceGUI, but user classes ("utilities" layer) and inline styles win over it.
+ * So it wins over Quasar and SleekPy, but user classes ("utilities" layer) and inline styles win over it.
  *
  * All utilities are prefixed with "sk:", because Quasar defines .bg-primary, .bg-secondary etc. with !important.
  */

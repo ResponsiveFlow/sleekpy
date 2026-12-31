@@ -26,8 +26,8 @@ class Dialog(OpenableElement, NoImplicitAwait, component='dialog.js'):
         That means it is not removed when closed, but only hidden.
         You should either create it only once and then reuse it, or remove it with ``.clear()`` after dismissal.
 
-        *Updated in version 3.16.0: Awaiting a dialog resolves with ``None`` when the dialog is deleted,
-        e.g. because the client disconnected.*
+        Awaiting a dialog resolves with ``None`` when the dialog is deleted,
+        e.g. because the client disconnected.
 
         :param value: whether the dialog should be opened on creation (default: ``False``)
         """
@@ -48,7 +48,7 @@ class Dialog(OpenableElement, NoImplicitAwait, component='dialog.js'):
     def submitted(self) -> asyncio.Event:
         """An event that is set when the dialog is submitted.
 
-        *Updated in version 3.16.0: The event is also set when the dialog is deleted.*
+        The event is also set when the dialog is deleted.
         """
         if self._submitted is None:
             self._submitted = asyncio.Event()
@@ -57,7 +57,6 @@ class Dialog(OpenableElement, NoImplicitAwait, component='dialog.js'):
     def toggle(self) -> Self:  # pylint: disable=useless-parent-delegation
         """Toggle the dialog.
 
-        *Added in version 3.15.0*
         """
         return super().toggle()
 

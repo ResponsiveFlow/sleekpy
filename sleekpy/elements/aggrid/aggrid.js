@@ -1,4 +1,4 @@
-import * as AgGrid from "nicegui-aggrid";
+import * as AgGrid from "sleekpy-aggrid";
 import { convertDynamicProperties } from "../../static/utils/dynamic_properties.js";
 
 const ROW_DATA_KEYS = new Set(["rowData", "pinnedTopRowData", "pinnedBottomRowData"]);

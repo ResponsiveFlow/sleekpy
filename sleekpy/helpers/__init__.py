@@ -52,4 +52,4 @@ def is_pytest() -> bool:
 
 def is_user_simulation() -> bool:
     """Check if the code is running with user simulation (see https://nicegui.io/documentation/user)."""
-    return 'NICEGUI_USER_SIMULATION' in os.environ
+    return 'SLEEKPY_USER_SIMULATION' in os.environ

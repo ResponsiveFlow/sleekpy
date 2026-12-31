@@ -1,1 +1,1 @@
-export { Checkbox as default } from "nicegui-shadcn";
+export { Checkbox as default } from "sleekpy-shadcn";

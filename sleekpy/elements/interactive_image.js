@@ -83,7 +83,7 @@ export default {
       this.previousContent = content;
     },
     compute_src() {
-      const suffix = this.t ? (this.src.includes("?") ? "&" : "?") + "_nicegui_t=" + this.t : "";
+      const suffix = this.t ? (this.src.includes("?") ? "&" : "?") + "_sleekpy_t=" + this.t : "";
       const new_src = (this.src.startsWith("/") ? window.path_prefix : "") + this.src + suffix;
       if (new_src == this.computed_src) {
         return;

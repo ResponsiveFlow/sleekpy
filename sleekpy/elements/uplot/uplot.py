@@ -9,15 +9,13 @@ if TYPE_CHECKING:
     import numpy as np
 
 
-class UPlot(Element, component='uplot.js', esm={'nicegui-uplot': 'dist'}, default_classes='nicegui-uplot'):
+class UPlot(Element, component='uplot.js', esm={'sleekpy-uplot': 'dist'}, default_classes='sleekpy-uplot'):
 
     def __init__(self, options: dict, data: list | np.ndarray, *, keep_zoom: bool = True) -> None:
         """uPlot
 
         An element to create a chart using `uPlot <https://leeoniya.github.io/uPlot/>`_.
         The chart fills its element, which can be sized with classes or styles like other elements.
-
-        *Added in version 3.19.0*
 
         :param options: chart options (see `uPlot options <https://github.com/leeoniya/uPlot/tree/master/docs#basics>`_); ``width`` and ``height`` are ignored
         :param data: chart data (see `uPlot data format <https://github.com/leeoniya/uPlot/tree/master/docs#data-format>`_)

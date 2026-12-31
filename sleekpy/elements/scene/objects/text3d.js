@@ -1,4 +1,4 @@
-import { CSS3DObject } from "nicegui-scene";
+import { CSS3DObject } from "sleekpy-scene";
 
 export default class Text3D {
   create_mesh(text, style) {

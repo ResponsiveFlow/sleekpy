@@ -3,7 +3,7 @@ import { convertDynamicProperties } from "../../static/utils/dynamic_properties.
 export default {
   template: "<div></div>",
   async mounted() {
-    const { Plotly } = await import("nicegui-plotly");
+    const { Plotly } = await import("sleekpy-plotly");
     this.Plotly = Plotly;
     this.update();
     this.$nextTick(() => {

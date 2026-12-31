@@ -11,14 +11,17 @@ to override Python's default json module.
 from .registry import register_type
 
 try:
-    from .orjson_wrapper import NiceGUIJSONResponse, dumps, loads
+    from .orjson_wrapper import SleekPyJSONResponse, dumps, loads
 except ImportError:
-    from .builtin_wrapper import NiceGUIJSONResponse, dumps, loads  # type: ignore[assignment]
+    from .builtin_wrapper import SleekPyJSONResponse, dumps, loads  # type: ignore[assignment]
 
 
 __all__ = [
+    'SleekPyJSONResponse',
     'NiceGUIJSONResponse',
     'dumps',
     'loads',
     'register_type',
 ]
+
+NiceGUIJSONResponse = SleekPyJSONResponse  # for apps made for NiceGUI

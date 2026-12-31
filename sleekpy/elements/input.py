@@ -52,8 +52,8 @@ class Input(LabelElement, ValidationElement[str], DisableableElement, component=
         :param value: the current value of the text input
         :param password: whether to hide the input (default: False)
         :param password_toggle_button: whether to show a button to toggle the password visibility (default: False)
-        :param prefix: a prefix to prepend to the displayed value (*added in version 3.5.0*)
-        :param suffix: a suffix to append to the displayed value (*added in version 3.5.0*)
+        :param prefix: a prefix to prepend to the displayed value
+        :param suffix: a suffix to append to the displayed value
         :param on_change: callback to execute when the value changes
         :param autocomplete: optional list of strings for autocompletion
         :param validation: dictionary of validation rules or a callable that returns an optional error message (default: None for no validation)
@@ -88,7 +88,6 @@ class Input(LabelElement, ValidationElement[str], DisableableElement, component=
     def prefix(self) -> str | None:
         """The prefix to prepend to the displayed value.
 
-        *Added in version 3.5.0*
         """
         return self._props.get('prefix')
 
@@ -100,7 +99,6 @@ class Input(LabelElement, ValidationElement[str], DisableableElement, component=
     def suffix(self) -> str | None:
         """The suffix to append to the displayed value.
 
-        *Added in version 3.5.0*
         """
         return self._props.get('suffix')
 

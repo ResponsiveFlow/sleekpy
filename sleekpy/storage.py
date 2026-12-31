@@ -1,6 +1,5 @@
 import asyncio
 import contextvars
-import os
 import uuid
 from collections import Counter
 from datetime import timedelta
@@ -16,6 +15,7 @@ from starlette.responses import Response
 
 from . import core, helpers
 from .context import context
+from .names import get_env
 from .observables import ObservableDict
 from .persistence import FilePersistentDict, PersistentDict, ReadOnlyDict, RedisPersistentDict
 from .persistence.pseudo_persistent_dict import PseudoPersistentDict
@@ -81,13 +81,13 @@ class Storage:
     secret: str | None = None
     '''Secret key for session storage.'''
 
-    path = Path(os.environ.get('NICEGUI_STORAGE_PATH', '.nicegui')).resolve()
-    '''Path to use for local persistence. Defaults to ".nicegui".'''
+    path = Path(get_env('STORAGE_PATH') or ('.nicegui' if Path('.nicegui').is_dir() else '.sleekpy')).resolve()
+    '''Path to use for local persistence. Defaults to ".sleekpy", or to ".nicegui" if there is a folder with this name.'''
 
-    redis_url = os.environ.get('NICEGUI_REDIS_URL', None)
+    redis_url = get_env('REDIS_URL')
     '''URL to use for shared persistent storage via Redis. Defaults to None, which means local file storage is used.'''
 
-    redis_key_prefix = os.environ.get('NICEGUI_REDIS_KEY_PREFIX', 'nicegui:')
+    redis_key_prefix = get_env('REDIS_KEY_PREFIX') or 'nicegui:'
     '''Prefix for Redis keys. Defaults to "nicegui:".'''
 
     max_tab_storage_age: float = timedelta(days=30).total_seconds()

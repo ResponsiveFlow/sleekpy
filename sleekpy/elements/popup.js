@@ -1,1 +1,1 @@
-export { Popup as default } from "nicegui-shadcn";
+export { Popup as default } from "sleekpy-shadcn";

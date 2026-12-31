@@ -1,7 +1,7 @@
 import { toRaw } from "vue";
 import { convertDynamicProperties } from "../../static/utils/dynamic_properties.js";
 import { loadResource } from "../../static/utils/resources.js";
-import { uPlot } from "nicegui-uplot";
+import { uPlot } from "sleekpy-uplot";
 
 // Based on uplot-vue by @skalinichev (https://github.com/skalinichev/uplot-wrappers)
 export default {
@@ -38,7 +38,7 @@ export default {
     this.themeObserver?.disconnect();
     this._destroy();
   },
-  // NiceGUI replaces the whole prop on every update, so the watchers need not be deep.
+  // SleekPy replaces the whole prop on every update, so the watchers need not be deep.
   // toRaw avoids Vue's reactive proxies, which would slow down uPlot's drawing loops considerably.
   watch: {
     options(options, prevOptions) {
@@ -51,7 +51,7 @@ export default {
       if (!this.chart) return;
       data = toRaw(data);
       prevData = toRaw(prevData);
-      // NiceGUI sends all props on every update, so unchanged data must not trigger setData
+      // SleekPy sends all props on every update, so unchanged data must not trigger setData
       // series can be null, e.g. the x values in uPlot's facet mode (mode: 2)
       const same = (a, b) =>
         a.length === b.length &&

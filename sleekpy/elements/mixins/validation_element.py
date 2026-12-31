@@ -93,9 +93,9 @@ class ValidationElement(ValueElement[ValueT]):
         ``return_result`` must be set to ``False`` and the return value will be ``True``,
         independently of the validation result which is evaluated in the background.
 
-        *Updated in version 2.7.0: Added support for async validation functions.*
+        Added support for async validation functions.
 
-        *Updated in version 4.1.0: Added support for async functions in validation dictionaries.*
+        Added support for async functions in validation dictionaries.
 
         :param return_result: whether to return the result of the validation (default: ``True``)
         :return: whether the validation was successful (always ``True`` for async validation functions)

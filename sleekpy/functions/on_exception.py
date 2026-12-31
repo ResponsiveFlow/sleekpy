@@ -9,8 +9,6 @@ def on_exception(handler: Callable[[Exception], Any] | Callable[[], Any]) -> Non
 
     The callback has an optional parameter of ``Exception``.
 
-    *Added in version 3.6.0*
-
     :param handler: callback that is called upon occurrence of the event.
     """
     context.client.on_exception(handler)

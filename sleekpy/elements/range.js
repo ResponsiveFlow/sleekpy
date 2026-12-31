@@ -1,1 +1,1 @@
-export { Range as default } from "nicegui-shadcn";
+export { Range as default } from "sleekpy-shadcn";

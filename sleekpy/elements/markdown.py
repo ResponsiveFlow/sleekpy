@@ -13,7 +13,7 @@ from ..helpers import remove_indentation
 from .mixins.content_element import ContentElement
 
 
-class Markdown(ContentElement, component='markdown.js', default_classes='nicegui-markdown'):
+class Markdown(ContentElement, component='markdown.js', default_classes='sleekpy-markdown'):
     # NOTE: The Mermaid ESM is already registered in mermaid.py.
     default_extras: ClassVar[list[str] | dict[str, Any]] = ['fenced-code-blocks', 'tables']
 
@@ -28,9 +28,9 @@ class Markdown(ContentElement, component='markdown.js', default_classes='nicegui
 
         :param content: the Markdown content to be displayed
         :param extras: `markdown2 extensions <https://github.com/trentm/python-markdown2/wiki/Extras#implemented-extras>`_
-            to enable, either as a list of names or, *since version 4.2.0*, as a mapping of names to the
+            to enable, either as a list of names or, as a mapping of names to the
             options they take, e.g. ``{'middle-word-em': False}``
-            (default: ``['fenced-code-blocks', 'tables']``, *since version 3.14.0*: can be set via ``ui.markdown.default_extras``)
+            (default: ``['fenced-code-blocks', 'tables']``, can be set via ``ui.markdown.default_extras``)
         :param sanitize: sanitization mode:
             ``True`` (default) uses client-side sanitization via DOMPurify,
             ``False`` disables sanitization (use only with trusted content),

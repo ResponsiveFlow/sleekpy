@@ -105,7 +105,6 @@ class Number(LabelElement, ValidationElement[float | None], DisableableElement, 
     def prefix(self) -> str | None:
         """The prefix to prepend to the displayed value.
 
-        *Added in version 3.5.0*
         """
         return self._props.get('prefix')
 
@@ -117,7 +116,6 @@ class Number(LabelElement, ValidationElement[float | None], DisableableElement, 
     def suffix(self) -> str | None:
         """The suffix to append to the displayed value.
 
-        *Added in version 3.5.0*
         """
         return self._props.get('suffix')
 
@@ -129,7 +127,7 @@ class Number(LabelElement, ValidationElement[float | None], DisableableElement, 
     def format(self) -> str | None:
         """A string like "%.2f" to format the displayed value.
 
-        *Updated in version 4.2.0: Changing the format updates the displayed value.*
+        Changing the format updates the displayed value.
         """
         return self._format
 

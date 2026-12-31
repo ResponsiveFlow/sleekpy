@@ -56,11 +56,11 @@ class page:
         :param favicon: optional path to a local image file, absolute ``http(s)://`` URL, data URL, inline SVG or emoji (default: ``None``, favicon of ``ui.run`` will be used)
         :param dark: whether to use Quasar's dark mode (defaults to ``dark`` argument of ``run`` command)
         :param language: language of the page, used for Quasar elements and the ``lang`` attribute of the ``html`` tag
-            (defaults to ``language`` argument of ``run`` command, *updated in version 3.14.0*: can be ``None`` to omit the ``lang`` attribute)
+            (defaults to ``language`` argument of ``run`` command, can be ``None`` to omit the ``lang`` attribute)
         :param response_timeout: maximum time for the decorated function to build the page (default: 3.0 seconds)
         :param reconnect_timeout: maximum time the server waits for the browser to reconnect (defaults to ``reconnect_timeout`` argument of ``run`` command)
         :param markdown: whether to serve a Markdown representation when a client sends ``Accept: text/markdown``
-            (experimental, defaults to ``markdown`` argument of ``run`` command, *added in version 3.11.0*)
+            (experimental, defaults to ``markdown`` argument of ``run`` command)
         :param api_router: APIRouter instance to use, can be left ``None`` to use the default
         :param \*\*kwargs: additional keyword arguments passed to FastAPI's @app.get method
         """
@@ -112,7 +112,6 @@ class page:
     def resolve_markdown(self) -> bool:
         """Return whether the page should serve Markdown when ``Accept: text/markdown`` is requested.
 
-        *Added in version 3.11.0*
         """
         return self.markdown if self.markdown is not None else core.app.config.markdown
 

@@ -1,1 +1,1 @@
-export { Sheet as default } from "nicegui-shadcn";
+export { Sheet as default } from "sleekpy-shadcn";

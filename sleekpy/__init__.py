@@ -5,7 +5,7 @@ from .client import Client
 from .context import context
 from .element_filter import ElementFilter
 from .event import Event
-from .nicegui import app
+from .sleekpy import app
 from .page_arguments import PageArguments
 from .version import __version__
 

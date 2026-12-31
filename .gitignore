@@ -11,6 +11,7 @@ venv
 .venv
 .idea
 .nicegui/
+.sleekpy/
 *.sqlite*
 .DS_Store
 .env

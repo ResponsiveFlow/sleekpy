@@ -1,1 +1,1 @@
-export { Tooltip as default } from "nicegui-shadcn";
+export { Tooltip as default } from "sleekpy-shadcn";

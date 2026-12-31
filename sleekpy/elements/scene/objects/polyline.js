@@ -1,4 +1,4 @@
-import { THREE } from "nicegui-scene";
+import { THREE } from "sleekpy-scene";
 
 export default class Polyline {
   create_mesh(points, colors, dashed, dash_size, gap_size) {

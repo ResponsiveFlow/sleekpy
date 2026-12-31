@@ -1,1 +1,1 @@
-export { Toast as default } from "nicegui-shadcn";
+export { Toast as default } from "sleekpy-shadcn";

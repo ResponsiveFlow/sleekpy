@@ -1,1 +1,1 @@
-export { Card as default } from "nicegui-shadcn";
+export { Card as default } from "sleekpy-shadcn";

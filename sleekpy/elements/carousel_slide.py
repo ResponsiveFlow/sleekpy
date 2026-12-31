@@ -5,7 +5,7 @@ from .mixins.disableable_element import DisableableElement
 from .mixins.value_element import ValueElement
 
 
-class CarouselSlide(DisableableElement, default_classes='nicegui-carousel-slide'):
+class CarouselSlide(DisableableElement, default_classes='sleekpy-carousel-slide'):
 
     def __init__(self, name: str | None = None) -> None:
         """Carousel Slide

@@ -1,1 +1,1 @@
-export { Attachment as default } from "nicegui-shadcn";
+export { Attachment as default } from "sleekpy-shadcn";

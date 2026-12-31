@@ -1,7 +1,7 @@
 {
-  "name": "nicegui-scene-bundle",
+  "name": "sleekpy-scene-bundle",
   "version": "1.0.0",
-  "description": "Scene bundling for NiceGUI",
+  "description": "Scene bundling for SleekPy",
   "private": true,
   "type": "module",
   "scripts": {

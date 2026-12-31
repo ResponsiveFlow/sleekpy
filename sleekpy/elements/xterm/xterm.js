@@ -1,4 +1,4 @@
-import { Terminal, FitAddon, WebLinksAddon } from "nicegui-xterm";
+import { Terminal, FitAddon, WebLinksAddon } from "sleekpy-xterm";
 import { loadResource } from "../../static/utils/resources.js";
 
 export default {

@@ -21,7 +21,7 @@ with suppress(ImportError):
     optional_features.register('pyecharts')
 
 
-class EChart(Element, component='echart.js', esm={'nicegui-echart': 'dist'}, default_classes='nicegui-echart'):
+class EChart(Element, component='echart.js', esm={'sleekpy-echart': 'dist'}, default_classes='sleekpy-echart'):
 
     @resolve_defaults
     def __init__(self,
@@ -39,10 +39,10 @@ class EChart(Element, component='echart.js', esm={'nicegui-echart': 'dist'}, def
 
         :param options: dictionary of EChart options
         :param on_point_click: callback that is invoked when a point is clicked
-        :param on_click: callback that is invoked when any component is clicked (*added in version 3.5.0*)
+        :param on_click: callback that is invoked when any component is clicked
         :param enable_3d: enforce importing the echarts-gl library
-        :param renderer: renderer to use ("canvas" or "svg", *added in version 2.7.0*)
-        :param theme: an EChart theme configuration (dictionary or a URL returning a JSON object, *added in version 2.15.0*)
+        :param renderer: renderer to use ("canvas" or "svg")
+        :param theme: an EChart theme configuration (dictionary or a URL returning a JSON object)
         """
         super().__init__()
         self._props['options'] = options

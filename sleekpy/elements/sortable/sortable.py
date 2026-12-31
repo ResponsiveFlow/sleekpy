@@ -9,7 +9,7 @@ if TYPE_CHECKING:
     from ..mixins.sortable_element import SortableElement
 
 
-class Sortable(Element, component='sortable.js', esm={'nicegui-sortable': 'dist'}):
+class Sortable(Element, component='sortable.js', esm={'sleekpy-sortable': 'dist'}):
     """Controller for SortableJS drag-and-drop sorting on a container element."""
 
     def __init__(

@@ -1,4 +1,4 @@
-import { nipplejs } from "nicegui-joystick";
+import { nipplejs } from "sleekpy-joystick";
 
 export default {
   template: "<div><div></div></div>",

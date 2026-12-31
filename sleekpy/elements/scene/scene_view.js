@@ -1,4 +1,4 @@
-import { find_object_with_id, THREE, TWEEN, Stats } from "nicegui-scene";
+import { find_object_with_id, THREE, TWEEN, Stats } from "sleekpy-scene";
 
 export default {
   template: `

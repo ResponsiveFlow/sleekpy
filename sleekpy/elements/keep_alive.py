@@ -29,8 +29,6 @@ class KeepAlive(Element, component='keep_alive_anchor.js'):
         Because state is tied to the client, ``ui.keep_alive`` cannot preserve anything across ``@ui.page`` navigation,
         which creates a fresh client every time;
         it only helps within a single page (inactive tabs, closed dialogs, unrouted sub-pages).
-
-        *Added in version 3.11.0*
         """
         super().__init__()
         with context.client.layout:

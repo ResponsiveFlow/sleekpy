@@ -3,6 +3,7 @@ from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Generic, TypeVar
 
+from .names import to_current
 from .observables import ObservableList
 
 if TYPE_CHECKING:
@@ -40,6 +41,9 @@ class Classes(ObservableList[str], Generic[T]):
     def _own_update(self) -> Callable[[], None] | None:
         return self._update
 
+    def __contains__(self, item: object) -> bool:
+        return super().__contains__(to_current(item) if isinstance(item, str) else item)
+
     def _update(self) -> None:
         if self._suspend_count > 0:
             return
@@ -60,7 +64,7 @@ class Classes(ObservableList[str], Generic[T]):
 
         :param add: whitespace-delimited string of classes
         :param remove: whitespace-delimited string of classes to remove from the element
-        :param toggle: whitespace-delimited string of classes to toggle (*added in version 2.7.0*)
+        :param toggle: whitespace-delimited string of classes to toggle
         :param replace: whitespace-delimited string of classes to use instead of existing ones
         """
         element = self.element
@@ -77,14 +81,18 @@ class Classes(ObservableList[str], Generic[T]):
                     replace: str | None = None) -> list[str]:
         """Update a list of classes."""
         class_list = classes if replace is None else []
-        class_list = [c for c in class_list if c not in (remove or '').split()]
-        class_list += (add or '').split()
-        class_list += (replace or '').split()
+        class_list = [c for c in class_list if c not in _split(remove)]
+        class_list += _split(add)
+        class_list += _split(replace)
         class_list = list(dict.fromkeys(class_list))  # remove duplicates while preserving order
         if toggle is not None:
-            for class_ in toggle.split():
+            for class_ in _split(toggle):
                 if class_ in class_list:
                     class_list.remove(class_)
                 else:
                     class_list.append(class_)
         return class_list
+
+
+def _split(classes: str | None) -> list[str]:
+    return [to_current(class_) for class_ in (classes or '').split()]

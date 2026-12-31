@@ -1,4 +1,4 @@
-import { InputOtp } from "nicegui-shadcn";
+import { InputOtp } from "sleekpy-shadcn";
 
 export default {
   components: { "shadcn-input-otp": InputOtp },

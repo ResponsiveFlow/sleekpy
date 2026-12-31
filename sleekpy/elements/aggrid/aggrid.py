@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     import polars as pl
 
 
-class AgGrid(Element, component='aggrid.js', esm={'nicegui-aggrid': 'dist'}, default_classes='nicegui-aggrid'):
+class AgGrid(Element, component='aggrid.js', esm={'sleekpy-aggrid': 'dist'}, default_classes='sleekpy-aggrid'):
     VERSION = '36.2.0'  # AG Grid version used by SleekPy
 
     @resolve_defaults
@@ -83,12 +83,11 @@ class AgGrid(Element, component='aggrid.js', esm={'nicegui-aggrid': 'dist'}, def
         To use a different conversion, convert the DataFrame manually before passing it to this method.
         See `issue 1698 <https://github.com/zauberzeug/nicegui/issues/1698>`_ for more information.
 
-        *Since version 3.12.0:*
         Any DataFrame index other than an unnamed ``RangeIndex`` is auto-included as column(s).
         Pass ``df.reset_index(drop=True)`` to drop the index instead.
 
         :param df: Pandas DataFrame
-        :param html_columns: list of columns that should be rendered as HTML (default: ``()``, *added in version 2.19.0*)
+        :param html_columns: list of columns that should be rendered as HTML (default: ``()``)
         :param theme: AG Grid theme "quartz", "balham", "material", or "alpine" (default: ``options['theme']`` or "quartz")
         :param auto_size_columns: whether to automatically resize columns to fit the grid width (default: ``None``, i.e. fit to width unless columns use ``flex``)
         :param options: dictionary of additional AG Grid options
@@ -122,10 +121,8 @@ class AgGrid(Element, component='aggrid.js', esm={'nicegui-aggrid': 'dist'}, def
         they will be converted to strings.
         To use a different conversion, convert the DataFrame manually before passing it to this method.
 
-        *Added in version 2.7.0*
-
         :param df: Polars DataFrame
-        :param html_columns: list of columns that should be rendered as HTML (default: ``()``, *added in version 2.19.0*)
+        :param html_columns: list of columns that should be rendered as HTML (default: ``()``)
         :param theme: AG Grid theme "quartz", "balham", "material", or "alpine" (default: ``options['theme']`` or "quartz")
         :param auto_size_columns: whether to automatically resize columns to fit the grid width (default: ``None``, i.e. fit to width unless columns use ``flex``)
         :param options: dictionary of additional AG Grid options
@@ -298,4 +295,4 @@ class AgGrid(Element, component='aggrid.js', esm={'nicegui-aggrid': 'dist'}, def
 
         :param url: the ESM module URL (e.g., "https://cdn.jsdelivr.net/npm/ag-grid-enterprise@36.2.0/+esm")
         """
-        register_importmap_override('nicegui-aggrid', url)
+        register_importmap_override('sleekpy-aggrid', url)

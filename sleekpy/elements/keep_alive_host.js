@@ -8,11 +8,11 @@ export default {
     anchorSelector: String,
   },
   data() {
-    return { target: "#nicegui-keep-alive-cache" };
+    return { target: "#sleekpy-keep-alive-cache" };
   },
   methods: {
     setAnchorReady(ready) {
-      this.target = ready ? this.anchorSelector : "#nicegui-keep-alive-cache";
+      this.target = ready ? this.anchorSelector : "#sleekpy-keep-alive-cache";
     },
   },
 };

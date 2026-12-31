@@ -1,1 +1,1 @@
-export { ChatMessage as default } from "nicegui-shadcn";
+export { ChatMessage as default } from "sleekpy-shadcn";

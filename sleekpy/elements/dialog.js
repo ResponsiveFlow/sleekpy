@@ -1,1 +1,1 @@
-export { Dialog as default } from "nicegui-shadcn";
+export { Dialog as default } from "sleekpy-shadcn";

@@ -1,1 +1,1 @@
-export { Avatar as default } from "nicegui-shadcn";
+export { Avatar as default } from "sleekpy-shadcn";

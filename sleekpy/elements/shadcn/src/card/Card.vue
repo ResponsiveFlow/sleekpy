@@ -1,6 +1,6 @@
 <script setup>
 // Based on the card of shadcn-vue (MIT, see LICENSE-shadcn-vue) with the interface of Quasar's QCard.
-// The layout (flex column, padding and gap) comes from the class "nicegui-card".
+// The layout (flex column, padding and gap) comes from the class "sleekpy-card".
 // The outline is a ring, because a border would reduce the space for the content of cards with a fixed size.
 // The class "q-card" is kept for custom CSS and for the rules in quasar.css which adapt the content of tight cards.
 defineProps({

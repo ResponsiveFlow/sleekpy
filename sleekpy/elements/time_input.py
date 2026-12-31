@@ -27,8 +27,6 @@ class TimeInput(LabelElement, ValueElement[str], DisableableElement, component='
         The picker is a `ui.time </documentation/time>`_ element in a menu.
         They are available as the attributes ``button``, ``menu`` and ``picker``.
 
-        *Added in version 3.3.0*
-
         :param label: displayed label for the time input
         :param placeholder: text to show if no time is selected
         :param value: the current time value

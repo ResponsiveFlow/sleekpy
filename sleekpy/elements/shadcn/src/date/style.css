@@ -63,7 +63,7 @@
     }
   }
   /* tight cards hide the outer borders of their content, Quasar's own rules only remove the borders */
-  .nicegui-card-tight > [data-slot="calendar"].q-date {
+  .sleekpy-card-tight > [data-slot="calendar"].q-date {
     border-radius: 0;
     box-shadow: none;
     &:first-child {

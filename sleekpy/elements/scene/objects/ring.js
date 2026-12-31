@@ -1,4 +1,4 @@
-import { THREE } from "nicegui-scene";
+import { THREE } from "sleekpy-scene";
 
 export default class Ring {
   create_geometry(...args) {

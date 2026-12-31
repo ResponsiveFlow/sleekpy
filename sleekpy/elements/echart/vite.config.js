@@ -4,7 +4,7 @@ export default defineConfig({
   build: {
     lib: {
       entry: "./src/index.mjs",
-      name: "NiceGUIEChart",
+      name: "SleekPyEChart",
       fileName: "index",
       formats: ["es"],
     },

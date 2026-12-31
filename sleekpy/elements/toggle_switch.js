@@ -1,1 +1,1 @@
-export { Switch as default } from "nicegui-shadcn";
+export { Switch as default } from "sleekpy-shadcn";

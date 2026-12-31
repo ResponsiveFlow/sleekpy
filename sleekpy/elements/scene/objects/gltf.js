@@ -1,4 +1,4 @@
-import { apply_material, THREE, GLTFLoader } from "nicegui-scene";
+import { apply_material, THREE, GLTFLoader } from "sleekpy-scene";
 
 const gltf_loader = new GLTFLoader();
 

@@ -15,12 +15,15 @@ from pathlib import Path
 from fastapi import APIRouter, FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 from fastapi.routing import RouteContext, iter_route_contexts
+from starlette.middleware import Middleware
 from starlette.routing import Route
+from starlette.types import ASGIApp
 
 from .. import background_tasks, binding, core, helpers
 from ..client import Client
 from ..elements.mixins.color_elements import QUASAR_COLORS
 from ..logging import log
+from ..middlewares import InternalPathMiddleware
 from ..native import NativeConfig
 from ..observables import ObservableSet
 from ..server import Server
@@ -60,6 +63,15 @@ class App(FastAPI):
         self._page_exception_handler: Callable | None = None
 
         self.colors()  # populate Quasar config with default colors
+
+    def build_middleware_stack(self) -> ASGIApp:
+        """Build the middleware stack with our own innermost middleware."""
+        user_middleware = self.user_middleware
+        self.user_middleware = [*user_middleware, Middleware(InternalPathMiddleware)]
+        try:
+            return super().build_middleware_stack()
+        finally:
+            self.user_middleware = user_middleware
 
     @property
     def is_starting(self) -> bool:
@@ -128,7 +140,7 @@ class App(FastAPI):
 
         The callback can be synchronous or asynchronous and has an optional parameter of ``sleekpy.Client``.
 
-        *Updated in version 3.0.0: The handler is also called when a client reconnects.*
+        The handler is also called when a client reconnects.
         """
         if core.is_script_mode_re_execution():
             return  # already registered on the script's first execution
@@ -138,8 +150,6 @@ class App(FastAPI):
         """Called when a client is deleted.
 
         The callback can be synchronous or asynchronous and has an optional parameter of ``sleekpy.Client``.
-
-        *Added in version 3.0.0*
         """
         if core.is_script_mode_re_execution():
             return  # already registered on the script's first execution
@@ -200,8 +210,6 @@ class App(FastAPI):
         The callback can accept an optional ``Exception`` as argument.
         All UI elements created in the callback are displayed on the error page.
         Asynchronous handlers are currently not supported.
-
-        *Added in version 2.20.0*
         """
         self._page_exception_handler = handler
 
@@ -236,10 +244,10 @@ class App(FastAPI):
         :param url_path: string that starts with a slash "/" and identifies the path at which the files should be served
         :param local_directory: local folder with files to serve as static content
         :param follow_symlink: whether to follow symlinks (default: False)
-        :param max_cache_age: value for max-age set in Cache-Control header (*added in version 2.8.0*)
+        :param max_cache_age: value for max-age set in Cache-Control header
         """
         if url_path == '/':
-            raise ValueError('''Path cannot be "/", because it would hide SleekPy's internal "/_nicegui" route.''')
+            raise ValueError('''Path cannot be "/", because it would hide SleekPy's internal routes.''')
         if max_cache_age < 0:
             raise ValueError('''Value of max_cache_age must be a positive integer or 0.''')
 
@@ -268,8 +276,8 @@ class App(FastAPI):
         :param url_path: string that starts with a slash "/" and identifies the path at which the file should be served (default: None -> auto-generated URL path)
         :param single_use: whether to remove the route after the file has been downloaded once (default: False)
             (only an auto-generated ``url_path`` is unguessable, an explicit one is the caller's responsibility)
-        :param strict: whether to raise a ``FileNotFoundError`` if the file does not exist (default: True, *added in version 2.12.0*)
-        :param max_cache_age: value for max-age set in Cache-Control header (*added in version 2.8.0*, ignored in favor of ``no-store`` if ``single_use`` is True)
+        :param strict: whether to raise a ``FileNotFoundError`` if the file does not exist (default: True)
+        :param max_cache_age: value for max-age set in Cache-Control header (ignored in favor of ``no-store`` if ``single_use`` is True)
         :return: encoded URL which can be used to access the file
         """
         if max_cache_age < 0:
@@ -330,7 +338,7 @@ class App(FastAPI):
         :param url_path: string that starts with a slash "/" and identifies the path at which the file should be served (default: None -> auto-generated URL path)
         :param single_use: whether to remove the route after the media file has been downloaded once (default: False)
             (only an auto-generated ``url_path`` is unguessable, an explicit one is the caller's responsibility)
-        :param strict: whether to raise a ``FileNotFoundError`` if the file does not exist (default: True, *added in version 2.12.0*)
+        :param strict: whether to raise a ``FileNotFoundError`` if the file does not exist (default: True)
         :return: encoded URL which can be used to access the file
         """
         file = Path(local_file).resolve()
@@ -367,8 +375,6 @@ class App(FastAPI):
         Sets the main colors (primary, secondary, accent, ...) used by `Quasar <https://quasar.dev/style/theme-builder>`_ on an application-wide basis.
 
         Note: Use ``ui.colors()`` if you want to set colors after a page has been rendered on a per-page basis.
-
-        *Added in version 3.6.0*
 
         :param primary: Primary color (default: "#5898d4")
         :param secondary: Secondary color (default: "#26a69a")
@@ -478,9 +484,7 @@ class App(FastAPI):
         Updates must be sent to each client individually, which this iterator simplifies.
         If ``path`` is ``None`` (default), it yields all clients regardless of their path.
 
-        *Added in version 2.7.0*
-
-        :param path: string to filter clients by (or ``None`` to get all clients, *added in version 3.9.0*)
+        :param path: string to filter clients by (or ``None`` to get all clients)
         """
         for client in Client.instances.values():
             if path is None or client.page.path == path:

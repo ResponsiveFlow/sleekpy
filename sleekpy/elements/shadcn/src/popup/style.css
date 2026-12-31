@@ -51,12 +51,12 @@
     padding: 0.25rem;
   }
 
-  [data-slot="popup"].q-menu:has(> :is(.nicegui-card, .q-date, .q-time, .q-color-picker, .q-table__container):only-child) {
+  [data-slot="popup"].q-menu:has(> :is(.sleekpy-card, .q-date, .q-time, .q-color-picker, .q-table__container):only-child) {
     width: auto; /* the content decides */
     min-width: 0; /* a table wider than the screen scrolls */
     padding: 0;
   }
-  [data-slot="popup"].q-menu > :is(.nicegui-card, .q-date, .q-time, .q-color-picker, .q-table__container):only-child {
+  [data-slot="popup"].q-menu > :is(.sleekpy-card, .q-date, .q-time, .q-color-picker, .q-table__container):only-child {
     align-self: stretch;
     border: 0;
     border-radius: 0;
@@ -64,10 +64,10 @@
     box-shadow: none;
   }
 
-  [data-slot="popup-content"]:has(> :is(.nicegui-card, .q-date, .q-time, .q-color-picker, .q-table__container):only-child) {
+  [data-slot="popup-content"]:has(> :is(.sleekpy-card, .q-date, .q-time, .q-color-picker, .q-table__container):only-child) {
     display: contents;
   }
-  [data-slot="popup-content"] > :is(.nicegui-card, .q-date, .q-time, .q-color-picker, .q-table__container):only-child {
+  [data-slot="popup-content"] > :is(.sleekpy-card, .q-date, .q-time, .q-color-picker, .q-table__container):only-child {
     box-sizing: border-box;
     max-width: 100%;
     max-height: calc(100vh - 48px);

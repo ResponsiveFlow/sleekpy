@@ -15,8 +15,6 @@ class Popup(OpenableElement, component='popup.js'):
         Depending on the screen width, it is displayed as a menu or,
         below the "breakpoint" prop (default: 450px), as a dialog.
 
-        *Added in version 3.15.0*
-
         :param value: whether the popup is already opened (default: ``False``)
         """
         super().__init__(value=value)

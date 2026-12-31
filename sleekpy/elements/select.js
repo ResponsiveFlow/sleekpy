@@ -1,4 +1,4 @@
-import { Select } from "nicegui-shadcn";
+import { Select } from "sleekpy-shadcn";
 
 // features of QSelect without a shadcn-style implementation
 const QUASAR_PROPS = [
@@ -88,11 +88,11 @@ export default {
     },
     addClass() {
       // prevent the page from scrolling when the select popup is closed (#5031)
-      document.documentElement.classList.add("nicegui-select-popup-open");
+      document.documentElement.classList.add("sleekpy-select-popup-open");
     },
     async removeClass() {
       await this.$nextTick();
-      document.documentElement.classList.remove("nicegui-select-popup-open");
+      document.documentElement.classList.remove("sleekpy-select-popup-open");
     },
   },
   updated() {

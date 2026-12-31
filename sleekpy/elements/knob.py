@@ -27,10 +27,10 @@ class Knob(BoundedValueElement[float, float], DisableableElement, TextColorEleme
         This element is based on Quasar's `QKnob <https://quasar.dev/vue-components/knob>`_ component.
         The element is used to take a number input from the user through mouse/touch panning.
 
-        *Updated in version 4.2.0: The value is kept between ``min`` and ``max``.
+        The value is kept between ``min`` and ``max``.
         A value outside the bounds is clamped,
         whether it comes from the constructor, an assignment, a binding or a change of the bounds.
-        The bounds are available as properties ``min`` and ``max``.*
+        The bounds are available as properties ``min`` and ``max``.
 
         :param value: the initial value (default: 0.0)
         :param min: the minimum value (default: 0.0)

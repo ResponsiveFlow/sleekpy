@@ -1,1 +1,1 @@
-export { Progress as default } from "nicegui-shadcn";
+export { Progress as default } from "sleekpy-shadcn";

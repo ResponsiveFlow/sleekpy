@@ -1,7 +1,7 @@
 {
-  "name": "nicegui-aggrid-bundle",
+  "name": "sleekpy-aggrid-bundle",
   "version": "1.0.0",
-  "description": "AG Grid bundling for NiceGUI",
+  "description": "AG Grid bundling for SleekPy",
   "private": true,
   "type": "module",
   "scripts": {

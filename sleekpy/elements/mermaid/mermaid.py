@@ -6,7 +6,7 @@ from ...helpers import remove_indentation
 from ..mixins.content_element import ContentElement
 
 
-class Mermaid(ContentElement, component='mermaid.js', esm={'nicegui-mermaid': 'dist'}):
+class Mermaid(ContentElement, component='mermaid.js', esm={'sleekpy-mermaid': 'dist'}):
     CONTENT_PROP = 'content'
 
     @resolve_defaults
@@ -34,7 +34,7 @@ class Mermaid(ContentElement, component='mermaid.js', esm={'nicegui-mermaid': 'd
 
         :param content: the Mermaid content to be displayed
         :param config: configuration dictionary to be passed to ``mermaid.initialize()``
-        :param on_node_click: callback that is invoked when a node is clicked (*added in version 3.3.0*)
+        :param on_node_click: callback that is invoked when a node is clicked
         """
         super().__init__(content=content)
         self._props['config'] = config

@@ -9,7 +9,7 @@ export default defineConfig({
     outDir: "dist",
     sourcemap: true,
     lib: { entry: "src/index.mjs", formats: ["es"], fileName: () => "index.js", cssFileName: "style" },
-    // Vue must stay external: the page's import map provides the one instance shared with NiceGUI and Quasar.
+    // Vue must stay external: the page's import map provides the one instance shared with SleekPy and Quasar.
     rollupOptions: { external: ["vue"] },
   },
 });

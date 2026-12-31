@@ -1,4 +1,4 @@
-import { echarts } from "nicegui-echart";
+import { echarts } from "sleekpy-echart";
 import { convertDynamicProperties } from "../../static/utils/dynamic_properties.js";
 
 // Options whose content comes from data, where ":" keys must not be evaluated (same list as in echart.js).
@@ -143,23 +143,23 @@ export default {
       });
     },
     format_tooltip(params) {
-      const tooltip = element("nicegui-chart-tooltip");
+      const tooltip = element("sleekpy-chart-tooltip");
       const items = Array.isArray(params) ? params : [params];
       const type = items[0].seriesType;
-      if (type === "radar") tooltip.append(element("nicegui-chart-tooltip-title", items[0].seriesName));
-      else if (type !== "pie") tooltip.append(element("nicegui-chart-tooltip-title", items[0].name));
+      if (type === "radar") tooltip.append(element("sleekpy-chart-tooltip-title", items[0].seriesName));
+      else if (type !== "pie") tooltip.append(element("sleekpy-chart-tooltip-title", items[0].name));
       const rows =
         type === "radar"
           ? this.options.radar.indicator.map((axis, i) => [items[0].color, axis.name, items[0].value[i]])
           : items.map((item) => [item.color, type === "pie" ? item.name : item.seriesName, item.value]);
       for (const [color, label, value] of rows) {
-        const row = element("nicegui-chart-tooltip-row");
-        const square = element("nicegui-chart-tooltip-square");
+        const row = element("sleekpy-chart-tooltip-row");
+        const square = element("sleekpy-chart-tooltip-square");
         square.style.background = color;
         row.append(
           square,
-          element("nicegui-chart-tooltip-label", label),
-          element("nicegui-chart-tooltip-value", formatValue(value)),
+          element("sleekpy-chart-tooltip-label", label),
+          element("sleekpy-chart-tooltip-value", formatValue(value)),
         );
         tooltip.append(row);
       }

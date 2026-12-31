@@ -9,10 +9,10 @@
   :is([data-slot="bubble"], [data-slot="message-bubble"]) pre {
     overflow-x: auto;
   }
-  :is([data-slot="bubble"], [data-slot="message-bubble"]) :is(.nicegui-markdown, .nicegui-restructured-text) > :first-child {
+  :is([data-slot="bubble"], [data-slot="message-bubble"]) :is(.sleekpy-markdown, .sleekpy-restructured-text) > :first-child {
     margin-top: 0;
   }
-  :is([data-slot="bubble"], [data-slot="message-bubble"]) :is(.nicegui-markdown, .nicegui-restructured-text) > :last-child {
+  :is([data-slot="bubble"], [data-slot="message-bubble"]) :is(.sleekpy-markdown, .sleekpy-restructured-text) > :last-child {
     margin-bottom: 0;
   }
 }

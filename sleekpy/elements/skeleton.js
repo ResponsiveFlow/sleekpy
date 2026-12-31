@@ -1,1 +1,1 @@
-export { Skeleton as default } from "nicegui-shadcn";
+export { Skeleton as default } from "sleekpy-shadcn";

@@ -7,7 +7,7 @@ export default {
     await loadResource(window.path_prefix + `${this.dynamicResourcePath}/${this.resourceName}`);
     this.renderContent();
     if (this.useMermaid) {
-      this.mermaid = (await import("nicegui-mermaid")).mermaid;
+      this.mermaid = (await import("sleekpy-mermaid")).mermaid;
       this.mermaid.initialize({ startOnLoad: false });
       this.renderMermaid();
     }

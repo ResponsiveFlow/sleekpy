@@ -54,8 +54,6 @@ class LineAnchorElement(Element):
         A line below 1 or not a whole number is rejected right away with a ``ValueError``.
 
         It is not suited as a binding target, because a binding resets moved anchors to the declared lines.
-
-        *Added in version 3.16.0*
         """
         return self._anchor_positions
 
@@ -76,7 +74,6 @@ class LineAnchorElement(Element):
     def on_anchor_change(self, handler: Handler[CodeMirrorAnchorChangeEventArguments]) -> Self:
         """Add a callback to be invoked when tracked anchor positions change.
 
-        *Added in version 3.16.0*
         """
         self._anchor_change_handlers.append(handler)
         return self

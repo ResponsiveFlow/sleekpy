@@ -1,4 +1,4 @@
-import { THREE } from "nicegui-scene";
+import { THREE } from "sleekpy-scene";
 
 export default class Line {
   create_mesh(start, end) {

@@ -4,7 +4,7 @@ from .mixins.bounded_value_element import BoundedValueElement
 from .mixins.disableable_element import DisableableElement
 
 
-class Splitter(BoundedValueElement[float | None, float | None], DisableableElement, default_classes='nicegui-splitter'):
+class Splitter(BoundedValueElement[float | None, float | None], DisableableElement, default_classes='sleekpy-splitter'):
 
     @resolve_defaults
     def __init__(self, *,
@@ -25,10 +25,10 @@ class Splitter(BoundedValueElement[float | None, float | None], DisableableEleme
         It provides three customizable slots, ``before``, ``after``, and ``separator``,
         which can be used to embed other elements within the splitter.
 
-        *Updated in version 4.2.0: The value is kept inside ``limits``.
+        The value is kept inside ``limits``.
         A value outside the limits is clamped,
         whether it comes from the constructor, an assignment, a binding or a change of the limits.
-        The limits are available as properties ``min`` and ``max``.*
+        The limits are available as properties ``min`` and ``max``.
 
         :param horizontal: Whether to split horizontally instead of vertically
         :param reverse: Whether to apply the model size to the second panel instead of the first

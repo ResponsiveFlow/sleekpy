@@ -1,15 +1,15 @@
 /* the shimmer of the title while a file is uploading or processing: a mask, so that the text keeps its color */
 @media (prefers-reduced-motion: no-preference) {
   @layer utilities {
-    [data-slot="attachment-title"].nicegui-shimmer {
+    [data-slot="attachment-title"].sleekpy-shimmer {
       mask-image: linear-gradient(110deg, black 40%, rgb(0 0 0 / 30%) 50%, black 60%);
       mask-size: 300% 100%;
-      animation: nicegui-shimmer 2s linear infinite;
+      animation: sleekpy-shimmer 2s linear infinite;
     }
   }
 }
 
-@keyframes nicegui-shimmer {
+@keyframes sleekpy-shimmer {
   from {
     mask-position: 100% 0;
   }

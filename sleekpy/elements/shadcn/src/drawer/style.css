@@ -160,7 +160,7 @@
         text-decoration: none;
       }
     }
-    > .q-expansion-item__content > .nicegui-expansion-content:has(> .q-item) {
+    > .q-expansion-item__content > .sleekpy-expansion-content:has(> .q-item) {
       gap: 0;
       padding: 0;
       padding-inline-start: 1.125rem;

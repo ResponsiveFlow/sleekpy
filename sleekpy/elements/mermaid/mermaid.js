@@ -1,4 +1,4 @@
-import { mermaid } from "nicegui-mermaid";
+import { mermaid } from "sleekpy-mermaid";
 
 let is_running = false;
 const queue = [];

@@ -11,7 +11,7 @@ from uuid import uuid4
 import httpx2
 
 from sleekpy import Client, ElementFilter, ui
-from sleekpy.nicegui import _on_handshake
+from sleekpy.sleekpy import _on_handshake
 from sleekpy.outbox import ClientId, Message, MessageType, Payload
 from sleekpy.slot import get_task_id
 
@@ -62,7 +62,7 @@ class User:
         """Open the given path."""
         response = await self.http_client.get(path, follow_redirects=True)
         assert response.status_code == 200, f'Expected status code 200, got {response.status_code}'
-        if response.headers.get('X-Nicegui-Content') != 'page':
+        if response.headers.get('X-SleekPy-Content') != 'page':
             raise ValueError(f'Expected a page response, got {response.text}')
 
         match = re.search(r"'client_id': '([0-9a-f-]+)'", response.text)

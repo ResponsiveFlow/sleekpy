@@ -30,7 +30,7 @@ def dumps(obj: Any,
         indent=2 if indent else None,
         allow_nan=False,
         ensure_ascii=False,
-        cls=NiceGUIJSONEncoder)
+        cls=SleekPyJSONEncoder)
 
 
 def loads(value: str | bytes) -> Any:
@@ -41,14 +41,14 @@ def loads(value: str | bytes) -> Any:
     return json.loads(value)
 
 
-class NiceGUIJSONResponse(JSONResponse):
+class SleekPyJSONResponse(JSONResponse):
     """FastAPI response class to support our custom JSON serializer implementation."""
 
     def render(self, content: Any) -> bytes:
         return dumps(content).encode('utf-8')
 
 
-class NiceGUIJSONEncoder(json.JSONEncoder):
+class SleekPyJSONEncoder(json.JSONEncoder):
     """Special JSON encoder that supports NumPy arrays, date/datetime objects and registered custom types."""
 
     def default(self, o):

@@ -1,6 +1,6 @@
 export default {
   async mounted() {
-    const { Sortable } = await import("nicegui-sortable");
+    const { Sortable } = await import("sleekpy-sortable");
     this.Sortable = Sortable;
     this.bind();
   },

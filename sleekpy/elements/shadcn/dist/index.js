@@ -120,7 +120,7 @@ var q = [
 				}, [
 					s("span", {
 						"data-slot": "attachment-title",
-						class: _(["sk:block sk:truncate sk:leading-tight sk:font-medium", p.value && "nicegui-shimmer"])
+						class: _(["sk:block sk:truncate sk:leading-tight sk:font-medium", p.value && "sleekpy-shimmer"])
 					}, P(e.title), 3),
 					e.description ? (w(), o("span", {
 						key: 0,
@@ -1224,10 +1224,10 @@ ra = {
 			return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "fade" : t.position === "standard" ? "shadcn-dialog" : void 0;
 		}
 		function r() {
-			document.documentElement.classList.add("nicegui-dialog-open");
+			document.documentElement.classList.add("sleekpy-dialog-open");
 		}
 		function a() {
-			document.documentElement.classList.remove("nicegui-dialog-open");
+			document.documentElement.classList.remove("sleekpy-dialog-open");
 		}
 		return S(a), (t, o) => {
 			let s = A("q-dialog");
@@ -3967,7 +3967,7 @@ om = ["data-swiping"], sm = "input, textarea, select, canvas, [contenteditable],
 		let t = e, n = R(), r = d().proxy.$q, c = D(null), l = D(null), u = Q(() => {
 			let { class: e, style: t, ...r } = n;
 			return r;
-		}), f = Q(() => [n.class].flat(1e400).some((e) => /(^|\s)hidden(\s|$)/.test(e))), p = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "fade" : void 0, m = () => document.documentElement.classList.remove("nicegui-dialog-open"), g = () => document.documentElement.classList.add("nicegui-dialog-open");
+		}), f = Q(() => [n.class].flat(1e400).some((e) => /(^|\s)hidden(\s|$)/.test(e))), p = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "fade" : void 0, m = () => document.documentElement.classList.remove("sleekpy-dialog-open"), g = () => document.documentElement.classList.add("sleekpy-dialog-open");
 		S(m);
 		let v = Q(() => !t.persistent && !t.noSwipe), b = Q(() => ["top", "bottom"].includes(t.side)), x = Q(() => b.value ? t.side === "bottom" ? 1 : -1 : t.side === "right" == (r.lang.rtl === !0) ? -1 : 1), C = D(0), T = D(!1), E = null, O = (e) => b.value ? e.clientY : e.clientX, j = () => b.value ? l.value.offsetHeight : l.value.offsetWidth, M = Q(() => C.value && l.value ? Math.min(1, C.value / j()) : 0), N = Q(() => {
 			if (!C.value) return;

@@ -11,7 +11,7 @@ with suppress(ImportError):
     optional_features.register('plotly')
 
 
-class Plotly(Element, component='plotly.js', esm={'nicegui-plotly': 'dist'}):
+class Plotly(Element, component='plotly.js', esm={'sleekpy-plotly': 'dist'}):
 
     def __init__(self, figure: dict | go.Figure) -> None:
         """Plotly Element
@@ -49,8 +49,6 @@ class Plotly(Element, component='plotly.js', esm={'nicegui-plotly': 'dist'}):
         If the function is awaited, the result of the method call is returned
         (unless it resolves to the chart's HTML element, in which case ``None`` is returned).
         Otherwise, the method is executed without waiting for a response.
-
-        *Added in version 3.13.0*
 
         :param name: name of the plotly.js function (without the ``Plotly.`` prefix)
         :param \*args: arguments to pass after the chart element

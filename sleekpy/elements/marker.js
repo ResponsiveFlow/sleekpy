@@ -1,1 +1,1 @@
-export { Marker as default } from "nicegui-shadcn";
+export { Marker as default } from "sleekpy-shadcn";

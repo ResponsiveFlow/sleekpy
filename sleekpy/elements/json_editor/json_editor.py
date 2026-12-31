@@ -12,7 +12,7 @@ from ...events import (
 )
 
 
-class JsonEditor(Element, component='json_editor.js', esm={'nicegui-json-editor': 'dist'}):
+class JsonEditor(Element, component='json_editor.js', esm={'sleekpy-json-editor': 'dist'}):
 
     @resolve_defaults
     def __init__(self,
@@ -29,7 +29,7 @@ class JsonEditor(Element, component='json_editor.js', esm={'nicegui-json-editor'
         :param properties: dictionary of JSONEditor properties
         :param on_select: callback which is invoked when some of the content has been selected
         :param on_change: callback which is invoked when the content has changed
-        :param schema: optional `JSON schema <https://json-schema.org/>`_ for validating the data being edited (*added in version 2.8.0*)
+        :param schema: optional `JSON schema <https://json-schema.org/>`_ for validating the data being edited
         """
         super().__init__()
         self._props['properties'] = properties

@@ -47,10 +47,10 @@ export default {
       // Quasar restores the scroll position in exitFullscreen via nextTick and requestAnimationFrame,
       // so we remove the class in an animation frame requested after that one.
       if (isFullscreen) {
-        document.documentElement.classList.add("nicegui-table-fullscreen");
+        document.documentElement.classList.add("sleekpy-table-fullscreen");
       } else {
         this.$nextTick(() =>
-          requestAnimationFrame(() => document.documentElement.classList.remove("nicegui-table-fullscreen"))
+          requestAnimationFrame(() => document.documentElement.classList.remove("sleekpy-table-fullscreen"))
         );
       }
     },

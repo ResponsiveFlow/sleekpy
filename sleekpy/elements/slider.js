@@ -1,1 +1,1 @@
-export { Slider as default } from "nicegui-shadcn";
+export { Slider as default } from "sleekpy-shadcn";

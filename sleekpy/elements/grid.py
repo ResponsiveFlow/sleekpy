@@ -1,7 +1,7 @@
 from .mixins.sortable_element import SortableElement
 
 
-class Grid(SortableElement, default_classes='nicegui-grid'):
+class Grid(SortableElement, default_classes='sleekpy-grid'):
 
     def __init__(self,
                  *,

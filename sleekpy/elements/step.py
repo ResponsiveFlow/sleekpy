@@ -7,7 +7,7 @@ from .mixins.icon_element import IconElement
 from .mixins.value_element import ValueElement
 
 
-class Step(IconElement, DisableableElement, default_classes='nicegui-step'):
+class Step(IconElement, DisableableElement, default_classes='sleekpy-step'):
 
     @resolve_defaults
     def __init__(self, name: str, title: str | None = None, icon: str | None = DEFAULT_PROP | None) -> None:

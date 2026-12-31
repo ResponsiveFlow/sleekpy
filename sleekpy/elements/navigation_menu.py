@@ -106,4 +106,4 @@ class NavigationMenuItem(Link, component='navigation_menu_item.js'):
 
 
 for _link_class in (NavigationMenuLink, NavigationMenuItem):
-    _link_class.default_classes(remove='nicegui-link')
+    _link_class.default_classes(remove='sleekpy-link')

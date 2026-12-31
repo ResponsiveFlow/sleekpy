@@ -45,8 +45,6 @@ class KeyBindingElement(Element):
             The ``key`` field on the event passed to your callback is always the
             dict key (e.g. ``'Alt-Down'``) — never the resolved per-OS variant.
 
-        *Added in version 3.14.0*
-
         :param callback: the handler callable
         :param prevent_default: whether to mark the binding as handled (default: ``True``).
             When ``True``, the browser default action is suppressed and CodeMirror stops
@@ -78,8 +76,6 @@ class KeyBindingElement(Element):
         or wrap with ``KeyBinding`` for per-key overrides.
 
         Re-registering the same key replaces the prior handler. Keybindings do not fire while the editor is disabled.
-
-        *Added in version 3.14.0*
         """
         spec = handler if isinstance(handler, KeyBindingElement.KeyBinding) else KeyBindingElement.KeyBinding(handler)
         self._keymap[key] = spec
@@ -90,8 +86,6 @@ class KeyBindingElement(Element):
         """Remove a previously bound keybinding.
 
         No-op if the key is not currently bound.
-
-        *Added in version 3.14.0*
         """
         if self._keymap.pop(key, None) is not None:
             self._sync_keymap()

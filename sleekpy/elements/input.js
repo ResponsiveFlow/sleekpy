@@ -1,4 +1,4 @@
-import { Input } from "nicegui-shadcn";
+import { Input } from "sleekpy-shadcn";
 
 export default {
   components: { "shadcn-input": Input },

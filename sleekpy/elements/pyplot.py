@@ -36,7 +36,7 @@ with suppress(ImportError):
                 self.element.update()
 
 
-class Pyplot(Element, default_classes='nicegui-pyplot'):
+class Pyplot(Element, default_classes='sleekpy-pyplot'):
 
     def __init__(self, *, close: bool = True, **kwargs: Any) -> None:
         r"""Pyplot Context
@@ -73,7 +73,7 @@ class Pyplot(Element, default_classes='nicegui-pyplot'):
         super()._handle_delete()
 
 
-class Matplotlib(Element, default_classes='nicegui-matplotlib'):
+class Matplotlib(Element, default_classes='sleekpy-matplotlib'):
 
     def __init__(self, **kwargs: Any) -> None:
         r"""Matplotlib

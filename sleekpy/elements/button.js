@@ -1,1 +1,1 @@
-export { Button as default } from "nicegui-shadcn";
+export { Button as default } from "sleekpy-shadcn";

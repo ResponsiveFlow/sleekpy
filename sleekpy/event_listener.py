@@ -4,7 +4,7 @@ from typing import Any
 
 from fastapi import Request
 
-# NOTE: nicegui.js restores these defaults in `replaceUndefinedAttributes`
+# NOTE: sleekpy.js restores these defaults in `replaceUndefinedAttributes`
 _DEFAULTS: dict[str, Any] = {
     'specials': [],
     'modifiers': [],

@@ -1,4 +1,4 @@
-import { Questionnaire } from "nicegui-shadcn";
+import { Questionnaire } from "sleekpy-shadcn";
 
 export default {
   components: { "shadcn-questionnaire": Questionnaire },

@@ -24,7 +24,7 @@ const { uid } = getCurrentInstance();
 const bar = inject(MENUBAR, null);
 const button = ref(null);
 
-// without loopback, NiceGUI sets the value to the list of the event arguments
+// without loopback, SleekPy sets the value to the list of the event arguments
 const value = () => [props.modelValue].flat()[0] === true;
 const isOpen = ref(value());
 watch(

@@ -33,7 +33,7 @@ def create(awaitable: Awaitable[Any], *,
     :param handle_exceptions: if ``True`` (default) possible exceptions are forwarded to the exception handlers
         (within the ``context`` if given, so that the client's handlers are reached as well; otherwise only the global ones)
     :param context: a context manager to await the awaitable in, e.g. a container element or ``ui.context.client``
-        (default: ``None``, *added in version 3.18.0*)
+        (default: ``None``)
     """
     loop = core.get_loop()
     if context is None:
@@ -67,7 +67,7 @@ def create_or_defer(awaitable: Awaitable, *, name: str = 'unnamed task',
 
     :param awaitable: the awaitable to schedule
     :param name: the name of the task which is helpful for debugging (default: "unnamed task")
-    :param context: a context manager to await the awaitable in, see ``create()`` (default: ``None``, *added in version 3.18.0*)
+    :param context: a context manager to await the awaitable in, see ``create()`` (default: ``None``)
     """
     if core.is_loop_running():
         create(awaitable, name=name, context=context)
@@ -141,7 +141,6 @@ F = TypeVar('F', bound=Callable[..., Awaitable[Any]])
 def await_on_shutdown(func: F) -> F:
     """Tag an async function so tasks created from it won't be cancelled during shutdown.
 
-    *Added in version 2.16.0*
     """
     @functools.wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> Awaitable[Any]:

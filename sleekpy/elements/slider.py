@@ -19,10 +19,10 @@ class Slider(BoundedValueElement[float | None, float], DisableableElement, compo
         This element is based on the `shadcn-vue slider <https://www.shadcn-vue.com/docs/components/slider>`_
         and supports the props of Quasar's `QSlider <https://quasar.dev/vue-components/slider>`_.
 
-        *Updated in version 4.2.0: The value is kept between ``min`` and ``max``.
+        The value is kept between ``min`` and ``max``.
         A value outside the bounds is clamped,
         whether it comes from the constructor, an assignment, a binding or a change of the bounds.
-        The bounds are available as properties ``min`` and ``max``.*
+        The bounds are available as properties ``min`` and ``max``.
 
         :param min: lower bound of the slider
         :param max: upper bound of the slider

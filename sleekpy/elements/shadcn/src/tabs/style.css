@@ -149,10 +149,10 @@
     margin: 0 -4px;
   }
 
-  .nicegui-tab-panels {
+  .sleekpy-tab-panels {
     background: transparent;
   }
-  .nicegui-tab-panels .nicegui-tab-panel:focus-visible {
+  .sleekpy-tab-panels .sleekpy-tab-panel:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: -2px;
   }

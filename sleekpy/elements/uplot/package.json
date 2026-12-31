@@ -1,7 +1,7 @@
 {
-  "name": "nicegui-uplot-bundle",
+  "name": "sleekpy-uplot-bundle",
   "version": "1.0.0",
-  "description": "uPlot bundling for NiceGUI",
+  "description": "uPlot bundling for SleekPy",
   "private": true,
   "type": "module",
   "scripts": {

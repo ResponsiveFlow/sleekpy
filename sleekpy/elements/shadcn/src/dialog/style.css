@@ -5,7 +5,7 @@
     backdrop-filter: blur(4px);
   }
 
-  [data-slot="dialog"] > .q-dialog__inner > .nicegui-card {
+  [data-slot="dialog"] > .q-dialog__inner > .sleekpy-card {
     box-sizing: border-box;
     border: 0;
     border-radius: calc(var(--radius) + 4px);
@@ -16,19 +16,19 @@
   }
 
   /* no round corners where the card touches the edge of the screen */
-  [data-slot="dialog"] > .q-dialog__inner--top > .nicegui-card {
+  [data-slot="dialog"] > .q-dialog__inner--top > .sleekpy-card {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
   }
-  [data-slot="dialog"] > .q-dialog__inner--bottom > .nicegui-card {
+  [data-slot="dialog"] > .q-dialog__inner--bottom > .sleekpy-card {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
-  [data-slot="dialog"] > .q-dialog__inner--left > .nicegui-card {
+  [data-slot="dialog"] > .q-dialog__inner--left > .sleekpy-card {
     border-start-start-radius: 0;
     border-end-start-radius: 0;
   }
-  [data-slot="dialog"] > .q-dialog__inner--right > .nicegui-card {
+  [data-slot="dialog"] > .q-dialog__inner--right > .sleekpy-card {
     border-start-end-radius: 0;
     border-end-end-radius: 0;
   }

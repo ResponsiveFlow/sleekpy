@@ -1,1 +1,1 @@
-export { MenubarMenu as default } from "nicegui-shadcn";
+export { MenubarMenu as default } from "sleekpy-shadcn";

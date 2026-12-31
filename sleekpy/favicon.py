@@ -11,6 +11,7 @@ from fastapi.routing import APIRouter
 
 from . import core
 from .helpers import is_file
+from .names import LEGACY_INTERNAL_PATH, public_path
 from .version import __version__
 
 if TYPE_CHECKING:
@@ -31,7 +32,7 @@ def get_favicon_url(page: page, prefix: str) -> str:
     """Return the URL of the favicon for a given page."""
     favicon = page.favicon or core.app.config.favicon
     if not favicon:
-        return f'{prefix}/_nicegui/{__version__}/static/favicon.ico'
+        return f'{prefix}{public_path(LEGACY_INTERNAL_PATH)}/{__version__}/static/favicon.ico'
 
     favicon = str(favicon).strip()
     if _is_remote_url(favicon) or _is_data_url(favicon):

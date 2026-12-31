@@ -113,7 +113,6 @@ class InteractiveImage(SourceElement, ContentElement, component='interactive_ima
     def add_layer(self, *, content: str = '') -> InteractiveImageLayer:
         """Add a new layer with its own content.
 
-        *Added in version 2.17.0*
         """
         with self:
             layer = InteractiveImageLayer(
@@ -121,7 +120,7 @@ class InteractiveImage(SourceElement, ContentElement, component='interactive_ima
                 content=content,
                 size=self._props['size'],
                 sanitize=self._sanitize,
-            ).classes('nicegui-interactive-image-layer')
+            ).classes('sleekpy-interactive-image-layer')
             self.on('loaded', lambda e: layer.run_method('updateViewbox', e.args['width'], e.args['height']))
             return layer
 
@@ -144,8 +143,6 @@ class InteractiveImageLayer(SourceElement, ContentElement, component='interactiv
         """Interactive Image Layer
 
         This element is created when adding a layer to an ``InteractiveImage``.
-
-        *Added in version 2.17.0*
         """
         self._sanitize = sanitize
         super().__init__(source=source, content=content)

@@ -4,7 +4,7 @@ from ..events import GenericEventArguments, Handler, ScrollEventArguments, handl
 from .mixins.sortable_element import SortableElement
 
 
-class ScrollArea(SortableElement, default_classes='nicegui-scroll-area'):
+class ScrollArea(SortableElement, default_classes='sleekpy-scroll-area'):
 
     def __init__(self, *, on_scroll: Handler[ScrollEventArguments] | None = None) -> None:
         """Scroll Area

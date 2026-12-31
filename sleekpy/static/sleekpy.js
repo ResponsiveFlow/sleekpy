@@ -37,7 +37,7 @@ function initUnoCss() {
       if (isInitialized) return;
       for (const style of document.querySelectorAll("style[data-unocss-runtime-layer]"))
         document.head.appendChild(style);
-      document.getElementById("app").classList.remove("nicegui-unocss-loading");
+      document.getElementById("app").classList.remove("sleekpy-unocss-loading");
       isInitialized = true;
     });
   }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
@@ -79,8 +79,8 @@ function applyColors(colors) {
   if (!customCSS) return;
   const style = document.createElement("style");
   style.innerHTML = customCSS;
-  style.dataset.niceguiCustomColors = "";
-  document.head.querySelectorAll("[data-nicegui-custom-colors]").forEach((el) => el.remove());
+  style.dataset.sleekpyCustomColors = "";
+  document.head.querySelectorAll("[data-sleekpy-custom-colors]").forEach((el) => el.remove());
   document.getElementsByTagName("head")[0].appendChild(style);
 }
 
@@ -90,7 +90,7 @@ function setDark(dark) {
   if (dark === null) dark = None;
   darkSetter?.(dark);
   document
-    .getElementById("nicegui-color-scheme")
+    .getElementById("sleekpy-color-scheme")
     .setAttribute("content", dark === None ? "normal" : dark ? "dark" : "light");
 }
 
@@ -402,14 +402,14 @@ function createRandomUUID() {
   }
 }
 
-const OLD_TAB_ID = sessionStorage.__nicegui_tab_closed === "false" ? sessionStorage.__nicegui_tab_id : null;
+const OLD_TAB_ID = sessionStorage.__sleekpy_tab_closed === "false" ? sessionStorage.__sleekpy_tab_id : null;
 const TAB_ID =
-  !sessionStorage.__nicegui_tab_id || sessionStorage.__nicegui_tab_closed === "false"
-    ? (sessionStorage.__nicegui_tab_id = createRandomUUID())
-    : sessionStorage.__nicegui_tab_id;
-sessionStorage.__nicegui_tab_closed = "false";
+  !sessionStorage.__sleekpy_tab_id || sessionStorage.__sleekpy_tab_closed === "false"
+    ? (sessionStorage.__sleekpy_tab_id = createRandomUUID())
+    : sessionStorage.__sleekpy_tab_id;
+sessionStorage.__sleekpy_tab_closed = "false";
 window.onbeforeunload = function () {
-  sessionStorage.__nicegui_tab_closed = "true";
+  sessionStorage.__sleekpy_tab_closed = "true";
 };
 
 function createApp(elements, options) {
@@ -439,7 +439,7 @@ function createApp(elements, options) {
       const transportNames =
         document.prerendering === true ? ["polling", ...options.transports] : options.transports;
       window.socket = io(url, {
-        path: `${options.prefix}/_nicegui_ws/socket.io`,
+        path: `${options.prefix}${options.internalPath}_ws/socket.io`,
         query: options.query,
         extraHeaders: options.extraHeaders,
         transports: [...transportNames], // copy because socket.io replaces the names with transport classes in place
@@ -508,7 +508,7 @@ function createApp(elements, options) {
           } else if (!skipAuthProbe) {
             // the error is indistinguishable from an outage, so probe the page before reloading (see #6289)
             skipAuthProbe = true;
-            fetch(window.location.href, { headers: { "NiceGUI-Check": "connect_error" }, redirect: "manual" })
+            fetch(window.location.href, { headers: { "SleekPy-Check": "connect_error" }, redirect: "manual" })
               .then((response) => {
                 response.body?.cancel();
                 if (response.status >= 500) skipAuthProbe = false; // the page can't be served right now, so probe again on the next error
@@ -522,7 +522,7 @@ function createApp(elements, options) {
         },
         try_reconnect: async () => {
           document.getElementById("popup").ariaHidden = false;
-          await fetch(window.location.href, { headers: { "NiceGUI-Check": "try_reconnect" } });
+          await fetch(window.location.href, { headers: { "SleekPy-Check": "try_reconnect" } });
           console.log("reloading because reconnect was requested");
           window.location.reload();
         },
@@ -530,7 +530,7 @@ function createApp(elements, options) {
           document.getElementById("popup").ariaHidden = false;
         },
         load_js_components: async (msg) => {
-          const urls = msg.components.map((c) => `${options.prefix}/_nicegui/${options.version}/components/${c.key}`);
+          const urls = msg.components.map((c) => `${options.prefix}${options.internalPath}/${options.version}/components/${c.key}`);
           const imports = await Promise.all(urls.map((url) => import(url)));
           msg.components.forEach((c, i) => app.component(c.tag, imports[i].default));
         },
@@ -615,7 +615,7 @@ for (const importRule of document.styleSheets[0].cssRules) {
   if (importRule instanceof CSSImportRule && /quasar/.test(importRule.styleSheet?.href)) {
     for (const rule of Array.from(importRule.styleSheet.cssRules)) {
       if (rule instanceof CSSStyleRule && /\.q-card > div/.test(rule.selectorText)) {
-        rule.selectorText = ".nicegui-card-tight" + rule.selectorText;
+        rule.selectorText = ".sleekpy-card-tight" + rule.selectorText;
       }
     }
   }

@@ -66,7 +66,7 @@ def _orjson_converter(obj):
     raise TypeError(f'Object of type {obj.__class__.__name__} is not JSON serializable')
 
 
-class NiceGUIJSONResponse(JSONResponse):
+class SleekPyJSONResponse(JSONResponse):
     """FastAPI response class to support our custom json serializer implementation.
 
     Uses package ``meteorjson`` (a fork of ``orjson``) internally.

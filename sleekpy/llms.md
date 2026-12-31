@@ -5,7 +5,7 @@ The single most important rule: **everything is Python**. Reach for `ui.*` befor
 
 **Where this file lives:** it ships with the `sleekpy` package as `sleekpy/llms.md`, so the copy bundled with the user's installed version matches the API they actually have.
 
-**SleekPy and NiceGUI:** SleekPy is a fork of [NiceGUI](https://nicegui.io) with the same API and the look of shadcn/ui. Code for NiceGUI runs after changing `from nicegui import ui` to `from sleekpy import ui`. CSS classes (`nicegui-content`), environment variables (`NICEGUI_PORT`), the storage folder (`.nicegui`), the logger (`nicegui`) and the pytest fixtures keep their names.
+**SleekPy and NiceGUI:** SleekPy is a fork of [NiceGUI](https://nicegui.io) with the same API and the look of shadcn/ui. Code for NiceGUI runs after changing `from nicegui import ui` to `from sleekpy import ui`. New code uses the names of SleekPy: CSS classes like `sleekpy-content`, the variables `--sleekpy-default-padding` and `--sleekpy-default-gap`, `SLEEKPY_STORAGE_PATH`, `SLEEKPY_REDIS_URL` and `SLEEKPY_REDIS_KEY_PREFIX`, and the logger `sleekpy`. The old ones (`nicegui-content`, `NICEGUI_STORAGE_PATH`, an existing folder `.nicegui`, …) still work. In apps which do not rely on them, pass `legacy_names=False` to `ui.run` or `ui.run_with`, so that the browser does not get them either; internal URLs then start with `/_sleekpy` instead of `/_nicegui`, which matters for auth middleware that lets them pass.
 
 **Fetching docs:** The documentation of SleekPy is not online yet. For everything except the look, the pages on <https://nicegui.io/documentation> apply, e.g. `https://nicegui.io/documentation/label`. They return Markdown when requested with Accept: text/markdown.
 
@@ -125,7 +125,7 @@ SleekPy runs in a single asyncio event loop. Every page, every user, every timer
 - CPU-heavy work must leave the event loop: `await run.cpu_bound(fn, *args)` runs it in a separate process (arguments and return value must be picklable)
 - `run.io_bound` / `run.cpu_bound` come from `from sleekpy import run` — prefer them over `asyncio.to_thread()` or a hand-rolled `run_in_executor`, because SleekPy manages the pools and their shutdown
 - `background_tasks.create()` for fire-and-forget coroutines — wraps `create_task` but keeps a reference (so the GC won't cancel it) and routes exceptions through SleekPy's exception handler. Avoid bare `asyncio.create_task()` or `asyncio.ensure_future()` for this reason.
-- Pass `context=` (a container element or `ui.context.client`, since 3.18) to run the task inside that context: elements it creates land in the container, and exceptions also reach the page's `ui.on_exception` handlers instead of only the global `app.on_exception` ones.
+- Pass `context=` (a container element or `ui.context.client`) to run the task inside that context: elements it creates land in the container, and exceptions also reach the page's `ui.on_exception` handlers instead of only the global `app.on_exception` ones.
 - Timers (`ui.timer()`) are safe: they schedule callbacks without blocking
 
 ### 8. Why `app.storage.user` and not a global dict
@@ -282,7 +282,7 @@ Style arbitrary DOM elements (e.g. the page body):
 
 ```python
 ui.query('body').classes('bg-grey-1')
-ui.query('.nicegui-content').style('max-width: 960px; margin: auto')
+ui.query('.sleekpy-content').style('max-width: 960px; margin: auto')
 ```
 
 ### Color values
@@ -372,11 +372,11 @@ ui.skip_link('Skip to main content', target=main)    # keyboard-only link (WCAG 
 ## Input Elements
 
 ```python
-ui.input('Name', value='Alice', on_change=handler)  # a cleared input holds '' (since 4.0), so test `not value`; ui.number and ui.select keep None
+ui.input('Name', value='Alice', on_change=handler)  # a cleared input holds '', so test `not value`; ui.number and ui.select keep None
 ui.input('Password', password=True, password_toggle_button=True)
 ui.textarea('Notes', rows=5)
 ui.number('Age', min=0, max=120, step=1)
-ui.number('Price', format='%.2f', precision=2)  # format only changes the display (since 4.2); precision rounds the value
+ui.number('Price', format='%.2f', precision=2)  # format only changes the display; precision rounds the value
 ui.select(['a', 'b', 'c'], value='a', on_change=handler)
 ui.select({1: 'Option A', 2: 'Option B'}, value=1)  # dict: value→label
 ui.native_select({'Fruits': ['Apple', 'Pear'], 'Vegetables': {'c': 'Carrot'}}, placeholder='Choose')  # HTML select, dict of lists/dicts: groups
@@ -419,15 +419,15 @@ ui.label('Hello World')
 ui.markdown('**Bold** and *italic*')
 ui.markdown('```mermaid\ngraph TD; A-->B\n```',
             extras=['fenced-code-blocks', 'tables', 'mermaid'])  # `extras` REPLACES the default ['fenced-code-blocks', 'tables']
-ui.markdown.default_extras = ['fenced-code-blocks', 'tables', 'mermaid']  # change the default for all ui.markdown (since 3.14)
-ui.markdown('snake_case_name', extras={'tables': None, 'middle-word-em': False})  # mapping of name → option (since 4.2)
+ui.markdown.default_extras = ['fenced-code-blocks', 'tables', 'mermaid']  # change the default for all ui.markdown
+ui.markdown('snake_case_name', extras={'tables': None, 'middle-word-em': False})  # mapping of name → option
                                         # for extras that take options, e.g. 'link-patterns', 'header-ids', 'html-classes'
 ui.code('print("hello")', language='python')
 editor = ui.codemirror('def f():\n    return 42', language='Python')  # editable code editor
-editor.line_anchors = {'a': 2}          # line anchors (since 3.16): stable {id: line} references that follow
+editor.line_anchors = {'a': 2}          # line anchors: stable {id: line} references that follow
                                         # their line through edits; read back for the current positions,
                                         # on_anchor_change= fires whenever a tracked position moves
-editor.decorations = [                  # decorations (since 3.17): style, hide or annotate text without changing it
+editor.decorations = [                  # decorations: style, hide or annotate text without changing it
     {'kind': 'mark', 'from': 4, 'to': 5, 'class': 'bg-yellow-200'},        # style a character range
     {'kind': 'line', 'line': 2, 'class': 'bg-red-100'},                    # style a whole line (1-indexed)
     {'kind': 'replace', 'from': 13, 'to': 22, 'text': '…'},                 # hide a range, or show `text` instead (block=True folds lines)
@@ -436,12 +436,12 @@ editor.decorations = [                  # decorations (since 3.17): style, hide 
                                         # or your own CSS; in-place list edits sync too; reading back returns the specs as
                                         # declared (positions are not tracked like line anchors); decoration_html=True
                                         # renders `text` as sanitized HTML; `attributes` is applied raw — never pass untrusted input
-editor.reveal_line(42)                  # scroll a 1-indexed line into view (since 3.18)
-editor.on_focus_change(lambda e: ...)   # editor signals (since 3.18): e.focused
+editor.reveal_line(42)                  # scroll a 1-indexed line into view
+editor.on_focus_change(lambda e: ...)   # editor signals: e.focused
 editor.on_viewport_change(lambda e: ...)  # e.from_line / e.to_line, first and last visible line (throttled to 100 ms)
 editor.on_geometry_change(lambda e: ...)  # e.width / e.height / e.content_height (throttled to 100 ms)
                                         # all three also as constructor kwargs; a signal is only computed while a listener exists
-editor.on_selection_change(lambda e: ...)  # since 4.1: e.ranges (one per cursor), e.main_index, e.main;
+editor.on_selection_change(lambda e: ...)  #: e.ranges (one per cursor), e.main_index, e.main;
                                         # each range has anchor/head and from_/to/empty as str indices into editor.value,
                                         # so value[r.from_:r.to] is the selected text; throttled to 50 ms, also as constructor kwarg
 ui.image('/path/to/image.png')          # or URL or base64; a string naming an existing local file is served as that file,
@@ -485,7 +485,7 @@ columns = [
     {'name': 'age', 'label': 'Age', 'field': 'age'},
 ]
 rows = [{'name': 'Alice', 'age': 30}, {'name': 'Bob', 'age': 25}]
-ui.table(columns=columns, rows=rows, row_key='name')  # pagination=10 for 10 rows per page; pagination_controls=False hides the bar (since 4.0)
+ui.table(columns=columns, rows=rows, row_key='name')  # pagination=10 for 10 rows per page; pagination_controls=False hides the bar
 
 # AG Grid (advanced grid)
 grid = ui.aggrid({
@@ -559,18 +559,18 @@ plot = ui.uplot({'series': [{}, {'label': 'y', 'stroke': 'red'}]},
 plot.data = [[0, 1, 2, 3], [3, 1, 2, 4]]
 
 # 3D Scene (Three.js)
-with ui.scene() as scene:  # polar_grid=(radius, sectors, rings) for a circular floor (since 3.19)
+with ui.scene() as scene:  # polar_grid=(radius, sectors, rings) for a circular floor
     scene.sphere().move(x=1)
     scene.box().material('#ff0000')
-    scene.cone().rotate(1.57, 0, 0, order='XYZ')  # order (since 3.19): lowercase (default 'xyz') = fixed world axes,
+    scene.cone().rotate(1.57, 0, 0, order='XYZ')  # order: lowercase (default 'xyz') = fixed world axes,
                                                   # uppercase = the object's own rotated axes, like THREE.Euler
-scene.zoom_enabled = False  # also rotate_enabled / pan_enabled (since 4.2): toggle camera controls, bindable
+scene.zoom_enabled = False  # also rotate_enabled / pan_enabled: toggle camera controls, bindable
 # Objects: box, sphere, cylinder, ring, plane, cone, torus, capsule, lathe, extrusion, line, polyline, curve,
 # quadratic_bezier_tube, point_cloud, text, text3d, texture, gltf, stl, group, spot_light, axes_helper
-# (plane, cone, torus, capsule, lathe and polyline since 3.19; polyline supports per-vertex colors and dashed=True)
+# (plane, cone, torus, capsule, lathe and polyline; polyline supports per-vertex colors and dashed=True)
 ```
 
-### Custom Three.js objects (since 3.16)
+### Custom Three.js objects
 
 Subclass `Object3D` and pair it with a sibling JS module.
 The `component=` path is resolved relative to the Python file — no manual registration needed.
@@ -589,7 +589,7 @@ class PulsingSphere(Object3D, component='pulsing_sphere.js'):
 
 ```js
 // pulsing_sphere.js — default-export a class
-import { THREE } from "nicegui-scene";
+import { THREE } from "sleekpy-scene";
 
 export default class PulsingSphere {
   mesh;
@@ -609,7 +609,7 @@ export default class PulsingSphere {
 Use `create_geometry(...args)` to return only a `THREE.BufferGeometry` — the framework wraps it in a `MeshPhongMaterial` and the built-in `material()` / `scale()` / `move()` controls work automatically; passing `wireframe=True` to `super().__init__()` renders it as line segments instead.
 Use `create_mesh(...args)` when you need to keep a handle on the mesh for your own methods.
 
-In event handlers and timers, create custom objects inside `with scene:`, otherwise they raise a `RuntimeError` (since 4.0); the same goes for custom `Layer` subclasses and `with leaflet:`.
+In event handlers and timers, create custom objects inside `with scene:`, otherwise they raise a `RuntimeError`; the same goes for custom `Layer` subclasses and `with leaflet:`.
 For the same reason, write `on_click=lambda: scene.box()` instead of `on_click=scene.box`.
 
 Optional lifecycle hooks (the framework calls them only if defined): `apply_material({ color, opacity, side })` overrides the default material handling (useful for groups/GLTF with many sub-meshes), `created()` runs after the mesh is created by the scene.
@@ -645,7 +645,7 @@ with ui.sheet('right') as sheet:
     ui.button('Save', on_click=lambda: sheet.submit(True)).classes('mt-auto')
 # not for navigation: use ui.left_drawer / ui.right_drawer
 
-# Popup (since 3.15), called popover in shadcn: placed *inside* the element that should open it; 18rem wide (override with w-96 etc.);
+# Popup, called popover in shadcn: placed *inside* the element that should open it; 18rem wide (override with w-96 etc.);
 # shown as a menu, or as a dialog below the "breakpoint" prop (default 450px)
 with ui.label('Click me'):
     with ui.popup() as popup:
@@ -717,7 +717,7 @@ ui.label().bind_text_from(state, 'name', backward=lambda v: f'Hello, {v}!')
 data = {'count': 0}
 ui.label().bind_text_from(data, 'count', backward=str)
 
-# Bind to nested key (tuple path, since v3.10)
+# Bind to nested key (tuple path)
 ui.label().bind_text_from(state, ('nested', 'key'))
 ```
 
@@ -933,7 +933,7 @@ ui.run_javascript('document.title = "New Title"')
 # Run JS and await result
 result = await ui.run_javascript('return window.innerWidth')
 
-# Address a specific element; its DOM ID is element.html_id (`ng-12` since 4.0, formerly `c12`)
+# Address a specific element; its DOM ID is element.html_id (`ng-12`, formerly `c12`)
 ui.run_javascript(f'getHtmlElement({label.id}).innerText += " Hello!"')
 
 # Call a method on a specific element's Vue component
@@ -950,7 +950,7 @@ ui.add_head_html('<link rel="preconnect" href="...">')
 ui.add_body_html('<script src="..."></script>')
 ```
 
-### Custom JSON serialization (since 3.19)
+### Custom JSON serialization
 
 Everything sent to the browser (element props, event arguments, `ui.run_javascript` arguments) and `app.storage` is serialized as JSON.
 Basic types, dataclasses, enums, dates and NumPy arrays work out of the box.
@@ -1005,32 +1005,32 @@ app.add_middleware(BaseHTTPMiddleware, dispatch=auth_dispatch)
 ui.run(
     host='0.0.0.0',                  # default: '0.0.0.0', or '127.0.0.1' in native mode
     port=8080,                       # default: 8080, or an open port in native mode; set it here —
-                                     # NICEGUI_HOST/NICEGUI_PORT env vars are internal, ignored and warned about (since 3.17)
+                                     # SLEEKPY_HOST/SLEEKPY_PORT env vars are internal, ignored and warned about
     title='My App',                  # default: 'SleekPy'; can be overwritten per page
     favicon='🚀',                    # default: None (SleekPy icon); emoji, local image path, http(s) URL, data URL or inline SVG
     dark=None,                       # default: False; None = follow system
     language='en-US',                # default: None (Quasar element language)
     storage_secret='my-secret',      # default: None; required for app.storage.user and app.storage.browser
-    root=None,                       # default: None; root page function (since 3.0)
+    root=None,                       # default: None; root page function
     viewport='width=device-width, initial-scale=1',   # this is also the default
     reload=True,                     # default: True; auto-reload on file change (dev only)
     show=False,                      # default: True, i.e. the browser is opened automatically
     reconnect_timeout=3.0,           # default: 3.0; grace period for a client to reconnect
     binding_refresh_interval=0.1,    # default: 0.1; bindings pull-loop interval, raise to reduce CPU
     tailwind=True,                   # default: True; disable to drop the Tailwind runtime
-    unocss=None,                     # default: None; 'mini'/'wind3'/'wind4' uses UnoCSS instead of Tailwind (since 3.7)
+    unocss=None,                     # default: None; 'mini'/'wind3'/'wind4' uses UnoCSS instead of Tailwind
     prod_js=True,                    # default: True; production-minified Vue/Quasar bundles
     fastapi_docs=False,              # default: False; True exposes /docs, /redoc, /openapi.json
     endpoint_documentation='none',   # default: 'none'; which routes those docs list ('internal'/'page'/'all')
     markdown=False,                  # default: False; experimental: serve your own pages as Markdown to agents
                                      # (Accept: text/markdown, or recognized agent UAs); override per page via @ui.page(markdown=...)
+    legacy_names=False,              # default: True; False hides the names of NiceGUI from the browser
     # Native desktop window (pywebview) — flagship offline mode:
     native=False,                    # default: False; True opens a native window instead of a browser
     window_size=(1024, 768),         # default: None; implies native=True
     fullscreen=False,                # default: False; implies native=True
     frameless=False,                 # default: False; implies native=True
     # Tech preview: temporary public URL without port-forwarding
-    on_air=None,                     # default: None; True for an anonymous tunnel, or a device token string
 )
 
 # Mount SleekPy inside an existing FastAPI app instead of using ui.run()
@@ -1057,7 +1057,7 @@ from sleekpy import background_tasks
 # ALWAYS use background_tasks.create()
 background_tasks.create(my_coroutine(), name='my-task')
 
-# Run the task inside a page context (since 3.18): elements it creates go into `container`,
+# Run the task inside a page context: elements it creates go into `container`,
 # and exceptions reach the page's ui.on_exception handlers (not only the global app.on_exception)
 background_tasks.create(my_coroutine(), context=container)   # or context=ui.context.client
 
@@ -1088,15 +1088,15 @@ response = await run.io_bound(requests.get, url, timeout=3)
 # so pass module-level functions, not lambdas or closures)
 result = await run.cpu_bound(compute, data)
 
-# Optional: choose the multiprocessing start method for the cpu_bound pool (since 3.15).
-# Set it before ui.run(); the default is 'spawn' (since 4.0), None keeps the platform default.
+# Optional: choose the multiprocessing start method for the cpu_bound pool.
+# Set it before ui.run(); the default is 'spawn', None keeps the platform default.
 run.process_pool_start_method = 'fork'
 ```
 
-Both must be awaited from an async context and raise `asyncio.CancelledError` when the call is cancelled or the app has shut down (since 4.0; before they returned `None`). They still work in `app.on_shutdown` handlers.
+Both must be awaited from an async context and raise `asyncio.CancelledError` when the call is cancelled or the app has shut down (before they returned `None`). They still work in `app.on_shutdown` handlers.
 
 With "spawn", every worker re-imports the main module and with it SleekPy (~80 MB per worker).
-To avoid that, guard the SleekPy part by the process name (since 4.2); `if __name__ == '__main__':` is not enough, as it also skips the server process with `reload=True`:
+To avoid that, guard the SleekPy part by the process name; `if __name__ == '__main__':` is not enough, as it also skips the server process with `reload=True`:
 
 ```python
 import multiprocessing
@@ -1255,22 +1255,22 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 
 ### Advanced / Specialized
 
-| Element                   | Description                                    |
-| ------------------------- | ---------------------------------------------- |
-| `ui.scene()`              | Interactive 3D (Three.js)                      |
-| `ui.scene_view(scene)`    | Second camera onto an existing `ui.scene`      |
-| `ui.leaflet()`            | Interactive map (Leaflet.js)                   |
-| `ui.interactive_image()`  | Image with SVG overlays                        |
-| `ui.joystick()`           | Virtual joystick                               |
-| `ui.keyboard(on_key)`     | Global keyboard listener                       |
-| `ui.xterm()`              | Terminal emulator                              |
-| `ui.anywidget(widget)`    | Embed anywidget                                |
-| `ui.timer(interval, cb)`  | Repeating/one-shot timer                       |
-| `ui.fullscreen()`         | Programmatic fullscreen control (since 2.11.0) |
-| `ui.parallax(source)`     | Parallax-image header (Quasar QParallax)       |
-| `ui.dark_mode()`          | Dark mode toggle                               |
-| `ui.colors(primary, ...)` | Theme colors and custom named colors           |
-| `ui.query(selector)`      | Style arbitrary DOM elements                   |
+| Element                   | Description                               |
+| ------------------------- | ----------------------------------------- |
+| `ui.scene()`              | Interactive 3D (Three.js)                 |
+| `ui.scene_view(scene)`    | Second camera onto an existing `ui.scene` |
+| `ui.leaflet()`            | Interactive map (Leaflet.js)              |
+| `ui.interactive_image()`  | Image with SVG overlays                   |
+| `ui.joystick()`           | Virtual joystick                          |
+| `ui.keyboard(on_key)`     | Global keyboard listener                  |
+| `ui.xterm()`              | Terminal emulator                         |
+| `ui.anywidget(widget)`    | Embed anywidget                           |
+| `ui.timer(interval, cb)`  | Repeating/one-shot timer                  |
+| `ui.fullscreen()`         | Programmatic fullscreen control           |
+| `ui.parallax(source)`     | Parallax-image header (Quasar QParallax)  |
+| `ui.dark_mode()`          | Dark mode toggle                          |
+| `ui.colors(primary, ...)` | Theme colors and custom named colors      |
+| `ui.query(selector)`      | Style arbitrary DOM elements              |
 
 ### Global Functions
 
@@ -1382,7 +1382,7 @@ fields = [
 # errors appear on blur and on validate(); the list makes sure that every field is validated
 ui.button('Submit', on_click=lambda: all([f.validate() for f in fields]) and ui.notify('Saved'))
 ui.number('Age', min=0, max=150, validation={'Too young': lambda v: v >= 18})
-ui.input('Name', validation={'Name taken': is_available})  # async checks in the dict are awaited (since 4.1)
+ui.input('Name', validation={'Name taken': is_available})  # async checks in the dict are awaited
 ```
 
 ### Async data loading
@@ -1477,9 +1477,9 @@ ui.button().style('background-color: var(--q-primary)')
 # GOOD: let SleekPy handle the theme
 ui.button(color='primary')
 
-# BAD: configuring host/port via NICEGUI_* environment variables — they are internal to SleekPy,
-#      ui.run() overwrites them and (since 3.17) logs a warning; the app serves on port= (default 8080)
-os.environ['NICEGUI_PORT'] = '8113'   # or: NICEGUI_PORT=8113 python main.py
+# BAD: configuring host/port via SLEEKPY_* environment variables — they are internal to SleekPy,
+#      ui.run() overwrites them and logs a warning; the app serves on port= (default 8080)
+os.environ['SLEEKPY_PORT'] = '8113'   # or: SLEEKPY_PORT=8113 python main.py
 # GOOD: read your own variable and pass it explicitly
 ui.run(port=int(os.environ.get('PORT', 8080)))
 ```
@@ -1498,9 +1498,9 @@ async def test_counter(user: User) -> None:
 ```
 
 `user.should_see(...)`, `user.should_not_see(...)` and `user.find(...)` always search the whole page (including header, drawers and footer).
-They match what the user would read: text, labels, placeholders, option labels, and (since 3.18) the values that input fields display — `ui.number(value=42)` is found by `'42'`, `ui.input`, `ui.textarea`, `ui.date_input` etc. by their value, `ui.input_chips` by each chip.
+They match what the user would read: text, labels, placeholders, option labels, and the values that input fields display — `ui.number(value=42)` is found by `'42'`, `ui.input`, `ui.textarea`, `ui.date_input` etc. by their value, `ui.input_chips` by each chip.
 Values that are not shown as text (sliders, checkboxes, hidden progress values) are deliberately not matched.
-When markers or content repeat across the page, limit them to one subtree with `user.scope(...)` (since 3.16):
+When markers or content repeat across the page, limit them to one subtree with `user.scope(...)`:
 
 ```python
 with user.scope(marker='left-card'):  # same filter args as user.find(), must match exactly one element
@@ -1517,7 +1517,7 @@ Use the `Screen` fixture only when JavaScript or real browser rendering is requi
 def test_chart(screen: Screen) -> None:
     screen.open('/')
     screen.should_contain('canvas')  # chart rendered
-    screen.should_not_contain('Loading')  # waits for the text to disappear (since 4.0); duration=0.5 also checks that it stays away
+    screen.should_not_contain('Loading')  # waits for the text to disappear; duration=0.5 also checks that it stays away
 ```
 
 ---
@@ -1600,7 +1600,7 @@ from sleekpy import background_tasks
 background_tasks.create(my_coroutine(), name='descriptive-name')
 
 # Exceptions in background tasks reach app.on_exception automatically;
-# pass context= so the page's ui.on_exception handlers see them too (since 3.18)
+# pass context= so the page's ui.on_exception handlers see them too
 background_tasks.create(do_work(), context=ui.context.client)
 ```
 
@@ -1627,7 +1627,7 @@ ui.button('Click me') \
 - **Raw CSS/JS** when a SleekPy Python API exists
 - **`ui.add_head_html` / `ui.add_body_html`** for things `.classes()`, `.style()`, or `ui.query()` can handle
 - **`ui.run_javascript()`** for styling or visibility (use Python API)
-- **`NICEGUI_PORT` / `NICEGUI_HOST` environment variables** — internal only and ignored; pass `ui.run(host=..., port=...)`
+- **`SLEEKPY_PORT` / `SLEEKPY_HOST` environment variables** — internal only and ignored; pass `ui.run(host=..., port=...)`
 - **Creating new files** when editing existing ones suffices
 - **Over-engineering**: three similar lines beat a premature abstraction
 

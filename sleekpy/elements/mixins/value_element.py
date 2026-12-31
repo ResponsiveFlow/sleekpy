@@ -92,13 +92,13 @@ class ValueElement(Element, Generic[ValueT]):
 
         The binding works one way only, from this element to the target.
         The update happens immediately and whenever a value changes.
-        The ``target_name`` parameter also accepts a tuple of strings for nested keys (*since version 3.10.0*).
+        The ``target_name`` parameter also accepts a tuple of strings for nested keys.
 
         :param target_object: The object to bind to.
         :param target_name: The name of the property to bind to.
         :param forward: A function to apply to the value before applying it to the target (default: identity).
         :param strict: Whether to check (and raise) if the target object has the specified property (default: None,
-            performs a check if the object is not a dictionary, *added in version 3.0.0*).
+            performs a check if the object is not a dictionary).
         """
         bind_to(self, 'value', target_object, target_name, forward, self_strict=False, other_strict=strict)
         return self
@@ -113,13 +113,13 @@ class ValueElement(Element, Generic[ValueT]):
 
         The binding works one way only, from the target to this element.
         The update happens immediately and whenever a value changes.
-        The ``target_name`` parameter also accepts a tuple of strings for nested keys (*since version 3.10.0*).
+        The ``target_name`` parameter also accepts a tuple of strings for nested keys.
 
         :param target_object: The object to bind from.
         :param target_name: The name of the property to bind from.
         :param backward: A function to apply to the value before applying it to this element (default: identity).
         :param strict: Whether to check (and raise) if the target object has the specified property (default: None,
-            performs a check if the object is not a dictionary, *added in version 3.0.0*).
+            performs a check if the object is not a dictionary).
         """
         bind_from(self, 'value', target_object, target_name, backward, self_strict=False, other_strict=strict)
         return self
@@ -136,14 +136,14 @@ class ValueElement(Element, Generic[ValueT]):
         The binding works both ways, from this element to the target and from the target to this element.
         The update happens immediately and whenever a value changes.
         The backward binding takes precedence for the initial synchronization.
-        The ``target_name`` parameter also accepts a tuple of strings for nested keys (*since version 3.10.0*).
+        The ``target_name`` parameter also accepts a tuple of strings for nested keys.
 
         :param target_object: The object to bind to.
         :param target_name: The name of the property to bind to.
         :param forward: A function to apply to the value before applying it to the target (default: identity).
         :param backward: A function to apply to the value before applying it to this element (default: identity).
         :param strict: Whether to check (and raise) if the target object has the specified property (default: None,
-            performs a check if the object is not a dictionary, *added in version 3.0.0*).
+            performs a check if the object is not a dictionary).
         """
         bind(self, 'value', target_object, target_name,
              forward=forward, backward=backward,

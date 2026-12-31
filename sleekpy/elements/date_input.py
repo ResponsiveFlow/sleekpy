@@ -24,8 +24,6 @@ class DateInput(LabelElement, ValueElement[str], DisableableElement, component='
 
         This element is a text input like ``ui.input`` with a button which opens a ``ui.date`` picker.
 
-        *Added in version 3.3.0*
-
         :param label: displayed label for the date input
         :param range_input: if True, allows selecting a range of dates (value will be a dictionary with "from" and "to" keys)
         :param placeholder: text to show if no date is selected

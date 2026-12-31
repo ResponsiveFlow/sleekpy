@@ -9,7 +9,7 @@ from .mixins.content_element import ContentElement
 from .timer import Timer as timer
 
 
-class Code(ContentElement, component='code.js', default_classes='nicegui-code'):
+class Code(ContentElement, component='code.js', default_classes='sleekpy-code'):
     CONTENT_PROP = 'content'
 
     def __init__(self, content: str = '', *, language: str | None = 'python') -> None:
@@ -29,7 +29,7 @@ class Code(ContentElement, component='code.js', default_classes='nicegui-code'):
             self.markdown = markdown(extras=['fenced-code-blocks']).style('overflow: auto; height: 100%') \
                 .bind_content_from(self, 'content', lambda _: self._render_markdown())
             self.copy_button = button(icon='content_copy', on_click=self.show_checkmark) \
-                .props('round flat size=sm').classes('nicegui-code-copy') \
+                .props('round flat size=sm').classes('sleekpy-code-copy') \
                 .on('click', js_handler=f'() => navigator.clipboard.writeText(getElement("{self.id}").content)')
 
         self._last_scroll: float = 0.0

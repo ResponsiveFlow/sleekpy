@@ -22,7 +22,10 @@ SleekPy is a fork of [NiceGUI](https://github.com/zauberzeug/nicegui) with the s
 + from sleekpy import ui
 ```
 
-What your app may already rely on keeps its name: CSS classes like `nicegui-content`, environment variables like `NICEGUI_PORT`, the storage folder `.nicegui`, the logger `nicegui` and the fixtures for pytest.
+Everything your app may rely on still works by its old name: CSS classes like `nicegui-content`, environment variables like `NICEGUI_STORAGE_PATH`, an existing storage folder `.nicegui`, the logger `nicegui` and the fixtures for pytest.
+For a new app, or once you have switched to names like `sleekpy-content`, pass `legacy_names=False` to `ui.run`, and the browser gets only the names of SleekPy.
+
+"On Air" is not available.
 
 Components which are not redrawn yet are still rendered by [Quasar](https://quasar.dev).
 

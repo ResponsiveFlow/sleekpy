@@ -1,1 +1,1 @@
-export { Spinner as default } from "nicegui-shadcn";
+export { Spinner as default } from "sleekpy-shadcn";

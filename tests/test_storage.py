@@ -15,7 +15,7 @@ import pytest
 from sleekpy import Client, app, background_tasks, context, core, ui
 from sleekpy.app import app as app_module
 from sleekpy.app.app import prune_tab_storage, prune_user_storage
-from sleekpy.nicegui import _on_handshake
+from sleekpy.sleekpy import _on_handshake
 from sleekpy.persistence.file_persistent_dict import FilePersistentDict
 from sleekpy.storage import Storage
 from sleekpy.testing import Screen, User

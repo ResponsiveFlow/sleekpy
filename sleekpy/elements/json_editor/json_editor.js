@@ -1,4 +1,4 @@
-import { createJSONEditor, createAjvValidator, formatsPlugin } from "nicegui-json-editor";
+import { createJSONEditor, createAjvValidator, formatsPlugin } from "sleekpy-json-editor";
 
 export default {
   template: "<div></div>",

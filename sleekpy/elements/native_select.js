@@ -1,1 +1,1 @@
-export { NativeSelect as default } from "nicegui-shadcn";
+export { NativeSelect as default } from "sleekpy-shadcn";

@@ -49,8 +49,6 @@ class SignalElement(Element):
         A range's ``anchor`` and ``head`` are ``str`` indices into ``value``, with ``head`` at the cursor.
         Fires when the editor is mounted in the browser and when the selection moves,
         including when an edit moves it, but not for an edit that leaves it in place.
-
-        *Added in version 4.1.0*
         """
         self.on('selection-change', lambda e: handle_event(handler, CodeMirrorSelectionChangeEventArguments(
             sender=self,
@@ -63,7 +61,6 @@ class SignalElement(Element):
     def on_focus_change(self, handler: Handler[CodeMirrorFocusChangeEventArguments]) -> Self:
         """Add a callback for editor focus changes.
 
-        *Added in version 3.18.0*
         """
         self.on('focus-change', lambda e: handle_event(handler, CodeMirrorFocusChangeEventArguments(
             sender=self,
@@ -78,8 +75,6 @@ class SignalElement(Element):
         ``from_line``/``to_line`` are the first and last line shown in the editor's scroll area,
         including lines that are only partly visible.
         Whether the surrounding page clips the editor itself is not taken into account.
-
-        *Added in version 3.18.0*
         """
         self.on('viewport-change', lambda e: handle_event(handler, CodeMirrorViewportChangeEventArguments(
             sender=self,
@@ -92,7 +87,6 @@ class SignalElement(Element):
     def on_geometry_change(self, handler: Handler[CodeMirrorGeometryChangeEventArguments]) -> Self:
         """Add a callback for editor geometry changes (width, height, content height).
 
-        *Added in version 3.18.0*
         """
         self.on('geometry-change', lambda e: handle_event(handler, CodeMirrorGeometryChangeEventArguments(
             sender=self,

@@ -30,7 +30,7 @@
     background: transparent;
     box-shadow: none;
   }
-  [data-menu] > :is(.nicegui-card, .q-date, .q-time, .q-color-picker):only-child {
+  [data-menu] > :is(.sleekpy-card, .q-date, .q-time, .q-color-picker):only-child {
     border: 0;
     border-radius: 0;
     background: transparent;

@@ -170,7 +170,7 @@ def bind_to(self_obj: Any, self_name: str | tuple[str, ...], other_obj: Any, oth
 
     The binding works one way only, from the first object to the second.
     The update happens immediately and whenever a value changes.
-    The name parameters also accept a tuple of strings for nested keys (*since version 3.10.0*).
+    The name parameters also accept a tuple of strings for nested keys.
 
     :param self_obj: The object to bind from.
     :param self_name: The name of the property to bind from.
@@ -178,9 +178,9 @@ def bind_to(self_obj: Any, self_name: str | tuple[str, ...], other_obj: Any, oth
     :param other_name: The name of the property to bind to.
     :param forward: A function to apply to the value before applying it (default: identity).
     :param self_strict: Whether to check (and raise) if the first object has the specified property
-        (default: None, performs a check if the object is not a dictionary, *added in version 3.0.0*).
+        (default: None, performs a check if the object is not a dictionary).
     :param other_strict: Whether to check (and raise) if the second object has the specified property
-        (default: None, performs a check if the object is not a dictionary, *added in version 3.0.0*).
+        (default: None, performs a check if the object is not a dictionary).
     """
     self_name_tuple = _normalize_name(self_name)
     other_name_tuple = _normalize_name(other_name)
@@ -195,7 +195,7 @@ def bind_from(self_obj: Any, self_name: str | tuple[str, ...], other_obj: Any, o
 
     The binding works one way only, from the second object to the first.
     The update happens immediately and whenever a value changes.
-    The name parameters also accept a tuple of strings for nested keys (*since version 3.10.0*).
+    The name parameters also accept a tuple of strings for nested keys.
 
     :param self_obj: The object to bind to.
     :param self_name: The name of the property to bind to.
@@ -203,9 +203,9 @@ def bind_from(self_obj: Any, self_name: str | tuple[str, ...], other_obj: Any, o
     :param other_name: The name of the property to bind from.
     :param backward: A function to apply to the value before applying it (default: identity).
     :param self_strict: Whether to check (and raise) if the first object has the specified property (default: None,
-        performs a check if the object is not a dictionary, *added in version 3.0.0*).
+        performs a check if the object is not a dictionary).
     :param other_strict: Whether to check (and raise) if the second object has the specified property (default: None,
-        performs a check if the object is not a dictionary, *added in version 3.0.0*).
+        performs a check if the object is not a dictionary).
     """
     self_name_tuple = _normalize_name(self_name)
     other_name_tuple = _normalize_name(other_name)
@@ -223,7 +223,7 @@ def bind(self_obj: Any, self_name: str | tuple[str, ...], other_obj: Any, other_
     The binding works both ways, from the first object to the second and from the second to the first.
     The update happens immediately and whenever a value changes.
     The backward binding takes precedence for the initial synchronization.
-    The name parameters also accept a tuple of strings for nested keys (*since version 3.10.0*).
+    The name parameters also accept a tuple of strings for nested keys.
 
     :param self_obj: First object to bind.
     :param self_name: The name of the first property to bind.
@@ -232,9 +232,9 @@ def bind(self_obj: Any, self_name: str | tuple[str, ...], other_obj: Any, other_
     :param forward: A function to apply to the value before applying it to the second object (default: identity).
     :param backward: A function to apply to the value before applying it to the first object (default: identity).
     :param self_strict: Whether to check (and raise) if the first object has the specified property (default: None,
-        performs a check if the object is not a dictionary, *added in version 3.0.0*).
+        performs a check if the object is not a dictionary).
     :param other_strict: Whether to check (and raise) if the second object has the specified property (default: None,
-        performs a check if the object is not a dictionary, *added in version 3.0.0*).
+        performs a check if the object is not a dictionary).
     """
     self_name_tuple = _normalize_name(self_name)
     other_name_tuple = _normalize_name(other_name)
@@ -371,8 +371,6 @@ def bindable_dataclass(cls: type[T] | None = None, /, *,
     This decorator extends the functionality of ``dataclasses.dataclass`` by making specified fields bindable.
     If ``bindable_fields`` is provided, only the listed fields are made bindable.
     Otherwise, all fields are made bindable by default.
-
-    *Added in version 2.11.0*
 
     :param cls: class to be transformed into a dataclass
     :param bindable_fields: optional list of field names to make bindable (defaults to all fields)

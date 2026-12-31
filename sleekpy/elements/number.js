@@ -1,4 +1,4 @@
-import { Number as NumberInput } from "nicegui-shadcn";
+import { Number as NumberInput } from "sleekpy-shadcn";
 
 export default {
   components: { "shadcn-number": NumberInput },

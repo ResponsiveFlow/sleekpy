@@ -5,7 +5,7 @@ export default {
       <template v-for="(_, name) in nonDefaultSlots" :key="name" v-slot:[name]="slotProps">
         <slot :name="name" v-bind="slotProps || {}" />
       </template>
-      <div class="nicegui-expansion-content">
+      <div :class="['sleekpy-expansion-content', $legacyNames && 'nicegui-expansion-content']">
         <slot></slot>
       </div>
     </q-expansion-item>

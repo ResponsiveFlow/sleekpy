@@ -81,12 +81,12 @@
       font-weight: 500;
     }
 
-    > .q-expansion-item__container > .q-expansion-item__content > .nicegui-expansion-content {
-      padding: 0 calc(var(--nicegui-default-padding) * 0.625) calc(var(--nicegui-default-padding) * 0.625);
+    > .q-expansion-item__container > .q-expansion-item__content > .sleekpy-expansion-content {
+      padding: 0 calc(var(--sleekpy-default-padding) * 0.625) calc(var(--sleekpy-default-padding) * 0.625);
     }
     /* a colored header needs some space below */
-    > .q-expansion-item__container > .q-item[class*="bg-"] + .q-expansion-item__content > .nicegui-expansion-content {
-      padding-top: calc(var(--nicegui-default-padding) * 0.625);
+    > .q-expansion-item__container > .q-item[class*="bg-"] + .q-expansion-item__content > .sleekpy-expansion-content {
+      padding-top: calc(var(--sleekpy-default-padding) * 0.625);
     }
     > .q-expansion-item__container > .q-separator {
       background: var(--border);
@@ -98,8 +98,8 @@
     > .q-item {
       padding-inline: 1rem;
     }
-    > .q-expansion-item__content > .nicegui-expansion-content {
-      padding-inline: var(--nicegui-default-padding);
+    > .q-expansion-item__content > .sleekpy-expansion-content {
+      padding-inline: var(--sleekpy-default-padding);
     }
   }
 
@@ -114,7 +114,7 @@
         text-decoration: none;
       }
     }
-    > .q-expansion-item__content > .nicegui-expansion-content {
+    > .q-expansion-item__content > .sleekpy-expansion-content {
       padding: 0 0.375rem 0.25rem;
       &:has(> .q-item) {
         gap: 0;
@@ -127,7 +127,7 @@
    * Expansions following each other form an accordion: separated by a line and without the gap of the container.
    * Expansions with a border, background or shadow of their own are boxes and stay apart.
    */
-  :not(.row, .nicegui-row, .nicegui-grid, .q-list--separator, [class*="flex-row"])
+  :not(.row, .sleekpy-row, .sleekpy-grid, .q-list--separator, [class*="flex-row"])
     > [data-slot="expansion"]:not(.q-expansion-item--popup, [class*="border"], [class*="bg-"], [class*="shadow"]):has(
       + [data-slot="expansion"]:not(.hidden, [class*="border"], [class*="bg-"], [class*="shadow"])
     ) {
@@ -137,27 +137,27 @@
     }
   }
   :is(
-      .nicegui-content,
-      .nicegui-column,
-      .nicegui-card,
-      .nicegui-drawer,
-      .nicegui-tab-panel,
-      .nicegui-expansion-content,
+      .sleekpy-content,
+      .sleekpy-column,
+      .sleekpy-card,
+      .sleekpy-drawer,
+      .sleekpy-tab-panel,
+      .sleekpy-expansion-content,
       .q-scrollarea__content
     ):not([class*="gap-"], [style*="gap"], .row, [class*="flex-row"])
     > [data-slot="expansion"]:not(.hidden, [class*="border"], [class*="bg-"], [class*="shadow"])
     + [data-slot="expansion"]:not([class*="border"], [class*="bg-"], [class*="shadow"]) {
-    margin-top: calc(-1 * var(--nicegui-default-gap));
+    margin-top: calc(-1 * var(--sleekpy-default-gap));
   }
 
   /* the items of an accordion have the same width */
   :is(
-      .nicegui-content,
-      .nicegui-column,
-      .nicegui-card,
-      .nicegui-drawer,
-      .nicegui-tab-panel,
-      .nicegui-expansion-content,
+      .sleekpy-content,
+      .sleekpy-column,
+      .sleekpy-card,
+      .sleekpy-drawer,
+      .sleekpy-tab-panel,
+      .sleekpy-expansion-content,
       .q-scrollarea__content
     ):not(.row, [class*="flex-row"])
     > [data-slot="expansion"]:not(.q-expansion-item--popup, [class*="border"], [class*="bg-"], [class*="shadow"]):is(

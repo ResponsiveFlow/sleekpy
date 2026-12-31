@@ -25,8 +25,6 @@ class SlideItem(DisableableElement):
 
         Once a slide action has occurred, the slide item can be reset back to its initial state using the ``reset`` method.
 
-        *Added in version 2.12.0*
-
         :param text: text to be displayed (default: "")
         :param on_slide: callback which is invoked when any slide action is activated
         """

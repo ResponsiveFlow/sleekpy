@@ -151,7 +151,7 @@ class Tree(FilterElement):
         all nodes are considered collapsed, as initially in the browser;
         expansion changes made in the browser are not tracked in this case.
 
-        *Updated in version 4.2.0: Visibility respects the filter, and a tree without an expanded prop counts as collapsed.*
+        Visibility respects the filter, and a tree without an expanded prop counts as collapsed.
 
         :param visible: if ``True``, only visible nodes are returned; if ``False``, only invisible nodes are returned; if ``None``, all nodes are returned (default: ``None``)
         """

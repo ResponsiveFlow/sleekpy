@@ -14,7 +14,6 @@ from uvicorn.supervisors import ChangeReload
 
 from . import core, helpers
 from . import native as native_module
-from .air import Air
 from .client import Client
 from .language import Language
 from .logging import log
@@ -80,6 +79,7 @@ def run(root: Callable | None = None, *,
         session_middleware_kwargs: dict[str, Any] | None = None,
         show_welcome_message: bool = True,
         markdown: bool = False,
+        legacy_names: bool = True,
         **kwargs: Any,
         ) -> None:
     r"""ui.run
@@ -87,7 +87,7 @@ def run(root: Callable | None = None, *,
     You can call ``ui.run()`` with optional arguments.
     Most of them only apply after stopping and fully restarting the app and do not apply with auto-reloading.
 
-    :param root: root page function (*added in version 3.0.0*)
+    :param root: root page function
     :param host: start server with this host (defaults to ``'127.0.0.1'`` in native mode, otherwise ``'0.0.0.0'``)
     :param port: use this port (default: 8080 in normal mode, and an automatically determined open port in native mode)
     :param title: page title (default: ``'SleekPy'``, can be overwritten per page)
@@ -96,15 +96,15 @@ def run(root: Callable | None = None, *,
         In Windows native mode, a local ``.ico`` file path is also applied as the native window icon.
     :param dark: whether to use Quasar's dark mode (default: ``False``, use ``None`` for "auto" mode)
     :param language: language for Quasar elements and the ``lang`` attribute of the ``html`` tag
-        (default: ``None``, in which case Quasar elements use ``'en-US'`` and the ``lang`` attribute is omitted, *updated in version 3.14.0*)
-    :param binding_refresh_interval: interval for updating active links (default: 0.1 seconds, bigger is more CPU friendly, *since version 3.4.0*: can be ``None`` to disable update loop)
+        (default: ``None``, in which case Quasar elements use ``'en-US'`` and the ``lang`` attribute is omitted)
+    :param binding_refresh_interval: interval for updating active links (default: 0.1 seconds, bigger is more CPU friendly, can be ``None`` to disable update loop)
     :param reconnect_timeout: maximum time the server waits for the browser to reconnect (default: 3.0 seconds)
-    :param message_history_length: maximum number of messages that will be stored and resent after a connection interruption (default: 1000, use 0 to disable, *added in version 2.9.0*)
+    :param message_history_length: maximum number of messages that will be stored and resent after a connection interruption (default: 1000, use 0 to disable)
     :param cache_control_directives: cache control directives for internal static files (default: ``'public, max-age=31536000, immutable, stale-while-revalidate=31536000'``)
-    :param gzip_middleware_factory: GZipMiddleware factory function (e.g. ``lambda app: GZipMiddleware(app, minimum_size=500, compresslevel=9)``, defaults to Starlette's ``GZipMiddleware``, can be ``None`` to disable, *added in version 3.5.0*)
-    :param fastapi_docs: enable FastAPI's automatic documentation with Swagger UI, ReDoc, and OpenAPI JSON (bool or dictionary as described `here <https://fastapi.tiangolo.com/tutorial/metadata/>`_, default: ``False``, *updated in version 2.9.0*)
-    :param show: automatically open the UI in a browser tab (default: ``True``, opens "/", *since version 3.6.0*: you can pass a specific path like "/path/to/page")
-    :param on_air: tech preview: `allows temporary remote access <https://nicegui.io/documentation/section_configuration_deployment#nicegui_on_air>`_ if set to ``True`` (default: disabled)
+    :param gzip_middleware_factory: GZipMiddleware factory function (e.g. ``lambda app: GZipMiddleware(app, minimum_size=500, compresslevel=9)``, defaults to Starlette's ``GZipMiddleware``, can be ``None`` to disable)
+    :param fastapi_docs: enable FastAPI's automatic documentation with Swagger UI, ReDoc, and OpenAPI JSON (bool or dictionary as described `here <https://fastapi.tiangolo.com/tutorial/metadata/>`_, default: ``False``)
+    :param show: automatically open the UI in a browser tab (default: ``True``, opens "/", you can pass a specific path like "/path/to/page")
+    :param on_air: not supported, ignored with a warning (accepted for apps which come from NiceGUI)
     :param native: open the UI in a native window of size 800x600 (default: ``False``, deactivates ``show``, automatically finds an open port)
     :param window_size: open the UI in a native window with the provided size (e.g. ``(1024, 768)``, default: ``None``, also activates ``native``)
     :param fullscreen: open the UI in a fullscreen window (default: ``False``, also activates ``native``)
@@ -115,14 +115,16 @@ def run(root: Callable | None = None, *,
     :param uvicorn_reload_includes: string with comma-separated list of glob-patterns which trigger reload on modification (default: ``'*.py'``)
     :param uvicorn_reload_excludes: string with comma-separated list of glob-patterns which should be ignored for reload (default: ``'.*, .py[cod], .sw.*, ~*'``)
     :param tailwind: whether to use Tailwind CSS (experimental, default: ``True``)
-    :param unocss: use UnoCSS with the specified preset instead of Tailwind CSS (default: ``None``, options: "mini", "wind3", "wind4", *added in version 3.7.0*)
+    :param unocss: use UnoCSS with the specified preset instead of Tailwind CSS (default: ``None``, options: "mini", "wind3", "wind4")
     :param prod_js: whether to use the production version of Vue and Quasar dependencies (default: ``True``)
     :param endpoint_documentation: control what endpoints appear in the autogenerated OpenAPI docs (default: 'none', options: 'none', 'internal', 'page', 'all')
     :param storage_secret: secret key for browser-based storage (default: ``None``, a value is required to enable ``app.storage.user`` and ``app.storage.browser``)
     :param session_middleware_kwargs: additional keyword arguments passed to SessionMiddleware that creates the session cookies used for browser-based storage
     :param show_welcome_message: whether to show the welcome message (default: ``True``)
     :param markdown: whether to serve a Markdown representation when a client sends ``Accept: text/markdown``
-        (experimental, default: ``False``, can be overwritten per page, *added in version 3.11.0*)
+        (experimental, default: ``False``, can be overwritten per page)
+    :param legacy_names: whether the browser also gets the names of NiceGUI, like the CSS class "nicegui-content" and URLs with "/_nicegui"
+        (default: ``True``, use ``False`` if the app does not rely on them)
     :param \*\*kwargs: additional keyword arguments are passed to ``uvicorn.run``
     """
     if core.script_mode:
@@ -176,6 +178,7 @@ def run(root: Callable | None = None, *,
         prod_js=prod_js,
         show_welcome_message=show_welcome_message,
         markdown=markdown,
+        legacy_names=legacy_names,
     )
     core.root = root
     core.app.config.endpoint_documentation = endpoint_documentation
@@ -218,7 +221,7 @@ def run(root: Callable | None = None, *,
         return
 
     if on_air:
-        core.air = Air('' if on_air is True else on_air)
+        log.warning('`on_air` is ignored because SleekPy does not support it.')
 
     if multiprocessing.current_process().name != 'MainProcess':
         return
@@ -249,7 +252,7 @@ def run(root: Callable | None = None, *,
         host = host or '0.0.0.0'
 
     if helpers.is_pytest():
-        port = int(os.environ['NICEGUI_SCREEN_TEST_PORT'])
+        port = int(os.environ['SLEEKPY_SCREEN_TEST_PORT'])
         show = False
         reload = False
         native = False
@@ -258,13 +261,15 @@ def run(root: Callable | None = None, *,
     # They are only set here and removed once the server stops,
     # so a differing value must come from the user (or from a parent SleekPy process).
     for name, value, hint in (
-        ('NICEGUI_HOST', host, 'host=...'),
-        ('NICEGUI_PORT', str(port), 'port=...'),
-        ('NICEGUI_PROTOCOL', protocol, 'ssl_certfile=..., ssl_keyfile=...'),
+        ('HOST', host, 'host=...'),
+        ('PORT', str(port), 'port=...'),
+        ('PROTOCOL', protocol, 'ssl_certfile=..., ssl_keyfile=...'),
     ):
-        if (env_value := os.environ.get(name)) and env_value != value:
-            log.warning(f'Ignoring {name}={env_value}, which is only used internally. Use ui.run({hint}) instead.')
-        os.environ[name] = value
+        for env_name in (f'SLEEKPY_{name}', f'NICEGUI_{name}'):
+            if (env_value := os.environ.get(env_name)) and env_value != value:
+                log.warning(
+                    f'Ignoring {env_name}={env_value}, which is only used internally. Use ui.run({hint}) instead.')
+            os.environ[env_name] = value
 
     if show:
         helpers.schedule_browser(protocol, host, port, show if isinstance(show, str) else '/')
@@ -302,8 +307,9 @@ def run(root: Callable | None = None, *,
         else:
             Server.instance.run()
     finally:
-        for name in ('NICEGUI_HOST', 'NICEGUI_PORT', 'NICEGUI_PROTOCOL'):
-            os.environ.pop(name, None)
+        for name in ('HOST', 'PORT', 'PROTOCOL'):
+            os.environ.pop(f'SLEEKPY_{name}', None)
+            os.environ.pop(f'NICEGUI_{name}', None)
     if config.uds:
         os.remove(config.uds)  # pragma: py-win32
 

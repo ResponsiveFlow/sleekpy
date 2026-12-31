@@ -1,1 +1,1 @@
-export { DropdownButton as default } from "nicegui-shadcn";
+export { DropdownButton as default } from "sleekpy-shadcn";

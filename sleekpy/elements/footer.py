@@ -6,7 +6,7 @@ from ..helpers import require_top_level_layout
 from .mixins.value_element import ValueElement
 
 
-class Footer(ValueElement[bool], component='footer.js', default_classes='nicegui-footer'):
+class Footer(ValueElement[bool], component='footer.js', default_classes='sleekpy-footer'):
 
     @resolve_defaults
     def __init__(self, *,

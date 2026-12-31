@@ -1,7 +1,7 @@
 {
-  "name": "nicegui-plotly-bundle",
+  "name": "sleekpy-plotly-bundle",
   "version": "1.0.0",
-  "description": "Plotly bundling for NiceGUI",
+  "description": "Plotly bundling for SleekPy",
   "private": true,
   "type": "module",
   "scripts": {

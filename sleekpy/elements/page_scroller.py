@@ -26,8 +26,6 @@ class PageScroller(Element):
 
         Once visible, the user can click on it to quickly get back to the top of the page in ``duration`` seconds.
 
-        *Added in version 3.3.0*
-
         :param position: position on the screen (default: "bottom-right")
         :param x_offset: horizontal offset (default: 0)
         :param y_offset: vertical offset (default: 0)

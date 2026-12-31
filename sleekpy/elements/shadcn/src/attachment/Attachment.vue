@@ -113,7 +113,7 @@ function onClick(event) {
     <div data-slot="attachment-content" :class="['sk:relative sk:max-w-full sk:min-w-0 sk:flex-1', vertical && 'sk:px-1']">
       <span
         data-slot="attachment-title"
-        :class="['sk:block sk:truncate sk:leading-tight sk:font-medium', busy && 'nicegui-shimmer']"
+        :class="['sk:block sk:truncate sk:leading-tight sk:font-medium', busy && 'sleekpy-shimmer']"
         >{{ title }}</span
       >
       <span

@@ -1,7 +1,7 @@
 {
-  "name": "nicegui-sortable-bundle",
+  "name": "sleekpy-sortable-bundle",
   "version": "1.0.0",
-  "description": "SortableJS bundling for NiceGUI",
+  "description": "SortableJS bundling for SleekPy",
   "private": true,
   "type": "module",
   "scripts": {

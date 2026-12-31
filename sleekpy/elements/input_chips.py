@@ -34,8 +34,6 @@ class InputChips(LabelElement, ValidationElement[list[str]], DisableableElement)
         Alternatively, you can pass a callable that returns an optional error message.
         To disable the automatic validation on every value change, you can use the ``without_auto_validation`` method.
 
-        *Added in version 2.22.0*
-
         :param label: the label to display above the selection
         :param value: the initial value
         :param on_change: callback to execute when selection changes
