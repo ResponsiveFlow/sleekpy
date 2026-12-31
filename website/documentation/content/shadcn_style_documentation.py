@@ -15,6 +15,7 @@ doc.title('*shadcn* Style')
     [`ui.navigation_menu`](navigation_menu), [`ui.popup`](popup),
     [`ui.hover_card`](hover_card), [`ui.tabs`](tabs), [`ui.tooltip`](tooltip), [`ui.table`](table),
     [`ui.badge`](badge), [`ui.toggle`](toggle), [`ui.linear_progress`](linear_progress), [`ui.notify`](notify), [`ui.toast`](toast),
+    [`ui.banner`](banner),
     [`ui.notification`](notification), [`ui.date`](date), [`ui.date_input`](date_input), [`ui.time`](time),
     [`ui.time_input`](time_input), [`ui.expansion`](expansion), [`ui.pagination`](pagination),
     [`ui.breadcrumb`](breadcrumb), [`ui.separator`](separator), [`ui.avatar`](avatar), [`ui.skeleton`](skeleton),

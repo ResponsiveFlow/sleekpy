@@ -1,6 +1,7 @@
 from sleekpy import ui
 
 from . import (
+    banner_documentation,
     breadcrumb_documentation,
     card_documentation,
     carousel_documentation,
@@ -122,5 +123,6 @@ doc.intro(hover_card_documentation)
 doc.intro(notify_documentation)
 doc.intro(notification_documentation)
 doc.intro(toast_documentation)
+doc.intro(banner_documentation)
 doc.intro(dialog_documentation)
 doc.intro(sheet_documentation)

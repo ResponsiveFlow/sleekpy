@@ -229,7 +229,7 @@ ui.table(...).props('flat bordered')
 ### Component Style: shadcn and Quasar
 
 These elements have a shadcn style:
-`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.input_otp`, `ui.textarea`, `ui.number`, `ui.select`, `ui.native_select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.sheet`, `ui.menu`, `ui.context_menu`, `ui.menubar`, `ui.navigation_menu`, `ui.popup`, `ui.hover_card`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.badge`, `ui.toggle`, `ui.linear_progress`, `ui.notify`, `ui.notification`, `ui.toast`, `ui.date`, `ui.date_input`, `ui.time`, `ui.time_input`, `ui.expansion`, `ui.pagination`, `ui.breadcrumb`, `ui.separator`, `ui.avatar`, `ui.skeleton`, `ui.spinner` (default type), `ui.circular_progress`, `ui.chart`, `ui.chat_message`, `ui.bubble`, `ui.marker`, `ui.attachment`, `ui.questionnaire`, `ui.header`, `ui.footer`, `ui.left_drawer`, `ui.right_drawer`.
+`ui.button`, `ui.dropdown_button`, `ui.checkbox`, `ui.switch`, `ui.radio`, `ui.input`, `ui.input_otp`, `ui.textarea`, `ui.number`, `ui.select`, `ui.native_select`, `ui.slider`, `ui.range`, `ui.card`, `ui.dialog`, `ui.sheet`, `ui.menu`, `ui.context_menu`, `ui.menubar`, `ui.navigation_menu`, `ui.popup`, `ui.hover_card`, `ui.tabs`, `ui.tooltip`, `ui.table`, `ui.badge`, `ui.toggle`, `ui.linear_progress`, `ui.notify`, `ui.notification`, `ui.toast`, `ui.banner`, `ui.date`, `ui.date_input`, `ui.time`, `ui.time_input`, `ui.expansion`, `ui.pagination`, `ui.breadcrumb`, `ui.separator`, `ui.avatar`, `ui.skeleton`, `ui.spinner` (default type), `ui.circular_progress`, `ui.chart`, `ui.chat_message`, `ui.bubble`, `ui.marker`, `ui.attachment`, `ui.questionnaire`, `ui.header`, `ui.footer`, `ui.left_drawer`, `ui.right_drawer`.
 Dialogs, menus, menubars, navigation menus, popups, hover cards, tabs, tooltips, tables, notifications, date and time pickers, expansions, headers, footers and drawers use Quasar for positioning and behavior, but not for their look. All other elements are still Quasar components with Material Design. Both can be combined freely.
 
 The Python API is the one of SleekPy plus these optional parameters:
@@ -1132,6 +1132,7 @@ if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
 | `ui.icon(name)`                            | Lucide (`lucide:name`) or Material icon              |
 | `ui.avatar(icon)`                          | Avatar (icon, or initials/photo as content)          |
 | `ui.badge(text)`                           | Small badge label                                    |
+| `ui.banner(text, variant, icon, closable)` | Announcement across the page                         |
 | `ui.chip(text)`                            | Chip / tag                                           |
 | `ui.link(text, target)`                    | Hyperlink                                            |
 | `ui.chat_message(text, name)`              | Chat bubble                                          |

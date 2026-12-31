@@ -3,6 +3,7 @@ import "./style.css";
 export { default as Attachment } from "./attachment/Attachment.vue";
 export { default as Avatar } from "./avatar/Avatar.vue";
 export { default as Badge } from "./badge/Badge.vue";
+export { default as Banner } from "./banner/Banner.vue";
 export { default as Breadcrumb } from "./breadcrumb/Breadcrumb.vue";
 export { default as BreadcrumbItem } from "./breadcrumb/BreadcrumbItem.vue";
 export { default as Bubble } from "./bubble/Bubble.vue";
