@@ -315,37 +315,38 @@
   box-sizing: content-box; /* HACK: fix overflow when adding borders to the Plotly plot */
 }
 
-/* error popups */
+/* error popups with the look of ui.toast */
 .sleekpy-error-popup {
   position: fixed;
-  bottom: 0;
-  border: 1pt solid rgba(127, 159, 191, 0.25);
-  border-radius: 0.25em;
-  box-shadow: 0 0 0.5em rgba(127, 159, 191, 0.05);
-  margin: 2em;
-  padding: 1.5em 4em;
-  display: flex;
-  flex-direction: column;
-  gap: 1em;
-  transition-duration: 500ms;
+  bottom: 1rem;
+  inset-inline-start: 1rem;
+  box-sizing: border-box;
+  width: 24rem;
+  max-width: calc(100vw - 2rem);
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.8);
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  overflow-wrap: anywhere;
+  transition: 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-property: opacity, visibility, transform;
   pointer-events: none;
   z-index: 10000;
-}
-.sleekpy-error-popup:dir(ltr) {
-  left: 0;
-}
-.sleekpy-error-popup:dir(rtl) {
-  right: 0;
-}
-.body--dark .sleekpy-error-popup {
-  background-color: black;
-}
-.body--light .sleekpy-error-popup {
-  background-color: white;
 }
 .sleekpy-error-popup[aria-hidden="true"] {
   opacity: 0;
   visibility: hidden;
+  transform: translateY(150%);
 }
 .sleekpy-error-popup[aria-hidden="false"] {
   opacity: 1;
@@ -355,17 +356,40 @@
   transition-delay: 2000ms;
 }
 .sleekpy-error-popup > span:first-child {
-  font-weight: bold;
+  font-weight: 500;
 }
-.sleekpy-error-popup > span:first-child::before {
-  content: "⚠️";
-  /* NOTE: the inherited stack minus Roboto, whose symbol subset would be fetched just for this glyph */
-  font-family: "-apple-system", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  position: absolute;
+.sleekpy-error-popup > span:last-child {
+  grid-column: 2;
+  color: color-mix(in oklab, currentcolor 60%, transparent);
 }
-.sleekpy-error-popup:dir(ltr) > span:first-child::before {
-  left: 1.5em;
+.sleekpy-error-popup::before {
+  /* "triangle-alert" of Lucide */
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+  content: "";
+  grid-row: 1 / span 2;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentcolor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
-.sleekpy-error-popup:dir(rtl) > span:first-child::before {
-  right: 1.5em;
+#popup::before {
+  /* "loader-circle" of Lucide */
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-6.219-8.56'/%3E%3C/svg%3E");
+}
+#popup[aria-hidden="false"]::before {
+  animation: sleekpy-spin 1s linear infinite;
+}
+@keyframes sleekpy-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sleekpy-error-popup {
+    transition-property: opacity, visibility;
+  }
+  #popup[aria-hidden="false"]::before {
+    animation-duration: 3s;
+  }
 }
