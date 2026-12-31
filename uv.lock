@@ -1049,18 +1049,6 @@ wheels = [
 ]
 
 [[package]]
-name = "dunamai"
-version = "1.26.3"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "packaging" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/c5/62/edf5352d8ce1371129ccfe971e6de3a1ce4dc7f9bdc80390fb79856b78d4/dunamai-1.26.3.tar.gz", hash = "sha256:fe2f732186710ee5048044fdbef6c76c6afbb9ee7de4f6d00cf34256e9ec2e7f", size = 46820, upload-time = "2026-10-14T20:13:30.921Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/cc/f4/e3be26f6301535ab4a3a940b09e55615c6286195b07fec9aa2cf8b842563/dunamai-1.26.3-py3-none-any.whl", hash = "sha256:cc486963f21ad5b5b20d95424909ff5029990241eea3e2272865e1542c5fd19f", size = 27628, upload-time = "2026-10-14T20:13:29.974Z" },
-]
-
-[[package]]
 name = "editorconfig"
 version = "0.17.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1106,6 +1094,7 @@ wheels = [
 
 [[package]]
 name = "sleekpy"
+version = "0.1.0a1"
 source = { editable = "." }
 dependencies = [
     { name = "aiofiles" },
@@ -1173,7 +1162,6 @@ dev = [
     { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pandas" },
     { name = "pandas-stubs" },
-    { name = "poetry-dynamic-versioning" },
     { name = "polars" },
     { name = "pre-commit" },
     { name = "pyecharts" },
@@ -1245,7 +1233,7 @@ requires-dist = [
     { name = "tinycss2", specifier = ">=1.4.0,<2" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.22.0" },
 ]
-provides-extras = ["altair", "anywidget", "highcharts", "matplotlib", "native", "plotly", "redis"]
+provides-extras = ["altair", "anywidget", "native", "plotly", "matplotlib", "highcharts", "redis"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1262,7 +1250,6 @@ dev = [
     { name = "numpy", specifier = ">=1.26.0" },
     { name = "pandas", specifier = ">=3.0.6,<4" },
     { name = "pandas-stubs", specifier = ">=3.0.0,<4" },
-    { name = "poetry-dynamic-versioning", specifier = ">=1.8.0,<2" },
     { name = "polars", specifier = ">=2.0.0,<3" },
     { name = "pre-commit", specifier = ">=4.0.0" },
     { name = "pyecharts", specifier = ">=2.0.4,<3" },
@@ -3280,20 +3267,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz", hash = "sha256:d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8", size = 123304, upload-time = "2026-10-15T09:50:58.343Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl", hash = "sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec", size = 27082, upload-time = "2026-10-15T09:50:56.808Z" },
-]
-
-[[package]]
-name = "poetry-dynamic-versioning"
-version = "1.10.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "dunamai" },
-    { name = "jinja2" },
-    { name = "tomlkit" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/3f/59/4114557edd79dc14acf69b6eb162889cae1fcf3214ea458b934cc6e9f9e2/poetry_dynamic_versioning-1.10.1.tar.gz", hash = "sha256:b7beb9785f527b56a5ae5011f2951b04ad56dd7e654b74f7e09c2924ed1efa25", size = 36534, upload-time = "2026-10-14T20:55:47.506Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d2/a2/21d7da44534bbe84f01ed512ad43f3a149e2cf1d48f8bd550f89d99b67ff/poetry_dynamic_versioning-1.10.1-py3-none-any.whl", hash = "sha256:281504ba16643fdd09b6154f1c8e76c2fd29dabd887356ee87f7a042087c8e82", size = 21619, upload-time = "2026-10-14T20:55:46.285Z" },
 ]
 
 [[package]]

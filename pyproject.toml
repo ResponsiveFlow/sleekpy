@@ -1,6 +1,6 @@
 [project]
 name = "sleekpy"
-dynamic = ["version"]
+version = "0.1.0a1"
 description = "Web-based user interfaces in Python with the look of shadcn/ui"
 authors = [{ name = "SleekPy" }, { name = "Zauberzeug GmbH (NiceGUI)" }]
 requires-python = ">=3.11,<4"
@@ -14,7 +14,7 @@ keywords = [
     "live",
 ]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 3 - Alpha",
     "Environment :: Web Environment",
     "Framework :: AsyncIO",
     "Framework :: FastAPI",
@@ -92,7 +92,6 @@ dev = [
     "cssbeautifier>=2.0.3,<3",
     "sphinx-lint>=1.0.2,<2",  # for check_docstrings.py
     "rcssmin>=1.2.1,<2",
-    "poetry-dynamic-versioning>=1.8.0,<2",
 ]
 types = [
     "types-aiofiles>=23.1.0",
@@ -123,11 +122,8 @@ Homepage = "https://sleekpy.com"
 sleekpy-pack = "sleekpy.scripts.pack:main"
 
 [build-system]
-requires = [
-    "poetry-core>=1.0.0",
-    "poetry-dynamic-versioning>=1.0.0,<2.0.0",
-]
-build-backend = "poetry_dynamic_versioning.backend"
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
 packages = [
@@ -139,12 +135,6 @@ include = [
     { path = "sleekpy/static/*.map", format = "sdist" },
     { path = "sleekpy/elements/*/dist/*.map", format = "sdist" },
 ]
-version = "0.0.0"
-
-[tool.poetry-dynamic-versioning]
-enable = true
-vcs = "git"
-style = "pep440"
 
 [tool.pytest.ini_options]
 addopts = "--driver Chrome"

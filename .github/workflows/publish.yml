@@ -23,6 +23,7 @@ jobs:
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
   build:
+    needs: extract-version
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -38,6 +39,10 @@ jobs:
         run: uv python install
       - name: Build
         run: uv build
+      - name: Check that the tag matches the version
+        env:
+          VERSION: ${{ needs.extract-version.outputs.version }}
+        run: test "$(uv version --short)" = "$VERSION"
       - name: Check wheel contents
         run: |
           if unzip -l dist/*.whl | grep -q '\.map$'; then
@@ -84,7 +89,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.extract-version.outputs.version }}
-        run: gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "v$VERSION" $([[ "$VERSION" == *rc* ]] && echo --prerelease)
+        run: gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "v$VERSION" $([[ "$VERSION" =~ (a|b|rc) ]] && echo --prerelease)
 
   docker:
     needs: [extract-version, pypi]
