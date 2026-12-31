@@ -7,7 +7,7 @@ Fix the Dependabot alerts whose numbers are passed as arguments.
 If no numbers are given or the user asks for "all new" alerts, fetch all open ones:
 
 ```
-gh api 'repos/zauberzeug/nicegui/dependabot/alerts?state=open'
+gh api 'repos/{owner}/{repo}/dependabot/alerts?state=open'
 ```
 
 ## Python alerts (`uv.lock`)
@@ -44,7 +44,7 @@ All other dependencies are built from package sources, so their lockfiles decide
 01. **Fetch each alert** to identify the package, manifest path, and first patched version:
 
     ```
-    gh api repos/zauberzeug/nicegui/dependabot/alerts/<number>
+    gh api repos/{owner}/{repo}/dependabot/alerts/<number>
     ```
 
 02. **Try the minimal fix first** — `npm update <pkg>` inside the manifest's directory.
@@ -56,7 +56,7 @@ All other dependencies are built from package sources, so their lockfiles decide
 04. **Rebuild if the element has a `dist/`** — run `npm run clean && npm run build` in the manifest's directory, so that chunks with old content hashes do not stay behind.
     Don't hand-revert the `dist/` changes; let pre-commit hooks normalize any whitespace-only noise (the end-of-file-fixer will handle source-map trailing newlines).
 
-05. **Rebuild vendored core libraries if the root manifest changed** — run `npm run build` in the repository root; it runs `extract_core_libraries.py` to refresh `nicegui/static/`.
+05. **Rebuild vendored core libraries if the root manifest changed** — run `npm run build` in the repository root; it runs `extract_core_libraries.py` to refresh `sleekpy/static/`.
     Whitespace-only churn in unrelated static files is normalized away by the pre-commit hooks.
 
 06. **Scan other lockfiles** in the repo for the same vulnerable package — sometimes Dependabot is slow to raise the next alert:
@@ -70,7 +70,7 @@ All other dependencies are built from package sources, so their lockfiles decide
 07. **Check for other open alerts** that might as well be bundled into the same commit:
 
     ```
-    gh api 'repos/zauberzeug/nicegui/dependabot/alerts?state=open'
+    gh api 'repos/{owner}/{repo}/dependabot/alerts?state=open'
     ```
 
 08. **Regenerate `DEPENDENCIES.md`** — run `python3 summarize_dependencies.py`; it rewrites the file from the resolved lockfile versions and belongs in the same commit.

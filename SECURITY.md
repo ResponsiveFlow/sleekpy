@@ -1,14 +1,14 @@
 # Security Policy
 
-Security is very important for NiceGUI and its community. 🔒
+Security is very important for SleekPy and its community. 🔒
 
 Learn more about it below. 👇
 
 ## Versions
 
-The latest version of NiceGUI is supported.
+The latest version of SleekPy is supported.
 
-You are encouraged to write tests for your application and update your NiceGUI version frequently after ensuring that your tests are passing.
+You are encouraged to write tests for your application and update your SleekPy version frequently after ensuring that your tests are passing.
 This way you will benefit from the latest features, bug fixes, and **security fixes**.
 
 ## Commonly Misreported Patterns
@@ -16,14 +16,14 @@ This way you will benefit from the latest features, bug fixes, and **security fi
 Automated scanners and AI-assisted reviews frequently flag the patterns below.
 They are **by design or already bounded**, so please trace the data flow and check them against this list before filing —
 it keeps the advisory queue focused on real issues.
-The [Security Best Practices](https://nicegui.io/documentation/section_security) documentation is the canonical reference for the security model itself —
+The [Security Best Practices](https://nicegui.io/documentation/section_security) of NiceGUI, on which SleekPy is based, are the canonical reference for the security model itself —
 what the framework guarantees and what the application must do — while this list only records why each pattern is repeatedly misread.
 
-- **`| safe` in the page template** (`nicegui/templates/index.html`).
+- **`| safe` in the page template** (`sleekpy/templates/index.html`).
   Jinja auto-escaping is bypassed there intentionally; the values are escaped at the source instead
   (for example, element data is escaped with a table sized for the `String.raw` script context it lands in).
   A bare `| safe` is not itself a finding — trace where the value comes from and how it is escaped.
-- **Raw `innerHTML` in `ui.html` / `ui.markdown`** (`nicegui/elements/html.js`, `markdown.js`).
+- **Raw `innerHTML` in `ui.html` / `ui.markdown`** (`sleekpy/elements/html.js`, `markdown.js`).
   The raw assignment is the `else` branch of `sanitize`: the opt-in `sanitize=False` path.
   The default (`sanitize=True`) sanitizes via DOMPurify.
   Passing untrusted input with `sanitize=False` is the caller's documented responsibility.
@@ -42,8 +42,8 @@ what the framework guarantees and what the application must do — while this li
   The margins do shrink as more IDs are issued, but realistic deployments stay far below either bound:
   at a billion IDs the collision probability is around 10^-19, and a blind guess against a million live sessions succeeds with probability around 10^-31.
   Assuming such an ID can simply be guessed is not a finding — a leak path, predictable generation, or a route that treats a public ID as authority **is**.
-- **Code in `examples/` and `website/`.**
-  Neither the examples nor the website with its documentation demos are part of the `nicegui` package.
+- **Code in `examples/`, `demo/` and `homepage/`.**
+  Neither the examples nor the website are part of the `sleekpy` package.
   They demonstrate one mechanism in the smallest runnable form and may intentionally omit hardening,
   as the [security documentation](https://nicegui.io/documentation/section_security) explains under "Examples Are Starting Points".
   A pattern that only becomes unsafe when an example or demo is copied and fed untrusted data is not a framework vulnerability;
@@ -59,7 +59,7 @@ Please include a reproduction.
 If you think you found a vulnerability, and even if you are not sure about it, please report it right away
 by creating a private security advisory (GitHub → Security → Report a vulnerability)
 so we can discuss and patch the issue in a secure workspace.
-If you cannot use GitHub, you can also send an email to: nicegui@zauberzeug.com.
+If the issue also affects [NiceGUI](https://github.com/zauberzeug/nicegui/security), please report it to its maintainers as well.
 
 Please try to be as explicit as possible, describing all the steps and example code to reproduce the security issue.
 
@@ -69,7 +69,7 @@ When filling out the advisory form:
 - Don't hard-wrap the description: GitHub renders every line break, so keep each paragraph on a single line.
 - If AI tools helped to find or write up the issue, please say so in the form. That's perfectly fine, we'd just like to know.
 
-We (the team at Zauberzeug) will review it thoroughly and get back to you.
+We will review it thoroughly and get back to you.
 
 ## Public Discussions
 
@@ -80,5 +80,3 @@ It's better to discuss privately and try to find a solution first, to limit the 
 ---
 
 Thanks for your help!
-
-The NiceGUI community and the Zauberzeug team thank you for that. 🙇

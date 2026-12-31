@@ -1,15 +1,15 @@
-# Contributing to NiceGUI
+# Contributing to SleekPy
 
-We're thrilled that you're interested in contributing to NiceGUI!
+We're thrilled that you're interested in contributing to SleekPy!
 Here are some guidelines that will help you get started.
 
 We follow a [Code of Conduct](CODE_OF_CONDUCT.md).
 By participating, you agree to abide by its terms.
 
-## About NiceGUI
+## About SleekPy
 
-NiceGUI is a Python library for building web-based user interfaces with minimal code.
-It's designed to be simple, powerful, and fun to use.
+SleekPy is a Python library for building web-based user interfaces with minimal code.
+It is a fork of [NiceGUI](https://github.com/zauberzeug/nicegui) with the same API and the look of [shadcn/ui](https://ui.shadcn.com).
 
 ### Project Structure
 
@@ -17,16 +17,17 @@ It's designed to be simple, powerful, and fun to use.
 - `sleekpy/elements/` - Built-in UI elements
 - `sleekpy/functions/` - Utility functions
 - `examples/` - Standalone example applications
-- `website/` - Documentation site (nicegui.io)
+- `homepage/` - Website (sleekpy.com), run it with `python homepage/main.py`
+- `demo/shadcn_components.py` - One page with all redrawn components
 - `tests/` - Test suite
-- `main.py` - Runs the documentation website locally
 
 ### Tech Stack
 
 - **Python 3.11+** - Core language
 - **FastAPI/Starlette** - Web framework
 - **Vue 3** - Frontend framework
-- **Quasar** - UI component framework
+- **Quasar** - UI component framework for the components which are not redrawn yet
+- **Vite** - Bundles the redrawn components in `sleekpy/elements/shadcn/`
 - **Tailwind CSS 4** - Styling
 - **pytest** - Testing framework
 
@@ -38,7 +39,6 @@ There are several ways to help out, depending on what you want to do:
 - **Report a security vulnerability** → see [Reporting security vulnerabilities](#reporting-security-vulnerabilities)
 - **Beta-test the development version** → see [Beta-testing](#beta-testing)
 - **Contribute code or documentation** → see [Contributing code and documentation](#contributing-code-and-documentation)
-- **Create video or tutorial content** → see [Video and tutorial content](#video-and-tutorial-content)
 
 For non-trivial work, please discuss your approach with maintainers before implementing.
 If you're unsure, present options and trade-offs first.
@@ -50,7 +50,7 @@ For larger changes, work step-by-step and confirm direction with maintainers alo
 > If you've found a security vulnerability, do **not** open a public issue.
 > See [Reporting security vulnerabilities](#reporting-security-vulnerabilities) instead.
 
-If you encounter a bug or other issue with NiceGUI, please [open a new issue](https://github.com/zauberzeug/nicegui/issues/new/choose) using one of the templates.
+If you encounter a bug or other issue with SleekPy, please open a new issue using one of the templates.
 Provide a clear and concise description of the problem, including any relevant error messages and code snippets.
 If possible, include steps to reproduce the issue.
 
@@ -62,17 +62,17 @@ See [SECURITY.md](SECURITY.md) for the full policy and the supported reporting c
 
 ## Beta-testing
 
-If you have an existing NiceGUI project, you can help us catch regressions before they ship by running it against the development version:
+If you have an existing SleekPy project, you can help us catch regressions before they ship by running it against the development version:
 
 ```bash
-pip install -U git+https://github.com/zauberzeug/nicegui.git@main
+pip install -U git+https://github.com/OWNER/sleekpy.git@main
 ```
 
-If anything breaks, behaves worse than the current release, or feels off, please [open an issue](https://github.com/zauberzeug/nicegui/issues/new/choose).
+If anything breaks, behaves worse than the current release, or feels off, please open an issue.
 
 ## Contributing code and documentation
 
-We are excited that you want to contribute to NiceGUI.
+We are excited that you want to contribute to SleekPy.
 We're always looking for bug fixes, performance improvements, new features, and documentation improvements.
 
 ### Set up your environment
@@ -80,8 +80,8 @@ We're always looking for bug fixes, performance improvements, new features, and 
 First, fork the repository on GitHub and clone your fork locally:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/nicegui.git
-cd nicegui
+git clone https://github.com/YOUR_USERNAME/sleekpy.git
+cd sleekpy
 ```
 
 Then pick a development setup that fits your workflow:
@@ -102,14 +102,14 @@ Install uv:
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Then install NiceGUI in editable mode with all dependencies:
+Then install SleekPy in editable mode with all dependencies:
 
 ```bash
 uv sync
 ```
 
-This installs the `nicegui` package in editable mode, so code changes are reflected immediately.
-You can also use your local version of NiceGUI in other projects.
+This installs the `sleekpy` package in editable mode, so code changes are reflected immediately.
+You can also use your local version of SleekPy in other projects.
 To run the tests you need some additional setup which is described in [tests/README.md](tests/README.md).
 
 **Option 3: Plain Docker** — start the development container:
@@ -120,7 +120,7 @@ To run the tests you need some additional setup which is described in [tests/REA
 
 By default, the development server listens on http://localhost:80/.
 
-The configuration is written in the `docker-compose.yml` file and automatically loads the `main.py` which contains the website https://nicegui.io.
+The configuration is written in the `docker-compose.yml` file and automatically loads `homepage/main.py`, the website.
 Every code change will result in reloading the content.
 We use Python 3.11 as a base to ensure compatibility (see `development.dockerfile`).
 
@@ -131,11 +131,11 @@ To view the log output, use the command:
 ```
 
 > [!TIP]
-> Open `nicegui.code-workspace` in VSCode with the recommended extensions to format on save while you work.
+> Open `sleekpy.code-workspace` in VSCode with the recommended extensions to format on save while you work.
 
 ### Coding conventions
 
-The conventions below cover both general Python style and NiceGUI-specific patterns.
+The conventions below cover both general Python style and SleekPy-specific patterns.
 
 - **Principles**
 
@@ -155,7 +155,7 @@ The conventions below cover both general Python style and NiceGUI-specific patte
   - Put high-level/interesting code at the top of files; helper functions go below their usage
   - Each sentence in documentation goes on a new line ([why](https://nick.groenen.me/notes/one-sentence-per-line/))
 
-- **Docstrings** are reStructuredText, not Markdown — they are rendered on the website and checked by pre-commit
+- **Docstrings** are reStructuredText, not Markdown — they are checked by pre-commit
 
   - Mark code with double backticks (``` ``value`` ```); single backticks would be rendered in italics
   - Document parameters as `:param name: description`; once a docstring lists parameters, it must list all of them in the order of the signature
@@ -216,7 +216,7 @@ The conventions below cover both general Python style and NiceGUI-specific patte
     The existing suite is almost entirely behavior tests, and copying a neighbouring test's shape is faster and safer than inventing a new one.
   - Extend the nearest existing test instead of adding a new one: if it already covers the same element or contract, add a parametrization case or an assertion.
     Write a separate test only when the setup genuinely differs.
-  - Prefer the `User` fixture (fast, runs in the same async context as NiceGUI, no browser); use the `Screen` fixture only when testing browser/JavaScript interactions.
+  - Prefer the `User` fixture (fast, runs in the same async context as SleekPy, no browser); use the `Screen` fixture only when testing browser/JavaScript interactions.
   - A regression test must fail when the fix is reverted — verify that once before trusting it.
     A test that has only ever been seen green proves nothing.
   - Not every change needs a test.
@@ -255,16 +255,13 @@ Run these from the project root:
 
 3. **Add documentation** for new features and behavior changes:
 
-   - **Element demos** live in `website/documentation/content/<element>_documentation.py`.
-     Use `@doc.demo(ui.some_new_element)` for the main description (the docstring is shown as description text, in restructured-text) and `@doc.demo('Title', 'Description')` for additional interactive demos.
-     Reference the page from `website/documentation/content/section_*.py` via `@doc.intro(...)`.
-     Update `website/documentation/content/overview.py` with a link to the new element.
+   - **Component pages** live in `homepage/components/<component>.py`.
+     The code of an example is shown next to its result, the parameters come from the docstring.
+     Add the page to `homepage/components/__init__.py`.
+   - **AI reference**: mention new parameters in `sleekpy/llms.md`.
    - **Standalone examples** live in `examples/`.
      Keep each focused on one concept and as minimal as possible.
-     To properly render on the website, they need to contain a README.md with
-     at least a title (level 1 heading),
-     a one-sentence description and
-     a screenshot of the running example (960x540 WEBP).
+     Add a README.md with a title, a one-sentence description and a screenshot of the running example (960x540 WEBP).
 
 ### Submitting a pull request
 
@@ -298,20 +295,6 @@ Run these from the project root:
 > Co-authored-by: opencode <noreply@opencode.ai>
 > ```
 
-## Video and tutorial content
-
-We welcome and support video and tutorial contributions to the NiceGUI community!
-Creating and sharing tutorials or showcasing projects using NiceGUI can be an excellent way to help others learn and grow,
-while also spreading the word about our library.
-
-Please note that NiceGUI is pronounced like "nice guy," which might be helpful to know when creating any video content.
-
-If you decide to create YouTube content around NiceGUI,
-we kindly ask that you credit our repository, our YouTube channel, and any relevant videos or resources within the description.
-By doing so, you'll be contributing to the growth of our community and helping us receive more amazing pull requests and feature suggestions.
-
-We're thrilled to see your creations and look forward to watching your videos. Happy video-making!
-
 ## For maintainers
 
 ### Updating Python dependencies
@@ -319,14 +302,14 @@ We're thrilled to see your creations and look forward to watching your videos. H
 Python dependencies are declared in `pyproject.toml` and locked in `uv.lock`.
 After changing `pyproject.toml`, run `uv lock` and commit both files.
 
-When a security advisory affects a Python package, check whether NiceGUI needs it at runtime:
+When a security advisory affects a Python package, check whether SleekPy needs it at runtime:
 
 ```bash
 uv tree --no-dev --universal --invert --package <package>
 ```
 
 - If the package shows up, raise its minimum version in `dependencies` (or in the extra that pulls it in) to the first fixed release, even if it is only a transitive dependency.
-  This way users get the fix when upgrading NiceGUI, because pip does not upgrade packages whose requirements are already satisfied.
+  This way users get the fix when upgrading SleekPy, because pip does not upgrade packages whose requirements are already satisfied.
   Add a comment linking the public advisory (`https://github.com/advisories/GHSA-...`)
   and, for transitive dependencies, naming the packages that need it (`for <package>`).
 - Otherwise, the package is only part of the development environment, which is fully pinned by `uv.lock`.
@@ -334,8 +317,8 @@ uv tree --no-dev --universal --invert --package <package>
   The dependency groups only list packages we use directly.
 
 Transitive entries become obsolete when the packages named after `for` stop depending on them.
-The same command reveals this: if nothing but `nicegui` itself depends on the package
-and NiceGUI does not use it directly, remove the entry.
+The same command reveals this: if nothing but `sleekpy` itself depends on the package
+and SleekPy does not use it directly, remove the entry.
 
 ### Updating node dependencies
 
@@ -353,16 +336,12 @@ To update or add a dependency:
 
 The following scripts update various resources:
 
-- `deploy.py` — deploys nicegui.io to Fly.io
 - `extract_core_libraries.py` — extracts core JS/CSS libraries from `node_modules` into `sleekpy/static/`
 - `fetch_google_fonts.py` — fetches the Google Fonts
 - `fetch_languages.py` — updates the list of supported languages in `language.py`
-- `fetch_milestone.py` — prepares the release notes for a given milestone
-- `fetch_github_stats.py` — updates GitHub stats (sponsors, contributors, stars) on the website and the list of sponsors in `README.md`
 - `summarize_dependencies.py` — updates `DEPENDENCIES.md`
-- `set_scale.sh` — sets the Fly.io machine count per region for nicegui.io
 
 ## Thank you!
 
-Thank you for your interest in contributing to NiceGUI!
+Thank you for your interest in contributing to SleekPy!
 We're looking forward to working with you!

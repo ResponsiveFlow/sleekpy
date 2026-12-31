@@ -1,4 +1,4 @@
-# GitHub Copilot Instructions for NiceGUI
+# GitHub Copilot Instructions for SleekPy
 
 **Read these files before working:**
 

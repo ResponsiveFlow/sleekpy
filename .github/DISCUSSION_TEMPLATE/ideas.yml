@@ -2,7 +2,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for your interest in NiceGUI! 🚀
+        Thanks for your interest in SleekPy! 🚀
 
         Please answer the following questions to describe your idea or feature request. 🙏
   - type: textarea
@@ -18,7 +18,7 @@ body:
     attributes:
       label: Contribution
       description: |
-        How will the NiceGUI community benefit from it?
+        How will the SleekPy community benefit from it?
     validations:
       required: true
   - type: textarea

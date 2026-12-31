@@ -22,7 +22,7 @@ Important: Make sure to run your main script with
 
 to disable the reload server and to automatically find an open port.
 
-For more information and packaging tips, have a look into the SleekPy documentation:
+For more information and packaging tips, have a look into the documentation of NiceGUI, which applies to SleekPy as well:
 https://nicegui.io/documentation/section_configuration_deployment#package_for_installation.
 '''.strip()
 

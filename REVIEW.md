@@ -1,4 +1,4 @@
-# Code Review Guidelines for NiceGUI
+# Code Review Guidelines for SleekPy
 
 This file augments any review prompt — the built-in `/review` command, Cursor commands, or an ad-hoc "review this" request.
 It defines _what to look for_ and _how to label severity_, but leaves the layout to whatever invokes the review.
@@ -24,7 +24,7 @@ Most pull requests pass this quickly; raise it only with a concrete reason, not 
   - Missing `await`, race conditions, deadlocks
   - `asyncio.create_task()` instead of `background_tasks.create()` — the GC may drop unfinished tasks
   - Non-thread-safe mutations from background tasks
-- **Public API stability** (`nicegui.*`)
+- **Public API stability** (`sleekpy.*`)
   - Breaking changes without an explicit deprecation path
   - New parameters without backward-compatible defaults
 - **Performance**
@@ -79,8 +79,8 @@ For long reviews, findings can be grouped under severity sub-headings (`### Bloc
 ## Path-specific guidance
 
 - `sleekpy/` (library): treat as **public API**. Defaults on new args; validate inputs; add or extend tests
-- `examples/`: keep minimal and runnable; no hidden dependencies; idiomatic NiceGUI
-- `website/` and docs: verify snippets still run; avoid drift between docs and code
+- `examples/`: keep minimal and runnable; no hidden dependencies; idiomatic SleekPy
+- `homepage/` and docs: verify snippets still run; avoid drift between docs and code
 - `tests/`: prefer fast, deterministic tests; isolate network and time; fixtures over sleeps
 
 ## Tone & behavior

@@ -6,7 +6,7 @@ Write a PR description following the template in [`.github/PULL_REQUEST_TEMPLATE
 Lead with the motivation of the change, then explain what changed and the design decisions made.
 Also mention special assumptions or risks implied by the changes.
 
-Consider NiceGUI-specific concerns:
+Consider SleekPy-specific concerns:
 
 - Public API stability and backward compatibility
 - Async/event loop implications

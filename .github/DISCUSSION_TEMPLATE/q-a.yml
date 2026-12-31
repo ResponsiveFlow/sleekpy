@@ -2,7 +2,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for your interest in NiceGUI! 🚀
+        Thanks for your interest in SleekPy! 🚀
 
         Please follow these instructions, fill every question, and do every step. 🙏
 
@@ -19,13 +19,11 @@ body:
       options:
         - label: I added a very descriptive title here.
           required: true
-        - label: I have checked the [FAQs](/zauberzeug/nicegui/wiki/FAQs) for a similar question and didn't find it.
+        - label: I used the GitHub search to find a similar question and didn't find it.
           required: true
-        - label: I used the GitHub search to find a similar [question](https://github.com/zauberzeug/nicegui/discussions/categories/q-a) and didn't find it.
+        - label: I searched the SleekPy documentation, with the integrated search.
           required: true
-        - label: I searched the NiceGUI documentation, with the integrated search.
-          required: true
-        - label: I already searched online "How to X in NiceGUI" and didn't find any information.
+        - label: I already searched online "How to X in SleekPy" and didn't find any information.
           required: true
   - type: textarea
     id: example
@@ -60,13 +58,13 @@ body:
     validations:
       required: true
   - type: input
-    id: nicegui-version
+    id: sleekpy-version
     attributes:
-      label: NiceGUI Version
+      label: SleekPy Version
       description: |
-        What NiceGUI version are you using?
+        What SleekPy version are you using?
 
-        You can find the NiceGUI version with:
+        You can find the SleekPy version with:
 
         ```bash
         python -c "import sleekpy; print(sleekpy.__version__)"

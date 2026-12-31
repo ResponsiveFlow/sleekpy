@@ -16,7 +16,7 @@
 
 - [ ] The PR title is a short phrase starting with a verb like "Add ...", "Fix ...", "Update ...", "Remove ...", etc.
 - [ ] The implementation is complete. (Otherwise, open a [draft PR](https://github.blog/news-insights/product-news/introducing-draft-pull-requests/).)
-- [ ] This PR does not address a security issue. (Security fixes must be coordinated via the [security advisory](https://github.com/zauberzeug/nicegui/security/advisories/new) process before opening a PR.)
+- [ ] This PR does not address a security issue. (Security fixes must be coordinated in private, as described in [SECURITY.md](../blob/main/SECURITY.md), before opening a PR.)
 - [ ] Pytests: [added/updated | not necessary, as explained under Implementation]
 - [ ] Documentation: [added/updated | not necessary]
 - [ ] Public API: [no breaking changes | breaking changes with migration steps described above]

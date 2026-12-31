@@ -1,9 +1,9 @@
-# Automated Tests for NiceGUI
+# Automated Tests for SleekPy
 
 ## Motivation
 
 Testing a user interface is hard work.
-But to ensure NiceGUI is working as expected it is of utmost importance.
+But to ensure SleekPy is working as expected it is of utmost importance.
 Even if automated testing needs a lot of infrastructure and results in long execution times, we believe that it's worth the effort when compared to manual testing.
 
 ## Setup
@@ -76,7 +76,7 @@ This provides a high-level interface to work with the currently displayed state 
 The workflow is as follows:
 
 1. Get the `screen` fixture by providing `screen: Screen` as an argument to the function.
-2. Write your NiceGUI code inside the function.
+2. Write your SleekPy code inside the function.
 3. Use `screen.open(...)` with the appropriate URL path to start querying the website.
 4. For example, use `screen.should_contain(...)` with some text as parameter to ensure that the text is shown.
 

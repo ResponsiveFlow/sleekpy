@@ -1,4 +1,4 @@
-# AI Agent Guidelines for NiceGUI
+# AI Agent Guidelines for SleekPy
 
 This file gives AI assistants project-specific behavioral guidance. For coding standards, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
