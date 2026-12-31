@@ -1,5 +1,5 @@
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 def test_set_color_does_not_execute_javascript(screen: Screen):

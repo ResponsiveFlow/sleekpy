@@ -3,7 +3,7 @@ import random
 
 import httpx2
 
-from nicegui import ui
+from sleekpy import ui
 
 
 async def show_new_quote():

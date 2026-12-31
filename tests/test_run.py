@@ -13,8 +13,8 @@ from textwrap import dedent
 
 import pytest
 
-from nicegui import app, run, ui
-from nicegui.testing import User
+from sleekpy import app, run, ui
+from sleekpy.testing import User
 
 
 @pytest.fixture(scope='module', autouse=True)
@@ -149,12 +149,12 @@ def test_guarded_main_module_keeps_nicegui_out_of_workers(tmp_path: Path):
         import sys
 
         def probe():
-            return multiprocessing.current_process().name, 'nicegui' in sys.modules
+            return multiprocessing.current_process().name, 'sleekpy' in sys.modules
 
         if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
             import asyncio
 
-            from nicegui import run
+            from sleekpy import run
 
             run.setup()
             print(*asyncio.run(run.cpu_bound(probe)))
@@ -179,7 +179,7 @@ def test_invalid_start_method_fails_at_setup():
 def test_stop_and_exit_with_unusable_standard_streams(tmp_path: Path, state: str):
     result = subprocess.run([sys.executable, '-c', dedent('''\
         import sys
-        from nicegui import core
+        from sleekpy import core
 
         for name in ('stdout', 'stderr'):
             stream = None if sys.argv[1] == 'missing' else open(name, 'w', encoding='utf-8')

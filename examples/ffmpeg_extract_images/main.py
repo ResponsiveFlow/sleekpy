@@ -3,7 +3,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from nicegui import events, run, ui
+from sleekpy import events, run, ui
 
 DATA_DIR = Path('data')
 DATA_DIR.mkdir(exist_ok=True)

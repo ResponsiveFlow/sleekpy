@@ -1,2 +1,2 @@
 descope
-nicegui>=3.0
+sleekpy

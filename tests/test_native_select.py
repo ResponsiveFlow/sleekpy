@@ -3,8 +3,8 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support.ui import Select
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 def _get_text(option: WebElement) -> str:

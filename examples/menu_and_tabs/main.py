@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-from nicegui import ui
+from sleekpy import ui
 
 with ui.header().classes(replace='row items-center') as header:
     ui.button(on_click=lambda: left_drawer.toggle(), icon='menu').props('flat')

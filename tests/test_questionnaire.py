@@ -2,8 +2,8 @@ import pytest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 QUESTIONS: list = [
     {'name': 'direction', 'title': 'Direction?', 'options': {1: 'Delegation', 2: 'Prompts'}, 'input': 'Another',

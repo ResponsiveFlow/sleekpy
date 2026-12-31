@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import cast
 
-from nicegui import Event, app, binding
+from sleekpy import Event, app, binding
 
 
 class Lightbulb:

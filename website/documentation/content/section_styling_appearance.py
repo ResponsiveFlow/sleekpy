@@ -1,4 +1,4 @@
-from nicegui import events, ui
+from sleekpy import events, ui
 
 from ..demo import GRID_CLASSES, BROWSER_CLASSES
 from ..windows import browser_window, python_window
@@ -63,7 +63,7 @@ def styling_demo():
                 with ui.column().classes('w-full gap-2 p-4'):
                     ui.markdown(f'''
                         ```py
-                        from nicegui import ui
+                        from sleekpy import ui
 
                         element = {select_element.options[select_element.value]}('element')
                         ```
@@ -276,7 +276,7 @@ doc.intro(add_style_documentation)
     *Added in version 2.21.0*
 ''')
 def other_vue_ui_frameworks_demo():
-    from nicegui import app
+    from sleekpy import app
 
     # ui.add_body_html('''
     #     <link rel="stylesheet" href="//unpkg.com/element-plus/dist/index.css" />

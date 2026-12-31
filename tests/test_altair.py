@@ -1,8 +1,8 @@
 import altair as alt
 import pandas as pd
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 def test_construction(screen: Screen):

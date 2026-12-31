@@ -1,7 +1,7 @@
 import httpx2
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 def test_status_code(screen: Screen):

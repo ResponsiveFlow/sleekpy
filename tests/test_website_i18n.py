@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-from nicegui.helpers import remove_indentation
+from sleekpy.helpers import remove_indentation
 
 ROOT = Path(__file__).parent.parent
 TRANSLATIONS_PATH = ROOT / 'website' / 'translations'

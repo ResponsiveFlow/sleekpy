@@ -2,7 +2,7 @@ import re
 
 import pytest
 
-from nicegui import ui
+from sleekpy import ui
 
 # pylint: disable=protected-access
 

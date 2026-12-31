@@ -5,8 +5,8 @@ from typing import Any
 import httpx2
 import pytest
 
-from nicegui import Client, Event, app, background_tasks, ui
-from nicegui.testing import Screen, User
+from sleekpy import Client, Event, app, background_tasks, ui
+from sleekpy.testing import Screen, User
 
 
 async def test_event(user: User):

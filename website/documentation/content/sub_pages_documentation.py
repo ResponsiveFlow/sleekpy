@@ -2,8 +2,8 @@ import asyncio
 from typing import Any
 from collections.abc import Callable
 
-from nicegui import PageArguments, background_tasks, helpers, ui
-from nicegui.sub_pages_router import SubPagesRouter
+from sleekpy import PageArguments, background_tasks, helpers, ui
+from sleekpy.sub_pages_router import SubPagesRouter
 
 from . import doc
 
@@ -246,7 +246,7 @@ def url_parameters_demo():
     the sub page builder function gets unified access to query parameters, path parameters, and more.
 ''')
 def page_arguments_demo():
-    from nicegui import PageArguments
+    from sleekpy import PageArguments
 
     # def root():
     #     ui.link('msg=hello', '/?msg=hello')
@@ -278,7 +278,7 @@ def page_arguments_demo():
     Splitting the remaining path and dropping empty segments, as done below, handles both cases uniformly.
 ''')
 def wildcard_demo():
-    from nicegui import PageArguments
+    from sleekpy import PageArguments
 
     # def root():
     #     ui.sub_pages({

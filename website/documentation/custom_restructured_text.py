@@ -1,5 +1,5 @@
-from nicegui import ui
-from nicegui.elements.restructured_text import prepare_content
+from sleekpy import ui
+from sleekpy.elements.restructured_text import prepare_content
 
 
 class CustomRestructuredText(ui.restructured_text):

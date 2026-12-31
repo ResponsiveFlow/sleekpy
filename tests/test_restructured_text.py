@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from nicegui import ui
-from nicegui.elements.restructured_text import prepare_content
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.elements.restructured_text import prepare_content
+from sleekpy.testing import Screen
 
 
 def test_restructured_text(screen: Screen):

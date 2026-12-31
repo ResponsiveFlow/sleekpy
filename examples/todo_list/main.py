@@ -2,7 +2,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from nicegui import ui
+from sleekpy import ui
 
 
 @dataclass

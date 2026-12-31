@@ -1,8 +1,8 @@
 import pytest
 from selenium.webdriver.support.color import Color
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 @pytest.mark.parametrize('color', ['green', 'green-500', '#00ff00'])

@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from nicegui import app, ui
-from nicegui.testing import Screen, User
+from sleekpy import app, ui
+from sleekpy.testing import Screen, User
 
 example_file = Path(__file__).parent / '../examples/slideshow/slides/slide1.jpg'
 example_data = ('data:image/png;base64,'

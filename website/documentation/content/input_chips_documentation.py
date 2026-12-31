@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -25,7 +25,7 @@ def new_value_modes():
     This demo shows how to automatically split values when the user enters comma-separated values.
 ''')
 def delimit_values():
-    from nicegui import events
+    from sleekpy import events
 
     def split_values(e: events.ValueChangeEventArguments):
         e.sender.value = [word for part in e.value for word in part.split(',')]

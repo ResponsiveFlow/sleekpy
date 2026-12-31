@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-from nicegui import helpers, ui
+from sleekpy import helpers, ui
 
 
 class IntersectionObserver(ui.element, component='intersection_observer.js'):

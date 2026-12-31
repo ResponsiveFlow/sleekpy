@@ -1,7 +1,7 @@
 import theme
 from message import message
 
-from nicegui import ui
+from sleekpy import ui
 
 
 class ClassExample:

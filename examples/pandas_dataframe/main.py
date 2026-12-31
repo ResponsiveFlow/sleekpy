@@ -4,7 +4,7 @@ from functools import partial
 import pandas as pd
 from pandas.api.types import is_bool_dtype, is_integer_dtype, is_numeric_dtype
 
-from nicegui import ui
+from sleekpy import ui
 
 df = pd.DataFrame(data={
     'col1': list(range(4)),

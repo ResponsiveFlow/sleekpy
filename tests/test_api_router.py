@@ -1,7 +1,7 @@
 import httpx2
 
-from nicegui import APIRouter, app, ui
-from nicegui.testing import Screen
+from sleekpy import APIRouter, app, ui
+from sleekpy.testing import Screen
 
 
 def test_prefix(screen: Screen):
@@ -14,7 +14,7 @@ def test_prefix(screen: Screen):
     app.include_router(router)
 
     screen.open('/some-prefix')
-    screen.should_contain('NiceGUI')
+    screen.should_contain('SleekPy')
     screen.should_contain('Hello, world!')
 
 

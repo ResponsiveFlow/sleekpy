@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-from nicegui import ui
+from sleekpy import ui
 
 
 class OnOff(ui.element, component='on_off.vue'):

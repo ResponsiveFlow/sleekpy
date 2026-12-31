@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from app.startup import startup
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 app.on_startup(startup)
 

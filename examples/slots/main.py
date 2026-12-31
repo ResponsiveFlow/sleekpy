@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-from nicegui import ui
+from sleekpy import ui
 
 tree = ui.tree([
     {'id': 'numbers', 'icon': 'tag', 'children': [{'id': '1'}, {'id': '2'}]},

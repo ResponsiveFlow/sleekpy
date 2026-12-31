@@ -4,11 +4,11 @@ import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 
 def test_run_with_rejects_self_mount():
-    """Passing nicegui.app to ui.run_with() would mount it into itself and cause infinite recursion on unmatched paths."""
+    """Passing sleekpy.app to ui.run_with() would mount it into itself and cause infinite recursion on unmatched paths."""
     with pytest.raises(ValueError, match='must be called with your own FastAPI app'):
         ui.run_with(app)
 

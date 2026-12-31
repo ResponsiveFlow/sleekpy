@@ -2,8 +2,8 @@ import re
 
 import pytest
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 def test_selection_change_event(screen: Screen):

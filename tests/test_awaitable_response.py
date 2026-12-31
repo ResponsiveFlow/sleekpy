@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 
-from nicegui.awaitable_response import AwaitableResponse, NullResponse
+from sleekpy.awaitable_response import AwaitableResponse, NullResponse
 
 
 @pytest.mark.parametrize('with_fire_and_forget', [True, False])

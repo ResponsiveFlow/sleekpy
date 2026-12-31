@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from local_file_picker import local_file_picker
 
-from nicegui import ui
+from sleekpy import ui
 
 
 async def pick_file() -> None:

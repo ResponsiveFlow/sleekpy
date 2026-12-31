@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 from fastapi.responses import PlainTextResponse
 
-from nicegui import app, ui
-from nicegui.testing import Screen, screen_plugin
+from sleekpy import app, ui
+from sleekpy.testing import Screen, screen_plugin
 
 
 @pytest.fixture

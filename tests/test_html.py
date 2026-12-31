@@ -1,7 +1,7 @@
 from html_sanitizer import Sanitizer
 
-from nicegui import html, ui
-from nicegui.testing import Screen
+from sleekpy import html, ui
+from sleekpy.testing import Screen
 
 
 def test_html_element(screen: Screen):

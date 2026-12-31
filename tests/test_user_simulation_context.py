@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from nicegui import ui
-from nicegui.testing.user_simulation import user_simulation
+from sleekpy import ui
+from sleekpy.testing.user_simulation import user_simulation
 
 
 async def test_basic_root_function():
@@ -60,7 +60,7 @@ async def test_with_page_definitions():
 
 @pytest.mark.parametrize('file_content', [
     textwrap.dedent('''
-        from nicegui import ui
+        from sleekpy import ui
 
         @ui.page("/")
         def page():
@@ -69,7 +69,7 @@ async def test_with_page_definitions():
         ui.run()
     '''),
     textwrap.dedent('''
-        from nicegui import ui
+        from sleekpy import ui
 
         def root():
             ui.label("Main file content")
@@ -93,7 +93,7 @@ async def test_earlier_runs_of_main_file_are_freed(tmp_path: Path):
     main_file = tmp_path / 'main.py'
     main_file.write_text(textwrap.dedent('''
         from fastapi.responses import PlainTextResponse
-        from nicegui import app, ui
+        from sleekpy import app, ui
 
         class Greeting(ui.label):
             pass
@@ -171,7 +171,7 @@ async def test_main_file_with_submodule_pages(tmp_path: Path, _first_run: bool):
     (pages_dir := tmp_path / 'pages').mkdir()
     (pages_dir / '__init__.py').write_text('from .dashboard import dashboard_page')
     (pages_dir / 'dashboard.py').write_text(textwrap.dedent('''
-        from nicegui import ui
+        from sleekpy import ui
         @ui.page('/dashboard')
         def dashboard_page():
             ui.label('Dashboard Content')
@@ -181,7 +181,7 @@ async def test_main_file_with_submodule_pages(tmp_path: Path, _first_run: bool):
     main_file = tmp_path / 'main.py'
     main_file.write_text(textwrap.dedent('''
         import pages
-        from nicegui import ui
+        from sleekpy import ui
 
         @ui.page('/lazy')
         def lazy_page():
@@ -202,7 +202,7 @@ async def test_exception_does_not_break_the_next_simulation(tmp_path: Path):
     """https://github.com/zauberzeug/nicegui/issues/6469"""
     main_file = tmp_path / 'main.py'
     main_file.write_text(textwrap.dedent('''
-        from nicegui import app, ui
+        from sleekpy import app, ui
 
         app.on_startup(lambda: None)
 

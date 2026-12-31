@@ -103,9 +103,9 @@ do
         continue # because there is no serial port in github actions
     fi
 
-    # install all requirements except nicegui
+    # install all requirements except sleekpy
     if test -f $path/requirements.txt; then
-        sed '/^nicegui/d' $path/requirements.txt > $path/requirements.tmp.txt || exit 1 # remove nicegui from requirements.txt
+        sed '/^sleekpy/d' $path/requirements.txt > $path/requirements.tmp.txt || exit 1 # remove sleekpy from requirements.txt
         uv pip install -r $path/requirements.tmp.txt || exit 1
         rm $path/requirements.tmp.txt || exit 1
     fi

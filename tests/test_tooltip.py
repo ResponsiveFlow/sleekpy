@@ -3,8 +3,8 @@ from collections.abc import Callable
 import pytest
 from selenium.webdriver import ActionChains
 
-from nicegui import ui
-from nicegui.testing.screen import Screen
+from sleekpy import ui
+from sleekpy.testing.screen import Screen
 
 
 @pytest.mark.parametrize('element', [

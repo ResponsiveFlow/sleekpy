@@ -16,7 +16,7 @@ from fontTools.ttLib.tables._g_l_y_f import Glyph
 from tinycss2 import ast
 
 ROOT = Path(__file__).parent
-STATIC = ROOT / 'nicegui' / 'static'
+STATIC = ROOT / 'sleekpy' / 'static'
 NODE_MODULES = ROOT / 'node_modules'
 
 

@@ -7,8 +7,8 @@ from fastapi import Request
 from starlette.middleware.sessions import SessionMiddleware
 from starlette.responses import FileResponse, PlainTextResponse, Response
 
-from nicegui import app, ui
-from nicegui.page_arguments import RouteMatch
+from sleekpy import app, ui
+from sleekpy.page_arguments import RouteMatch
 from website import (
     demo_images,
     documentation,
@@ -49,7 +49,7 @@ documentation.build_tree()
 @app.get('/llms.md')
 @app.get('/llms.txt')
 def _get_llms() -> FileResponse:
-    return FileResponse(Path(__file__).parent / 'nicegui' / 'llms.md', media_type='text/markdown; charset=utf-8')
+    return FileResponse(Path(__file__).parent / 'sleekpy' / 'llms.md', media_type='text/markdown; charset=utf-8')
 
 
 @app.get('/sitemap.xml')

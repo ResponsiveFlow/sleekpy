@@ -1,8 +1,8 @@
 [project]
-name = "nicegui"
+name = "sleekpy"
 dynamic = ["version"]
-description = "Create web-based user interfaces with Python. The nice way."
-authors = [{ name = "Zauberzeug GmbH", email = "info@zauberzeug.com" }]
+description = "Web-based user interfaces in Python with the look of shadcn/ui"
+authors = [{ name = "SleekPy" }, { name = "Zauberzeug GmbH (NiceGUI)" }]
 requires-python = ">=3.11,<4"
 readme = "README.md"
 license = "MIT"
@@ -72,7 +72,7 @@ redis = ["redis>=4.0.0"]
 
 [dependency-groups]
 dev = [
-    "nicegui[altair,anywidget,native,plotly,matplotlib,highcharts,redis]",
+    "sleekpy[altair,anywidget,native,plotly,matplotlib,highcharts,redis]",
     {include-group = "types"},
     {include-group = "website"},
     "autopep8>=1.5.7,<3.0.0",
@@ -112,16 +112,15 @@ website = [
     "vega_datasets>=0.9.0,<0.10.0",
 ]
 
+[tool.uv]
+# nicegui-highcharts depends on NiceGUI, but works with this package instead (see sleekpy/elements/highchart.py)
+override-dependencies = ["nicegui ; sys_platform == 'never'"]
+
 [project.urls]
-Homepage = "https://nicegui.io"
-Documentation = "https://nicegui.io/documentation"
-Repository = "https://github.com/zauberzeug/nicegui"
-Issues = "https://github.com/zauberzeug/nicegui/issues"
-Changelog = "https://github.com/zauberzeug/nicegui/releases"
-Funding = "https://github.com/sponsors/zauberzeug"
+Homepage = "https://sleekpy.com"
 
 [project.scripts]
-nicegui-pack = "nicegui.scripts.pack:main"
+sleekpy-pack = "sleekpy.scripts.pack:main"
 
 [build-system]
 requires = [
@@ -132,13 +131,13 @@ build-backend = "poetry_dynamic_versioning.backend"
 
 [tool.poetry]
 packages = [
-    { include = "nicegui" },
-    { include = "_nicegui_worker.py" },
+    { include = "sleekpy" },
+    { include = "_sleekpy_worker.py" },
 ]
-exclude = ["nicegui/**/*.map"]
+exclude = ["sleekpy/**/*.map"]
 include = [
-    { path = "nicegui/static/*.map", format = "sdist" },
-    { path = "nicegui/elements/*/dist/*.map", format = "sdist" },
+    { path = "sleekpy/static/*.map", format = "sdist" },
+    { path = "sleekpy/elements/*/dist/*.map", format = "sdist" },
 ]
 version = "0.0.0"
 
@@ -278,4 +277,4 @@ disable = [
 [tool.codespell]
 skip = '*.min.js,*.min.js.map,*.prod.js,*.lock'
 check-hidden = true
-ignore-words-list = 'simpy'
+ignore-words-list = 'simpy,sleekpy'

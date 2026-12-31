@@ -1,4 +1,4 @@
-from nicegui import Client, ui
+from sleekpy import Client, ui
 
 # pylint: disable=missing-function-docstring
 

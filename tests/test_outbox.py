@@ -1,7 +1,7 @@
 import asyncio
 
-from nicegui import app, ui
-from nicegui.testing import Screen
+from sleekpy import app, ui
+from sleekpy.testing import Screen
 
 
 def test_removing_outbox_loops(screen: Screen):

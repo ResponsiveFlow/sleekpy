@@ -3,7 +3,7 @@ import asyncio
 
 import httpx2
 
-from nicegui import events, ui
+from sleekpy import events, ui
 
 api = httpx2.AsyncClient()
 running_query: asyncio.Task | None = None

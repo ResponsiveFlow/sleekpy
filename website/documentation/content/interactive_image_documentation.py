@@ -1,11 +1,11 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
 
 @doc.demo(ui.interactive_image)
 def main_demo() -> None:
-    from nicegui import events
+    from sleekpy import events
 
     def mouse_handler(e: events.MouseEventArguments):
         color = 'SkyBlue' if e.type == 'mousedown' else 'SteelBlue'
@@ -30,7 +30,7 @@ def main_demo() -> None:
     *Added in version 2.17.0*
 ''')
 def adding_layers():
-    from nicegui import events
+    from sleekpy import events
 
     def mouse_handler(e: events.MouseEventArguments):
         image.content += f'<circle cx="{e.image_x}" cy="{e.image_y}" r="30" fill="none" stroke="red" stroke-width="4" />'

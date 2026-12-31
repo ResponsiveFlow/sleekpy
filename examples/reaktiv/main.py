@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from reaktiv import Computed, Effect, Signal
 
-from nicegui import binding, ui
+from sleekpy import binding, ui
 
 with ui.row():
     with ui.card().classes('w-72 items-stretch'):

@@ -2,8 +2,8 @@ import pytest
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.remote.webelement import WebElement
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 def _drag(screen: Screen, source: WebElement, target: WebElement, *, dx: int = 0, dy: int = 0) -> None:

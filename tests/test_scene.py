@@ -9,10 +9,10 @@ import pytest
 from selenium.common.exceptions import JavascriptException
 from selenium.webdriver import ActionChains
 
-from nicegui import app, ui
-from nicegui.elements.scene import Object3D
-from nicegui.events import GenericEventArguments
-from nicegui.testing import Screen, User
+from sleekpy import app, ui
+from sleekpy.elements.scene import Object3D
+from sleekpy.events import GenericEventArguments
+from sleekpy.testing import Screen, User
 
 from .test_helpers import TEST_DIR
 

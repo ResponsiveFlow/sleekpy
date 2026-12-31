@@ -8,9 +8,9 @@ from typing import Any
 import pytest
 from selenium.webdriver.common.keys import Keys
 
-from nicegui import binding, ui
-from nicegui.elements.sortable import Sortable
-from nicegui.testing import Screen, User
+from sleekpy import binding, ui
+from sleekpy.elements.sortable import Sortable
+from sleekpy.testing import Screen, User
 
 
 class PicklableModel:

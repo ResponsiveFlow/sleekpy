@@ -1,6 +1,6 @@
-from nicegui import ui
-from nicegui.elements.sortable.sortable import Sortable
-from nicegui.elements.mixins.sortable_element import SortableElement
+from sleekpy import ui
+from sleekpy.elements.sortable.sortable import Sortable
+from sleekpy.elements.mixins.sortable_element import SortableElement
 
 from . import doc
 

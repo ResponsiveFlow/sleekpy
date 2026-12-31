@@ -6,10 +6,10 @@ from pathlib import Path
 import pytest
 from selenium.webdriver.common.by import By
 
-from nicegui import background_tasks, ui
-from nicegui.props import Props
-from nicegui.style import Style
-from nicegui.testing import Screen, User
+from sleekpy import background_tasks, ui
+from sleekpy.props import Props
+from sleekpy.style import Style
+from sleekpy.testing import Screen, User
 
 
 def test_classes(screen: Screen):

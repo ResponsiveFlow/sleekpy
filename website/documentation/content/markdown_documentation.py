@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -33,7 +33,7 @@ def markdown_with_indentation():
 def markdown_with_code_blocks():
     ui.markdown('''
         ```python
-        from nicegui import ui
+        from sleekpy import ui
 
         ui.label('Hello World!')
 

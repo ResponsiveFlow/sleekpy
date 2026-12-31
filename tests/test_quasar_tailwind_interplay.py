@@ -3,8 +3,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from nicegui import ui
-from nicegui.testing.screen import Screen
+from sleekpy import ui
+from sleekpy.testing.screen import Screen
 
 
 def test_rotate(screen: Screen, tmp_path: Path) -> None:

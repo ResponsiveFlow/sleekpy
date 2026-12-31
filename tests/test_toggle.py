@@ -1,8 +1,8 @@
 import pytest
 
-from nicegui import ui
-from nicegui.elements.toggle import ToggleVariant
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.elements.toggle import ToggleVariant
+from sleekpy.testing import Screen
 
 
 def test_adding_toggle_options(screen: Screen):

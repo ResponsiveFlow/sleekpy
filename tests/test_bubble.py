@@ -1,8 +1,8 @@
 import pytest
 from selenium.webdriver.common.by import By
 
-from nicegui import ui
-from nicegui.testing import Screen, User
+from sleekpy import ui
+from sleekpy.testing import Screen, User
 
 
 def test_text_is_plain_and_can_change(screen: Screen):

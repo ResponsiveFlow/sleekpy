@@ -16,6 +16,9 @@ resolution-markers = [
     "python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
+[manifest]
+overrides = [{ name = "nicegui", marker = "sys_platform == 'never'" }]
+
 [[package]]
 name = "aiofiles"
 version = "25.1.0"
@@ -1099,6 +1102,202 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz", hash = "sha256:91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f", size = 746439, upload-time = "2026-12-04T18:20:48.789Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/89/27/26e0ff3ad56081f0b33527ca308ff7ca75bbb6783013f63ba4f1f6cfa894/filelock-4.3.3-py3-none-any.whl", hash = "sha256:a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3", size = 245561, upload-time = "2026-12-04T18:20:47.249Z" },
+]
+
+[[package]]
+name = "sleekpy"
+source = { editable = "." }
+dependencies = [
+    { name = "aiofiles" },
+    { name = "aiohttp" },
+    { name = "anyio" },
+    { name = "docutils" },
+    { name = "fastapi" },
+    { name = "h11" },
+    { name = "httpx2" },
+    { name = "idna" },
+    { name = "ifaddr" },
+    { name = "itsdangerous" },
+    { name = "jinja2" },
+    { name = "markdown2" },
+    { name = "meteorjson", marker = "platform_machine != 'i386' and platform_machine != 'i686' and platform_python_implementation != 'PyPy'" },
+    { name = "multidict" },
+    { name = "pydantic-core" },
+    { name = "pygments" },
+    { name = "python-dotenv" },
+    { name = "python-multipart" },
+    { name = "python-socketio", extra = ["asyncio-client"] },
+    { name = "starlette" },
+    { name = "tinycss2" },
+    { name = "uvicorn", extra = ["standard"] },
+]
+
+[package.optional-dependencies]
+altair = [
+    { name = "altair" },
+]
+anywidget = [
+    { name = "anywidget" },
+]
+highcharts = [
+    { name = "nicegui-highcharts" },
+]
+matplotlib = [
+    { name = "fonttools" },
+    { name = "matplotlib" },
+    { name = "pillow" },
+]
+native = [
+    { name = "pywebview" },
+]
+plotly = [
+    { name = "plotly" },
+]
+redis = [
+    { name = "redis" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "autopep8" },
+    { name = "brotli" },
+    { name = "cssbeautifier" },
+    { name = "debugpy" },
+    { name = "dnspython" },
+    { name = "sleekpy", extra = ["altair", "anywidget", "highcharts", "matplotlib", "native", "plotly", "redis"] },
+    { name = "html-sanitizer" },
+    { name = "isort" },
+    { name = "latex2mathml" },
+    { name = "mypy" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "pandas" },
+    { name = "pandas-stubs" },
+    { name = "poetry-dynamic-versioning" },
+    { name = "polars" },
+    { name = "pre-commit" },
+    { name = "pyecharts" },
+    { name = "pylint" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-order" },
+    { name = "pytest-selenium" },
+    { name = "pytest-watcher" },
+    { name = "rcssmin" },
+    { name = "ruff" },
+    { name = "selenium" },
+    { name = "slowapi" },
+    { name = "sphinx-lint" },
+    { name = "types-aiofiles" },
+    { name = "types-docutils" },
+    { name = "types-pygments" },
+    { name = "vega-datasets" },
+]
+types = [
+    { name = "pandas-stubs" },
+    { name = "types-aiofiles" },
+    { name = "types-docutils" },
+    { name = "types-pygments" },
+]
+website = [
+    { name = "dnspython" },
+    { name = "html-sanitizer" },
+    { name = "isort" },
+    { name = "latex2mathml" },
+    { name = "pandas" },
+    { name = "polars" },
+    { name = "pyecharts" },
+    { name = "slowapi" },
+    { name = "vega-datasets" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aiofiles", specifier = ">=23.1.0" },
+    { name = "aiohttp", specifier = ">=3.14.4" },
+    { name = "altair", marker = "extra == 'altair'", specifier = ">=6.0.0" },
+    { name = "anyio", specifier = ">=4.14.2" },
+    { name = "anywidget", marker = "extra == 'anywidget'", specifier = ">=0.9.21" },
+    { name = "docutils", specifier = ">=0.19.0" },
+    { name = "fastapi", specifier = ">=0.143.1" },
+    { name = "fonttools", marker = "extra == 'matplotlib'", specifier = ">=4.60.2" },
+    { name = "h11", specifier = ">=0.16.0" },
+    { name = "httpx2", specifier = ">=2.12.0" },
+    { name = "idna", specifier = ">=3.15" },
+    { name = "ifaddr", specifier = ">=0.2.0" },
+    { name = "itsdangerous", specifier = ">=2.1.2,<3" },
+    { name = "jinja2", specifier = ">=3.1.6,<4" },
+    { name = "markdown2", specifier = ">=2.4.7,!=2.4.11" },
+    { name = "matplotlib", marker = "extra == 'matplotlib'", specifier = ">=3.5.0,<4" },
+    { name = "meteorjson", marker = "platform_machine != 'i386' and platform_machine != 'i686' and platform_python_implementation != 'PyPy'", specifier = ">=3.13.0" },
+    { name = "multidict", specifier = ">=6.9.1" },
+    { name = "nicegui-highcharts", marker = "extra == 'highcharts'", specifier = ">=3.5.0,<4" },
+    { name = "pillow", marker = "extra == 'matplotlib'", specifier = ">=13.0.0" },
+    { name = "plotly", marker = "extra == 'plotly'", specifier = ">=5.13,<8.0" },
+    { name = "pydantic-core", specifier = ">=2.35.0" },
+    { name = "pygments", specifier = ">=2.20.0,<3.0.0" },
+    { name = "python-dotenv", specifier = ">=1.2.2" },
+    { name = "python-multipart", specifier = ">=0.0.31" },
+    { name = "python-socketio", extras = ["asyncio-client"], specifier = ">=5.16.2" },
+    { name = "pywebview", marker = "extra == 'native'", specifier = ">=5.0.1,<7" },
+    { name = "redis", marker = "extra == 'redis'", specifier = ">=4.0.0" },
+    { name = "starlette", specifier = ">=1.3.1" },
+    { name = "tinycss2", specifier = ">=1.4.0,<2" },
+    { name = "uvicorn", extras = ["standard"], specifier = ">=0.22.0" },
+]
+provides-extras = ["altair", "anywidget", "highcharts", "matplotlib", "native", "plotly", "redis"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "autopep8", specifier = ">=1.5.7,<3.0.0" },
+    { name = "brotli", specifier = ">=1.1.0,<2" },
+    { name = "cssbeautifier", specifier = ">=2.0.3,<3" },
+    { name = "debugpy", specifier = ">=1.3.0,<2" },
+    { name = "dnspython", specifier = ">=2.9.2,<3" },
+    { name = "sleekpy", extras = ["altair", "anywidget", "native", "plotly", "matplotlib", "highcharts", "redis"] },
+    { name = "html-sanitizer", specifier = ">=2.6.0,<3" },
+    { name = "isort", specifier = ">=9.0.2,<10.0.0" },
+    { name = "latex2mathml", specifier = ">=3.78.1,<4.0.0" },
+    { name = "mypy", specifier = ">=2.4.1,<3" },
+    { name = "numpy", specifier = ">=1.26.0" },
+    { name = "pandas", specifier = ">=3.0.6,<4" },
+    { name = "pandas-stubs", specifier = ">=3.0.0,<4" },
+    { name = "poetry-dynamic-versioning", specifier = ">=1.8.0,<2" },
+    { name = "polars", specifier = ">=2.0.0,<3" },
+    { name = "pre-commit", specifier = ">=4.0.0" },
+    { name = "pyecharts", specifier = ">=2.0.4,<3" },
+    { name = "pylint", specifier = ">=4.0.9" },
+    { name = "pytest", specifier = ">=9.0.3,<10" },
+    { name = "pytest-asyncio", specifier = ">=0.23.0" },
+    { name = "pytest-order", specifier = ">=1.3.0,<2" },
+    { name = "pytest-selenium", specifier = ">=4.1.0,<5" },
+    { name = "pytest-watcher", specifier = ">=0.6.3,<0.7" },
+    { name = "rcssmin", specifier = ">=1.2.1,<2" },
+    { name = "ruff", specifier = ">=0.8.1" },
+    { name = "selenium", specifier = ">=4.11.2,<5" },
+    { name = "slowapi", specifier = ">=0.1.9,<0.2.0" },
+    { name = "sphinx-lint", specifier = ">=1.0.2,<2" },
+    { name = "types-aiofiles", specifier = ">=23.1.0" },
+    { name = "types-docutils", specifier = ">=0.22.3" },
+    { name = "types-pygments", specifier = ">=2.15.1,<3.0.0" },
+    { name = "vega-datasets", specifier = ">=0.9.0,<0.10.0" },
+]
+types = [
+    { name = "pandas-stubs", specifier = ">=3.0.0,<4" },
+    { name = "types-aiofiles", specifier = ">=23.1.0" },
+    { name = "types-docutils", specifier = ">=0.22.3" },
+    { name = "types-pygments", specifier = ">=2.15.1,<3.0.0" },
+]
+website = [
+    { name = "dnspython", specifier = ">=2.9.2,<3" },
+    { name = "html-sanitizer", specifier = ">=2.6.0,<3" },
+    { name = "isort", specifier = ">=9.0.2,<10.0.0" },
+    { name = "latex2mathml", specifier = ">=3.78.1,<4.0.0" },
+    { name = "pandas", specifier = ">=3.0.6,<4" },
+    { name = "polars", specifier = ">=2.0.0,<3" },
+    { name = "pyecharts", specifier = ">=2.0.4,<3" },
+    { name = "slowapi", specifier = ">=0.1.9,<0.2.0" },
+    { name = "vega-datasets", specifier = ">=0.9.0,<0.10.0" },
 ]
 
 [[package]]
@@ -2595,7 +2794,8 @@ wheels = [
 
 [[package]]
 name = "nicegui"
-source = { editable = "." }
+version = "4.2.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
     { name = "aiohttp" },
@@ -2620,173 +2820,9 @@ dependencies = [
     { name = "tinycss2" },
     { name = "uvicorn", extra = ["standard"] },
 ]
-
-[package.optional-dependencies]
-altair = [
-    { name = "altair" },
-]
-anywidget = [
-    { name = "anywidget" },
-]
-highcharts = [
-    { name = "nicegui-highcharts" },
-]
-matplotlib = [
-    { name = "fonttools" },
-    { name = "matplotlib" },
-    { name = "pillow" },
-]
-native = [
-    { name = "pywebview" },
-]
-plotly = [
-    { name = "plotly" },
-]
-redis = [
-    { name = "redis" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "autopep8" },
-    { name = "brotli" },
-    { name = "cssbeautifier" },
-    { name = "debugpy" },
-    { name = "dnspython" },
-    { name = "html-sanitizer" },
-    { name = "isort" },
-    { name = "latex2mathml" },
-    { name = "mypy" },
-    { name = "nicegui", extra = ["altair", "anywidget", "highcharts", "matplotlib", "native", "plotly", "redis"] },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "pandas" },
-    { name = "pandas-stubs" },
-    { name = "poetry-dynamic-versioning" },
-    { name = "polars" },
-    { name = "pre-commit" },
-    { name = "pyecharts" },
-    { name = "pylint" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "pytest-order" },
-    { name = "pytest-selenium" },
-    { name = "pytest-watcher" },
-    { name = "rcssmin" },
-    { name = "ruff" },
-    { name = "selenium" },
-    { name = "slowapi" },
-    { name = "sphinx-lint" },
-    { name = "types-aiofiles" },
-    { name = "types-docutils" },
-    { name = "types-pygments" },
-    { name = "vega-datasets" },
-]
-types = [
-    { name = "pandas-stubs" },
-    { name = "types-aiofiles" },
-    { name = "types-docutils" },
-    { name = "types-pygments" },
-]
-website = [
-    { name = "dnspython" },
-    { name = "html-sanitizer" },
-    { name = "isort" },
-    { name = "latex2mathml" },
-    { name = "pandas" },
-    { name = "polars" },
-    { name = "pyecharts" },
-    { name = "slowapi" },
-    { name = "vega-datasets" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "aiofiles", specifier = ">=23.1.0" },
-    { name = "aiohttp", specifier = ">=3.14.4" },
-    { name = "altair", marker = "extra == 'altair'", specifier = ">=6.0.0" },
-    { name = "anyio", specifier = ">=4.14.2" },
-    { name = "anywidget", marker = "extra == 'anywidget'", specifier = ">=0.9.21" },
-    { name = "docutils", specifier = ">=0.19.0" },
-    { name = "fastapi", specifier = ">=0.143.1" },
-    { name = "fonttools", marker = "extra == 'matplotlib'", specifier = ">=4.60.2" },
-    { name = "h11", specifier = ">=0.16.0" },
-    { name = "httpx2", specifier = ">=2.12.0" },
-    { name = "idna", specifier = ">=3.15" },
-    { name = "ifaddr", specifier = ">=0.2.0" },
-    { name = "itsdangerous", specifier = ">=2.1.2,<3" },
-    { name = "jinja2", specifier = ">=3.1.6,<4" },
-    { name = "markdown2", specifier = ">=2.4.7,!=2.4.11" },
-    { name = "matplotlib", marker = "extra == 'matplotlib'", specifier = ">=3.5.0,<4" },
-    { name = "meteorjson", marker = "platform_machine != 'i386' and platform_machine != 'i686' and platform_python_implementation != 'PyPy'", specifier = ">=3.13.0" },
-    { name = "multidict", specifier = ">=6.9.1" },
-    { name = "nicegui-highcharts", marker = "extra == 'highcharts'", specifier = ">=3.5.0,<4" },
-    { name = "pillow", marker = "extra == 'matplotlib'", specifier = ">=13.0.0" },
-    { name = "plotly", marker = "extra == 'plotly'", specifier = ">=5.13,<8.0" },
-    { name = "pydantic-core", specifier = ">=2.35.0" },
-    { name = "pygments", specifier = ">=2.20.0,<3.0.0" },
-    { name = "python-dotenv", specifier = ">=1.2.2" },
-    { name = "python-multipart", specifier = ">=0.0.31" },
-    { name = "python-socketio", extras = ["asyncio-client"], specifier = ">=5.16.2" },
-    { name = "pywebview", marker = "extra == 'native'", specifier = ">=5.0.1,<7" },
-    { name = "redis", marker = "extra == 'redis'", specifier = ">=4.0.0" },
-    { name = "starlette", specifier = ">=1.3.1" },
-    { name = "tinycss2", specifier = ">=1.4.0,<2" },
-    { name = "uvicorn", extras = ["standard"], specifier = ">=0.22.0" },
-]
-provides-extras = ["altair", "anywidget", "highcharts", "matplotlib", "native", "plotly", "redis"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "autopep8", specifier = ">=1.5.7,<3.0.0" },
-    { name = "brotli", specifier = ">=1.1.0,<2" },
-    { name = "cssbeautifier", specifier = ">=2.0.3,<3" },
-    { name = "debugpy", specifier = ">=1.3.0,<2" },
-    { name = "dnspython", specifier = ">=2.9.2,<3" },
-    { name = "html-sanitizer", specifier = ">=2.6.0,<3" },
-    { name = "isort", specifier = ">=9.0.2,<10.0.0" },
-    { name = "latex2mathml", specifier = ">=3.78.1,<4.0.0" },
-    { name = "mypy", specifier = ">=2.4.1,<3" },
-    { name = "nicegui", extras = ["altair", "anywidget", "native", "plotly", "matplotlib", "highcharts", "redis"] },
-    { name = "numpy", specifier = ">=1.26.0" },
-    { name = "pandas", specifier = ">=3.0.6,<4" },
-    { name = "pandas-stubs", specifier = ">=3.0.0,<4" },
-    { name = "poetry-dynamic-versioning", specifier = ">=1.8.0,<2" },
-    { name = "polars", specifier = ">=2.0.0,<3" },
-    { name = "pre-commit", specifier = ">=4.0.0" },
-    { name = "pyecharts", specifier = ">=2.0.4,<3" },
-    { name = "pylint", specifier = ">=4.0.9" },
-    { name = "pytest", specifier = ">=9.0.3,<10" },
-    { name = "pytest-asyncio", specifier = ">=0.23.0" },
-    { name = "pytest-order", specifier = ">=1.3.0,<2" },
-    { name = "pytest-selenium", specifier = ">=4.1.0,<5" },
-    { name = "pytest-watcher", specifier = ">=0.6.3,<0.7" },
-    { name = "rcssmin", specifier = ">=1.2.1,<2" },
-    { name = "ruff", specifier = ">=0.8.1" },
-    { name = "selenium", specifier = ">=4.11.2,<5" },
-    { name = "slowapi", specifier = ">=0.1.9,<0.2.0" },
-    { name = "sphinx-lint", specifier = ">=1.0.2,<2" },
-    { name = "types-aiofiles", specifier = ">=23.1.0" },
-    { name = "types-docutils", specifier = ">=0.22.3" },
-    { name = "types-pygments", specifier = ">=2.15.1,<3.0.0" },
-    { name = "vega-datasets", specifier = ">=0.9.0,<0.10.0" },
-]
-types = [
-    { name = "pandas-stubs", specifier = ">=3.0.0,<4" },
-    { name = "types-aiofiles", specifier = ">=23.1.0" },
-    { name = "types-docutils", specifier = ">=0.22.3" },
-    { name = "types-pygments", specifier = ">=2.15.1,<3.0.0" },
-]
-website = [
-    { name = "dnspython", specifier = ">=2.9.2,<3" },
-    { name = "html-sanitizer", specifier = ">=2.6.0,<3" },
-    { name = "isort", specifier = ">=9.0.2,<10.0.0" },
-    { name = "latex2mathml", specifier = ">=3.78.1,<4.0.0" },
-    { name = "pandas", specifier = ">=3.0.6,<4" },
-    { name = "polars", specifier = ">=2.0.0,<3" },
-    { name = "pyecharts", specifier = ">=2.0.4,<3" },
-    { name = "slowapi", specifier = ">=0.1.9,<0.2.0" },
-    { name = "vega-datasets", specifier = ">=0.9.0,<0.10.0" },
+sdist = { url = "https://files.pythonhosted.org/packages/34/a8/8b137a6699da2c16e5d0df4fd9f16d8f01b40480a6a882c0d118c09a54cb/nicegui-4.2.0.tar.gz", hash = "sha256:9150a2325c9025c262f0115a2234dd70c48de000f3688ed53bf4f86a56f123a2", size = 21448742, upload-time = "2026-12-11T14:46:01.554Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/be/43/8ba0a8bcbcdede4eec2b5908220994b9e1bd5bc636ab220b1a5889fb887f/nicegui-4.2.0-py3-none-any.whl", hash = "sha256:1db6273da264ccd3db676549a1b4a88976c9d0e94fb65aa40d73c3d91bfdaab5", size = 8232038, upload-time = "2026-12-11T14:45:58.947Z" },
 ]
 
 [[package]]
@@ -2794,7 +2830,7 @@ name = "nicegui-highcharts"
 version = "3.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nicegui" },
+    { name = "nicegui", marker = "sys_platform == 'never'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a2/01/115c4fcdf88970aec78cfe57a2e9da20982c2a5fa30dcddab82f317f64f5/nicegui_highcharts-3.5.0.tar.gz", hash = "sha256:cf47ba4584cc93f9df5b1b96bc1d217777e5aad6331ac806d65d1719c34c6ddd", size = 2187898, upload-time = "2026-09-21T13:41:48.338Z" }
 wheels = [

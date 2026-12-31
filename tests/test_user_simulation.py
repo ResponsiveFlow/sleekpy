@@ -9,9 +9,9 @@ from typing import Any
 import pytest
 from fastapi.responses import PlainTextResponse
 
-from nicegui import ElementFilter, app, events, ui
-from nicegui.elements.mixins.value_element import ValueElement
-from nicegui.testing import User
+from sleekpy import ElementFilter, app, events, ui
+from sleekpy.elements.mixins.value_element import ValueElement
+from sleekpy.testing import User
 
 # pylint: disable=missing-function-docstring
 
@@ -955,7 +955,7 @@ async def test_module_import_isolation_first_test(user: User, tmp_path) -> None:
     See https://github.com/zauberzeug/nicegui/pull/5300.
     """
     (tmp_path / 'test_isolation_module.py').write_text(textwrap.dedent('''\
-        from nicegui import ui
+        from sleekpy import ui
 
         value = "from_first_test"
 

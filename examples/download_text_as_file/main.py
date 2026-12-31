@@ -4,7 +4,7 @@ import uuid
 
 from fastapi.responses import StreamingResponse
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 
 @ui.page('/')

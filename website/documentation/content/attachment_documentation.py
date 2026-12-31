@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -83,7 +83,7 @@ def actions() -> None:
 def with_upload() -> None:
     import asyncio
 
-    from nicegui import events
+    from sleekpy import events
 
     pending = []
 

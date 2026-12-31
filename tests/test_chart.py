@@ -4,8 +4,8 @@ import pytest
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 
-from nicegui import events, ui
-from nicegui.testing import Screen
+from sleekpy import events, ui
+from sleekpy.testing import Screen
 
 DATA = [{'month': 'Jan', 'desktop': 186, 'mobile': 80}, {'month': 'Feb', 'desktop': 305, 'mobile': 200}]
 

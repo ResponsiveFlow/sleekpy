@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from .. import design as d
 from ..documentation.windows import bash_window, browser_window, python_window
@@ -16,7 +16,7 @@ def create() -> None:
             with ui.column().classes('reveal gap-3 items-stretch'):
                 _step(1, t('Write'))
                 python_window('''
-                    from nicegui import ui
+                    from sleekpy import ui
 
                     ui.label('Hello NiceGUI!')
 
@@ -26,7 +26,7 @@ def create() -> None:
             with ui.column().classes('reveal gap-3 items-stretch delay-250!'):
                 _step(2, t('Run'))
                 bash_window('''
-                    $ pip3 install nicegui
+                    $ pip3 install sleekpy
                     $ python3 main.py
                 ''').classes('grow')
 

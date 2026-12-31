@@ -5,7 +5,7 @@ from typing import Any
 
 from descope import AuthException, DescopeClient
 
-from nicegui import app, helpers, ui
+from sleekpy import app, helpers, ui
 
 DESCOPE_ID = os.environ.get('DESCOPE_PROJECT_ID', '')
 

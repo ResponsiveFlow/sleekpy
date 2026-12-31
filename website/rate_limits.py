@@ -1,4 +1,4 @@
-from nicegui import app
+from sleekpy import app
 
 try:
     from slowapi import Limiter, _rate_limit_exceeded_handler

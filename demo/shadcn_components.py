@@ -2,7 +2,7 @@
 """Demo of the shadcn-style components next to those which are still rendered by Quasar."""
 import asyncio
 
-from nicegui import ui
+from sleekpy import ui
 
 VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'destructive', 'link']
 

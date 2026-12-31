@@ -5,8 +5,8 @@ import httpx2
 import pytest
 import socketio
 
-from nicegui import Client, app, run, ui
-from nicegui.testing import Screen, User
+from sleekpy import Client, app, run, ui
+from sleekpy.testing import Screen, User
 
 
 async def test_ui_on_exception_from_async_connect_handler(user: User, caplog: pytest.LogCaptureFixture):

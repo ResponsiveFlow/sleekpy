@@ -1,7 +1,7 @@
 from collections.abc import Callable
 
-from nicegui import app, ui
-from nicegui.page_arguments import RouteMatch
+from sleekpy import app, ui
+from sleekpy.page_arguments import RouteMatch
 
 
 def protected(func: Callable) -> Callable:

@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from nicegui import app
+from sleekpy import app
 
 PATH = Path(__file__).parent.parent / 'examples'
 

@@ -1,7 +1,7 @@
 from collections import Counter
 from datetime import datetime
 
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -65,7 +65,7 @@ doc.title('Storage')
     [`await client.connected()`](/documentation/page#wait_for_client_connection) first.
 ''')
 def storage_demo():
-    from nicegui import app
+    from sleekpy import app
 
     # @ui.page('/')
     # def index():
@@ -89,7 +89,7 @@ def page_visits():
     from collections import Counter
     from datetime import datetime
 
-    from nicegui import app
+    from sleekpy import app
 
     # counter = Counter()
     # start = datetime.now().strftime('%H:%M, %d %B %Y')
@@ -111,7 +111,7 @@ def page_visits():
     The note is also shared between all tabs of the same user.
 ''')
 def ui_state():
-    from nicegui import app
+    from sleekpy import app
 
     ui.textarea('This note is kept between visits').classes('w-full') \
         .bind_value(app.storage.user, 'note')
@@ -123,7 +123,7 @@ def ui_state():
     It is also more secure to use such a volatile storage for scenarios like logging into a bank account or accessing a password manager.
 ''')
 def tab_storage():
-    from nicegui import app
+    from sleekpy import app
 
     # @ui.page('/')
     # async def index():
@@ -141,7 +141,7 @@ def tab_storage():
     *Added in version 2.10.0*
 ''')
 def max_tab_storage_age():
-    from nicegui import app
+    from sleekpy import app
     from datetime import timedelta
     # app.storage.max_tab_storage_age = timedelta(minutes=1).total_seconds()
     ui.label(f'Tab storage age: {timedelta(minutes=1).total_seconds()} seconds')  # HIDE
@@ -163,7 +163,7 @@ def max_tab_storage_age():
     This is also helpful when updating elements on the site at intervals, such as a live feed.
 ''')
 def short_term_memory():
-    from nicegui import app
+    from sleekpy import app
 
     # @ui.page('/')
     # async def index():
@@ -187,7 +187,7 @@ doc.text('Redis storage', '''
     You can use [Redis](https://redis.io/) for storage as an alternative to the default file storage.
     This is useful if you have multiple NiceGUI instances and want to share data across them.
 
-    To activate this feature install the `redis` package (`pip install nicegui[redis]`)
+    To activate this feature install the `redis` package (`pip install sleekpy[redis]`)
     and provide the `NICEGUI_REDIS_URL` environment variable to point to your Redis server.
     Our [Redis storage example](https://github.com/zauberzeug/nicegui/tree/main/examples/redis_storage) shows
     how you can set it up with a reverse proxy or load balancer.

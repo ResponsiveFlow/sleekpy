@@ -1,2 +1,2 @@
-nicegui>=3.0
+sleekpy
 opencv-python>=4.0

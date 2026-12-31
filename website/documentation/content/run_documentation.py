@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -73,7 +73,7 @@ def svg_favicon():
     Instead you can print your own welcome message with a custom startup handler.
 ''')
 def custom_welcome_message():
-    from nicegui import app
+    from sleekpy import app
 
     ui.label('App with custom welcome message')
     #

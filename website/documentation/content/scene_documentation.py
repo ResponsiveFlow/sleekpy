@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from nicegui import ui
+from sleekpy import ui
 
 from ..windows import code_window
 from . import doc
@@ -90,7 +90,7 @@ def rotate_with_order() -> None:
     - `x`, `y`, `z`: the x, y and z coordinates of the click.
 ''')
 def click_events() -> None:
-    from nicegui import events
+    from sleekpy import events
 
     def handle_click(e: events.SceneClickEventArguments):
         hit = e.hits[0]
@@ -108,7 +108,7 @@ def click_events() -> None:
     It clears the context menu and adds items based on the object that was clicked.
 ''')
 def context_menu_for_3d_objects():
-    from nicegui import events
+    from sleekpy import events
 
     def handle_click(e: events.SceneClickEventArguments) -> None:
         name = next((hit.object_name for hit in e.hits if hit.object_name), None)
@@ -144,7 +144,7 @@ def context_menu_for_3d_objects():
     for constraining positions of dragged objects.
 ''')
 def draggable_objects() -> None:
-    from nicegui import events
+    from sleekpy import events
 
     def handle_drag(e: events.SceneDragEventArguments):
         ui.notify(f'You dropped the sphere at ({e.x:.2f}, {e.y:.2f}, {e.z:.2f})')
@@ -164,7 +164,7 @@ def draggable_objects() -> None:
     In this demo we update the position and size of a box based on the positions of two draggable spheres.
 ''')
 def immediate_updates() -> None:
-    from nicegui import events
+    from sleekpy import events
 
     with ui.scene(width=285, drag_constraints='z=0') as scene:
         box = scene.box(1, 1, 0.2).move(0, 0).material('Orange')
@@ -397,8 +397,8 @@ def custom_composed_objects() -> None:
     *Added in version 3.16.0*
 ''')
 def custom_3d_scene_objects() -> None:
-    # from nicegui import app
-    from nicegui.elements.scene import Object3D
+    # from sleekpy import app
+    from sleekpy.elements.scene import Object3D
 
     class TorusKnot(Object3D, component='static/torus_knot.js'):
         def __init__(self, *, radius: float, tube: float, p: int, q: int) -> None:

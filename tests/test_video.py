@@ -1,5 +1,5 @@
-from nicegui import app, ui
-from nicegui.testing import Screen
+from sleekpy import app, ui
+from sleekpy.testing import Screen
 
 
 def _serve_empty_file(path: str):

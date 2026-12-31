@@ -7,7 +7,7 @@ from geometry_msgs.msg import Pose, Twist
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
-from nicegui import Event, app, ui, ui_run
+from sleekpy import Event, app, ui, ui_run
 
 
 class NiceGuiNode(Node):

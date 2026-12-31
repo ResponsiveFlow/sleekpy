@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y python3-pip && rm -rf /var/lib/apt/list
 
 SHELL ["/bin/bash", "-c"]
 
-RUN pip3 install --break-system-packages --ignore-installed nicegui
+RUN pip3 install --break-system-packages --ignore-installed sleekpy
 
 ADD ros2_ws /ros2_ws
 

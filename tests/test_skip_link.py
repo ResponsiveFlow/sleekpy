@@ -3,8 +3,8 @@ from itertools import pairwise
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.remote.webelement import WebElement
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 def _is_in_viewport(screen: Screen, element: WebElement) -> bool:

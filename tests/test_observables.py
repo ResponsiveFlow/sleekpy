@@ -7,9 +7,9 @@ from typing import Any
 
 import pytest
 
-from nicegui import ui
-from nicegui.observables import ObservableDict, ObservableList, ObservableSet
-from nicegui.testing import Screen, User
+from sleekpy import ui
+from sleekpy.observables import ObservableDict, ObservableList, ObservableSet
+from sleekpy.testing import Screen, User
 
 # pylint: disable=global-statement
 count = 0

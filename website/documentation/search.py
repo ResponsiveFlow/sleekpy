@@ -3,7 +3,7 @@ from pathlib import Path
 
 from fastapi.responses import JSONResponse
 
-from nicegui import app
+from sleekpy import app
 
 from ..examples import examples
 from .code_extraction import get_full_code

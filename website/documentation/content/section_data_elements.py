@@ -1,4 +1,4 @@
-from nicegui import optional_features
+from sleekpy import optional_features
 
 from . import (
     aggrid_documentation,

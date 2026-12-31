@@ -1,7 +1,7 @@
 import pytest
 
-from nicegui import ui
-from nicegui.testing import User
+from sleekpy import ui
+from sleekpy.testing import User
 
 
 @pytest.mark.parametrize('entry_point', ['constructor', 'assignment', 'binding'])

@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from nicegui import ui
-from nicegui.testing import Screen, User
+from sleekpy import ui
+from sleekpy.testing import Screen, User
 
 
 def test_title_description_and_updates(screen: Screen):

@@ -1,8 +1,8 @@
 import httpx2
 import pytest
 
-from nicegui import APIRouter, __version__, app, ui
-from nicegui.testing import Screen
+from sleekpy import APIRouter, __version__, app, ui
+from sleekpy.testing import Screen
 
 
 @pytest.mark.parametrize('endpoint_documentation', ['none', 'page', 'internal', 'all'])

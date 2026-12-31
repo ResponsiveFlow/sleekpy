@@ -1,2 +1,2 @@
-nicegui>=3.0
+sleekpy
 websockets >= 12.0

@@ -1,4 +1,4 @@
-from nicegui.testing import Screen
+from sleekpy.testing import Screen
 
 # pylint: disable=missing-function-docstring
 

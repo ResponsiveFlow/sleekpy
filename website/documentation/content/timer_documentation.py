@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -86,7 +86,7 @@ def start_immediately_demo():
     *Added in version 2.9.0*
 ''')
 def app_timer_demo():
-    from nicegui import app
+    from sleekpy import app
 
     counter = {'value': 0}
     app.timer(1.0, lambda: counter.update(value=counter['value'] + 1))

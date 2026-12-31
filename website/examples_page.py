@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from .components.examples_section import example_card
 from .design import section_heading

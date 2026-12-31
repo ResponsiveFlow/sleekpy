@@ -1,11 +1,11 @@
-from nicegui import ui, Event
+from sleekpy import ui, Event
 
 from . import doc
 
 
 @doc.demo(Event)
 def events_demo():
-    from nicegui import Event
+    from sleekpy import Event
 
     tweet = Event[str]()
 
@@ -29,7 +29,7 @@ def events_demo():
     But in some situations an event can help to decouple the code.
 ''')
 def emitting_vs_calling_events():
-    from nicegui import Event
+    from sleekpy import Event
     import asyncio
 
     data_submitted = Event[str]()

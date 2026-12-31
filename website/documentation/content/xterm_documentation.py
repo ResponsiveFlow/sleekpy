@@ -1,6 +1,6 @@
 import asyncio
 
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 

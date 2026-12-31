@@ -3,8 +3,8 @@ from collections.abc import Callable
 
 import pytest
 
-from nicegui import background_tasks, ui
-from nicegui.testing import User
+from sleekpy import background_tasks, ui
+from sleekpy.testing import User
 
 
 @pytest.mark.parametrize('create_element', [

@@ -5,7 +5,7 @@ from urllib.parse import parse_qs
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from nicegui import app
+from sleekpy import app
 
 log = logging.getLogger(__name__)
 

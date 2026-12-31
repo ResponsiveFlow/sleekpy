@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -42,7 +42,7 @@ def upload_restrictions() -> None:
     In this demo, the uploaded markdown file is shown in a dialog.
 ''')
 def show_file_content() -> None:
-    from nicegui import events
+    from sleekpy import events
 
     with ui.dialog().props('full-width') as dialog:
         with ui.card():

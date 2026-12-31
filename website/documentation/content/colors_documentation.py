@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -44,7 +44,7 @@ def custom_color_demo() -> None:
     *Added in version 3.6.0*
 ''')
 def app_colors_demo() -> None:
-    # from nicegui import app
+    # from sleekpy import app
     # app.colors(primary='#B0C4DE', brand='#FF6347')
 
     # @ui.page('/')

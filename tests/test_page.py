@@ -9,8 +9,8 @@ from fastapi import HTTPException
 from fastapi.responses import PlainTextResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from nicegui import app, background_tasks, context, ui
-from nicegui.testing import Screen, User
+from sleekpy import app, background_tasks, context, ui
+from sleekpy.testing import Screen, User
 
 
 def test_page(screen: Screen):
@@ -19,7 +19,7 @@ def test_page(screen: Screen):
         ui.label('Hello, world!')
 
     screen.open('/')
-    screen.should_contain('NiceGUI')
+    screen.should_contain('SleekPy')
     screen.should_contain('Hello, world!')
 
 

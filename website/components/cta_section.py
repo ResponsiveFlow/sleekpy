@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from .. import design as d
 from ..i18n import t, url

@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -25,7 +25,7 @@ def demo_inline() -> None:
     *Added in version 2.5.0*
 ''')
 def other_html_elements():
-    from nicegui import html, ui
+    from sleekpy import html, ui
 
     with html.section().style('font-size: 120%'):
         html.strong('This is bold.') \

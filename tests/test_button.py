@@ -3,8 +3,8 @@ from collections import namedtuple
 
 from fastapi.responses import RedirectResponse
 
-from nicegui import background_tasks, ui
-from nicegui.testing import Screen, User
+from sleekpy import background_tasks, ui
+from sleekpy.testing import Screen, User
 
 PRIMARY = 'oklch(0.205 0 0)'  # default primary color of the shadcn theme
 

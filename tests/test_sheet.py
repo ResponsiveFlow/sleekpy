@@ -3,9 +3,9 @@ from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 
-from nicegui import ui
-from nicegui.elements.sheet import SheetSide
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.elements.sheet import SheetSide
+from sleekpy.testing import Screen
 
 
 @pytest.mark.parametrize('side', ['left', 'right', 'top', 'bottom'])

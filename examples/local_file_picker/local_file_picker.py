@@ -2,7 +2,7 @@ import html
 import platform
 from pathlib import Path
 
-from nicegui import events, ui
+from sleekpy import events, ui
 
 
 class local_file_picker(ui.dialog):

@@ -9,7 +9,7 @@ from fastapi import Request
 from fastapi.responses import RedirectResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 # in reality users' passwords would obviously need to be hashed
 passwords = {'user1': 'pass1', 'user2': 'pass2'}

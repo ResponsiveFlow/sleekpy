@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import serial
 
-from nicegui import app, run, ui
+from sleekpy import app, run, ui
 
 port = serial.Serial('/dev/tty.SLAB_USBtoUART', baudrate=115200, timeout=0.1)
 

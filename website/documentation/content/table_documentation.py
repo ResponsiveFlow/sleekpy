@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -207,7 +207,7 @@ def table_with_buttons():
     Previously, the `props` object was only available in Vue templates.
 ''')
 def table_with_dropdown_selection():
-    from nicegui import events
+    from sleekpy import events
 
     columns = [
         {'name': 'name', 'label': 'Name', 'field': 'name'},

@@ -8,12 +8,12 @@ from typing import Any, overload
 from collections.abc import Callable, Generator
 from contextlib import contextmanager
 
-import nicegui
-from nicegui import app as nicegui_app
-from nicegui import Client
-from nicegui import ui as nicegui_ui
-from nicegui.functions.navigate import Navigate
-from nicegui.helpers import remove_indentation
+import sleekpy
+from sleekpy import app as nicegui_app
+from sleekpy import Client
+from sleekpy import ui as nicegui_ui
+from sleekpy.functions.navigate import Navigate
+from sleekpy.helpers import remove_indentation
 
 from .page import DocumentationPage
 from .part import Demo, DocumentationPart
@@ -143,7 +143,7 @@ def part(title_: str) -> Callable:
         with dummy_client():
             with nicegui_ui.element():
                 function()
-                elements = nicegui.ElementFilter(kind=nicegui.ui.markdown, local_scope=True)
+                elements = sleekpy.ElementFilter(kind=sleekpy.ui.markdown, local_scope=True)
                 description = ''.join(e.content for e in elements if '```' not in e.content)
         page.parts.append(DocumentationPart(title=title_, search_text=description, ui=function))
         return function

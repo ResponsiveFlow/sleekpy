@@ -3,7 +3,7 @@
 import re
 from typing import TypeVar
 
-from nicegui import ui
+from sleekpy import ui
 
 SPECIAL_CHARACTERS = re.compile('[^(a-z)(A-Z)(0-9)-]')
 

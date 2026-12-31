@@ -3,8 +3,8 @@ import threading
 from fastapi.responses import HTMLResponse
 from selenium.webdriver.common.by import By
 
-from nicegui import app, ui
-from nicegui.testing import Screen
+from sleekpy import app, ui
+from sleekpy.testing import Screen
 
 
 def test_reconnecting_without_page_reload(screen: Screen):

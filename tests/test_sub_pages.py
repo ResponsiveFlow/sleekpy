@@ -7,8 +7,8 @@ import pytest
 from selenium.webdriver import ActionChains
 from selenium.webdriver.common.keys import Keys
 
-from nicegui import APIRouter, PageArguments, app, background_tasks, ui
-from nicegui.testing import Screen, User
+from sleekpy import APIRouter, PageArguments, app, background_tasks, ui
+from sleekpy.testing import Screen, User
 
 if TYPE_CHECKING:
     from decimal import Decimal

@@ -1,4 +1,4 @@
-from nicegui.testing import User
+from sleekpy.testing import User
 
 # pylint: disable=missing-function-docstring
 

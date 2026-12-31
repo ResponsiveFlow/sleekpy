@@ -1,16 +1,16 @@
 import pytest
 
-from nicegui.native.window_icon import _create_windows_app_id
+from sleekpy.native.window_icon import _create_windows_app_id
 
 
 @pytest.mark.parametrize('title, expected', [
-    ('My App', 'nicegui.My_App'),
-    ('NiceGUI', 'nicegui.NiceGUI'),
-    ('hello world 123', 'nicegui.hello_world_123'),
-    ('', 'nicegui.app'),
-    ('!!!@@@###', 'nicegui.app'),
-    ('  spaces  ', 'nicegui.spaces'),
-    ('a' * 200, 'nicegui.' + 'a' * 120),
+    ('My App', 'sleekpy.My_App'),
+    ('SleekPy', 'sleekpy.SleekPy'),
+    ('hello world 123', 'sleekpy.hello_world_123'),
+    ('', 'sleekpy.app'),
+    ('!!!@@@###', 'sleekpy.app'),
+    ('  spaces  ', 'sleekpy.spaces'),
+    ('a' * 200, 'sleekpy.' + 'a' * 121),
 ])
 def test_create_windows_app_id(title: str, expected: str) -> None:
     assert _create_windows_app_id(title) == expected

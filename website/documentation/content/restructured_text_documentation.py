@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -37,7 +37,7 @@ def rst_with_code_blocks():
     ui.restructured_text('''
         .. code-block:: python3
 
-            from nicegui import ui
+            from sleekpy import ui
 
             ui.label('Hello World!')
 

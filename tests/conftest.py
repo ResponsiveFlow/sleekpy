@@ -1,10 +1,10 @@
 import os
 
-from nicegui.testing import Screen
+from sleekpy.testing import Screen
 
 os.environ.setdefault('MPLBACKEND', 'Agg')  # force a non-GUI Matplotlib backend during tests
 
-pytest_plugins = ['nicegui.testing.plugin']
+pytest_plugins = ['sleekpy.testing.plugin']
 
 Screen.SCREENSHOT_PASSED_TESTS = False  # screenshots of failed tests suffice and save time
 

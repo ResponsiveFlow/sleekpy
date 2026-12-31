@@ -1,5 +1,5 @@
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 from ..windows import code_window, python_window
 from . import doc

@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 
 @ui.page('/subpage')

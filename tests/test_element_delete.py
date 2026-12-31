@@ -3,8 +3,8 @@ import weakref
 
 import pytest
 
-from nicegui import binding, ui
-from nicegui.testing import Screen, User
+from sleekpy import binding, ui
+from sleekpy.testing import Screen, User
 
 
 def test_remove_element_by_reference(screen: Screen):

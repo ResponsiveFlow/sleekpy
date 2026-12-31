@@ -3,8 +3,8 @@ from typing import Literal
 import pytest
 from selenium.webdriver import Keys
 
-from nicegui import ui
-from nicegui.testing import Screen, User
+from sleekpy import ui
+from sleekpy.testing import Screen, User
 
 
 def test_select(screen: Screen):

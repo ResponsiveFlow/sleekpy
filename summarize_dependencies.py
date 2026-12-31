@@ -16,7 +16,7 @@ LICENSE_LINKS = {
 with (ROOT / 'DEPENDENCIES.md').open('w') as output_file:
     output_file.write('# Included Web Dependencies\n\n')
 
-    for p in [ROOT / 'package.json', *sorted(ROOT.glob('nicegui/elements/*/package.json'))]:
+    for p in [ROOT / 'package.json', *sorted(ROOT.glob('sleekpy/elements/*/package.json'))]:
         package_lock = json.loads(p.with_stem('package-lock').read_text(encoding='utf-8'))
         for name in json.loads(p.read_text(encoding='utf-8')).get('dependencies', {}):
             assert isinstance(name, str)

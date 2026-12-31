@@ -83,8 +83,8 @@ The workflow is as follows:
 Here is a very simple example:
 
 ```py
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 def test_hello_world(screen: Screen):
     ui.label('Hello, world')

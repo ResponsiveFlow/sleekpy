@@ -1,7 +1,7 @@
 from selenium.webdriver import Keys
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 def test_required(screen: Screen):

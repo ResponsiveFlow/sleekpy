@@ -4,7 +4,7 @@ from datetime import datetime
 import zmq
 import zmq.asyncio
 
-from nicegui import Event, app, ui
+from sleekpy import Event, app, ui
 
 number_received = Event()
 

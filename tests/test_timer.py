@@ -4,8 +4,8 @@ import gc
 import httpx2
 import pytest
 
-from nicegui import Client, app, background_tasks, ui
-from nicegui.testing import Screen, User
+from sleekpy import Client, app, background_tasks, ui
+from sleekpy.testing import Screen, User
 
 
 class Counter:

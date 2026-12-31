@@ -5,7 +5,7 @@ import httpx2
 from fastapi import Form, HTTPException
 from fastapi.responses import RedirectResponse
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 # Get your Google Client ID from the Google Cloud Console.
 # See https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid#get_your_google_api_client_id.

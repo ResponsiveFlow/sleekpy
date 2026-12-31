@@ -1,2 +1,2 @@
-nicegui>=3.0
+sleekpy
 replicate>=0.25

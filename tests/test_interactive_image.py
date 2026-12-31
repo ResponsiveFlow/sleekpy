@@ -9,8 +9,8 @@ from fastapi.responses import StreamingResponse
 from PIL import Image
 from selenium.webdriver.common.action_chains import ActionChains
 
-from nicegui import app, ui
-from nicegui.testing import Screen
+from sleekpy import app, ui
+from sleekpy.testing import Screen
 
 URL_PATH1 = '/test1.jpg'
 URL_PATH2 = '/test2.jpg'

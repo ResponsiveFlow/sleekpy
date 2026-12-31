@@ -24,7 +24,7 @@ RUN groupadd --gid $USER_GID $USERNAME \
 ENV PATH="/home/${USERNAME}/.local/bin:${PATH}"
 ENV CHROME_BINARY_LOCATION=/usr/bin/chromium
 
-# Install nicegui
+# Install sleekpy
 COPY pyproject.toml uv.lock* README.md ./
 RUN uv sync --no-install-project --all-extras
 

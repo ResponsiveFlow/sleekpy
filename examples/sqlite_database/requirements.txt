@@ -1,2 +1,2 @@
-nicegui>=3.0
+sleekpy
 tortoise-orm>=1.0.0

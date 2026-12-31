@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -51,7 +51,7 @@ def signals_and_reveal_demo() -> None:
     *Added in version 4.1.0*
 ''')
 def selection_demo() -> None:
-    from nicegui import events
+    from sleekpy import events
 
     def show(e: events.CodeMirrorSelectionChangeEventArguments):
         value, head = editor.value, e.main.head

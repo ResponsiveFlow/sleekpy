@@ -12,7 +12,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import Response
 from PIL import Image, ImageOps
 
-from nicegui import app
+from sleekpy import app
 
 PATH = Path(__file__).parent / 'demo_images'
 SIZES = {(640, 360), (270, 180), (300, 200), (1200, 800)}  # only sizes used in demos, to keep the cache bounded

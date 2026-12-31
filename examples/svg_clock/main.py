@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from datetime import datetime
 
-from nicegui import ui
+from sleekpy import ui
 
 
 def build_svg() -> str:

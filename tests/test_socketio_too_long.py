@@ -3,8 +3,8 @@ from typing import Literal
 import pytest
 from selenium.webdriver.common.keys import Keys
 
-from nicegui import core, ui
-from nicegui.testing import Screen
+from sleekpy import core, ui
+from sleekpy.testing import Screen
 
 
 @pytest.mark.parametrize('transport', ['websocket', 'polling'])

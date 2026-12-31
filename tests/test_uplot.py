@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 from selenium.webdriver.common.action_chains import ActionChains
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 CANVAS_SIZE = "(canvas => [canvas.width, canvas.height])(document.querySelector('.nicegui-uplot canvas'))"
 CHART = "getElement(document.querySelector('.nicegui-uplot')).chart"

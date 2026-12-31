@@ -11,9 +11,9 @@ jobs:
           - name: pre-commit
             command: pre-commit run --all-files
           - name: mypy
-            command: mypy ./nicegui ./_nicegui_worker.py ./tests
+            command: mypy ./sleekpy ./_sleekpy_worker.py ./tests
           - name: pylint
-            command: pylint ./nicegui ./_nicegui_worker.py
+            command: pylint ./sleekpy ./_sleekpy_worker.py
       fail-fast: false
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 
 class SignaturePad(ui.element, component='signature_pad.js', esm={'signature_pad': 'dist'}):

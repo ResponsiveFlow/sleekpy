@@ -1,7 +1,7 @@
 from selenium.webdriver.common.by import By
 
-from nicegui import __version__, ui
-from nicegui.testing import Screen
+from sleekpy import __version__, ui
+from sleekpy.testing import Screen
 
 
 def test_dev_mode(screen: Screen) -> None:

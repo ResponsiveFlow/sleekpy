@@ -1,6 +1,6 @@
 import random
 
-from nicegui import ui
+from sleekpy import ui
 
 from .. import design as d
 from ..documentation.content.sub_pages_documentation import FakeSubPages
@@ -91,7 +91,7 @@ def _event_demo() -> None:
     def event_demo():
         import time
 
-        from nicegui import Event, app
+        from sleekpy import Event, app
 
         sensor = Event[float]()
 

@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from ..design import section_heading, subheading
 from .content import DocumentationPage

@@ -10,8 +10,8 @@ from fastapi.responses import FileResponse
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.keys import Keys
 
-from nicegui import Event, app, ui
-from nicegui.testing import Screen, User
+from sleekpy import Event, app, ui
+from sleekpy.testing import Screen, User
 
 
 def test_update_table(screen: Screen):

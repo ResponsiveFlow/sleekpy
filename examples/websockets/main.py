@@ -9,7 +9,7 @@ import asyncio
 import websockets
 from websockets.server import ServerConnection
 
-from nicegui import Event, app, ui
+from sleekpy import Event, app, ui
 
 CONNECTIONS: set[ServerConnection] = set()
 

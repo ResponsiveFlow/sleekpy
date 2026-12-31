@@ -4,8 +4,8 @@ from collections.abc import Callable
 
 import pytest
 
-from nicegui import app, background_tasks, core, ui
-from nicegui.testing import Screen, User
+from sleekpy import app, background_tasks, core, ui
+from sleekpy.testing import Screen, User
 
 # pylint: disable=missing-function-docstring
 

@@ -3,8 +3,8 @@ from typing import Literal
 import pytest
 from selenium.webdriver import Keys
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 @pytest.mark.parametrize('new_value_mode', ['add', 'add-unique', 'toggle'])

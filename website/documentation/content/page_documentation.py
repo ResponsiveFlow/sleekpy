@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -73,7 +73,7 @@ def wait_for_connected_demo():
     *Added in version 2.7.0*
 ''')
 def multicasting():
-    from nicegui import app
+    from sleekpy import app
 
     @ui.page('/multicast_receiver')
     def multicast_receiver():
@@ -102,7 +102,7 @@ def multicasting():
     for a multi-file app structure using an API router.
 ''', tab='/sub-path')
 def api_router_demo():
-    # from nicegui import APIRouter, app
+    # from sleekpy import APIRouter, app
     #
     # router = APIRouter(prefix='/sub-path')
     #

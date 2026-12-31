@@ -1,5 +1,5 @@
-from nicegui import ui
-from nicegui.testing import User, UserInteraction
+from sleekpy import ui
+from sleekpy.testing import User, UserInteraction
 
 from ..windows import code_window, python_window
 from . import doc
@@ -244,7 +244,7 @@ def upload_table():
         ''')
 
         python_window(title='user assertions', code='''
-            from nicegui import ui
+            from sleekpy import ui
 
             upload = user.find(ui.upload).elements.pop()
             await upload.handle_uploads([
@@ -376,7 +376,7 @@ doc.text('User Simulation Context', '''
 @doc.ui
 def user_simulation_examples():
     python_window(title='script mode with root', code='''
-        from nicegui.testing import user_simulation
+        from sleekpy.testing import user_simulation
 
         async def test_click_via_root():
             def root():
@@ -391,7 +391,7 @@ def user_simulation_examples():
 
     with ui.grid().classes('w-full grid-cols-[1fr_1fr] max-xl:grid-cols-1 gap-4 items-stretch'):
         python_window(title='main file via path', code='''
-            from nicegui.testing import user_simulation
+            from sleekpy.testing import user_simulation
 
             async def test_click_via_main_file():
                 async with user_simulation(main_file='app.py') as user:
@@ -400,7 +400,7 @@ def user_simulation_examples():
         ''')
 
         python_window(title='inline UI definitions', code='''
-            from nicegui.testing import user_simulation
+            from sleekpy.testing import user_simulation
 
             async def test_inline_pages():
                 async with user_simulation() as user:

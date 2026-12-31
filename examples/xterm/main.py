@@ -18,7 +18,7 @@ import sys
 import termios
 from functools import partial
 
-from nicegui import core, events, ui
+from sleekpy import core, events, ui
 
 command = sys.argv[1:] if len(sys.argv) > 1 else ['/bin/bash']
 

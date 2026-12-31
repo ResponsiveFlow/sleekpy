@@ -7,8 +7,8 @@ from collections.abc import Callable
 
 from fastapi import Response
 
-from nicegui import app, ui
-from nicegui.testing import Screen, User
+from sleekpy import app, ui
+from sleekpy.testing import Screen, User
 
 
 def test_leaflet(screen: Screen):

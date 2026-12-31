@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from .. import design as d
 from .. import svg
@@ -29,6 +29,6 @@ def create() -> None:
             with ui.row(align_items='center').classes('gap-4 justify-center mt-2'):
                 cta_button(t('Get Started'), right_icon='ph-arrow-right') \
                     .on_click(lambda: ui.navigate.to(url('/#installation')))
-                cta_button('pip install nicegui', right_icon='ph-copy', filled=False, blue=False, mono=True) \
-                    .on_click(lambda: ui.clipboard.write('pip install nicegui')) \
+                cta_button('pip install sleekpy', right_icon='ph-copy', filled=False, blue=False, mono=True) \
+                    .on_click(lambda: ui.clipboard.write('pip install sleekpy')) \
                     .on_click(lambda: ui.notify(t('Copied!'), color='primary'))

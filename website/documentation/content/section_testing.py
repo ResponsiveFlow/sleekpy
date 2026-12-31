@@ -5,20 +5,20 @@ from . import (
 )
 
 from ..windows import code_window, python_window
-from nicegui import ui
+from sleekpy import ui
 
 doc.title('*Testing*')
 
 doc.redirects['project_structure_documentation'] = 'section_testing'
 doc.text('Running Integration Tests', '''
     The NiceGUI package provides a [pytest plugin](https://docs.pytest.org/en/stable/how-to/writing_plugins.html)
-    which can be activated via `-p nicegui.testing.plugin` parameter.
+    which can be activated via `-p sleekpy.testing.plugin` parameter.
     This makes specialized [fixtures](https://docs.pytest.org/en/stable/explanation/fixtures.html)
     available which allow you to write integration tests for your NiceGUI user interface.
     With the [`screen` fixture](/documentation/screen) you can run integration tests through a headless browser (slow).
     On the other hand the [`user` fixture](/documentation/user) allows integration tests to be fully simulated in Python (fast).
     If you only want one kind of test fixtures,
-    you can also use the plugin `nicegui.testing.user_plugin` or `nicegui.testing.screen_plugin`.
+    you can also use the plugin `sleekpy.testing.user_plugin` or `sleekpy.testing.screen_plugin`.
 
     There are a multitude of ways to structure your project and tests.
     Here we only present our preferred approach for small and large projects which is both very easy and super powerful.
@@ -40,7 +40,7 @@ doc.text('Set main file', '''
     Then each test registers the pages it needs, for example with `@ui.page` inside the test function.
 
     You also need to set the [`asyncio_mode = auto`](/documentation/user#async_execution) option
-    and the plugin to be used (`nicegui.testing.plugin`, `nicegui.testing.user_plugin` or `nicegui.testing.screen_plugin`)
+    and the plugin to be used (`sleekpy.testing.plugin`, `sleekpy.testing.user_plugin` or `sleekpy.testing.screen_plugin`)
     in the `pytest.ini` file.
 
     *Added in version 3.0.0*
@@ -52,7 +52,7 @@ doc.text('Set main file', '''
 @doc.ui
 def project_code():
     python_window('''
-        from nicegui import ui
+        from sleekpy import ui
 
         def root() -> None:
             ui.button('Click me', on_click=lambda: ui.notify('Hello World!'))
@@ -65,8 +65,8 @@ def project_code():
 def project_pytest():
     with ui.grid().classes('w-full grid-cols-[1fr_1fr] max-xl:grid-cols-1 gap-4 items-stretch'):
         python_window('''
-            from nicegui import ui
-            from nicegui.testing import User
+            from sleekpy import ui
+            from sleekpy.testing import User
 
             async def test_click(user: User) -> None:
                 await user.open('/')
@@ -78,7 +78,7 @@ def project_pytest():
             [pytest]
             asyncio_mode = auto
             main_file = app.py
-            addopts = -p nicegui.testing.user_plugin
+            addopts = -p sleekpy.testing.user_plugin
         ''', title='pytest.ini', language='ini')
 
 

@@ -4,8 +4,8 @@ from typing import Any
 import pytest
 from selenium.webdriver.common.by import By
 
-from nicegui import ui
-from nicegui.testing import Screen, User
+from sleekpy import ui
+from sleekpy.testing import Screen, User
 
 
 def test_set_and_clear_line_decorations(screen: Screen):

@@ -4,10 +4,10 @@ from pathlib import Path
 import httpx2
 import pytest
 
-from nicegui import favicon, ui
-from nicegui.testing import Screen
+from sleekpy import favicon, ui
+from sleekpy.testing import Screen
 
-DEFAULT_FAVICON_PATH = Path(__file__).parent.parent / 'nicegui' / 'static' / 'favicon.ico'
+DEFAULT_FAVICON_PATH = Path(__file__).parent.parent / 'sleekpy' / 'static' / 'favicon.ico'
 LOGO_FAVICON_PATH = Path(__file__).parent.parent / 'website' / 'static' / 'logo_square.png'
 
 

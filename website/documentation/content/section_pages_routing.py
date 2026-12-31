@@ -1,6 +1,6 @@
 import uuid
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 from . import (
     doc,
@@ -73,7 +73,7 @@ doc.intro(download_documentation)
 
 @doc.demo(app.add_static_files)
 def add_static_files_demo():
-    from nicegui import app
+    from sleekpy import app
 
     app.add_static_files('/examples', 'examples')
     ui.label('Some NiceGUI Examples').classes('text-h5')
@@ -88,7 +88,7 @@ def add_media_files_demo():
 
     import httpx2
 
-    from nicegui import app
+    from sleekpy import app
 
     media = Path('media')
     # media.mkdir(exist_ok=True)
@@ -121,7 +121,7 @@ def add_head_html_demo():
     NiceGUI is based on [FastAPI](https://fastapi.tiangolo.com/).
     This means you can use all of FastAPI's features.
     For example, you can implement a RESTful API in addition to your graphical user interface.
-    You simply import the `app` object from `nicegui`.
+    You simply import the `app` object from `sleekpy`.
     Or you can run NiceGUI on top of your own FastAPI app by using `ui.run_with(app)` instead of starting a server automatically with `ui.run()`.
 
     You can also return any other FastAPI response object inside a page function.
@@ -131,7 +131,7 @@ def add_head_html_demo():
 def fastapi_demo():
     import random
 
-    from nicegui import app
+    from sleekpy import app
 
     @app.get('/random/{max}')
     def generate_random_number(max: int):

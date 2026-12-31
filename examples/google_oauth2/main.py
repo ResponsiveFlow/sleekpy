@@ -6,7 +6,7 @@ from authlib.integrations.starlette_client import OAuth, OAuthError
 from fastapi import Request
 from starlette.responses import RedirectResponse
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 # Get the credentials from the Google Cloud Console.
 # See https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid#get_your_google_api_client_id.

@@ -23,9 +23,9 @@ def test_json():
     # or architectures where meteorjson is not supported.
 
     # pylint: disable=import-outside-toplevel
-    from nicegui.json import register_type
-    from nicegui.json.builtin_wrapper import dumps as builtin_dumps
-    from nicegui.json.orjson_wrapper import dumps as orjson_dumps
+    from sleekpy.json import register_type
+    from sleekpy.json.builtin_wrapper import dumps as builtin_dumps
+    from sleekpy.json.orjson_wrapper import dumps as orjson_dumps
 
     class MyClass:
         def __init__(self, i):

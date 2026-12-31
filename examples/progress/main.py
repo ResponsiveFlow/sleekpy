@@ -2,7 +2,7 @@
 import time
 from multiprocessing import Manager, Queue
 
-from nicegui import run, ui
+from sleekpy import run, ui
 
 
 def heavy_computation(q: Queue) -> str:

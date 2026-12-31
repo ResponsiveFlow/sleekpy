@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from openai import AsyncOpenAI
 
-from nicegui import ui
+from sleekpy import ui
 
 client = AsyncOpenAI(api_key='provide your OpenAI API key here')
 

@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from nicegui import ui
-from nicegui.elements.scene import Object3D
-from nicegui.testing import Screen, User
+from sleekpy import ui
+from sleekpy.elements.scene import Object3D
+from sleekpy.testing import Screen, User
 
 
 class Tracer(Object3D, component='test_scene_custom_types.js'):

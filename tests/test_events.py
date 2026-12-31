@@ -8,8 +8,8 @@ from selenium.webdriver.common.actions.mouse_button import MouseButton
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 
-from nicegui import events, ui
-from nicegui.testing import Screen
+from sleekpy import events, ui
+from sleekpy.testing import Screen
 
 
 def click_sync_no_args():

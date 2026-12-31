@@ -11,9 +11,9 @@ import pytest
 from fastapi import Request
 from fastapi.responses import StreamingResponse
 
-from nicegui import __version__, app, helpers, ui
-from nicegui.app.range_response import get_range_response
-from nicegui.testing import Screen
+from sleekpy import __version__, app, helpers, ui
+from sleekpy.app.range_response import get_range_response
+from sleekpy.testing import Screen
 
 from .test_helpers import TEST_DIR
 

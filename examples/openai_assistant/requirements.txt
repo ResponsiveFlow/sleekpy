@@ -1,2 +1,2 @@
-nicegui>=3.0
+sleekpy
 openai>=2.3.0

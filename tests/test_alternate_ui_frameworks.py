@@ -1,7 +1,7 @@
 from fastapi import Response
 
-from nicegui import app, ui
-from nicegui.testing import Screen
+from sleekpy import app, ui
+from sleekpy.testing import Screen
 
 
 def test_quasar(screen: Screen):

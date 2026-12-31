@@ -1,2 +1,2 @@
-nicegui>=3.0
+sleekpy
 reaktiv>=0.21.1

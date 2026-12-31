@@ -2,7 +2,7 @@
 import uvicorn
 from fastapi import FastAPI
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 # This example deliberately creates a separate FastAPI app and runs NiceGUI on top of it using `ui.run_with`.
 # Please note that the `app` object from NiceGUI is also a FastAPI app.

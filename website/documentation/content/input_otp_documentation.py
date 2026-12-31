@@ -1,4 +1,4 @@
-from nicegui import events, ui
+from sleekpy import events, ui
 
 from . import doc
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-from nicegui import events, ui
+from sleekpy import events, ui
 
 
 class Lightbox:

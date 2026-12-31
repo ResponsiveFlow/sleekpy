@@ -4,7 +4,7 @@ import datetime
 
 from async_realtime_environment import AsyncRealtimeEnvironment
 
-from nicegui import Event, ui
+from sleekpy import Event, ui
 
 start_time = datetime.datetime.now()
 

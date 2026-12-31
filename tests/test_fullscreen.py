@@ -2,8 +2,8 @@ from unittest.mock import patch
 
 import pytest
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 @pytest.mark.parametrize('require_escape_hold', [True, False])

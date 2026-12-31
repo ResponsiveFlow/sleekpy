@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -168,7 +168,7 @@ def dynamic_resampling():
     import numpy as np
     import plotly.graph_objects as go
 
-    from nicegui import events
+    from sleekpy import events
 
     N_BUCKETS = 500
     x = np.arange(100_000)

@@ -1,8 +1,8 @@
 import pytest
 from selenium.webdriver.common.by import By
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 @pytest.mark.parametrize('dark', [False, True])

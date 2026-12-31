@@ -2,8 +2,8 @@ import asyncio
 
 import pytest
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 def test_add_head_html(screen: Screen) -> None:

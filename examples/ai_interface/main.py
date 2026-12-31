@@ -4,7 +4,7 @@ import os
 
 import replicate  # very nice API to run AI models; see https://replicate.com/
 
-from nicegui import events, run, ui
+from sleekpy import events, run, ui
 
 os.environ['REPLICATE_API_TOKEN'] = '...'  # TODO: set your Replicate API token here
 

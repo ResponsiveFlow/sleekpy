@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from nicegui.helpers import remove_indentation
-from nicegui.vbuild import VBuild
+from sleekpy.helpers import remove_indentation
+from sleekpy.vbuild import VBuild
 
 
 def check(text: str, *, html: str, css: str, js: str) -> None:

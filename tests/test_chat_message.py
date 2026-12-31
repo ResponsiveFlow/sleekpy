@@ -2,8 +2,8 @@ import pytest
 from html_sanitizer import Sanitizer
 from selenium.webdriver.common.by import By
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 def test_text_vs_html(screen: Screen):

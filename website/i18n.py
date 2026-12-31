@@ -3,9 +3,9 @@ import json
 from pathlib import Path
 from typing import NamedTuple
 
-from nicegui import app
-from nicegui.helpers import remove_indentation
-from nicegui.language import Language as LanguageCode
+from sleekpy import app
+from sleekpy.helpers import remove_indentation
+from sleekpy.language import Language as LanguageCode
 
 TRANSLATIONS_PATH = Path(__file__).parent / 'translations'
 

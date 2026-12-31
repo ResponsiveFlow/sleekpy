@@ -2,7 +2,7 @@
 from counter import Counter
 from on_off import OnOff
 
-from nicegui import ui
+from sleekpy import ui
 
 with ui.row(align_items='center'):
     counter = Counter('Count', on_change=lambda e: ui.notify(f'The value changed to {e.args}.'))

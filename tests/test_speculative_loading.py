@@ -5,8 +5,8 @@ import json
 
 import pytest
 
-from nicegui import Client, app, ui
-from nicegui.testing import Screen
+from sleekpy import Client, app, ui
+from sleekpy.testing import Screen
 
 
 def test_prerender_with_run_javascript(screen: Screen, event_log: EventLog) -> None:

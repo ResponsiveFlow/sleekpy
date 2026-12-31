@@ -1,6 +1,6 @@
 import os
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 
 @ui.page('/')

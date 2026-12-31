@@ -5,7 +5,7 @@ from collections.abc import Callable, Generator
 from multiprocessing import Manager
 from queue import Empty, Queue
 
-from nicegui import app, background_tasks, run, ui
+from sleekpy import app, background_tasks, run, ui
 
 
 class Worker:

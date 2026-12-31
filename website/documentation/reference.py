@@ -2,8 +2,8 @@ import inspect
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from nicegui import binding, ui
-from nicegui.helpers import remove_indentation
+from sleekpy import binding, ui
+from sleekpy.helpers import remove_indentation
 
 from .. import design as d
 from ..design import create_anchor_name, subheading
@@ -31,7 +31,7 @@ def generate_class_doc(class_obj: type, part_title: str) -> None:
                 lines[-1] += '\n' + line
         custom_restructured_text('\n'.join(lines)).classes('rst-param-tables')
 
-    mro = [base for base in class_obj.__mro__ if base.__module__.startswith('nicegui.')]
+    mro = [base for base in class_obj.__mro__ if base.__module__.startswith('sleekpy.')]
     ancestors = mro[1:]
     attributes = sorted([
         Attribute(name=name, obj=getattr(base, name, None), base=base)

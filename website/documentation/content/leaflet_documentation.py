@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -57,7 +57,7 @@ def map_style() -> None:
     while the "click" event refers to the click event of the container div.
 ''')
 def markers() -> None:
-    from nicegui import events
+    from sleekpy import events
 
     m = ui.leaflet(center=(51.505, -0.09))
 
@@ -140,7 +140,7 @@ def disable_pan_zoom() -> None:
     By setting "edit" and "remove" to `True` (the default), you can enable editing and deleting drawn shapes.
 ''')
 def draw_on_map() -> None:
-    from nicegui import events
+    from sleekpy import events
 
     def handle_draw(e: events.GenericEventArguments):
         layer_type = e.args['layerType']
@@ -173,7 +173,7 @@ def draw_on_map() -> None:
     To hide the default rendering of drawn items, set `hide_drawn_items` to `True`.
 ''')
 def draw_custom_options():
-    from nicegui import events
+    from sleekpy import events
 
     def handle_draw(e: events.GenericEventArguments):
         options = {'color': 'red', 'weight': 1}

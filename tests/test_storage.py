@@ -12,13 +12,13 @@ from collections.abc import Callable
 import httpx2
 import pytest
 
-from nicegui import Client, app, background_tasks, context, core, ui
-from nicegui.app import app as app_module
-from nicegui.app.app import prune_tab_storage, prune_user_storage
-from nicegui.nicegui import _on_handshake
-from nicegui.persistence.file_persistent_dict import FilePersistentDict
-from nicegui.storage import Storage
-from nicegui.testing import Screen, User
+from sleekpy import Client, app, background_tasks, context, core, ui
+from sleekpy.app import app as app_module
+from sleekpy.app.app import prune_tab_storage, prune_user_storage
+from sleekpy.nicegui import _on_handshake
+from sleekpy.persistence.file_persistent_dict import FilePersistentDict
+from sleekpy.storage import Storage
+from sleekpy.testing import Screen, User
 
 
 def test_browser_data_is_stored_in_the_browser(screen: Screen):

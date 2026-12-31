@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-from nicegui import helpers, ui
+from sleekpy import helpers, ui
 
 from .. import design as d
 from ..design import override_markdown, phosphor_icon

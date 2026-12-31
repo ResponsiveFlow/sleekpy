@@ -2,7 +2,7 @@
 import models
 from tortoise.contrib.fastapi import register_tortoise
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 register_tortoise(app, db_url='sqlite://db.sqlite3', modules={'models': ['models']}, generate_schemas=True)
 

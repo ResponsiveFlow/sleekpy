@@ -13,9 +13,9 @@ It's designed to be simple, powerful, and fun to use.
 
 ### Project Structure
 
-- `nicegui/` - Core library code (public API)
-- `nicegui/elements/` - Built-in UI elements
-- `nicegui/functions/` - Utility functions
+- `sleekpy/` - Core library code (public API)
+- `sleekpy/elements/` - Built-in UI elements
+- `sleekpy/functions/` - Utility functions
 - `examples/` - Standalone example applications
 - `website/` - Documentation site (nicegui.io)
 - `tests/` - Test suite
@@ -241,9 +241,9 @@ Run these from the project root:
    > [!TIP]
    > If pre-commit fails with `RuntimeError: failed to find interpreter for Builtin discover of python_spec='python3.11'`, install Python 3.11 and make sure it's available in your `PATH`.
 
-   CI additionally runs `uv run mypy ./nicegui ./_nicegui_worker.py ./tests` and `uv run pylint ./nicegui ./_nicegui_worker.py` on Python 3.11.
+   CI additionally runs `uv run mypy ./sleekpy ./_sleekpy_worker.py ./tests` and `uv run pylint ./sleekpy ./_sleekpy_worker.py` on Python 3.11.
    mypy checks against the Python version it runs on,
-   so run `uv run --isolated --python 3.11 mypy ./nicegui ./_nicegui_worker.py ./tests` to reproduce the CI result locally without touching your `.venv`.
+   so run `uv run --isolated --python 3.11 mypy ./sleekpy ./_sleekpy_worker.py ./tests` to reproduce the CI result locally without touching your `.venv`.
 
 2. **Run tests** with pytest:
 
@@ -340,21 +340,21 @@ and NiceGUI does not use it directly, remove the entry.
 ### Updating node dependencies
 
 We use `package.json` files to pin the versions of node dependencies.
-There is one in the root directory for core dependencies and additional ones in `nicegui/elements/.../` directories for individual UI elements.
+There is one in the root directory for core dependencies and additional ones in `sleekpy/elements/.../` directories for individual UI elements.
 They are usually updated during major releases.
 
 To update or add a dependency:
 
 1. Use `npm` or other tools to modify the `package.json` file.
 2. Run `npm install` to install the new dependencies. Any conflicts will be caught at this point.
-3. Run `npm run build` to copy the dependencies into the `nicegui/static/` directory or to bundle them in the `nicegui/elements/.../` directories.
+3. Run `npm run build` to copy the dependencies into the `sleekpy/static/` directory or to bundle them in the `sleekpy/elements/.../` directories.
 
 ### Updating other resources
 
 The following scripts update various resources:
 
 - `deploy.py` — deploys nicegui.io to Fly.io
-- `extract_core_libraries.py` — extracts core JS/CSS libraries from `node_modules` into `nicegui/static/`
+- `extract_core_libraries.py` — extracts core JS/CSS libraries from `node_modules` into `sleekpy/static/`
 - `fetch_google_fonts.py` — fetches the Google Fonts
 - `fetch_languages.py` — updates the list of supported languages in `language.py`
 - `fetch_milestone.py` — prepares the release notes for a given milestone

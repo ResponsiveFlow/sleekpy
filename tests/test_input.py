@@ -6,9 +6,9 @@ import pytest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 
-from nicegui import ui
-from nicegui.elements.mixins.value_element import ValueElement
-from nicegui.testing import Screen, User
+from sleekpy import ui
+from sleekpy.elements.mixins.value_element import ValueElement
+from sleekpy.testing import Screen, User
 
 
 def test_input(screen: Screen):

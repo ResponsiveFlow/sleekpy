@@ -5,7 +5,7 @@ from pathlib import Path
 from pygments.formatters import HtmlFormatter
 from pygments.styles.solarized import DARK_COLORS, LIGHT_COLORS, SolarizedDarkStyle, SolarizedLightStyle, make_style
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 from . import design as d
 from . import i18n

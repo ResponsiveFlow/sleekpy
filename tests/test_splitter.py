@@ -1,7 +1,7 @@
 import pytest
 
-from nicegui import ui
-from nicegui.testing import Screen, User
+from sleekpy import ui
+from sleekpy.testing import Screen, User
 
 
 def test_splitter(screen: Screen):

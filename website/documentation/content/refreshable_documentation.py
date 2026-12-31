@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -97,7 +97,7 @@ def reactive_state():
 def awaitable_refresh():
     import asyncio
     from uuid import uuid4
-    from nicegui import events
+    from sleekpy import events
 
     @ui.refreshable
     async def compute():

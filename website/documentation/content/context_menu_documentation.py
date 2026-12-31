@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -33,7 +33,7 @@ def destructive_items() -> None:
     This demo shows how to clear the context menu and add new items to it.
 ''')
 def update_context_menu() -> None:
-    from nicegui import events
+    from sleekpy import events
 
     def update_menu(e: events.MouseEventArguments) -> None:
         with context_menu.clear():

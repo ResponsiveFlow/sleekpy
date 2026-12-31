@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from custom_sub_pages import custom_sub_pages, protected
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 
 @ui.page('/')

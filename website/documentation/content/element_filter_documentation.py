@@ -1,11 +1,11 @@
-from nicegui import ElementFilter, ui
+from sleekpy import ElementFilter, ui
 
 from . import doc
 
 
 @doc.demo(ElementFilter)
 def main_demo() -> None:
-    from nicegui import ElementFilter
+    from sleekpy import ElementFilter
 
     with ui.card():
         ui.button('button A')
@@ -23,8 +23,8 @@ def main_demo() -> None:
     If we filter by such a mixin, the ElementFilter itself will provide a typed iterable.
 ''')
 def text_element() -> None:
-    from nicegui import ElementFilter
-    from nicegui.elements.mixins.text_element import TextElement
+    from sleekpy import ElementFilter
+    from sleekpy.elements.mixins.text_element import TextElement
 
     with ui.card():
         ui.button('button')
@@ -42,7 +42,7 @@ def text_element() -> None:
     Markers are a simple way to tag elements with a string which can be queried by an `ElementFilter`.
 ''')
 def marker_demo() -> None:
-    from nicegui import ElementFilter
+    from sleekpy import ElementFilter
 
     with ui.card().mark('red'):
         ui.label('label A')
@@ -65,7 +65,7 @@ def marker_demo() -> None:
     You can use the `app.clients` iterator to apply the element filter to all clients of a specific page.
 ''')
 def multicasting():
-    from nicegui import app
+    from sleekpy import app
     import time
 
     @ui.page('/log')

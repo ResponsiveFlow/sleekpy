@@ -1,8 +1,8 @@
 import pytest
 from selenium.webdriver.common.by import By
 
-from nicegui import events, ui
-from nicegui.testing import Screen
+from sleekpy import events, ui
+from sleekpy.testing import Screen
 
 
 def test_mermaid(screen: Screen):

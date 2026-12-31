@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 
-from nicegui import app, events, ui
+from sleekpy import app, events, ui
 
 ui.query('.nicegui-content').classes('p-0')  # remove padding from the main content
 

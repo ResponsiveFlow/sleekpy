@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from nicegui import ui
+from sleekpy import ui
 
 from .. import design as d
 from ..design import phosphor_icon, themed_image

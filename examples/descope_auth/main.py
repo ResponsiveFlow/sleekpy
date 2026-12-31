@@ -3,7 +3,7 @@ import json
 
 import user
 
-from nicegui import ui
+from sleekpy import ui
 
 
 @user.login_page

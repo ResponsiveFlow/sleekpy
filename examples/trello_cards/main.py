@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import draganddrop as dnd
 
-from nicegui import ui
+from sleekpy import ui
 
 
 @dataclass

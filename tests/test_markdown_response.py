@@ -2,8 +2,8 @@ from collections.abc import Callable
 
 import pytest
 
-from nicegui import core, ui
-from nicegui.testing import User
+from sleekpy import core, ui
+from sleekpy.testing import User
 
 
 async def test_html_response(user: User):
@@ -293,4 +293,4 @@ async def _assert_markdown(user: User, build: Callable, expected: str) -> None:
     assert response.headers.get('X-NiceGUI-Content') == 'page'
     assert response.status_code == 200
     assert 'text/markdown' in response.headers['content-type']
-    assert response.text.strip() == f'# NiceGUI\n\n{expected}'.strip()
+    assert response.text.strip() == f'# SleekPy\n\n{expected}'.strip()

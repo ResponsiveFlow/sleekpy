@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from ..search import index_sizes
 from ..windows import bash_window, code_window, python_window
@@ -13,7 +13,7 @@ doc.title('Configuration & Deployment')
     Instead, you can access them in a page function or register a callback with `app.urls.on_change`.
 ''')
 def urls_demo():
-    from nicegui import app
+    from sleekpy import app
 
     # @ui.page('/')
     # def index():
@@ -67,7 +67,7 @@ doc.intro(run_documentation)
     or use [Redis storage](/documentation/storage#redis_storage) to share data consistently across instances.
 ''', tab=lambda: ui.label('NiceGUI'))
 def native_mode_demo():
-    from nicegui import app
+    from sleekpy import app
 
     app.native.window_args['resizable'] = False
     app.native.start_args['debug'] = True
@@ -89,7 +89,7 @@ def native_mode_demo():
     and "drop" provides `files` with a list of filesystem paths.
 ''', tab=lambda: ui.label('NiceGUI'))
 def native_events_demo():
-    from nicegui import app
+    from sleekpy import app
 
     ui.label('Try this demo in native mode to see the events in action!')
 
@@ -107,7 +107,7 @@ doc.text('', '''
     [main guard](https://docs.python.org/3/library/__main__.html#idiomatic-usage) are ignored by the native app.
     The following examples show the difference between a working and a non-working configuration.
 
-    For packaged apps (nicegui-pack, PyInstaller, etc.), also see the "Packaging with Native Mode" section below
+    For packaged apps (sleekpy-pack, PyInstaller, etc.), also see the "Packaging with Native Mode" section below
     regarding the correct placement of `freeze_support()`.
 ''')
 
@@ -116,7 +116,7 @@ doc.text('', '''
 def native_main_guard():
     with ui.grid().classes('w-full grid-cols-[1fr_1fr] max-xl:grid-cols-1 gap-4 items-stretch'):
         python_window('''
-            from nicegui import app, ui
+            from sleekpy import app, ui
 
             app.native.window_args['resizable'] = False  # works
 
@@ -124,7 +124,7 @@ def native_main_guard():
                 ui.run(native=True, reload=False)
         ''', title='good_example.py')
         python_window('''
-            from nicegui import app, ui
+            from sleekpy import app, ui
 
             if __name__ == '__main__':
                 app.native.window_args['resizable'] = False  # ignored
@@ -156,7 +156,7 @@ doc.text('', '''
     - `NICEGUI_REDIS_KEY_PREFIX` (default: "nicegui:"): The prefix for Redis keys.
 ''')
 def env_var_demo():
-    from nicegui.elements import markdown
+    from sleekpy.elements import markdown
 
     ui.label(f'Markdown content cache size is {markdown.prepare_content.cache_info().maxsize}')
 
@@ -176,7 +176,7 @@ def env_var_demo():
 ''')
 def custom_json_demo():
     from pydantic import BaseModel
-    from nicegui import json
+    from sleekpy import json
 
     class Person(BaseModel):
         name: str
@@ -203,7 +203,7 @@ def custom_json_demo():
 def background_tasks_demo():
     # import aiofiles
     import asyncio
-    from nicegui import background_tasks
+    from sleekpy import background_tasks
 
     results = {'answer': '?'}
 
@@ -295,7 +295,7 @@ doc.text('', '''
 @doc.ui
 def uvicorn_ssl():
     python_window('''
-        from nicegui import ui
+        from sleekpy import ui
 
         ui.run(
             port=443,
@@ -317,7 +317,7 @@ doc.text('', '''
 ''')
 
 doc.text('Package for Installation', '''
-    NiceGUI apps can also be bundled into an executable with `nicegui-pack` which is based on [PyInstaller](https://www.pyinstaller.org/).
+    NiceGUI apps can also be bundled into an executable with `sleekpy-pack` which is based on [PyInstaller](https://www.pyinstaller.org/).
     This allows you to distribute your app as a single file that can be executed on any computer.
 
     Just make sure
@@ -325,7 +325,7 @@ doc.text('Package for Installation', '''
     - to call `ui.run` with `reload=False` in your main script to disable the auto-reload feature, and
     - to pass a `root` page function to `ui.run` or define at least one decorated `@page` function.
 
-    Running the `nicegui-pack` command below will create an executable `myapp` in the `dist` folder:
+    Running the `sleekpy-pack` command below will create an executable `myapp` in the `dist` folder:
 ''')
 
 
@@ -333,7 +333,7 @@ doc.text('Package for Installation', '''
 def pyinstaller():
     with ui.grid().classes('w-full grid-cols-[1fr_1fr] max-xl:grid-cols-1 gap-4 items-stretch'):
         python_window('''
-            from nicegui import native, ui
+            from sleekpy import native, ui
 
             def root():
                 ui.label('Hello from PyInstaller')
@@ -341,7 +341,7 @@ def pyinstaller():
             ui.run(root, reload=False, port=native.find_open_port(host='0.0.0.0'))
         ''')
         bash_window('''
-            nicegui-pack --onefile --name "myapp" main.py
+            sleekpy-pack --onefile --name "myapp" main.py
         ''')
 
 
@@ -353,35 +353,35 @@ doc.text('', '''
     The `native` parameter can be `True` or `False` depending on whether you want a native window or to launch a
     page in the user's browser - either will work in the PyInstaller generated app.
 
-    - Specifying `--windowed` to `nicegui-pack` will prevent a terminal console from appearing.
+    - Specifying `--windowed` to `sleekpy-pack` will prevent a terminal console from appearing.
     However you should only use this option if you have also specified `native=True` in your `ui.run` command.
     Without a terminal console the user won't be able to exit the app by pressing Ctrl-C.
     With the `native=True` option, the app will automatically close when the window is closed, as expected.
 
-    - Specifying `--windowed` to `nicegui-pack` will create an `.app` file on Mac which may be more convenient to distribute.
+    - Specifying `--windowed` to `sleekpy-pack` will create an `.app` file on Mac which may be more convenient to distribute.
     When you double-click the app to run it, it will not show any console output.
     You can also run the app from the command line with `./myapp.app/Contents/MacOS/myapp` to see the console output.
 
-    - Specifying `--onefile` to `nicegui-pack` will create a single executable file.
+    - Specifying `--onefile` to `sleekpy-pack` will create a single executable file.
     Whilst convenient for distribution, it will be slower to start up.
     This is not NiceGUI's fault but just the way PyInstaller zips things into a single file, then unzips everything
     into a temporary directory before running.
-    You can mitigate this by removing `--onefile` from the `nicegui-pack` command,
+    You can mitigate this by removing `--onefile` from the `sleekpy-pack` command,
     and zip up the generated `dist` directory yourself, distribute it,
     and your end users can unzip once and be good to go,
     without the constant expansion of files due to the `--onefile` flag.
 
-    - Specifying `--onedir` to `nicegui-pack` will create an executable with all supporting files in a directory.
+    - Specifying `--onedir` to `sleekpy-pack` will create an executable with all supporting files in a directory.
     This starts faster than "--onefile" because it skips the unpacking step.
     For distribution, package the directory into an archive file (e.g., .zip or .7z).
 
-    - Specifying `--clean` to `nicegui-pack` will clean the PyInstaller cache (in `./build` folder) and remove temporary files before building.
+    - Specifying `--clean` to `sleekpy-pack` will clean the PyInstaller cache (in `./build` folder) and remove temporary files before building.
 
-    - Specifying `--noconfirm` to `nicegui-pack` will replace the output directory (`./dist/SPECNAME`) without asking for confirmation.
+    - Specifying `--noconfirm` to `sleekpy-pack` will replace the output directory (`./dist/SPECNAME`) without asking for confirmation.
 
     - Summary of user experience for different options:
 
-        | `nicegui-pack`           | `ui.run(...)`  | Explanation |
+        | `sleekpy-pack`           | `ui.run(...)`  | Explanation |
         | :---                     | :---           | :---        |
         | `onefile`                | `native=False` | Single executable generated in `dist/`, runs in browser |
         | `onefile`                | `native=True`  | Single executable generated in `dist/`, runs in popup window |
@@ -391,7 +391,7 @@ doc.text('', '''
 
     - If you are using a Python virtual environment, ensure you `pip install pyinstaller` within your virtual environment
     so that the correct PyInstaller is used, or you may get broken apps due to the wrong version of PyInstaller being picked up.
-    That is why the `nicegui-pack` invokes PyInstaller using `python -m PyInstaller` rather than just `pyinstaller`.
+    That is why the `sleekpy-pack` invokes PyInstaller using `python -m PyInstaller` rather than just `pyinstaller`.
 ''')
 
 
@@ -400,7 +400,7 @@ def install_pyinstaller():
     bash_window('''
         python -m venv venv
         source venv/bin/activate
-        pip install nicegui
+        pip install sleekpy
         pip install pyinstaller
     ''').classes('w-full')
 
@@ -422,8 +422,8 @@ doc.text('Packaging with Nuitka', '''
     Two flags are required because NiceGUI uses [PEP 562](https://peps.python.org/pep-0562/) lazy imports
     that Nuitka's static analyzer cannot follow on its own:
 
-    - `--include-package=nicegui` bundles every submodule reachable through `from nicegui import ui`.
-    - `--include-package-data=nicegui` bundles data files (templates, libraries, ESM bundles for elements).
+    - `--include-package=sleekpy` bundles every submodule reachable through `from sleekpy import ui`.
+    - `--include-package-data=sleekpy` bundles data files (templates, libraries, ESM bundles for elements).
 
     The same `ui.run` rules as for PyInstaller apply:
     call it with `reload=False` and provide a `root` page or at least one `@page` function.
@@ -434,7 +434,7 @@ doc.text('Packaging with Nuitka', '''
 def nuitka():
     with ui.grid().classes('w-full grid-cols-[1fr_1fr] max-xl:grid-cols-1 gap-4 items-stretch'):
         python_window('''
-            from nicegui import native, ui
+            from sleekpy import native, ui
 
             def root():
                 ui.label('Hello from Nuitka')
@@ -444,8 +444,8 @@ def nuitka():
         bash_window('''
             python -m nuitka \\
                 --onefile \\
-                --include-package=nicegui \\
-                --include-package-data=nicegui \\
+                --include-package=sleekpy \\
+                --include-package-data=sleekpy \\
                 main.py
         ''')
 
@@ -473,7 +473,7 @@ doc.text('', '''
 doc.text('', '''
     **Packaging with Native Mode**
 
-    When packaging your app (using nicegui-pack, PyInstaller, py2exe, etc.),
+    When packaging your app (using sleekpy-pack, PyInstaller, py2exe, etc.),
     you need to call `freeze_support()` to prevent new processes from being spawned in an endless loop.
     It should be called as the first statement inside the main guard.
 
@@ -482,7 +482,7 @@ doc.text('', '''
 
     ```python
     from multiprocessing import freeze_support
-    from nicegui import app, ui
+    from sleekpy import app, ui
 
     app.native.window_args['transparent'] = True  # outside main guard
 

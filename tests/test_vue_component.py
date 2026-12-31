@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from nicegui import ui
-from nicegui.testing.screen import Screen
+from sleekpy import ui
+from sleekpy.testing.screen import Screen
 
 
 def test_vue_element(screen: Screen, tmp_path: Path):

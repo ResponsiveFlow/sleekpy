@@ -1,7 +1,7 @@
 import pytest
 
-from nicegui import ui
-from nicegui.testing import User
+from sleekpy import ui
+from sleekpy.testing import User
 
 
 async def test_forwarded_prefix_injection_is_neutralized(user: User):

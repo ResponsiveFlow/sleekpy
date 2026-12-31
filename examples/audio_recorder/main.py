@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from audio_recorder import AudioRecorder
 
-from nicegui import ui
+from sleekpy import ui
 
 with ui.row().classes('w-full justify-center'):
     audio_recorder = AudioRecorder(on_audio_ready=lambda data: ui.notify(f'Recorded {len(data)} bytes'))

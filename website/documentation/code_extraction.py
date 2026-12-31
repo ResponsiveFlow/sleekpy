@@ -26,7 +26,7 @@ def get_full_code(f: Callable) -> str:
     indentation = len(non_empty_lines[0]) - len(non_empty_lines[0].lstrip())
     code = [line[indentation:] for line in code]
     has_root_function = any(line.strip().startswith(('def root(', 'async def root(')) for line in code)
-    code = ['from nicegui import ui'] + [_uncomment(line) for line in code]
+    code = ['from sleekpy import ui'] + [_uncomment(line) for line in code]
     code = ['' if line == '#' else line for line in code]
 
     if has_root_function:

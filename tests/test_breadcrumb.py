@@ -1,8 +1,8 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 
-from nicegui import ui
-from nicegui.testing import Screen
+from sleekpy import ui
+from sleekpy.testing import Screen
 
 
 def test_links_and_current_page(screen: Screen):
@@ -18,7 +18,8 @@ def test_links_and_current_page(screen: Screen):
             ui.breadcrumb_item('Breadcrumb')
 
     screen.open('/')
-    assert screen.find('Home').find_element(By.XPATH, './..').get_attribute('href') == f'http://localhost:{Screen.PORT}/'
+    assert screen.find('Home').find_element(
+        By.XPATH, './..').get_attribute('href') == f'http://localhost:{Screen.PORT}/'
     current = screen.selenium.find_element(By.CSS_SELECTOR, '[aria-current="page"]')
     assert current.text == 'Breadcrumb'
     assert current.get_attribute('aria-disabled') == 'true'

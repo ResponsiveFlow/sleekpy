@@ -5,7 +5,7 @@ import platform
 import shlex
 import sys
 
-from nicegui import ui
+from sleekpy import ui
 
 
 async def run_command(command: str) -> None:

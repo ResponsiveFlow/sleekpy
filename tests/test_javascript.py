@@ -3,8 +3,8 @@ import re
 
 import pytest
 
-from nicegui import Client, ui
-from nicegui.testing import Screen, User
+from sleekpy import Client, ui
+from sleekpy.testing import Screen, User
 
 
 def test_run_javascript_on_button_press(screen: Screen):
@@ -13,7 +13,7 @@ def test_run_javascript_on_button_press(screen: Screen):
         ui.button('change title', on_click=lambda: ui.run_javascript('document.title = "A New Title"'))
 
     screen.open('/')
-    assert screen.selenium.title == 'NiceGUI'
+    assert screen.selenium.title == 'SleekPy'
     screen.click('change title')
     screen.wait_for_js('document.title', 'A New Title')
 

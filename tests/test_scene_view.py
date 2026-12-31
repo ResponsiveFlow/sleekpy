@@ -1,8 +1,8 @@
 import numpy as np
 
-from nicegui import app, ui
-from nicegui.elements.scene.scene_object3d import Object3D
-from nicegui.testing import Screen
+from sleekpy import app, ui
+from sleekpy.elements.scene.scene_object3d import Object3D
+from sleekpy.testing import Screen
 
 from .test_helpers import TEST_DIR
 

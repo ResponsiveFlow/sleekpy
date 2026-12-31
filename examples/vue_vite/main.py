@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from vue_vite.counters import CounterComposition, CounterOptions
 
-from nicegui import ui
+from sleekpy import ui
 
 with ui.row(align_items='center'):
     counter = CounterOptions('Options', on_change=lambda e: ui.notify(f'Options value changed to {e.args}'))

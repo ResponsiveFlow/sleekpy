@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-from nicegui import ui
+from sleekpy import ui
 
 from .code_extraction import get_full_code
 from .windows import browser_window, python_window

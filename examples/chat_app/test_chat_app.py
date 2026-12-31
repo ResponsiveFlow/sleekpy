@@ -1,7 +1,7 @@
 from collections.abc import Callable
 
-from nicegui import ui
-from nicegui.testing import User
+from sleekpy import ui
+from sleekpy.testing import User
 
 
 async def test_basic_startup_appearance(user: User) -> None:

@@ -2,7 +2,7 @@ from contextlib import contextmanager
 
 from menu import menu
 
-from nicegui import ui
+from sleekpy import ui
 
 
 @contextmanager

@@ -10,9 +10,9 @@ import pytest
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartParser
 
-from nicegui import events, ui
-from nicegui.elements.upload_files import _sanitize_filename, create_file_upload
-from nicegui.testing import Screen, User
+from sleekpy import events, ui
+from sleekpy.elements.upload_files import _sanitize_filename, create_file_upload
+from sleekpy.testing import Screen, User
 
 test_path1 = Path('tests/test_upload.py').resolve()
 test_path2 = Path('tests/test_scene.py').resolve()

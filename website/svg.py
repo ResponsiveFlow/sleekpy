@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from nicegui import ui
+from sleekpy import ui
 
 PATH = Path(__file__).parent / 'static'
 HAPPY_FACE_SVG = (PATH / 'happy_face.svg').read_text(encoding='utf-8')

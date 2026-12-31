@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import itertools
 
-from nicegui import ui
+from sleekpy import ui
 
 
 @ui.page('/')

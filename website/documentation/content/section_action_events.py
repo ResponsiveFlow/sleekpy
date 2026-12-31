@@ -1,4 +1,4 @@
-from nicegui import app, ui
+from sleekpy import app, ui
 
 from ..windows import python_window
 from . import (
@@ -75,7 +75,7 @@ doc.intro(generic_events_documentation)
 def cpu_bound_demo():
     import time
 
-    from nicegui import run
+    from sleekpy import run
 
     def compute_sum(a: float, b: float) -> float:
         time.sleep(1)  # simulate a long-running computation
@@ -107,7 +107,7 @@ doc.text('Keeping NiceGUI out of worker processes', '''
     Code under the guard does not run in the workers,
     so anything the function relies on, like a logging configuration, belongs above the guard.
     The guard makes no difference with the "fork" start method, which does not re-import the main module,
-    or in packaged apps (nicegui-pack, PyInstaller), where the main module runs before the process gets its name.
+    or in packaged apps (sleekpy-pack, PyInstaller), where the main module runs before the process gets its name.
 
     *Added in version 4.2.0*
 ''')
@@ -122,7 +122,7 @@ def cpu_bound_worker_guard():
             return sum(i * i for i in range(n))
 
         if not multiprocessing.current_process().name.startswith('NiceGUIWorker'):
-            from nicegui import run, ui
+            from sleekpy import run, ui
 
             @ui.page('/')
             def index():
@@ -142,7 +142,7 @@ def cpu_bound_worker_guard():
 def io_bound_demo():
     import httpx2
 
-    from nicegui import run
+    from sleekpy import run
 
     async def handle_click():
         URL = 'https://httpbin.org/delay/1'
@@ -191,9 +191,9 @@ doc.text('Error handling', '''
 
     - `app.on_startup`: called when NiceGUI is started or restarted
     - `app.on_shutdown`: called when NiceGUI is shut down or restarted
-    - `app.on_connect`: called for each client which connects (even when reconnecting, optional argument: `nicegui.Client`)
-    - `app.on_disconnect`: called for each client which disconnects (even when reconnecting, optional argument: `nicegui.Client`, *changed in version 3.0.0*)
-    - `app.on_delete`: called when a client is deleted (if it does not reconnect, optional argument: `nicegui.Client`, *added in version 3.0.0*)
+    - `app.on_connect`: called for each client which connects (even when reconnecting, optional argument: `sleekpy.Client`)
+    - `app.on_disconnect`: called for each client which disconnects (even when reconnecting, optional argument: `sleekpy.Client`, *changed in version 3.0.0*)
+    - `app.on_delete`: called when a client is deleted (if it does not reconnect, optional argument: `sleekpy.Client`, *added in version 3.0.0*)
     - `app.on_exception`: called when an exception occurs (optional argument: exception)
 
     When NiceGUI is shut down or restarted, all tasks still in execution will be automatically canceled.
@@ -201,7 +201,7 @@ doc.text('Error handling', '''
 def lifecycle_demo():
     from datetime import datetime
 
-    from nicegui import app
+    from sleekpy import app
 
     # dt = datetime.now()
 
@@ -233,7 +233,7 @@ def lifecycle_demo():
     *Added in version 2.20.0*
 ''')
 def error_page_demo():
-    from nicegui import app
+    from sleekpy import app
     import traceback
 
     @app.on_page_exception
@@ -329,7 +329,7 @@ def error_event_demo():
 
 @doc.demo(app.shutdown)
 def shutdown_demo():
-    from nicegui import app
+    from sleekpy import app
 
     # ui.button('shutdown', on_click=app.shutdown)
     #

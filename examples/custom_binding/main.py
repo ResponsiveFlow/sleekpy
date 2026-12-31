@@ -2,7 +2,7 @@
 import random
 from typing import Self, cast
 
-from nicegui import binding, ui
+from sleekpy import binding, ui
 
 
 class colorful_label(ui.label):

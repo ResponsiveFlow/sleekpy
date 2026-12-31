@@ -1,6 +1,6 @@
 import pytest
 
-from nicegui.testing import Screen, User
+from sleekpy.testing import Screen, User
 
 
 @pytest.mark.xfail(raises=FileNotFoundError, strict=True)

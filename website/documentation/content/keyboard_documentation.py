@@ -1,11 +1,11 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
 
 @doc.demo(ui.keyboard)
 def main_demo() -> None:
-    from nicegui import events
+    from sleekpy import events
 
     def handle_key(e: events.KeyEventArguments):
         if e.key == 'f' and not e.action.repeat:

@@ -6,7 +6,7 @@ from pathlib import Path
 import httpx2
 
 AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36'
-FONTS_DIRECTORY = Path('nicegui/static/fonts')
+FONTS_DIRECTORY = Path('sleekpy/static/fonts')
 
 for file in FONTS_DIRECTORY.glob('*'):
     file.unlink()
@@ -40,4 +40,4 @@ css = css.replace("'", '"')
 # for each @font-face block, add font-display: block
 css = re.sub(r'@font-face\s*{\s*font-family:\s*"Material',
              r'@font-face {\n  font-display: block;\n  font-family: "Material', css)
-Path('nicegui/static/fonts.css').write_text(css, encoding='utf-8')
+Path('sleekpy/static/fonts.css').write_text(css, encoding='utf-8')

@@ -1,7 +1,7 @@
 import base64
 from collections.abc import Callable
 
-from nicegui import events, ui
+from sleekpy import events, ui
 
 
 class AudioRecorder(ui.element, component='audio_recorder.vue'):

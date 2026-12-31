@@ -78,7 +78,7 @@ For long reviews, findings can be grouped under severity sub-headings (`### Bloc
 
 ## Path-specific guidance
 
-- `nicegui/` (library): treat as **public API**. Defaults on new args; validate inputs; add or extend tests
+- `sleekpy/` (library): treat as **public API**. Defaults on new args; validate inputs; add or extend tests
 - `examples/`: keep minimal and runnable; no hidden dependencies; idiomatic NiceGUI
 - `website/` and docs: verify snippets still run; avoid drift between docs and code
 - `tests/`: prefer fast, deterministic tests; isolate network and time; fixtures over sleeps

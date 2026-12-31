@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import time
 
-from nicegui import ui
+from sleekpy import ui
 
 columns = [
     {'name': 'name', 'label': 'Name', 'field': 'name', 'required': True},

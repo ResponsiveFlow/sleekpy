@@ -1,6 +1,6 @@
 import json
 
-from nicegui import __version__, background_tasks, events, ui
+from sleekpy import __version__, background_tasks, events, ui
 
 from . import design as d
 from .design import phosphor_icon

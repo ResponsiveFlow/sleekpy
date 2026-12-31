@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -6,7 +6,7 @@ from . import doc
 @doc.demo(ui.code)
 def main_demo() -> None:
     ui.code('''
-        from nicegui import ui
+        from sleekpy import ui
 
         ui.label('Code inception!')
 

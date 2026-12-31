@@ -1,11 +1,11 @@
-from nicegui import app, ui
+from sleekpy import app, ui
 
 from . import doc
 
 
 @doc.demo(app.add_static_files)
 def main_demo() -> None:
-    from nicegui import app
+    from sleekpy import app
 
     app.add_static_files('/examples', 'examples')
     ui.label('Some NiceGUI Examples').classes('text-h5')

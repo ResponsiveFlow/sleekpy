@@ -2,7 +2,7 @@
 from datetime import datetime
 from uuid import uuid4
 
-from nicegui import ui
+from sleekpy import ui
 
 messages: list[tuple[str, str, str, str]] = []
 

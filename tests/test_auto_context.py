@@ -2,8 +2,8 @@ import asyncio
 
 from selenium.webdriver.common.by import By
 
-from nicegui import background_tasks, ui
-from nicegui.testing import Screen
+from sleekpy import background_tasks, ui
+from sleekpy.testing import Screen
 
 
 def test_adding_element_to_shared_index_page(screen: Screen):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import threading
 
-from nicegui import Event, app, ui
+from sleekpy import Event, app, ui
 
 
 class GUI:

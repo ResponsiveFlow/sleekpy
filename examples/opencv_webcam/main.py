@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 from fastapi import Response
 
-from nicegui import Client, app, core, run, ui
+from sleekpy import Client, app, core, run, ui
 
 # In case you don't have a webcam, this will provide a black placeholder image.
 black_1px = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAA1JREFUGFdjYGBg+A8AAQQBAHAgZQsAAAAASUVORK5CYII='

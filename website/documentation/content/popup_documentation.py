@@ -1,11 +1,11 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
 
 @doc.demo(ui.popup)
 def main_demo() -> None:
-    from nicegui import app
+    from sleekpy import app
 
     app.storage.client['name'] = 'NiceGUI User'
 

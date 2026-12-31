@@ -1,8 +1,8 @@
 import pytest
 
-from nicegui import ElementFilter, ui
-from nicegui.elements.mixins.text_element import TextElement
-from nicegui.testing import User
+from sleekpy import ElementFilter, ui
+from sleekpy.elements.mixins.text_element import TextElement
+from sleekpy.testing import User
 
 pytestmark = pytest.mark.usefixtures('user')
 

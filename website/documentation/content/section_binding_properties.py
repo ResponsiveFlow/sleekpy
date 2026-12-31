@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 from . import doc
 
@@ -100,7 +100,7 @@ def bind_variable():
     The note is also shared between all tabs of the same user.
 ''')
 def ui_state():
-    from nicegui import app
+    from sleekpy import app
 
     ui.textarea('This note is kept between visits').classes('w-full') \
         .bind_value(app.storage.user, 'note')
@@ -124,7 +124,7 @@ def ui_state():
     *Added in version 3.0.0*
 ''')
 def strict():
-    from nicegui import app, binding
+    from sleekpy import app, binding
 
     @binding.bindable_dataclass
     class Data:
@@ -173,7 +173,7 @@ def strict():
     which allows NiceGUI to detect write access and trigger the value propagation immediately.
 ''')
 def bindable_properties():
-    from nicegui import binding
+    from sleekpy import binding
 
     class Demo:
         number = binding.BindableProperty()
@@ -197,7 +197,7 @@ def bindable_properties():
     *Added in version 2.11.0*
 ''')
 def bindable_dataclass():
-    from nicegui import binding
+    from sleekpy import binding
 
     @binding.bindable_dataclass
     class Demo:
@@ -215,7 +215,7 @@ def bindable_dataclass():
     With `auto_upload=True`, the upload starts as soon as a file is selected.
 ''')
 def form_demo():
-    from nicegui import binding, events
+    from sleekpy import binding, events
 
     @binding.bindable_dataclass
     class FormData:

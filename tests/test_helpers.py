@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from nicegui import helpers, native
+from sleekpy import helpers, native
 
 TEST_DIR = Path(__file__).parent
 

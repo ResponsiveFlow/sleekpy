@@ -2,8 +2,8 @@ from typing import Literal
 
 import pytest
 
-from nicegui import app, ui
-from nicegui.testing import Screen
+from sleekpy import app, ui
+from sleekpy.testing import Screen
 
 
 @pytest.mark.parametrize('unocss', [None, 'mini', 'wind3', 'wind4'])

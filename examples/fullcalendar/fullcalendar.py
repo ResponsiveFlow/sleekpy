@@ -2,7 +2,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from nicegui import events, ui
+from sleekpy import events, ui
 
 
 class FullCalendar(ui.element, component='fullcalendar.js'):

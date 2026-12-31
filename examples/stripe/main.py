@@ -2,7 +2,7 @@
 import stripe
 from fastapi.responses import RedirectResponse
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 stripe.api_key = 'not-set'  # TODO: set your Stripe API key here
 

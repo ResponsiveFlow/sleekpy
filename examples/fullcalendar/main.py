@@ -3,7 +3,7 @@ from datetime import datetime
 
 from fullcalendar import FullCalendar as fullcalendar
 
-from nicegui import events, ui
+from sleekpy import events, ui
 
 options = {
     'initialView': 'dayGridMonth',

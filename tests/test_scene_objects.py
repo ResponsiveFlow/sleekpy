@@ -14,9 +14,9 @@ only object creation differs per type and is covered for all types.
 import math
 from typing import Any
 
-from nicegui import app, ui
-from nicegui.elements.scene import Object3D
-from nicegui.testing import Screen
+from sleekpy import app, ui
+from sleekpy.elements.scene import Object3D
+from sleekpy.testing import Screen
 
 RED_PIXEL_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
 TRANSPARENT_PIXEL_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='

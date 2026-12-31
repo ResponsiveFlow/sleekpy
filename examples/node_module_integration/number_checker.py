@@ -1,4 +1,4 @@
-from nicegui import ui
+from sleekpy import ui
 
 
 class NumberChecker(ui.element, component='number_checker.js', esm={'is-odd': 'dist'}):

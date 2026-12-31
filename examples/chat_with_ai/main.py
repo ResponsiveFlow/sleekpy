@@ -2,7 +2,7 @@
 from html_sanitizer import Sanitizer
 from langchain_openai import ChatOpenAI
 
-from nicegui import ui
+from sleekpy import ui
 
 OPENAI_API_KEY = 'not-set'  # TODO: set your OpenAI API key here
 

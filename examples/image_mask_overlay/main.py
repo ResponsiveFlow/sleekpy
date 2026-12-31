@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 
-from nicegui import app, ui
+from sleekpy import app, ui
 
 app.add_static_files('/images', Path(__file__).parent / 'images')
 

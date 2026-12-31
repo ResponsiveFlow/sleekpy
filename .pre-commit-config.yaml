@@ -31,11 +31,11 @@ repos:
           (?x)^(
             .*/dist/.*|
             .*/package-lock.json|
-            nicegui/static/vue\..*|
-            nicegui/static/quasar\..*|
-            nicegui/static/dompurify\..*|
-            nicegui/static/unocss/.*|
-            nicegui/translations\.py|
+            sleekpy/static/vue\..*|
+            sleekpy/static/quasar\..*|
+            sleekpy/static/dompurify\..*|
+            sleekpy/static/unocss/.*|
+            sleekpy/translations\.py|
             website/static/fuse\.js\@.*|
           )$
   - repo: https://github.com/executablebooks/mdformat
@@ -52,7 +52,7 @@ repos:
     hooks:
       - id: flake8
         name: docstrings (pydoclint, flake8-rst-docstrings)
-        files: ^(nicegui/|_nicegui_worker\.py$)
+        files: ^(sleekpy/|_sleekpy_worker\.py$)
         # only docstring checks; Ruff and pylint cover everything else
         args:
           - --select=DOC1,RST
@@ -73,4 +73,4 @@ repos:
         entry: uv run python check_docstrings.py
         language: system
         types: [python]
-        files: ^(nicegui/|_nicegui_worker\.py$)
+        files: ^(sleekpy/|_sleekpy_worker\.py$)

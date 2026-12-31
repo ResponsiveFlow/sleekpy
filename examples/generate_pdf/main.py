@@ -4,7 +4,7 @@ from io import BytesIO
 import cairo
 from html_sanitizer import Sanitizer
 
-from nicegui import ui
+from sleekpy import ui
 
 
 def generate_svg() -> str:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from lightbulb import Lightbulb
 
-from nicegui import ui
+from sleekpy import ui
 
 lightbulb = Lightbulb()
 

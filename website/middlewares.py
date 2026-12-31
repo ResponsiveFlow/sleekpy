@@ -2,7 +2,7 @@ from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoin
 from starlette.requests import Request
 from starlette.responses import RedirectResponse, Response
 
-from nicegui import app, core
+from sleekpy import app, core
 
 from . import documentation, i18n, sitemap
 
