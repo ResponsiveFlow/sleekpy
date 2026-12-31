@@ -289,11 +289,11 @@ def page() -> None:
 
         with section('Tabs').classes('gap-10 items-start'):
             with ui.column().classes('w-80'):
-                with ui.tabs(value='Profilo').classes('w-full') as tabs:
+                with ui.tabs().classes('w-full') as tabs:
                     ui.tab('Profilo', icon='person')
                     ui.tab('Messaggi', icon='mail')
                     ui.tab('Archivio').disable()
-                with ui.tab_panels(tabs).classes('w-full'):
+                with ui.tab_panels(tabs, value='Profilo').classes('w-full'):
                     with ui.tab_panel('Profilo'):
                         ui.label('I tuoi dati')
                     with ui.tab_panel('Messaggi'):
