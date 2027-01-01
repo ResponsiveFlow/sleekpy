@@ -80,7 +80,7 @@ For long reviews, findings can be grouped under severity sub-headings (`### Bloc
 
 - `sleekpy/` (library): treat as **public API**. Defaults on new args; validate inputs; add or extend tests
 - `examples/`: keep minimal and runnable; no hidden dependencies; idiomatic SleekPy
-- `homepage/` and docs: verify snippets still run; avoid drift between docs and code
+- Docs: verify snippets still run; avoid drift between docs and code
 - `tests/`: prefer fast, deterministic tests; isolate network and time; fixtures over sleeps
 
 ## Tone & behavior

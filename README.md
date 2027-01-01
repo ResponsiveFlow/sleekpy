@@ -51,8 +51,8 @@ Components which are not redrawn yet are still rendered by [Quasar](https://quas
 
 ## Development
 
-In a copy of the repository, install SleekPy with `pip install -e .` and start the website with `python homepage/main.py`.
-It opens at http://localhost:8090. See [CONTRIBUTING.md](https://github.com/ResponsiveFlow/sleekpy/blob/main/CONTRIBUTING.md) for more.
+In a copy of the repository, install SleekPy with `pip install -e .` and start a page with the components with `python demo/shadcn_components.py`.
+It opens at http://localhost:8123. See [CONTRIBUTING.md](https://github.com/ResponsiveFlow/sleekpy/blob/main/CONTRIBUTING.md) for more.
 
 ## License and credits
 

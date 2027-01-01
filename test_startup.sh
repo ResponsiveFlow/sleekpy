@@ -85,7 +85,7 @@ check() {
     done
 }
 
-check homepage/main.py || exit 1
+check demo/shadcn_components.py || exit 1
 for path in examples/*
 do
     # Skip examples/generate_pdf

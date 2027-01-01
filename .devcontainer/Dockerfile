@@ -30,4 +30,4 @@ RUN uv sync --no-install-project --all-extras
 
 USER $USERNAME
 
-ENTRYPOINT ["uv", "run", "python", "-m", "debugpy", "--listen" ,"5678", "homepage/main.py"]
+ENTRYPOINT ["uv", "run", "python", "-m", "debugpy", "--listen" ,"5678", "demo/shadcn_components.py"]

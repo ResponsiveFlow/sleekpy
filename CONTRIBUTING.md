@@ -17,8 +17,7 @@ It is a fork of [NiceGUI](https://github.com/zauberzeug/nicegui) with the same A
 - `sleekpy/elements/` - Built-in UI elements
 - `sleekpy/functions/` - Utility functions
 - `examples/` - Standalone example applications
-- `homepage/` - Website (sleekpy.com), run it with `python homepage/main.py`
-- `demo/shadcn_components.py` - One page with all redrawn components
+- `demo/shadcn_components.py` - One page with all redrawn components, run it with `python demo/shadcn_components.py`
 - `tests/` - Test suite
 
 ### Tech Stack
@@ -120,8 +119,8 @@ To run the tests you need some additional setup which is described in [tests/REA
 
 By default, the development server listens on http://localhost:80/.
 
-The configuration is written in the `docker-compose.yml` file and automatically loads `homepage/main.py`, the website.
-Every code change will result in reloading the content.
+The configuration is written in the `docker-compose.yml` file and automatically loads `demo/shadcn_components.py`, a page with the components.
+Restart the container to see your code changes.
 We use Python 3.11 as a base to ensure compatibility (see `development.dockerfile`).
 
 To view the log output, use the command:
@@ -255,9 +254,8 @@ Run these from the project root:
 
 3. **Add documentation** for new features and behavior changes:
 
-   - **Component pages** live in `homepage/components/<component>.py`.
-     The code of an example is shown next to its result, the parameters come from the docstring.
-     Add the page to `homepage/components/__init__.py`.
+   - **Docstrings**: describe every parameter, because the [website](https://sleekpy.com/components) shows them.
+     The website has its own repository, so the maintainers add the component pages after a release.
    - **AI reference**: mention new parameters in `sleekpy/llms.md`.
    - **Standalone examples** live in `examples/`.
      Keep each focused on one concept and as minimal as possible.

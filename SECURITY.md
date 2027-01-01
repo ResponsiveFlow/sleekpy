@@ -42,8 +42,8 @@ what the framework guarantees and what the application must do — while this li
   The margins do shrink as more IDs are issued, but realistic deployments stay far below either bound:
   at a billion IDs the collision probability is around 10^-19, and a blind guess against a million live sessions succeeds with probability around 10^-31.
   Assuming such an ID can simply be guessed is not a finding — a leak path, predictable generation, or a route that treats a public ID as authority **is**.
-- **Code in `examples/`, `demo/` and `homepage/`.**
-  Neither the examples nor the website are part of the `sleekpy` package.
+- **Code in `examples/` and `demo/`.**
+  Neither the examples nor the demo are part of the `sleekpy` package.
   They demonstrate one mechanism in the smallest runnable form and may intentionally omit hardening,
   as the [security documentation](https://nicegui.io/documentation/section_security) explains under "Examples Are Starting Points".
   A pattern that only becomes unsafe when an example or demo is copied and fed untrusted data is not a framework vulnerability;
