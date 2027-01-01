@@ -19,8 +19,8 @@ class Chart(EChart, component='chart.js', default_classes='sleekpy-chart'):
     def __init__(self,
                  data: list[dict] | dict[str, list],
                  *,
-                 type: Literal['bar', 'line', 'area', 'pie', 'donut',
-                               'radar'] = 'bar',  # pylint: disable=redefined-builtin
+                 type: Literal['bar', 'line', 'area',  # pylint: disable=redefined-builtin
+                               'pie', 'donut', 'radar'] = 'bar',
                  x: str,
                  y: str | list[str] | dict[str, str],
                  colors: list[str] | dict[str, str] | None = None,
