@@ -1,6 +1,6 @@
 [project]
 name = "sleekpy"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Web-based user interfaces in Python with the look of shadcn/ui"
 authors = [{ name = "SleekPy" }, { name = "Zauberzeug GmbH (NiceGUI)" }]
 requires-python = ">=3.11,<4"
