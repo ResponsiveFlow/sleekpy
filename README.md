@@ -56,7 +56,7 @@ It opens at http://localhost:8090. See [CONTRIBUTING.md](https://github.com/Resp
 
 ## License and credits
 
-SleekPy is released under the [MIT license](https://github.com/ResponsiveFlow/sleekpy/blob/main/LICENSE).
+SleekPy is released under the [MIT license](https://sleekpy.com/license).
 It is based on [NiceGUI](https://github.com/zauberzeug/nicegui), © 2021 Zauberzeug GmbH, which is also available under the MIT license. The commits of its developers are part of the history of this repository.
 The design follows [shadcn/ui](https://ui.shadcn.com), and some components are based on [shadcn-vue](https://www.shadcn-vue.com).
 All other dependencies are listed in [DEPENDENCIES.md](https://github.com/ResponsiveFlow/sleekpy/blob/main/DEPENDENCIES.md).
