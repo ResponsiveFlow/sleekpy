@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import asyncio
+import copy
+import types
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from typing import Any, ClassVar, Concatenate, Generic, ParamSpec, Self, TypeVar, cast
@@ -61,19 +63,16 @@ class refreshable(Generic[_P, _T]):
         self.func = func
         self.instance = None
         self.targets: list[RefreshableTarget] = []
+        self.__wrapped__: Callable = func  # for the signature
 
     def __get__(self, instance, _) -> Self:
-        self.instance = instance
-        return self
-
-    def __getattribute__(self, __name: str) -> Any:
-        attribute = object.__getattribute__(self, __name)
-        if __name == 'refresh':
-            def refresh(*args: Any, _instance=self.instance, **kwargs: Any) -> AwaitableResponse:
-                self.instance = _instance
-                return attribute(*args, **kwargs)
-            return refresh
-        return attribute
+        if instance is None:
+            return self
+        # NOTE: every access needs its own object, because it can be called after the method of another instance was accessed
+        bound = copy.copy(self)  # shares the list of targets
+        bound.instance = instance
+        bound.__wrapped__ = types.MethodType(self.func, instance)
+        return bound
 
     def __call__(self, *args: _P.args, **kwargs: _P.kwargs) -> _T:
         self.prune()
@@ -104,7 +103,7 @@ class refreshable(Generic[_P, _T]):
     def _execute_refresh(self, args: tuple[Any, ...], kwargs: dict[str, Any], *, instance: Any) -> list[Awaitable[Any]]:
         """Execute the refresh and return a list of awaitables for async functions."""
         awaitables: list[Awaitable[Any]] = []
-        for target in self.targets:
+        for target in list(self.targets):  # running a target can change the list
             if target.instance != instance:
                 continue
             target.container.clear()
@@ -129,7 +128,7 @@ class refreshable(Generic[_P, _T]):
 
         This method is called automatically before each refresh.
         """
-        self.targets = [target for target in self.targets if not target.container.is_deleted]
+        self.targets[:] = [target for target in self.targets if not target.container.is_deleted]
 
 
 class refreshable_method(Generic[_S, _P, _T], refreshable[_P, _T]):
@@ -166,7 +165,7 @@ def state(value: Any) -> tuple[Any, Callable[[Any], None]]:
         if target.locals[index] == new_value:
             return
         target.locals[index] = new_value
-        target.refreshable.refresh(_instance=target.instance)
+        target.refreshable.refresh()
 
     target.next_index += 1
 

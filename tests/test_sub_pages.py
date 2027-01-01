@@ -1599,3 +1599,55 @@ def test_ctrl_click_opens_link_in_new_tab(screen: Screen):
     modifier = Keys.COMMAND if sys.platform == 'darwin' else Keys.CONTROL
     ActionChains(screen.selenium).key_down(modifier).click(element).key_up(modifier).perform()
     screen.wait_for(lambda: len(screen.selenium.window_handles) == 2)
+
+
+def test_link_with_top_target_leaves_the_frame(screen: Screen):
+    @ui.page('/')
+    def index():
+        ui.label('Outer page')
+        ui.element('iframe').props('src=/framed')
+
+    @ui.page('/framed')
+    def framed():
+        ui.sub_pages({'/framed': lambda: ui.link('Leave', '/other').props('target=_top')})
+
+    @ui.page('/other')
+    def other():
+        ui.label('Other page')
+
+    screen.open('/')
+    screen.selenium.switch_to.frame(screen.find_by_tag('iframe'))
+    screen.click('Leave')
+    screen.selenium.switch_to.default_content()
+    screen.should_contain('Other page')
+    screen.should_not_contain('Outer page')
+
+
+async def test_refreshable_methods_as_page_builders(user: User):
+    class Shop:
+        def __init__(self, name: str) -> None:
+            self.name = name
+            self.sent = 0
+
+        @ui.refreshable_method
+        def order(self, number: int) -> None:
+            ui.label(f'{self.name} order {number + 1} sent {self.sent}')
+            ui.button(f'Send {self.name}', on_click=self.send)
+
+        def send(self) -> None:
+            self.sent += 1
+            self.order.refresh()
+
+    @ui.page('/')
+    @ui.page('/{_:path}')
+    def index():
+        for name in ['A', 'B']:
+            ui.sub_pages({'/': lambda: ui.link('Order', '/orders/1'), '/orders/{number}': Shop(name).order})
+
+    await user.open('/')
+    user.find('Order').click()
+    await user.should_see('A order 2 sent 0')
+    await user.should_see('B order 2 sent 0')
+    user.find('Send A').click()
+    await user.should_see('A order 2 sent 1')
+    await user.should_see('B order 2 sent 0')
